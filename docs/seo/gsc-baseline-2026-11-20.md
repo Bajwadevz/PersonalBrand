@@ -48,3 +48,28 @@ United States 277, India 89, United Kingdom 29, Bangladesh 26, Philippines 23, B
 - Indexing was requested for `/` (already indexed), `/ai-implementation`, `/ai-operations-audit`, `/ai-implementation-perth`, `/work`, `/work/ai-lead-research-pipeline`, `/work/outbound-automation-crm-sync` and `/work/salesforce-crm-hygiene-agent`. Before the request, each new page was "Discovered – currently not indexed" or "URL is unknown to Google".
 - Not requested, because of the daily quota: `/solutions/*`, `/how-it-works` and the two new guides. Google will reach them through the sitemap, or request them after 21 Nov.
 - 20 Nov, after the per-page redesign deploy (00179df): indexing was requested for `/solutions/crm-automation`. Search Console then returned "Quota Exceeded". `/solutions/business-process-automation`, `/how-it-works` and the two new guides are still pending. The 27 Nov scheduled check-in will request them.
+
+## Week-1 check-in, 29 Nov 2026
+Automated check, Search Console data through 26 Nov (reporting lag).
+
+**Indexing (URL Inspection).** All 19 inspected URLs are "URL is on Google": `/`, `/ai-implementation`, `/ai-operations-audit`, `/ai-implementation-perth`, `/work`, the three launch case studies, `/work/construction-crm`, `/work/hvac-enquiry-response-system`, `/work/clinic-call-tracking-crm`, `/solutions/crm-automation`, `/solutions/business-process-automation`, `/how-it-works`, and the five new blog posts (ai-use-cases-small-business-australia, train-your-team-to-use-ai, n8n-vs-make-vs-zapier-australia, hubspot-xero-integration-guide, ai-for-wa-small-businesses). No indexing requests were needed, so none were made and the quota was not touched.
+
+**Pages report.** 44 indexed, 30 not indexed. Reasons: Discovered, currently not indexed 16 (validation passed); Crawled, currently not indexed 7; Excluded by noindex 4; Page with redirect 2; Alternate page with proper canonical 1.
+
+**Sitemap.** `https://bajwaa.dev/sitemap.xml`: Success, submitted 20 Nov, last read 28 Nov, 67 discovered pages (61 expected at launch; 6 more than the launch count).
+
+**Enhancements.** Breadcrumbs: 8 valid, 0 invalid, no issues. No Article enhancement report is listed.
+
+**Performance** (web search)
+| Window | Clicks | Impressions | Avg position |
+| --- | --- | --- | --- |
+| Last 7 days (20-26 Nov) | 0 | 280 | 32.1 |
+| Last 28 days | 1 | 478 | 22.7 |
+
+**Australia.** 175 impressions in the 7-day window (top country, 62% of impressions, avg position 40.8), 181 in 28 days. Baseline had Australia outside the top 10. 0 clicks.
+Top AU queries (7d): ai automation perth 21, hubspot xero integration 20, ai consulting perth 12, ai consultant perth 8, ai services perth 8, xero hubspot integration 7, business process automation perth 6, ai workflow automation services perth 6, ai opportunity audit checklist 4, ai chatbot perth 4.
+
+### Recommended next actions
+1. Strengthen the Perth cluster, since impressions sit at position ~40: add internal links to `/ai-implementation-perth` from the home page, `/work` and the Perth/WA blog post, and tighten titles around "ai automation perth", "ai consulting perth" and "business process automation perth".
+2. Work on the HubSpot-Xero guide (the top non-Perth AU query): expand it, add links to `/solutions/crm-automation`, and check title/meta for CTR.
+3. Triage the 7 "Crawled, currently not indexed" and 4 noindex pages: confirm none are commercial pages meant to rank, then re-check the Pages report and AU position again at 30 days (about 20 Dec).
