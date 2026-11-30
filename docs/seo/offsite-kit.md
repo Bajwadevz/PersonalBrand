@@ -41,7 +41,7 @@ Work top to bottom. Tick and date each one in this file.
 ### Week 1
 | Done | Listing | URL | Fields to use | Notes |
 | --- | --- | --- | --- | --- |
-| [ ] | Bing Webmaster Tools | bing.com/webmasters | Sign in, "Import from Google Search Console", submit sitemap | Feeds Copilot. Turn on IndexNow (key already in the site) |
+| [x] 30 Nov 2026 | Bing Webmaster Tools | bing.com/webmasters | Sign in, "Import from Google Search Console", submit sitemap | Done: signed in with Google as shahzebahmed1000, bajwaa.dev imported from GSC (read-only access granted), sitemap.xml submitted (processing). IndexNow needs no toggle: key file returns 200 and submissions already go to Bing |
 | [ ] | LinkedIn company page | linkedin.com/company/setup/new | Name, bajwaa.dev URL, one line as tagline, 150 words as About, industry "IT Services and IT Consulting", size 2 to 10, location: true base city | Then add the company to your experience entry |
 | [ ] | Founder LinkedIn | canonical profile | Headline: "AI implementation for Australian small businesses. Calls answered, admin automated, systems connected." About: 150 words, first person. Featured: /work/hvac-enquiry-response-system, /pricing, /tools/missed-call-calculator | Post weekly (see below) |
 | [ ] | Crunchbase | crunchbase.com | Org: one line, 150 words, website, LinkedIn, founder, industries: Artificial Intelligence, Business Process Automation, Small and Medium Businesses | Check for duplicates first |
