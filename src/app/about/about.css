@@ -1,4 +1,4 @@
-/* /about — founder-led trust page. Classes prefixed about-. */
+/* /about: founder-led trust page. Classes prefixed about-. */
 
 /* ---------- Hero monogram card ---------- */
 .about-mark { margin: 0; padding: clamp(20px, 3vw, 32px); border-radius: 22px; max-width: 480px; margin-inline: auto; }

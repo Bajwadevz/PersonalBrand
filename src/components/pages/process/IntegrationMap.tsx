@@ -16,7 +16,7 @@ const CY = 210;
 
 export default function IntegrationMap() {
   return (
-    <figure className="impl-map glass" aria-label="Illustration: six business systems — shared inbox, web forms, documents, CRM, accounting and team chat — connected to one central workflow with a human review step.">
+    <figure className="impl-map glass" aria-label="Illustration: six business systems (shared inbox, web forms, documents, CRM, accounting and team chat) connected to one central workflow with a human review step.">
       <figcaption className="impl-map-cap"><span>Integration map</span><span className="impl-tag">Illustrative</span></figcaption>
       <svg viewBox="0 0 480 420" className="impl-map-svg" aria-hidden="true" data-ambient>
         <defs>

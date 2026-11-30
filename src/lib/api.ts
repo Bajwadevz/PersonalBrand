@@ -8,6 +8,8 @@ export type Post = {
     slug: string;
     title: string;
     date: string;
+    /** ISO date of the last real rewrite, from frontmatter `updated`. */
+    updated?: string;
     excerpt: string;
     description: string;
     content: string;
@@ -17,6 +19,8 @@ export type Post = {
     tags?: string[];
     readingTime?: string;
     author?: string;
+    /** Live but kept out of search until the owner signs it off. */
+    noindex?: boolean;
 };
 
 export function getPostSlugs(): string[] {
@@ -38,15 +42,17 @@ export function getPostBySlug(slug: string): Post | null {
         ? rawDescription.substring(0, 157) + "..."
         : rawDescription;
 
-    const dateStr = data.date;
-    const date = dateStr ? (() => {
+    const toIso = (value: unknown): string => {
+        if (!value) return "";
         try {
-            const d = new Date(dateStr);
+            const d = new Date(value as string | number | Date);
             return isNaN(d.getTime()) ? "" : d.toISOString();
         } catch {
             return "";
         }
-    })() : "";
+    };
+    const date = toIso(data.date);
+    const updated = toIso(data.updated) || undefined;
 
     const tagsRaw = data.tags;
     const tags = Array.isArray(tagsRaw)
@@ -60,6 +66,7 @@ export function getPostBySlug(slug: string): Post | null {
         title: data.title || "Untitled",
         seoTitle: data.seoTitle || data.seo_title || undefined,
         date,
+        updated,
         description: data.description || "",
         excerpt,
         content,
@@ -68,6 +75,7 @@ export function getPostBySlug(slug: string): Post | null {
         tags,
         readingTime: data.readingTime ?? "",
         author: data.author ?? "",
+        noindex: data.noindex === true,
     };
 }
 

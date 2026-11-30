@@ -11,7 +11,7 @@ export default function BlogPreview({ posts }: Props) {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
                 <div>
                     <h3 className="text-3xl font-semibold tracking-tight text-[#0F172A]">Latest Field Notes</h3>
-                    <p className="text-gray-500 mt-2 text-lg leading-[1.7]">Practical breakdowns on AI workflows, automation, and systems for operators.</p>
+                    <p className="text-gray-500 mt-2 text-lg leading-[1.7]">Practical breakdowns on AI workflows, automation, and systems for business owners.</p>
                 </div>
                 <Link
                     href="/blog"

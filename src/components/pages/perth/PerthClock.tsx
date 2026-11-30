@@ -108,7 +108,7 @@ export default function PerthClock() {
         </div>
         <figcaption id="perth-overlap-cap">
           {s
-            ? <>Sydney and Melbourne are {diff} hours ahead ({s.eastLabel}). 9am–5pm in both overlaps from <strong>{fmtHour(overlapStart)} to {fmtHour(overlapEnd)} Perth time</strong>. We book Perth calls in Perth hours.</>
+            ? <>Sydney and Melbourne are {diff} hours ahead ({s.eastLabel}). 9am to 5pm in both overlaps from <strong>{fmtHour(overlapStart)} to {fmtHour(overlapEnd)} Perth time</strong>. We book Perth calls in Perth hours.</>
             : <>Sydney and Melbourne are 2 hours ahead of Perth (3 during eastern daylight saving). We book Perth calls in Perth hours.</>}
         </figcaption>
       </figure>

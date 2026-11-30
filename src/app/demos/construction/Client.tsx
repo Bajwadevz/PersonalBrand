@@ -49,7 +49,7 @@ const SERVICES = [
 ];
 const PHASES = [
   { n: "01", t: "Site walk", c: "We measure, photograph and talk budget.", d: "Week 0", hi: true },
-  { n: "02", t: "Design", c: "Plans, selections and engineering.", d: "4–10 weeks", hi: false },
+  { n: "02", t: "Design", c: "Plans, selections and engineering.", d: "4 to 10 weeks", hi: false },
   { n: "03", t: "Fixed price", c: "Line-item contract. The number does not move.", d: "1 week", hi: false },
   { n: "04", t: "Build", c: "Dedicated site lead, weekly photo reports.", d: "Per schedule", hi: false },
   { n: "05", t: "Handover", c: "Walkthrough, punch list closed, warranty file.", d: "On the date", hi: true },
@@ -84,7 +84,7 @@ export default function Ridgeform() {
   const T = TYPES[type];
   const [finishLabel, fm] = FINISH[finish];
   const mid = sqft * T.rate * fm;
-  const range = `${fmt(mid * 0.88)} – ${fmt(mid * 1.12)}`;
+  const range = `${fmt(mid * 0.88)} to ${fmt(mid * 1.12)}`;
   const weeks = Math.max(6, Math.round(8 + sqft * T.wk * fm));
   const projects = PROJECTS.filter((p) => filter === "All" || p.cat === filter);
 
@@ -253,8 +253,8 @@ export default function Ridgeform() {
                   <label htmlFor="rf-start">Target start</label>
                   <select id="rf-start" className="input">
                     <option>Within 3 months</option>
-                    <option>3–6 months</option>
-                    <option>6–12 months</option>
+                    <option>3 to 6 months</option>
+                    <option>6 to 12 months</option>
                     <option>Still exploring</option>
                   </select>
                 </div>
@@ -320,7 +320,7 @@ export default function Ridgeform() {
             <blockquote style={{ margin: 0, fontFamily: "var(--d-head)", fontWeight: 700, fontSize: "clamp(30px,3.4vw,46px)", lineHeight: 1.1, ...upper }}>
               “Final invoice matched the contract to the dollar. We moved in two days early.”
             </blockquote>
-            <figcaption className="muted" style={{ marginTop: 24, fontSize: 15 }}>— The Alvarez family, custom home in Golden</figcaption>
+            <figcaption className="muted" style={{ marginTop: 24, fontSize: 15 }}>The Alvarez family, custom home in Golden</figcaption>
           </figure>
         </div>
       </section>
@@ -340,7 +340,7 @@ export default function Ridgeform() {
 
       <footer className="wrap faint" style={{ padding: "32px var(--d-pad)", display: "flex", gap: 24, justifyContent: "space-between", flexWrap: "wrap", fontSize: 14 }}>
         <span>Ridgeform Builders · Licensed general contractor · Denver, Boulder, Golden, Castle Rock</span>
-        <span>(555) 012-7700 · Fictional business — design by bajwaa.dev</span>
+        <span>(555) 012-7700 · Fictional business, design by bajwaa.dev</span>
       </footer>
 
       <div className="mbar">

@@ -7,7 +7,7 @@ export function pageMetadata(path: string, title: string, description: string): 
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: { "en-AU": url, "x-default": url } },
     openGraph: { title: socialTitle, description, url, images, type: "website", siteName: "bajwaa.dev", locale: "en_AU" },
     twitter: { card: "summary_large_image", title: socialTitle, description, images },
   };

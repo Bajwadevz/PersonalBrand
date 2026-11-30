@@ -1,0 +1,74 @@
+/* Missed-call calculator. Classes prefixed mcc-. Sizes are fixed where values change, so nothing shifts while typing. */
+
+.mcc-page .page-hero h1 { font-size: clamp(2.3rem, 4.6vw, 4rem); max-width: 22ch; }
+.mcc-page .agency-section h2 { font-size: clamp(1.8rem, 3.2vw, 2.8rem); max-width: 26ch; }
+.mcc-page .agency-section + .agency-section { padding-top: 0; }
+.mcc-page .section-lead { margin: 16px 0 0; }
+
+.mcc { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 16px; align-items: start; margin-top: 30px; }
+.mcc-inputs, .mcc-results { display: grid; gap: 18px; padding: clamp(18px, 2.6vw, 28px); border-radius: 20px; }
+.mcc-caption { color: var(--accent-text); font-family: var(--font-mono); font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+
+.mcc-presets { display: grid; gap: 10px; }
+.mcc-presets > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mcc-presets button {
+  min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink);
+  font-size: .92rem; font-weight: 650; cursor: pointer;
+  transition: background-color .2s var(--ease-snap), border-color .2s var(--ease-snap), color .2s var(--ease-snap);
+}
+.mcc-presets button:hover { border-color: var(--accent-text); }
+.mcc-presets button[aria-pressed="true"] { border-color: var(--ocean); background: var(--ocean); color: #fff; }
+
+.mcc-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.mcc-field { display: grid; grid-template-rows: 1fr auto; gap: 6px; align-content: end; }
+.mcc-field:nth-child(-n+2), .mcc-field:last-child { grid-column: 1 / -1; }
+.mcc-field label { align-self: end; font-size: .92rem; font-weight: 600; line-height: 1.35; }
+.mcc-unit { color: var(--muted); font-weight: 500; }
+.mcc-field input {
+  width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--muted) 70%, var(--paper)); border-radius: 10px;
+  background: var(--paper); color: var(--ink); font-size: 1rem; font-variant-numeric: tabular-nums;
+}
+.mcc-field input:focus-visible, .mcc-presets button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.mcc-hint { color: var(--muted); font-size: .82rem; line-height: 1.4; }
+.dark .mcc-inputs { color-scheme: dark; }
+
+.mcc-results { position: sticky; top: 100px; }
+.mcc-results dl { display: grid; margin: 0; }
+.mcc-results dl > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; min-height: 52px; padding: 12px 0; border-top: 1px solid var(--line); }
+.mcc-results dt { color: var(--muted); font-size: .9rem; line-height: 1.4; }
+.mcc-results dd { margin: 0; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.mcc-results dl > .mcc-key { grid-template-columns: minmax(0, 1fr); min-height: 104px; align-content: start; }
+.mcc-key dd { color: var(--accent-text); font-family: var(--font-heading); font-size: clamp(1.9rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.15; text-align: left; }
+.mcc-key dd[data-none] { color: var(--ink); font-size: 1.2rem; letter-spacing: -.02em; line-height: 1.3; white-space: normal; }
+.mcc-key dd[data-negative] { color: #b4480f; }
+.dark .mcc-key dd[data-negative] { color: #f2b36f; }
+.mcc-foot { color: var(--muted); font-size: .82rem; line-height: 1.5; }
+
+/* ---------- Server-rendered explainer ---------- */
+.mcc-split { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 20px clamp(28px, 5vw, 72px); align-items: start; }
+.mcc-copy { display: grid; gap: 16px; }
+.mcc-copy p, .mcc-method dd { max-width: 68ch; color: var(--ink); font-size: 1.03rem; line-height: 1.7; }
+.agency .mcc-a { color: var(--accent-text); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.mcc-method { display: grid; margin: 0; }
+.mcc-method > div { display: grid; gap: 4px; padding: 14px 0; border-top: 1px solid var(--line); }
+.mcc-method dt { font-weight: 700; }
+.mcc-method dd { margin: 0; }
+.mcc-table { margin-top: 8px; padding: clamp(10px, 2vw, 22px); border-radius: 18px; }
+.mcc-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.mcc-table-scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 8px; }
+.mcc-table table { width: 100%; min-width: 500px; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.mcc-table th, .mcc-table td { padding: 11px 10px; border-bottom: 1px solid var(--line); color: var(--ink); line-height: 1.45; text-align: right; vertical-align: top; }
+.mcc-table th:first-child { color: var(--muted); font-weight: 600; text-align: left; }
+.mcc-table thead th { color: var(--muted); font-family: var(--font-mono); font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.mcc-table tbody tr:last-child > * { border-bottom: 0; }
+.mcc-note { max-width: 74ch; color: var(--muted); font-size: .9rem; }
+.mcc-sources { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: .95rem; line-height: 1.5; }
+.mcc-sources span { color: var(--muted); }
+
+@media (max-width: 900px) {
+  .mcc, .mcc-split { grid-template-columns: minmax(0, 1fr); }
+  .mcc-results { position: static; }
+}
+@media (max-width: 480px) {
+  .mcc-fields { grid-template-columns: minmax(0, 1fr); }
+}

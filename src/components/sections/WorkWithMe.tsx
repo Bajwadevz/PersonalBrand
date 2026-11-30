@@ -22,7 +22,7 @@ export default function WorkWithMe() {
           </p>
         </div>
 
-        {/* Card 1 — Flagship */}
+        {/* Card 1: Flagship */}
         <div className="glass-card card-hover relative flex flex-col rounded-2xl p-8 md:p-10 overflow-hidden border-2 border-[var(--color-ocean)] bg-[rgba(45,106,143,0.04)]">
           <div className="absolute inset-x-0 top-0 h-[3px] bg-[var(--color-ocean)]" />
           <span className="absolute right-6 top-6 inline-flex items-center rounded-full bg-[var(--color-ocean)] px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white shadow-sm">
@@ -33,7 +33,7 @@ export default function WorkWithMe() {
           </div>
           <h3 className="text-xl md:text-2xl font-bold mb-2 pr-28">AI Lead Response & Booking System</h3>
           <p className="text-sm font-semibold text-[var(--color-ocean)] mb-6">
-            Every inbound lead answered, qualified, routed, and moved toward booking—day or night.
+            Every inbound lead answered, qualified, routed, and moved toward booking, day or night.
           </p>
 
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-8 text-xs sm:text-sm muted-copy">
@@ -83,7 +83,7 @@ export default function WorkWithMe() {
 
         {/* Card 2 & 3 */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-6 items-stretch">
-          {/* Card 2 — Websites */}
+          {/* Card 2: Websites */}
           <div className="glass-card card-hover relative flex flex-col rounded-2xl p-6 overflow-hidden">
             <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[rgba(45,106,143,0.08)] mb-3">
               <Layout className="h-5 w-5 text-[var(--color-ocean)]" />
@@ -112,7 +112,7 @@ export default function WorkWithMe() {
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] muted-copy mt-0.5">Delivery: 5–25 business days depending on scope</p>
+                <p className="text-[11px] muted-copy mt-0.5">Delivery: 5 to 25 business days depending on scope</p>
               </div>
               <Link
                 href="/services/websites"
@@ -123,7 +123,7 @@ export default function WorkWithMe() {
             </div>
           </div>
 
-          {/* Card 3 — Automations */}
+          {/* Card 3: Automations */}
           <div className="glass-card card-hover relative flex flex-col rounded-2xl p-6 overflow-hidden">
             <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[rgba(45,106,143,0.08)] mb-3">
               <Workflow className="h-5 w-5 text-[var(--color-ocean)]" />
@@ -152,7 +152,7 @@ export default function WorkWithMe() {
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] muted-copy mt-0.5">Delivery: 3–15 business days depending on offer</p>
+                <p className="text-[11px] muted-copy mt-0.5">Delivery: 3 to 15 business days depending on offer</p>
               </div>
               <Link
                 href="/services/automations"

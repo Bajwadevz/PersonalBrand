@@ -293,7 +293,7 @@ html.dark {
 .check-list li, .cross-list li { position: relative; padding-left: 28px; }
 .check-list li::before, .cross-list li::before { position: absolute; left: 0; top: 0; font-weight: 800; }
 .check-list li::before { content: "✓"; color: var(--accent-text); }
-.cross-list li::before { content: "–"; color: var(--muted); }
+.cross-list li::before { content: "×"; color: var(--muted); }
 .deliverable-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 32px; }
 .deliverable-grid > li { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; padding: 22px; border-radius: 16px; }
 .deliverable-grid h3, .deliverable-grid p { grid-column: 2; }

@@ -58,7 +58,12 @@ html.dark { color-scheme: dark; }
 .header-actions { gap: 8px; }
 .agency-nav a { color: var(--ink); white-space: nowrap; }
 .footer-inner a:not(.agency-button) { color: var(--ink); }
+/* Plain text links underline on hover. Links that wrap a card, a tile or a button keep their
+   own hover state (border, lift) and never underline the words inside them. */
 .agency a:hover, .agency-footer a:hover, .agency-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.agency a:is(.glass, .agency-button, [class*="-card"], [class*="-case"]):hover,
+.agency :is(.offer-path, .ins-guide-list, .cap-grid, .scenario-grid) a:hover,
+.agency a:has(> :is(h2, h3, h4, p, ul, ol, dl, img, picture, figure, strong)):hover { text-decoration: none; }
 .agency-button {
   display: inline-flex;
   align-items: center;
@@ -173,7 +178,6 @@ html.dark { color-scheme: dark; }
   transition: border-color .2s;
 }
 .cap-grid > a:hover { border-color: var(--accent-text); text-decoration: none; }
-.cap-grid > a:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
 .cap-grid svg, .cap-grid > a > span { color: var(--accent-text); }
 .cap-grid svg { margin-bottom: 10px; }
 .cap-grid p, .detail-list p { color: var(--muted); }

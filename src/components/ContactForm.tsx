@@ -9,7 +9,7 @@ import CallTimePicker from "./inbound/CallTimePicker";
 import RequestReceived from "./inbound/RequestReceived";
 
 const messages: Record<string, string> = {
-  invalid: "Please check the required fields: pick 1–3 call times, your time zone, a valid email and (if given) a full website address.",
+  invalid: "Please check the required fields: pick 1 to 3 call times, your time zone, a valid email and (if given) a full website address.",
   limited: "Too many requests in a short period. Please try again in ten minutes or email us directly.",
   unavailable: "We couldn’t confirm your request was received. Please try again, or email us directly so it isn’t lost.",
 };

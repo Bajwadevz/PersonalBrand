@@ -41,7 +41,7 @@ export default function BlogPage() {
       <PageHero
         kicker="Insights"
         title="AI implementation guides."
-        lead="Plan your first workflow, understand the cost and see what to check before you automate. Written for Australian teams of 5–50 people."
+        lead="Plan your first workflow, understand the cost and see what to check before you automate. Written for Australian teams of 5 to 50 people."
         actions={<><CallLink /><SecondaryLink href="#all-insights">Browse all {posts.length} articles</SecondaryLink></>}
         visual={visual}
       />

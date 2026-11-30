@@ -76,7 +76,7 @@ export default function Page() {
         <>
           <section className="agency-wrap agency-section impl-scope" aria-labelledby="impl-scope-heading">
             <p className="kicker">A typical build</p>
-            <h2 id="impl-scope-heading" data-reveal>What’s in a build from A$3,500 — and what isn’t.</h2>
+            <h2 id="impl-scope-heading" data-reveal>What’s in a build from A$3,500, and what isn’t.</h2>
             <div className="impl-scope-grid">
               <section className="glass" data-reveal aria-labelledby="impl-in">
                 <h3 id="impl-in">Usually included</h3>
@@ -134,7 +134,7 @@ export default function Page() {
       <section className="agency-wrap agency-section impl-build" aria-labelledby="impl-build-heading">
         <p className="kicker">What we build</p>
         <h2 id="impl-build-heading" data-reveal>Workflows that move information between the tools you already pay for.</h2>
-        <p className="section-lead">Three common patterns. Each example is illustrative — your flow is mapped from a real task during the audit.</p>
+        <p className="section-lead">Three common patterns. Each example is illustrative. Your flow is mapped from a real task during the audit.</p>
         <UseCaseTabs />
       </section>
     </DetailPage>

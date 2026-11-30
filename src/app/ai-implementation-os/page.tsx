@@ -7,7 +7,7 @@ import { getDisplayedPrice, commercialConfig } from "@/lib/commercialConfig";
 export const metadata = pageMetadata(
   "/ai-implementation-os",
   "AI Implementation OS for Small Business",
-  "A 30-day learning programme for scoping, building, testing and maintaining one small business AI workflow.",
+  "A 30-day learning program for scoping, building, testing and maintaining one small business AI workflow.",
 );
 
 const curriculum = [
@@ -59,7 +59,7 @@ const includedAssets = [
   "ROI & Priority Calculator Template",
   "Tool-Selection Decision Tree (n8n vs Make vs Native Zapier)",
   "Trigger / Logic / AI / Action Architecture Canvas",
-  "Production Prompt Design Templates (Classification, Extraction, Summarization)",
+  "Production Prompt Design Templates (Classification, Extraction, Summarisation)",
   "Data-Access & Privacy Protection Checklist",
   "Test-Case Library & Edge Case Matrix",
   "Human-Handoff Rules & Exception Alert Templates",
@@ -71,7 +71,7 @@ const includedAssets = [
 const faqs = [
   {
     q: "Do I need coding experience to complete this?",
-    a: "No. The system is designed for owner-operators and small team managers. We use visual automation tools (n8n, Make, Zapier, Webhooks) and structured prompt templates.",
+    a: "No. The system is designed for business owners and small team managers. We use visual automation tools (n8n, Make, Zapier, Webhooks) and structured prompt templates.",
   },
   {
     q: "How much time is required each week?",
@@ -83,7 +83,7 @@ const faqs = [
   },
   {
     q: "What happens when Whop checkout is activated?",
-    a: "Once sales open, waitlist members receive instant founding access checkout links via email, unlocking the full 30-day OS portal.",
+    a: "Once sales open, waitlist members receive instant founding access checkout links via email, which open the full 30-day OS portal.",
   },
 ];
 
@@ -104,7 +104,7 @@ export default function AiImplementationOsPage() {
           </div>
 
           <h1 className="text-[clamp(2.5rem,6vw,4.5rem)] font-bold tracking-tight leading-[1.1] mb-6">
-            Implement AI in your business—not just in another browser tab
+            Implement AI in your business, not just in another browser tab
           </h1>
 
           <p className="text-lg muted-copy max-w-2xl mx-auto mb-8 leading-relaxed">
@@ -156,7 +156,7 @@ export default function AiImplementationOsPage() {
                 <div className="w-3 h-3 rounded-full bg-amber-400"></div>
                 <div className="w-3 h-3 rounded-full bg-green-400"></div>
               </div>
-              <span className="font-mono text-gray-400">os.bajwaa.dev — 30-Day System</span>
+              <span className="font-mono text-gray-400">os.bajwaa.dev · 30-Day System</span>
               <span className="text-[10px] font-bold uppercase text-[var(--color-ocean)] bg-blue-50 dark:bg-blue-950 px-2 py-0.5 rounded">
                 Founding OS Portal
               </span>
@@ -210,7 +210,7 @@ export default function AiImplementationOsPage() {
               Why most business owners struggle to move beyond ChatGPT tabs
             </h2>
             <p className="text-sm muted-copy leading-relaxed">
-              Research consistently shows business owners do not lack access to AI tools—they lack a clear implementation process for selecting the right workflow, connecting tools, testing edge cases, setting privacy rules, and training team members.
+              Most business owners already have access to AI tools. What is usually missing is a clear implementation process for selecting the right workflow, connecting tools, testing edge cases, setting privacy rules, and training team members.
             </p>
           </div>
         </div>

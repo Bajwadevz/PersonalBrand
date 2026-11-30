@@ -16,18 +16,18 @@ const theme: DemoTheme = {
 };
 
 const EMERGENCIES = ["Burst or leaking pipe", "Water heater leaking", "Sewer backing up", "No water at all", "Something else urgent"];
-const SHUTOFF = ["Yes, water is off", "No — I can’t find it", "Not sure"];
+const SHUTOFF = ["Yes, water is off", "No, I can’t find it", "Not sure"];
 const JOBS = [
-  { job: "Drain clearing & hydro-jetting", range: "$149 – $299", time: "1–2 hrs", note: "Camera check included if the clog returns within 90 days." },
-  { job: "Active pipe leak repair", range: "$189 – $380", time: "1–3 hrs", note: "Includes drywall access cut; patching quoted separately." },
-  { job: "Water heater diagnostic & flush", range: "$129 – $249", time: "1 hr", note: "Tank or tankless. Replacement quoted on the spot if needed." },
-  { job: "Faucet, toilet or fixture install", range: "$159 – $310", time: "1–2 hrs", note: "You can supply the fixture or choose from ours." },
-  { job: "Main sewer line camera inspection", range: "$199 – $349", time: "1–2 hrs", note: "You keep the video and a written condition report." },
+  { job: "Drain clearing & hydro-jetting", range: "$149 to $299", time: "1 to 2 hrs", note: "Camera check included if the clog returns within 90 days." },
+  { job: "Active pipe leak repair", range: "$189 to $380", time: "1 to 3 hrs", note: "Includes drywall access cut; patching quoted separately." },
+  { job: "Water heater diagnostic & flush", range: "$129 to $249", time: "1 hr", note: "Tank or tankless. Replacement quoted on the spot if needed." },
+  { job: "Faucet, toilet or fixture install", range: "$159 to $310", time: "1 to 2 hrs", note: "You can supply the fixture or choose from ours." },
+  { job: "Main sewer line camera inspection", range: "$199 to $349", time: "1 to 2 hrs", note: "You keep the video and a written condition report." },
 ];
 const ZONES = [
-  { name: "Core", miles: "0–10 mi", arrive: "45–60 min", areas: "Downtown · Harbor District · Westside" },
-  { name: "Metro", miles: "10–20 mi", arrive: "60–90 min", areas: "North Suburbs · Metro South · East County" },
-  { name: "Outer", miles: "20–30 mi", arrive: "Same day, booked window", areas: "Lakeview · Pine Ridge · Crestwood" },
+  { name: "Core", miles: "0 to 10 mi", arrive: "45 to 60 min", areas: "Downtown · Harbor District · Westside" },
+  { name: "Metro", miles: "10 to 20 mi", arrive: "60 to 90 min", areas: "North Suburbs · Metro South · East County" },
+  { name: "Outer", miles: "20 to 30 mi", arrive: "Same day, booked window", areas: "Lakeview · Pine Ridge · Crestwood" },
 ];
 const STATS = [
   { n: "34 min", l: "Average emergency arrival" },
@@ -37,12 +37,12 @@ const STATS = [
 ];
 const PROCESS = [
   { n: "01", t: "Tell us what’s wrong", c: "Online or by phone. We text back within 60 seconds with your plumber’s name and arrival window." },
-  { n: "02", t: "Price before tools", c: "A written, flat price from our book. Approve it or don’t — no pressure, no hourly meter." },
+  { n: "02", t: "Price before tools", c: "A written, flat price from our book. Approve it or don’t. No pressure, no hourly meter." },
   { n: "03", t: "Fixed, floors protected", c: "Boot covers, drop cloths, and a photo of the finished work sent to your phone." },
 ];
 const FAQS = [
   ["Do you charge extra at night or on weekends?", "No. The price book is the same at 3pm Tuesday and 3am Sunday."],
-  ["What if the repair costs more than the range?", "You get a new written price before we go further. If you say no, you only pay the diagnostic — waived if you approve the original repair."],
+  ["What if the repair costs more than the range?", "You get a new written price before we go further. If you say no, you only pay the diagnostic, which is waived if you approve the original repair."],
   ["Are your plumbers employees or subcontractors?", "Employees. Background-checked, drug-tested, and trained on our price book."],
 ];
 
@@ -107,7 +107,7 @@ export default function ClearFlow() {
             <Line delay={120} style={{ color: "var(--d-accent)" }}>Price agreed first.</Line>
           </h1>
           <p className="muted" data-reveal="" style={{ fontSize: 18, lineHeight: 1.6, maxWidth: "50ch", marginTop: 28, ["--d" as string]: "240ms" }}>
-            Licensed plumbers with a published price book. You see the number before anyone opens a toolbox — and it doesn’t change at midnight.
+            Licensed plumbers with a published price book. You see the number before anyone opens a toolbox, and it doesn’t change at midnight.
           </p>
           <DemoImage brief="Plumber repairing copper pipe under a kitchen sink" gray style={{ aspectRatio: "16/9", marginTop: 40 }} />
         </div>
@@ -115,10 +115,10 @@ export default function ClearFlow() {
         <div data-reveal="" style={{ background: "#fff", border: "2px solid var(--d-text)", boxShadow: "0 12px 32px rgba(15,26,32,.18)", ["--d" as string]: "160ms" }}>
           <div className="seg" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", border: 0, borderBottom: "2px solid var(--d-text)" }}>
             <button type="button" aria-pressed={mode === "emergency"} onClick={() => switchMode("emergency")} style={{ padding: 16, fontWeight: 700 }}>
-              Emergency — now
+              Emergency: now
             </button>
             <button type="button" aria-pressed={mode === "routine"} onClick={() => switchMode("routine")} style={{ padding: 16, fontWeight: 700 }}>
-              Routine — book a time
+              Routine: book a time
             </button>
           </div>
           <div style={{ height: 4, background: "var(--d-surface)" }}>
@@ -141,7 +141,7 @@ export default function ClearFlow() {
             {mode === "emergency" && step === 1 && (
               <>
                 <p style={{ fontFamily: "var(--d-head)", fontWeight: 700, fontSize: 22, marginBottom: 8 }}>Is the main water shut off?</p>
-                <p className="muted" style={{ fontSize: 14, marginBottom: 20 }}>Usually a round valve where the main line enters — basement, garage or near the water heater.</p>
+                <p className="muted" style={{ fontSize: 14, marginBottom: 20 }}>Usually a round valve where the main line enters, in the basement, the garage or near the water heater.</p>
                 <div style={{ display: "grid", gap: 8 }}>
                   {SHUTOFF.map((s) => (
                     <button key={s} type="button" className="opt" aria-pressed={shutoff === s} onClick={() => { setShutoff(s); setStep(2); }}>
@@ -190,7 +190,7 @@ export default function ClearFlow() {
                       <div className="field">
                         <label htmlFor="cf-day">Preferred day</label>
                         <select id="cf-day" className="input">
-                          <option>Tomorrow — first slot</option>
+                          <option>Tomorrow, first slot</option>
                           <option>Later this week</option>
                           <option>Weekend</option>
                         </select>
@@ -211,7 +211,7 @@ export default function ClearFlow() {
                 </p>
                 <p style={{ fontSize: 15, lineHeight: 1.6 }}>
                   {mode === "emergency"
-                    ? "Check your phone — your plumber’s name, photo and live arrival window are in a text now. Keep the water off if you can."
+                    ? "Check your phone. Your plumber’s name, photo and live arrival window are in a text now. Keep the water off if you can."
                     : "Confirmation is in your texts. We’ll message the evening before with a 2-hour arrival window."}
                 </p>
                 <DemoSuccessNote demo="plumbing" />
@@ -324,7 +324,7 @@ export default function ClearFlow() {
             </div>
             {zone !== null && (
               <p className="step-in" style={{ marginTop: 20, fontSize: 16 }}>
-                <strong style={{ color: "#7fb0ff" }}>{zip}</strong> is in our {ZONES[zone].name} ring ({ZONES[zone].miles}) — arrival {ZONES[zone].arrive.toLowerCase()}.
+                <strong style={{ color: "#7fb0ff" }}>{zip}</strong> is in our {ZONES[zone].name} ring ({ZONES[zone].miles}), arrival {ZONES[zone].arrive.toLowerCase()}.
               </p>
             )}
           </div>
@@ -397,7 +397,7 @@ export default function ClearFlow() {
 
       <footer className="wrap faint" style={{ padding: "40px var(--d-pad)", display: "flex", gap: 24, justifyContent: "space-between", flexWrap: "wrap", fontSize: 14 }}>
         <span>ClearFlow Plumbing Co. · Licensed &amp; insured · Metro City and surrounding suburbs</span>
-        <span>(555) 019-2834 · Fictional business — design by bajwaa.dev</span>
+        <span>(555) 019-2834 · Fictional business, design by bajwaa.dev</span>
       </footer>
 
       <div className="mbar">

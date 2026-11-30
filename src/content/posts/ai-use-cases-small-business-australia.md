@@ -1,15 +1,19 @@
 ---
 title: "10 AI use cases for Australian small business"
+seoTitle: "10 AI use cases for Australian small business"
 date: "2026-11-21"
-description: "Ten practical, low-risk AI use cases for Australian small businesses, with what each needs, where a person checks the output and rough effort."
-tags: ["Strategy", "Automation", "AI Tools"]
-readingTime: "7 min read"
-author: "bajwaa.dev"
+description: "Ten practical, low-risk AI use cases for Australian small businesses, with what each needs, where a person checks the output and the rough effort involved."
+keywords: "ai use cases small business australia, how can small businesses use ai, ai for small business, practical ai examples"
+tags: ["Getting started"]
+readingTime: "8 min read"
+author: "Shahzaib Bajwa"
 ---
 
-Most lists of AI use cases are written for large companies with data teams. A 5 to 50 person business in Australia needs something narrower: jobs that happen every week, follow a pattern and can be checked by a person before anything goes wrong.
+The AI use cases that suit a 5 to 50 person Australian business are jobs that happen every week, follow a pattern and can be checked by a person before anything goes wrong: sorting enquiries, drafting quotes, extracting invoice data, tidying the CRM and the six others below. Most lists are written for large companies with data teams. This one is not.
 
-The ten use cases below meet that test. For each one, we cover what it needs, where a human checkpoint belongs and a rough effort level. Effort is relative and illustrative. "Low" usually means configuring tools you already have. "High" usually means several systems and careful exception handling. Your actual effort depends on your systems and data.
+About 43% of Australian small and medium businesses were using AI in December 2025 to February 2026, and 19% said they did not know how to use it in their business, according to the [National AI Centre's adoption insights](https://ai.gov.au/news-and-insights/blog/ai-adoption-insights-december-2025-february-2026). Use cases with a clear human checkpoint are a low-risk place to start.
+
+For each use case we cover what it needs, where a person checks the output and a rough effort level. "Low" usually means configuring tools you already have. "High" usually means several systems and careful exception handling. Your actual effort depends on your systems and data.
 
 ## 1. Enquiry triage
 
@@ -40,7 +44,7 @@ AI reads supplier invoices, receipts or forms and extracts fields such as suppli
 AI finds likely duplicates, fills missing fields from email signatures or websites, standardises company names and flags stale deals.
 
 - **Needs:** CRM access and agreed rules for which record wins in a merge.
-- **Human checkpoint:** Merges and deletions are approved by a person. Suggestions are batched for weekly review. Our post on [reducing manual CRM updates](/blog/reduce-manual-crm-updates) covers this in more depth.
+- **Human checkpoint:** Merges and deletions are approved by a person. Suggestions are batched for weekly review.
 - **Effort:** Low to medium.
 
 ## 5. Meeting notes to tasks
@@ -57,7 +61,7 @@ AI pulls figures from your CRM, accounting and job systems, then drafts a short 
 
 - **Needs:** Read access to the source systems and an agreed set of metrics.
 - **Human checkpoint:** The owner or manager checks numbers against source data for the first few weeks, then spot-checks.
-- **Effort:** Medium. See our [automated weekly report walkthrough](/blog/automated-weekly-report-system-make-notion) for one way to build it.
+- **Effort:** Medium.
 
 ## 7. FAQ and reply drafting
 
@@ -91,13 +95,13 @@ AI answers staff questions using your own procedures, checklists and policies, s
 - **Human checkpoint:** A named owner keeps documents current. Answers about safety, HR or legal matters point to the source document and a person.
 - **Effort:** Medium. Most of the work is writing and tidying the procedures, which is useful on its own.
 
-## An illustrative example
+## A worked example
 
-The following is an illustrative example, not a client project. A 12-person plumbing business receives around 40 web and email enquiries a week. The office manager copies each into the job tool by hand.
+This is a worked example with stated assumptions, not a client project. A 12-person plumbing business receives around 40 web and email enquiries a week. The office manager copies each into the job tool by hand.
 
 They start with enquiry triage (use case 1). AI classifies each enquiry, extracts the address and job type, and creates a draft job. Anything unclear goes to a review list. The office manager checks every draft for the first two weeks, then moves to spot checks. Once that runs smoothly, they add FAQ drafting (use case 7) for common questions about call-out fees and availability.
 
-The point is the order. One workflow, measured and trusted, before the next.
+If each enquiry took 4 minutes to copy across, 40 enquiries a week is 160 minutes, or about 2.7 hours. If checking the drafts takes 1 minute each, the office manager gets back about 2 hours a week (120 of the 160 minutes). Get one workflow measured and trusted before starting the next.
 
 ## How to pick your first use case
 
@@ -110,7 +114,13 @@ Choose the use case that scores well on all four of these:
 
 Measure the task for one normal week before building anything. Count how often it happens and how long it takes. Our [AI operations audit checklist](/blog/ai-operations-audit-checklist-australia) and [cost guide](/blog/ai-implementation-cost-australia) help you estimate whether it is worth automating.
 
-If you want help choosing, our fixed-scope [AI Operations Audit](/ai-operations-audit) costs A$1,000. It maps up to two workflows, assesses feasibility and gives you a written plan you can use with or without us.
+If you want help choosing, our fixed-scope [AI Operations Audit](/ai-operations-audit) costs A$1,000. It maps up to two workflows and gives you a written plan you can use with or without us.
+
+## When this is not worth it
+
+- **The task happens monthly or less.** The setup and checking will cost more than the time saved.
+- **Your software already does it.** Xero and MYOB bill capture, or your job software's reminders, may cover the job without a custom build.
+- **Nobody can judge the output.** If no one on the team knows what a good answer looks like, AI mistakes will go unnoticed.
 
 ## A note on privacy
 
@@ -120,8 +130,30 @@ In practice, that means using business accounts with clear data terms rather tha
 
 ## Making it stick
 
-A use case only delivers value if your team keeps using it. That means a named owner, short documentation, clear approval rules and staff who can make small changes themselves. Our guide to [training your team to run AI](/blog/train-your-team-to-use-ai) covers that handover. If you are weighing up tools, see our [n8n vs Make vs Zapier comparison](/blog/n8n-vs-make-vs-zapier-australia).
+A use case only delivers value if your team keeps using it. That means a named owner, short documentation, clear approval rules and staff who can make small changes themselves. Our guide to [training your team to use AI](/blog/train-your-team-to-use-ai) covers that handover.
 
-We are a remote-only agency working with Australian small businesses, including teams in [Perth and WA](/ai-implementation-perth). [Implementation](/ai-implementation) starts from A$3,500, depending on the systems involved, and includes training so your team can run and extend the workflow. Optional support is available afterwards. You can see examples on our [work page](/work) and read [how it works](/how-it-works).
+## Questions people ask
+
+### How can small businesses use AI without much risk?
+
+Pick a weekly task where a person already checks the result, such as enquiry sorting or reply drafting. Keep the human check in place until the output has been reliable for a few weeks.
+
+### Is ChatGPT or Claude safe for client data?
+
+The OAIC recommends not entering personal information, especially sensitive information, into publicly available AI tools. Business accounts with clear data terms are safer than free personal accounts, but read the terms and get advice if you handle health or financial information.
+
+### Do I need an AI audit first?
+
+Not always. If you already know the task and it is simple, you can start. An audit helps when you are unsure which task to start with or how your systems connect.
+
+### Is there free government help to adopt AI?
+
+The federal Digital Solutions program offers low-cost one-on-one advice for businesses under 20 staff, and AI Adopt Centres offer free training to businesses in certain sectors. Check [business.gov.au](https://business.gov.au/digitalsolutions) for current eligibility.
+
+## Sources
+
+- National AI Centre, AI adoption insights, December 2025 to February 2026: https://ai.gov.au/news-and-insights/blog/ai-adoption-insights-december-2025-february-2026
+- OAIC, Guidance on privacy and the use of commercially available AI products: https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products
+- business.gov.au, Digital Solutions program: https://business.gov.au/digitalsolutions
 
 Not sure which of these ten fits your business first? Book a free 20-minute [discovery call](/contact#book) and bring one task your team repeats every week.

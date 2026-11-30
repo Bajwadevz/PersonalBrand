@@ -1,75 +1,137 @@
 ---
-title: 'The Operator’s Guide to AI Stack Selection'
-seoTitle: "How to Choose Your AI Stack"
-date: '2026-03-12'
-description: 'Model selection, no-code vs custom, cost vs control, and a decision matrix for choosing your AI stack without tool sprawl.'
-keywords: 'AI stack, AI tools comparison, AI infrastructure'
+title: "Choosing AI tools when you already run Xero, MYOB or job software"
+seoTitle: "Choosing AI tools that fit Xero, MYOB and more"
+date: "2026-03-12"
+updated: "2026-11-30"
+description: "How to choose AI tools around what you already run: Xero, MYOB, ServiceM8, simPRO, AroFlo, Tradify or Fergus. Connector checks, costs, a decision table."
+keywords: "ai tools for xero, myob ai integration, servicem8 ai, simpro automation, choosing ai tools small business, ai stack small business"
+tags: ["Tools", "Integrations"]
+readingTime: "9 min read"
+author: "Shahzaib Bajwa"
 ---
 
-# The Operator's Guide to AI Stack Selection
+Choose AI tools by starting from the systems you already run, not from the AI. Your accounting system (Xero or MYOB) and your job or practice software hold the records that matter, so any AI tool you add must read from and write back to them. In practice that means trying the AI built into those systems first, then adding one automation platform that has a maintained connector for each of them.
 
-Choosing an AI stack is not about picking the "best" model or the trendiest tool. It is about matching capability to use case, cost to value, and control to complexity. This guide covers model selection logic, no-code vs custom build, cost vs control tradeoffs, avoiding tool sprawl, and a decision matrix you can use today.
+Most businesses with 5 to 50 staff already pay for the hard part. Job software such as ServiceM8, simPRO, AroFlo, Tradify and Fergus holds customers, jobs and quotes. The question is which AI layer fits on top without creating another place where data has to be typed in.
 
-## Model Selection Logic
+## Start with your systems of record
 
-Models are not interchangeable. Different tasks need different strengths: reasoning, speed, context length, or structured output. Select by use case, not by brand.
+Write down, for each kind of record, which system holds the true version:
 
-**When to use a flagship model (e.g., GPT-4, Claude Opus).** Complex reasoning, long documents, nuanced instructions, or high-stakes output (e.g., client-facing copy, legal summaries). Use when accuracy and nuance matter more than cost or latency.
+| Record | Usually lives in |
+| --- | --- |
+| Customers and sites | Job software or CRM |
+| Quotes and jobs | Job software (ServiceM8, simPRO, AroFlo, Tradify, Fergus) |
+| Invoices and payments | Xero or MYOB, often synced from job software |
+| Leads and sales pipeline | CRM such as HubSpot or Pipedrive, or the job software |
+| Appointments (clinics) | Practice software such as Cliniko |
 
-**When to use a mid-tier or fast model (e.g., GPT-4o-mini, Claude Haiku).** High-volume, lower-stakes work: triage, categorization, short summaries, formatting, extraction. Use when throughput and cost matter and errors are cheap to fix.
+Any AI tool that keeps its own copy of these records, and does not sync back, will drift out of date within weeks. That is the first test for every tool you are offered.
 
-**When to use a small or local model.** Repetitive, highly structured tasks where latency and cost must be minimal and the task is well-defined. Use when you have validated the task and can afford to tune prompts and retry logic.
+## Check the AI already inside those systems
 
-Do not default to "we use GPT-4 for everything." Start with the smallest model that meets the task; upgrade only when quality or capability demands it. For most [AI workflows](/blog/designing-ai-workflows-that-actually-ship), a mid-tier model is enough.
+Vendors have added AI to the software you already pay for, and it already has your data.
 
-## No-Code vs Custom Build
+- **Xero** offers JAX chat to all subscribers at [no additional charge](https://www.xero.com/au/ai-in-accounting/jax/). It answers questions about your own figures, shows trends and helps with admin such as turning quotes into invoices.
+- **ServiceM8** includes AI Helper assists on paid plans, Office Agent Standard from the Starter plan, and Office Agent Pro as an A$49 a month add-on, according to its [pricing page](https://www.servicem8.com/au/pricing-comparison).
+- **simPRO** launched an AI layer in 2026. Ask your account manager what your plan includes before paying for a separate tool that does the same job.
 
-No-code platforms (Make, Zapier, n8n) give you speed and visibility; custom code gives you flexibility and control. Choose by constraint, not by preference.
+If the built-in feature does 80% of what you need, use it. A native feature updates itself, uses the vendor's own data permissions and has no integration to break.
 
-**Prefer no-code when:** You need to ship fast, non-developers will maintain the workflow, logic is mostly linear or simple branching, and you are okay with platform limits (rate limits, connector availability, pricing at scale). This fits most [AI automation for small teams](/blog/manual-tasks-to-autonomous-systems): orchestration, triggers, and light logic live in Make or n8n; the LLM does the heavy lifting via API.
+## Xero or MYOB: why it changes your options
 
-**Prefer custom when:** You need complex logic, high throughput, or integration with systems that have no connector. Use custom code for the parts that no-code cannot do well; keep orchestration and triggers in the no-code layer where possible so operators can see and adjust flows without code deploys.
+For automation, Xero and MYOB are not equal.
 
-**Hybrid is normal.** A typical stack: no-code for orchestration + API calls to one or two LLM providers + custom scripts only where necessary. Avoid "we are all no-code" or "we are all custom"; match each layer to the problem.
+- **Xero** has maintained connectors on Zapier, Make (verified and [maintained by Make](https://www.make.com/en/integrations/xero)) and n8n. Most AI and automation tools list Xero as a standard integration.
+- **MYOB** has fewer options. We could not find an official MYOB app on Zapier or Make, or a native n8n node, in November 2026. Connecting MYOB usually means calling its API through a generic HTTP step, or paying for a third-party connector. That adds build time and testing.
 
-## Cost vs Control Tradeoffs
+If you are on MYOB, the most practical path is often to let your job software handle the sync to MYOB (Tradify, for example, syncs with both Xero and MYOB) and connect AI tools to the job software instead.
 
-More control usually means more cost (time, money, or both). Explicitly trade off.
+## Job software connectors at a glance
 
-**Managed APIs (OpenAI, Anthropic, etc.).** Easiest to use, predictable latency, you pay per token. You give up model choice and fine-tuning in exchange for zero infra. Best for most teams.
+Checked in November 2026. "Not found" means we did not find one, not that it cannot be done.
 
-**Self-hosted or private deployment.** You get data control and potentially lower marginal cost at scale, but you pay in engineering and ops. Only consider when compliance or volume justifies it.
+| Job software | Zapier | Make | n8n | Notes |
+| --- | --- | --- | --- | --- |
+| ServiceM8 | [Yes](https://zapier.com/apps/servicem8/integrations) | [Yes](https://www.make.com/en/integrations/servicem8) | [Yes](https://n8n.io/integrations/servicem8/), maintained by ServiceM8 | Also has its own API and AI features |
+| simPRO | [Yes](https://zapier.com/apps/simpro/integrations) | Community app (API key) | Not found | Owns AroFlo |
+| AroFlo | [Yes ("AroFlo HMAC")](https://zapier.com/apps/aroflo-hmac/integrations) | Not found | Not found | |
+| Fergus | [Yes](https://fergus.com/marketplace/zapier/) | Not found | Not found | |
+| Tradify | Not found | Not found | Not found | Syncs with Xero and MYOB itself |
+| Cliniko | Third parties only | [Official app](https://www.make.com/en/integrations/cliniko) | Not found | Health data raises the privacy bar |
 
-**No-code platform pricing.** Make, Zapier, n8n charge by operations or runs. At low volume, cost is negligible; at high volume, model cost often dominates. Optimize model choice and prompt efficiency before assuming you need to leave the platform.
+This table usually decides the automation platform for you. A ServiceM8 business has all three options. A Fergus or AroFlo business is pointed towards Zapier. A Cliniko clinic is pointed towards Make.
 
-Do not over-optimize cost before you have a working, valuable workflow. Ship first; then trim model tier, cache where possible, and batch where it makes sense.
+## Pick model size by task, not by brand
 
-## Avoiding Tool Sprawl
+The AI model is the cheapest and most replaceable part of the stack. Match it to the job:
 
-Tool sprawl kills leverage. Every extra tool is another place to check logs, another billing line, another integration to maintain.
+- **Small, low-cost models** for sorting enquiries, pulling fields out of emails and short summaries. Mistakes are cheap and volume is high.
+- **Larger models** for drafting customer-facing text, long documents or instructions with many rules.
+- **Do not standardise on the biggest model "to be safe".** On OpenAI's current price list, the gap between its smallest and largest models is more than 50 times per token.
 
-**One primary orchestration layer.** Standardize on one automation platform (e.g., Make or n8n) for triggers, branching, and API calls. Do not split "marketing automations" in Zapier and "ops automations" in Make unless you have a clear reason.
+Start with the smallest model that does the task and move up only where you see quality problems. Our guide to [using OpenAI models in Make](/blog/how-to-use-gpt4o-in-make-com-guide) shows the cost difference in AUD.
 
-**One or two LLM providers.** Use a primary provider for most tasks; add a second only for distinct use cases (e.g., a different model for long context or structured output). Avoid "we use ChatGPT for this and Claude for that" without a documented reason.
+## Avoid tool sprawl
 
-**Centralize credentials and config.** Store API keys and environment-specific settings in one place (e.g., Make’s data store, a small config service). Do not scatter keys across ten scenarios.
+Every extra tool is another login, another bill, another place to check when something breaks.
 
-**Document the stack.** Maintain a one-pager: which tool does what, who owns it, where logs and alerts live. When something breaks, you should know where to look.
+- **One automation platform.** Run every workflow on Zapier, Make or n8n, not a mix.
+- **One chat assistant for staff.** ChatGPT, Copilot or Gemini, not all three.
+- **Keys and logins owned by the business**, not by a staff member or contractor.
+- **A one-page stack list:** which tool does what, who owns it, where errors are reported.
 
-## Decision Matrix Framework
+## A worked example: native add-on or custom build
 
-Use this matrix when adding or changing part of your stack.
+Assumptions, for illustration only. A ServiceM8 business wants help with office admin and is weighing ServiceM8's Office Agent Pro against a custom-built workflow.
 
-| Dimension | Question | If yes → | If no → |
-|-----------|----------|----------|---------|
-| **Use case** | Is the task well-defined and repeated? | Automate; pick model by complexity. | Refine the task or defer automation. |
-| **Build type** | Can a no-code platform handle triggers + logic + API calls? | Use no-code; add code only where needed. | Use custom or hybrid; keep orchestration simple. |
-| **Model** | Does the task need deep reasoning or long context? | Use flagship model for this task only. | Use mid-tier or fast model. |
-| **Cost** | Is cost or latency a bottleneck at current volume? | Optimize: smaller model, cache, batch. | Ship and monitor; optimize later. |
-| **Ownership** | Is there a clear owner for this workflow? | Proceed. | Assign owner or pause. |
+- **Native add-on:** A$49 a month × 12 = **A$588 in the first year**.
+- **Custom build** at our published prices: A$3,500 build plus A$490 a month support × 12 = A$3,500 + A$5,880 = **A$9,380 in the first year**.
+- **Difference:** A$8,792. At about A$33 an hour (Clerks Award Level 2 from 1 July 2026 plus 12% super, our calculation), the custom build has to save roughly 266 more hours a year, about 5 hours a week, than the native feature to justify itself.
 
-If you cannot answer "who owns this?" or "what happens when it fails?", do not add the tool or workflow yet. Clean up ownership and observability first.
+That is achievable when the custom build connects systems the native feature cannot reach, such as your CRM, phone system and Xero together. It is not achievable if the native feature already covers the task. Try the native option for a month first. Our [ROI calculator](/tools/roi-calculator) lets you run the same sum with your own figures.
 
-Choosing an AI stack is not a one-time decision. Revisit when you add a new use case, when cost or complexity spikes, or when [building internal AI tools](/blog/building-internal-ai-tools) scales beyond a few workflows. The goal is a minimal, maintainable stack that matches your team’s capacity and your workload’s shape.
+## A decision table
 
-> For implementation frameworks that align stack choices with execution, [get the Playbook](/ai-implementation-os).
+| Question | If yes | If no |
+| --- | --- | --- |
+| Does your existing software have a built-in AI feature for this task? | Trial it for a month before buying anything | Look for an add-on or a workflow |
+| Is the task repeated weekly and clearly defined? | Worth automating | Write the process down first |
+| Does your automation platform have a maintained connector for every system involved? | Build on it | Budget for API work, or choose a platform that does |
+| Does the task need judgement on customer-facing text? | Use a larger model and keep a person reviewing | Use a small model |
+| Is there a named person who owns the workflow when it fails? | Go ahead | Assign one before you build |
+
+## When a new AI tool is not worth it
+
+If the tool does not connect to your accounting or job software, skip it, however good the demo. If your job software is not yet used consistently (and the ServiceTitan 2025 survey found 43% of Australian tradies still use basic software or pen and paper), fix that first, because AI on top of incomplete records produces confident wrong answers. And if a task happens a few times a month, a staff member with a chat assistant will beat any automated workflow.
+
+## Questions people ask
+
+### Can AI connect to MYOB?
+
+Yes, but with more work than Xero. We found no official MYOB app on Zapier or Make in November 2026, so connections usually use MYOB's API or a third-party connector. Often it is simpler to connect AI to your job software and let that sync to MYOB.
+
+### Does ServiceM8 have built-in AI?
+
+Yes. Its pricing page lists AI Helper assists on paid plans, Office Agent Standard from the Starter plan and Office Agent Pro as an A$49 a month add-on. Check what each covers before adding a separate tool.
+
+### Zapier, Make or n8n: which works best with Australian job software?
+
+It depends on which connectors exist for your software. ServiceM8 works with all three. Fergus and AroFlo have Zapier apps. Cliniko has an official Make app. Our [n8n, Make and Zapier comparison](/blog/n8n-vs-make-vs-zapier-australia) covers pricing and hosting.
+
+### Should we switch accounting or job software to get better AI?
+
+Rarely. Switching costs months of disruption. Connecting AI to what you already run, even through an API, is almost always cheaper than migrating.
+
+## Sources
+
+- Xero, [JAX: AI in accounting](https://www.xero.com/au/ai-in-accounting/jax/), viewed 30 November 2026
+- ServiceM8, [Pricing comparison](https://www.servicem8.com/au/pricing-comparison), viewed 30 November 2026
+- Make, [Xero](https://www.make.com/en/integrations/xero), [ServiceM8](https://www.make.com/en/integrations/servicem8) and [Cliniko](https://www.make.com/en/integrations/cliniko) integrations, viewed November 2026
+- n8n, [ServiceM8 integration](https://n8n.io/integrations/servicem8/), viewed 30 November 2026
+- Zapier, [ServiceM8](https://zapier.com/apps/servicem8/integrations), [simPRO](https://zapier.com/apps/simpro/integrations) and [AroFlo HMAC](https://zapier.com/apps/aroflo-hmac/integrations) apps; Fergus, [Zapier integration](https://fergus.com/marketplace/zapier/), viewed November 2026
+- OpenAI, [API pricing](https://developers.openai.com/api/docs/pricing), viewed 30 November 2026
+- ServiceTitan and Thrive Analytics, [Australian tradies market report](https://www.servicetitan.com/blog/australian-tradies-market-report-2025), June 2025 (n=1,025)
+- Fair Work Commission, [Clerks Private Sector Award 2020, clause 16 minimum rates](https://awards.fairwork.gov.au/MA000002.html), from 1 July 2026, and Fair Work Ombudsman, [Annual Wage Review 2026](https://www.fairwork.gov.au/about-us/workplace-laws/annual-wage-review/annual-wage-review-2026), 2 June 2026
+
+To see how we connect AI to the accounting system you already run, see [business process automation](/solutions/business-process-automation).

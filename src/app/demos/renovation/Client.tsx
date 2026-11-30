@@ -34,12 +34,12 @@ const MATERIALS = [
 ];
 const PROCESS = [
   { n: "01", t: "Walk the site", c: "Measured survey, photos and a conversation about how you actually live.", d: "Week 1" },
-  { n: "02", t: "Design & materials", c: "Plans, elevations and a physical material board you can hold.", d: "8–14 weeks" },
-  { n: "03", t: "Price locked", c: "A fixed construction price from full drawings — not from a sketch.", d: "2 weeks" },
+  { n: "02", t: "Design & materials", c: "Plans, elevations and a physical material board you can hold.", d: "8 to 14 weeks" },
+  { n: "03", t: "Price locked", c: "A fixed construction price from full drawings, not from a sketch.", d: "2 weeks" },
   { n: "04", t: "Build & style", c: "One project lead, weekly site walks, and final styling included.", d: "Per scope" },
 ];
 const TYPES = ["Whole-home renovation", "Kitchen or bath", "Ground-up architecture", "Interior design only"];
-const BUDGETS = ["Under $250K", "$250K – $750K", "$750K – $2M", "$2M+"];
+const BUDGETS = ["Under $250K", "$250K to $750K", "$750K to $2M", "$2M+"];
 
 const h2 = { fontSize: "clamp(38px,5.4vw,76px)", lineHeight: 0.98, letterSpacing: "-.035em" } as const;
 const label = { fontFamily: mono, fontSize: 11, letterSpacing: ".08em", textTransform: "uppercase" } as const;
@@ -83,7 +83,7 @@ export default function FosterStone() {
         </h1>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,320px),1fr))", gap: 32, marginTop: "clamp(32px,4vw,56px)", alignItems: "end" }}>
           <p className="muted" data-reveal="" style={{ fontSize: 18, lineHeight: 1.6, maxWidth: "44ch", ["--d" as string]: "260ms" }}>
-            One studio carries your project from first sketch to final styling — architecture, interiors and construction under a single fixed price.
+            One studio carries your project from first sketch to final styling, with architecture, interiors and construction under a single fixed price.
           </p>
           <div data-reveal="" style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "flex-end", ["--d" as string]: "340ms" }}>
             <a href="#inquire" className="btn btn-primary" style={{ padding: "16px 22px", fontFamily: "var(--d-body)", fontWeight: 500 }}>Start a project <span className="arr">→</span></a>
@@ -122,9 +122,9 @@ export default function FosterStone() {
 
           <div data-reveal="">
             <div key={p} className="step-in" style={{ position: "relative", aspectRatio: "4/3", overflow: "hidden", border: "1px solid var(--d-text)" }}>
-              <DemoImage brief={`After — ${P.after}`} style={{ position: "absolute", inset: 0 }} />
+              <DemoImage brief={`After: ${P.after}`} style={{ position: "absolute", inset: 0 }} />
               <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 ${100 - split}% 0 0)` }}>
-                <DemoImage brief={`Before — ${P.before}`} gray style={{ position: "absolute", inset: 0, background: "#cfc9bf" }} />
+                <DemoImage brief={`Before: ${P.before}`} gray style={{ position: "absolute", inset: 0, background: "#cfc9bf" }} />
               </div>
               <div aria-hidden style={{ position: "absolute", top: 0, bottom: 0, left: `${split}%`, width: 2, background: "var(--d-accent)", transform: "translateX(-1px)" }}>
                 <span style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: 36, height: 36, background: "var(--d-accent)", color: "var(--d-on-accent)", display: "grid", placeItems: "center", fontSize: 14 }}>↔</span>
@@ -196,7 +196,7 @@ export default function FosterStone() {
           <h2 data-reveal="" style={h2}>Tell us about the space.</h2>
           <p className="muted" style={{ fontSize: 17, lineHeight: 1.6, marginTop: 24, maxWidth: "38ch" }}>A principal reads every inquiry and replies within two business days, usually with questions and a proposed site-walk date.</p>
           <dl style={{ marginTop: 40, borderTop: "1px solid var(--d-text)" }}>
-            {[["Typical design phase", "8–14 weeks"], ["Projects per year", "Eight, by design"], ["Service area", "LA, NYC & by arrangement"]].map(([k, v]) => (
+            {[["Typical design phase", "8 to 14 weeks"], ["Projects per year", "Eight, by design"], ["Service area", "LA, NYC & by arrangement"]].map(([k, v]) => (
               <div key={k} style={{ display: "flex", justifyContent: "space-between", gap: 16, padding: "12px 0", borderBottom: "1px solid var(--d-divider)", fontSize: 14 }}>
                 <dt className="muted">{k}</dt>
                 <dd style={{ margin: 0, fontWeight: 500 }}>{v}</dd>
@@ -243,7 +243,7 @@ export default function FosterStone() {
                   <label htmlFor="fs-when">Ideal start</label>
                   <select id="fs-when" className="input">
                     <option>Within 6 months</option>
-                    <option>6–12 months</option>
+                    <option>6 to 12 months</option>
                     <option>12 months +</option>
                     <option>Still exploring</option>
                   </select>
@@ -273,7 +273,7 @@ export default function FosterStone() {
 
       <footer className="wrap faint" style={{ padding: "32px var(--d-pad)", borderTop: "1px solid var(--d-text)", display: "flex", gap: 24, justifyContent: "space-between", flexWrap: "wrap", fontSize: 13 }}>
         <span>Foster &amp; Stone Studio · Architecture &amp; Interiors · Los Angeles · New York</span>
-        <span>Fictional studio — design by bajwaa.dev</span>
+        <span>Fictional studio, design by bajwaa.dev</span>
       </footer>
     </DemoRoot>
   );

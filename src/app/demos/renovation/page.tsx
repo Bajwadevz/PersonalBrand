@@ -18,7 +18,7 @@ const dm = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Foster & Stone — Architecture & Interiors Concept Demo",
+  title: "Foster & Stone: Architecture & Interiors Concept Demo",
   description: "Concept architecture and interiors studio website by bajwaa.dev: project index, before/after, material library, project inquiry.",
   robots: { index: false },
 };

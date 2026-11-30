@@ -19,19 +19,19 @@ const workflows = [
         Icon: GitBranch,
         category: "Operations",
         title: "Intelligent Lead Routing",
-        description: "Inbound leads analyzed for intent, auto-escalated or nurtured without human triage.",
+        description: "Inbound leads analysed for intent, auto-escalated or nurtured without human triage.",
     },
     {
         Icon: BarChart3,
         category: "Reporting",
         title: "Automated Data Synthesis",
-        description: "Weekly reports from Notion, Airtable, or dashboards, summarized and formatted automatically.",
+        description: "Weekly reports from Notion, Airtable, or dashboards, summarised and formatted automatically.",
     },
     {
         Icon: Mail,
         category: "Outreach",
         title: "AI-Powered Cold Outreach",
-        description: "Personalized email sequences generated from enriched lead data. No templates, real personalization.",
+        description: "Personalised email sequences generated from enriched lead data. No templates, real personalisation.",
     },
     {
         Icon: FileText,
@@ -43,7 +43,7 @@ const workflows = [
         Icon: Bot,
         category: "Support",
         title: "Customer Triage Agent",
-        description: "Inbound tickets classified, prioritized, and draft-responded using internal knowledge base.",
+        description: "Inbound tickets classified, prioritised, and draft-responded using internal knowledge base.",
     },
 ];
 
@@ -56,7 +56,7 @@ export default function WorkflowsPage() {
                 </div>
                 <h1 className="text-[clamp(2.25rem,5vw,4rem)] font-bold tracking-tight">AI Workflows That Ship</h1>
                 <p className="mt-4 text-lg muted-copy max-w-2xl">
-                    These are the exact workflow architectures I build for operators.
+                    These are the exact workflow architectures I build for small businesses.
                 </p>
             </section>
 

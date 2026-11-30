@@ -26,7 +26,7 @@ const GLANCE = [
   ["Offices", "Boston · New York"],
 ];
 const PRACTICES = [
-  { t: "Corporate & M&A", o: "Deals closed without surprises in diligence.", d: "Structuring, negotiation and closing for founders and acquirers who cannot afford ambiguity in the terms. Typical mandates run $10M–$250M." },
+  { t: "Corporate & M&A", o: "Deals closed without surprises in diligence.", d: "Structuring, negotiation and closing for founders and acquirers who cannot afford ambiguity in the terms. Typical mandates run $10M to $250M." },
   { t: "Commercial litigation", o: "Disputes resolved before they become headlines.", d: "Pre-litigation strategy, arbitration and trial counsel for matters where reputation is as much at stake as damages." },
   { t: "Estates & wealth transfer", o: "Wealth passed on your terms, not the court’s.", d: "Trust structuring and succession planning for families and principals with complex, multi-generational holdings." },
   { t: "Regulatory & compliance", o: "Ahead of scrutiny, not reacting to it.", d: "Standing counsel for regulated businesses through examinations, filings and enforcement exposure." },
@@ -43,7 +43,7 @@ const STATS = [
   { n: "48 hrs", l: "From intake to a partner’s read" },
 ];
 const PROCESS = [
-  ["Confidential intake", "A partner — not an associate — reads your matter and gives you an honest view within 48 hours."],
+  ["Confidential intake", "A partner, not an associate, reads your matter and gives you an honest view within 48 hours."],
   ["Strategy before scope", "We agree the outcome you need and the risk you carry before a single hour is billed."],
   ["One partner, start to finish", "The partner you retain leads the matter throughout. It is not handed down after signing."],
   ["Resolution, documented", "Every matter closes with a written record: outcome, exposure addressed, what to watch next."],
@@ -54,7 +54,7 @@ const FAQS = [
   ["Do you take matters outside your four practices?", "Rarely. If we are not the right firm we will say so in the first call and refer you to counsel we trust."],
 ];
 const AREAS = ["Corporate & M&A", "Commercial litigation", "Estates & wealth transfer", "Regulatory & compliance", "Not sure yet"];
-const URGENCY = ["Active deadline — days", "Within the month", "Planning ahead"];
+const URGENCY = ["Active deadline, within days", "Within the month", "Planning ahead"];
 
 const h2 = { fontSize: "clamp(36px,4.8vw,64px)", lineHeight: 1.04, letterSpacing: "-.015em" } as const;
 const sec = (n: string) => (
@@ -101,7 +101,7 @@ export default function AshfordCole() {
         </div>
         <div data-reveal="" style={{ ["--d" as string]: "300ms" }}>
           <p className="muted" style={{ fontSize: 17, lineHeight: 1.65, marginBottom: 28 }}>
-            A six-partner firm for founders, principals and families. The partner you retain leads your matter personally — from the first call to the last signature.
+            A six-partner firm for founders, principals and families. The partner you retain leads your matter personally, from the first call to the last signature.
           </p>
           <dl style={{ margin: 0, borderTop: "1px solid var(--d-text)" }}>
             {GLANCE.map(([k, v]) => (
@@ -133,7 +133,7 @@ export default function AshfordCole() {
       {/* Practice index */}
       <section id="practice" className="wrap sec" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,380px),1fr))", gap: "clamp(40px,6vw,96px)" }}>
         <div>
-          {sec("1 — Practice")}
+          {sec("1 · Practice")}
           <h2 data-reveal="" style={{ ...h2, margin: "16px 0 24px" }}>Four disciplines. No dilution of attention.</h2>
           <p className="muted" style={{ fontSize: 16, lineHeight: 1.65, maxWidth: "40ch" }}>We limit the practice so every matter gets partner-level judgment, not associate-level triage.</p>
           <DemoImage brief="Partner reviewing documents in a book-lined office" gray style={{ aspectRatio: "4/3", marginTop: 40 }} />
@@ -160,7 +160,7 @@ export default function AshfordCole() {
       {/* Docket */}
       <section id="matters" style={{ background: "var(--d-surface)", borderTop: "1px solid var(--d-text)", borderBottom: "1px solid var(--d-text)" }}>
         <div className="wrap sec">
-          {sec("2 — Representative matters")}
+          {sec("2 · Representative matters")}
           <h2 data-reveal="" style={{ ...h2, margin: "16px 0 12px" }}>Outcomes, stated plainly.</h2>
           <p className="muted" style={{ fontSize: 15, marginBottom: 40 }}>Client identities withheld. Detail is discussed under privilege.</p>
           <div style={{ overflowX: "auto" }}>
@@ -189,7 +189,7 @@ export default function AshfordCole() {
 
       {/* Process */}
       <section className="wrap sec">
-        {sec("3 — How engagements begin")}
+        {sec("3 · How engagements begin")}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,240px),1fr))", gap: 32, marginTop: 32 }}>
           {PROCESS.map(([t, c], i) => (
             <div key={t} data-reveal="" style={{ borderTop: "1px solid var(--d-text)", paddingTop: 20, ["--d" as string]: `${i * 100}ms` }}>
@@ -214,7 +214,7 @@ export default function AshfordCole() {
       {/* FAQ + Intake */}
       <section className="wrap sec" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,400px),1fr))", gap: "clamp(48px,7vw,112px)", alignItems: "start" }}>
         <div id="faq">
-          {sec("4 — Before you retain counsel")}
+          {sec("4 · Before you retain counsel")}
           <h2 data-reveal="" style={{ ...h2, margin: "16px 0 32px" }}>What clients ask first.</h2>
           <div style={{ borderTop: "1px solid var(--d-text)" }}>
             {FAQS.map(([q, a], i) => (
@@ -287,20 +287,20 @@ export default function AshfordCole() {
                   <input id="ac-other" className="input" placeholder="Company or individual names" />
                 </div>
                 <div className="field">
-                  <label htmlFor="ac-sum">A brief summary — no privileged detail yet</label>
+                  <label htmlFor="ac-sum">A brief summary (no privileged detail yet)</label>
                   <textarea id="ac-sum" className="input" required />
                 </div>
                 <button type="submit" className="btn btn-primary btn-row" style={{ padding: 16, fontFamily: "var(--d-body)", fontWeight: 500 }}>
                   <span>Submit for partner review</span>
                   <span className="arr">→</span>
                 </button>
-                <p className="faint" style={{ fontSize: 12 }}>Submitting does not create an attorney–client relationship. We run a conflict check before any call.</p>
+                <p className="faint" style={{ fontSize: 12 }}>Submitting does not create an attorney-client relationship. We run a conflict check before any call.</p>
               </form>
             )}
             {step === 3 && (
               <>
                 <p style={{ fontFamily: "var(--d-head)", fontSize: 32, lineHeight: 1.1, marginBottom: 12 }}>Received, {(name || "thank you").split(" ")[0]}.</p>
-                <p style={{ fontSize: 15, lineHeight: 1.65 }}>A partner will review after our conflict check and contact you within 48 hours — sooner if there is an active deadline.</p>
+                <p style={{ fontSize: 15, lineHeight: 1.65 }}>A partner will review after our conflict check and contact you within 48 hours, sooner if there is an active deadline.</p>
                 <DemoSuccessNote demo="law-firm">In a live build, this routes the intake to the right partner, runs the conflict-check queue, and confirms receipt to the client.</DemoSuccessNote>
               </>
             )}
@@ -313,7 +313,7 @@ export default function AshfordCole() {
 
       <footer className="wrap faint" style={{ padding: "32px var(--d-pad)", borderTop: "1px solid var(--d-text)", display: "flex", gap: 24, justifyContent: "space-between", flexWrap: "wrap", fontSize: 13 }}>
         <span>Ashford &amp; Cole LLP · Boston · New York · Attorney advertising</span>
-        <span>Fictional firm — design by bajwaa.dev</span>
+        <span>Fictional firm, design by bajwaa.dev</span>
       </footer>
     </DemoRoot>
   );

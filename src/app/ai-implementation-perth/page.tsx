@@ -1,19 +1,20 @@
 import Link from "next/link";
+import CaseStudyCards from "@/components/CaseStudyCards";
 import { agencyMeta, DetailPage, type Detail } from "@/components/Agency";
 import PerthClock from "@/components/pages/perth/PerthClock";
 import "./perth.css";
 
 const detail: Detail = {
   "path": "/ai-implementation-perth",
-  "title": "AI Automation & AI Consulting for Perth SMEs",
-  "description": "AI automation for Perth and WA small businesses, delivered remotely on Perth time. We cut repetitive admin and connect HubSpot, Xero, MYOB and job tools.",
+  "title": "AI Automation & Consulting: Perth AI Consultant",
+  "description": "Remote AI automation and AI consulting for Perth and WA small businesses, with a consultant on Perth time (AWST). A$1,000 audit, builds from A$3,500.",
   "label": "Perth & Western Australia",
-  "heading": "AI automation for Perth businesses, delivered remotely.",
+  "heading": "AI automation and consulting for Perth businesses, delivered remotely.",
   "lead": "We help Perth and Western Australian teams automate handoffs between their inbox, CRM, job management and accounts tools. Discovery, workflow reviews and handover happen remotely, with appointments arranged in Perth time.",
   "sections": [
     [
       "Follow a job from enquiry to accounts",
-      "For a Perth field-service operator, a quote request may start in email, move into a job-management tool and finish in Xero or MYOB. We trace where staff re-enter the same details and where finance still needs to review an action."
+      "For a Perth field-service business, a quote request may start in email, move into a job-management tool and finish in Xero or MYOB. We trace where staff re-enter the same details and where finance still needs to review an action."
     ],
     [
       "Check the systems before committing",
@@ -49,6 +50,29 @@ const examples = [
   ["Regional supplier", "Orders arriving by email → draft sales order in MYOB → exception list each morning for orders that don’t match a known customer or product."],
 ] as const;
 
+const firstJobs = [
+  ["Missed calls and enquiries for trades", "A tradie on a roof or under a house can’t answer the phone. Missed calls, website forms and messages each get an immediate SMS or email acknowledgement, urgent breakdowns are separated from routine quotes, and the office works from one queue instead of voicemail and three inboxes. If a simple missed-call text-back app covers what you need, it is cheaper, and we will tell you so."],
+  ["Quote to invoice", "An accepted quote becomes a draft job in ServiceM8, simPRO or Tradify, and a completed job becomes a draft invoice in Xero or MYOB. Nobody types the customer, site address or line items twice, and accounts still approves every invoice before it goes out."],
+  ["Job scheduling", "Booking requests arrive with the address, job type and photos attached, so the office isn’t ringing back for details. Simple rules suggest a slot by job type and area, and a person confirms it in the job tool. For a team covering both the northern and southern suburbs, grouping bookings by area is often the first rule worth adding."],
+  ["CRM follow-up", "Every enquiry gets a contact, an owner and a dated next step in HubSpot or the CRM you already use. Quotes are followed up at set intervals, the reminders stop when the customer accepts or declines, and the owner can see the pipeline without rebuilding a spreadsheet each Friday."],
+] as const;
+
+const prices = [
+  ["Free", "20-minute call", "We talk through one process, the systems involved and whether a paid audit makes sense. Booked on Perth time."],
+  ["A$1,000", "AI Operations Audit", "A fixed price for workflow maps, a feasibility check against your systems, a costed first build and a 30, 60 and 90-day plan. We aim to finish within five business days once payment, intake and access are complete, and the plan is yours to use with or without us."],
+  ["From A$3,500", "Implementation", "One workflow across one or two systems, tested and running in accounts you own, with documentation and a handover session. A build usually takes about 2 to 6 weeks, mostly depending on how quickly your team can test with real examples."],
+  ["From A$490 a month", "Support (optional)", "Monitoring after handover, fixes when a connected tool changes, replaying failed tasks and small adjustments. New workflows are quoted separately."],
+] as const;
+
+const faq = [
+  ["Are you based in Perth, and do you work on Perth time?", "We work remotely on Perth time (AWST). There is no Perth office, no local team and no on-site visits. Discovery, workflow reviews, testing and handover happen over video calls and screen shares, and we record handovers and write up process maps for staff who can’t join live."],
+  ["Which tools do you work with?", "Most projects connect some mix of HubSpot, Xero, MYOB, ServiceM8, simPRO and Tradify, plus email, website forms, phone and SMS. The workflows usually run on an automation platform such as Make, n8n or Zapier. Integration options depend on your subscription plans, so the audit checks what your accounts actually allow before anything is quoted."],
+  ["How much does AI automation cost for a Perth business?", "The same as anywhere else in Australia. The first call is free, the audit is a fixed A$1,000, a build starts at A$3,500 for one workflow across one or two systems, and support starts at A$490 a month. You also pay software and usage costs directly to each vendor, which for one text-based workflow is often under A$100 a month."],
+  ["Are there WA grants that can pay for this?", "Not open ones as at 30 November 2026. The SBDC Small Business Growth Grants are closed with no new round listed, and the Local Capability Fund is under review. The SBDC still offers free business advice. Our guide to AI help for WA small businesses lists what is available and what to check before relying on a grant."],
+  ["Can an AI receptionist record calls in WA?", "WA’s Surveillance Devices Act 1998 generally requires the consent of everyone in a private conversation before it is recorded, with narrow exceptions, and federal law also applies to phone calls. Any system we build tells callers at the start that the call is recorded and that they are speaking with an automated assistant. Our state-by-state guide to AI call recording laws covers the detail. We are not lawyers, so get advice for your situation."],
+  ["What happens after handover?", "You own the accounts, logins and workflows. Handover includes written documentation and a recorded session showing your team how the system works and what to do when something fails. Optional support from A$490 a month covers monitoring and fixes. Without it you keep everything and can maintain it yourself or with another provider."],
+] as const;
+
 const honest = [
   "No Perth office or shopfront: every stage runs remotely",
   "Calls booked in Perth hours (AWST)",
@@ -58,7 +82,29 @@ const honest = [
 
 export default function Page() {
   return (
-    <DetailPage detail={detail} visual={<PerthClock />}>
+    <DetailPage
+      detail={detail}
+      visual={<PerthClock />}
+      after={
+        <section className="agency-wrap agency-section" aria-labelledby="perth-faq">
+          <p className="kicker">Perth AI automation FAQs</p>
+          <h2 id="perth-faq" data-reveal>Questions Perth owners ask before a call.</h2>
+          <div className="agency-faq">
+            {faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+          </div>
+          <p className="perth-note">
+            More detail: <Link href="/blog/ai-for-wa-small-businesses">free AI help and grants for WA small businesses</Link> and <Link href="/blog/ai-call-recording-laws-australia">AI call recording laws in Australia, state by state</Link>.
+          </p>
+        </section>
+      }
+    >
+      <section className="agency-wrap agency-section" aria-labelledby="perth-answer">
+        <p className="kicker">AI automation and consulting in Perth</p>
+        <h2 id="perth-answer" data-reveal>What we do for Perth and WA businesses.</h2>
+        <p className="section-lead">bajwaa.dev is an AI automation and consulting practice that works with Perth and WA small businesses remotely, on Perth time (AWST). We find the admin your team repeats every week, such as chasing missed calls, retyping quotes into invoices and updating the CRM by hand, then connect the tools you already use so that work happens on its own, with a person approving anything that matters. A free 20-minute call tells you whether it is worth doing, the A$1,000 audit gives you a written plan, and builds start from A$3,500.</p>
+        <p className="section-lead">If you are looking for an AI consultant in Perth who will walk your site or sit in your office, we are not that, and a local provider will suit you better. If you want the work done properly over video calls, booked in WA business hours and built in accounts you own, read on.</p>
+      </section>
+
       <section className="agency-wrap agency-section perth-honest" aria-labelledby="perth-honest">
         <div>
           <p className="kicker">Straight answer</p>
@@ -67,6 +113,21 @@ export default function Page() {
         </div>
         <ul className="perth-honest-list">
           {honest.map((item, i) => <li key={item} data-reveal style={{ ["--d" as string]: `${i * 70}ms` }}>{item}</li>)}
+        </ul>
+      </section>
+
+      <section className="agency-wrap agency-section" aria-labelledby="perth-first">
+        <p className="kicker">Where to start</p>
+        <h2 id="perth-first" data-reveal>What Perth and WA businesses automate first.</h2>
+        <p className="section-lead">Most first projects are one of these four. The cost of doing them by hand is easy to see, and the tools involved usually have the connections we need.</p>
+        <ul className="deliverable-grid">
+          {firstJobs.map(([title, copy], i) => (
+            <li key={title} data-reveal style={{ ["--d" as string]: `${i * 70}ms` }}>
+              <span className="perth-tag" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </li>
+          ))}
         </ul>
       </section>
 
@@ -106,6 +167,31 @@ export default function Page() {
           <span className="perth-guide-title">AI for Perth and WA small businesses: free help, grants and when to hire support</span>
           <span className="perth-guide-arrow" aria-hidden="true">→</span>
         </Link>
+      </section>
+
+      <section className="perth-stacks-band" aria-labelledby="perth-pricing">
+        <div className="agency-wrap agency-section">
+          <p className="kicker">Pricing in AUD</p>
+          <h2 id="perth-pricing" data-reveal>Pricing in AUD, the same as anywhere in Australia.</h2>
+          <p className="section-lead">Perth clients pay the same prices as everyone else, and we confirm the total in writing before any work starts.</p>
+          <ul className="deliverable-grid">
+            {prices.map(([price, title, copy], i) => (
+              <li key={title} data-reveal style={{ ["--d" as string]: `${i * 70}ms` }}>
+                <span className="offer-price">{price}</span>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="perth-note">Software and usage costs (an automation platform, AI model usage and, for phone work, numbers, SMS and call minutes) are billed to you directly by each vendor. For one text-based workflow that is often under A$100 a month. <Link href="/pricing">See the full pricing breakdown</Link>.</p>
+        </div>
+      </section>
+
+      <section className="agency-wrap agency-section" aria-labelledby="perth-proof">
+        <p className="kicker">Client work</p>
+        <h2 id="perth-proof" data-reveal>Systems we have built for Australian service businesses.</h2>
+        <p className="section-lead">An air conditioning business, a construction business and a clinic. The clients have not shared figures, so each card describes what the system does rather than a result.</p>
+        <CaseStudyCards limit={3} />
       </section>
     </DetailPage>
   );

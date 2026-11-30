@@ -22,7 +22,7 @@ const phases: Phase[] = [
     summary: "A short conversation about one recurring task that is costing your team time.",
     you: ["Pick one task that slows the team down", "Tell us which tools it touches and who owns it"],
     we: ["Ask how the work moves today and where it stalls", "Say plainly if an audit isn’t worth it for you"],
-    get: ["An honest view on whether the task is a good candidate", "A clear next step — or a suggestion to wait"],
+    get: ["An honest view on whether the task is a good candidate", "A clear next step, or a suggestion to wait"],
   },
   {
     id: "audit",

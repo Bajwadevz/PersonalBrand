@@ -22,7 +22,7 @@ const barlow = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Ridgeform Builders — Construction Concept Demo",
+  title: "Ridgeform Builders: Construction Concept Demo",
   description: "Concept general-contractor website by bajwaa.dev: live budget estimator, project portfolio, fixed-price process.",
   robots: { index: false },
 };

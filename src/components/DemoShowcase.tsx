@@ -43,7 +43,7 @@ export default function DemoShowcase() {
             </h2>
           </div>
           <p className="max-w-md text-base muted-copy leading-relaxed">
-            Each concept is designed around how that trade actually sells — a booking flow for HVAC, a live estimator for a builder, a confidential intake for a law firm.
+            Each concept is designed around how that trade actually sells: a booking flow for HVAC, a live estimator for a builder, a confidential intake for a law firm.
           </p>
         </div>
 

@@ -53,7 +53,7 @@ const scenarios: Scenario[] = [
     id: "malformed",
     tab: "Malformed input",
     summary: "Bad data is stopped at the door, so nothing incomplete reaches the CRM.",
-    input: [["Name", "Jordan"], ["Business", "—"], ["Email", "jordan@"], ["Message", "need a price asap"]],
+    input: [["Name", "Jordan"], ["Business", "(blank)"], ["Email", "jordan@"], ["Message", "need a price asap"]],
     steps: [
       { node: "intake", state: "active", log: ["info", "Website form received · source=contact-page"], wait: 500 },
       { node: "intake", state: "done" },
@@ -97,7 +97,7 @@ const scenarios: Scenario[] = [
     id: "retry",
     tab: "CRM outage",
     summary: "An integration fails mid-run. The workflow retries safely instead of dropping the lead or creating duplicates.",
-    input: [["Name", "Ava Nguyen"], ["Business", "Northside Fitouts (fictional)"], ["Email", "ava@northside.example"], ["Message", "Approved quote Q-1042 — please book the job."]],
+    input: [["Name", "Ava Nguyen"], ["Business", "Northside Fitouts (fictional)"], ["Email", "ava@northside.example"], ["Message", "Approved quote Q-1042. Please book the job."]],
     steps: [
       { node: "intake", state: "active", log: ["info", "Approved quote received · Q-1042"], wait: 500 },
       { node: "intake", state: "done" },

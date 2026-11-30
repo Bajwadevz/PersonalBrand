@@ -12,11 +12,11 @@ import "./work.css";
 export const metadata = agencyMeta(
   "/work",
   "AI Implementation Case Studies & Examples",
-  "Anonymised client case studies, an interactive workflow demo and example builds for CRM, admin and integration workflows across Australian businesses.",
+  "Client case studies for Australian trades, clinics and service teams, a working demo you can run, and example workflows for the handoffs we automate most.",
 );
 
 const legend = [
-  ["Client work", `${caseStudies.length} case studies`, "Real builds, client names withheld. Figures, where shown, are client-reported."],
+  ["Client work", `${caseStudies.length} case studies`, "Real builds for real clients. Client figures are shown only where the client reported them. Worked examples are labelled."],
   ["Demo", "3 builds", "Runs on fictional data: an interactive demo, a product build and a recorded walkthrough."],
   ["Example workflow", `${exampleWorkflows.length} patterns`, "Illustrative handoffs we automate often. Not client results."],
 ] as const;
@@ -53,8 +53,8 @@ export default function Work() {
       <WorkFilter counts={{ client: caseStudies.length, demo: 3, example: exampleWorkflows.length + exampleBuilds.length }}>
         <section className="agency-wrap agency-section ambient-zone work-kind" data-kind="client" id="case-studies" aria-labelledby="cases-heading">
           <p className="kicker">Case studies</p>
-          <h2 id="cases-heading" data-reveal>Client work, anonymised.</h2>
-          <p className="section-lead" data-reveal>Each case study names the problem, what we built and what changed — with client-reported figures where the client shared them. Client names are withheld; figures are not independently audited.</p>
+          <h2 id="cases-heading" data-reveal>Client work.</h2>
+          <p className="section-lead" data-reveal>Each case study names the problem, what we built and what changed. Where a client has shared figures we show them as reported. Where they have not, we say so and show a worked example you can check.</p>
           <FeaturedCases />
         </section>
 

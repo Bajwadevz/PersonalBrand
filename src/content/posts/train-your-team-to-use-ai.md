@@ -1,15 +1,18 @@
 ---
 title: "AI training for small business staff: a guide"
+seoTitle: "AI training for small business staff"
 date: "2026-11-21"
-description: "How to make your team self-sufficient with AI after implementation: owners, documentation, playbooks, approval rules and a 30-day enablement plan."
-tags: ["Strategy", "Training", "Automation"]
-readingTime: "6 min read"
-author: "bajwaa.dev"
+updated: "2026-11-30"
+description: "How to train staff to run AI workflows after launch: owners, documentation, approval rules, a 30-day plan, and free Australian training options."
+keywords: "ai training for small business australia, free ai training australia, train staff to use ai, ai training for employees"
+tags: ["Getting started"]
+readingTime: "8 min read"
+author: "Shahzaib Bajwa"
 ---
 
-An automation goes live. For a few weeks it works, and then something changes. A form gets a new field, a supplier changes their invoice layout or a staff member leaves. If the only person who understands the workflow is the contractor who built it, the business is stuck waiting on someone else's calendar.
+To train staff to use AI, train them on the specific workflows and tools they will run, name an owner for each workflow, write a one-page note for it, and give the team about 30 days to move from shadowing to running it alone. Generic "intro to AI" courses help with safe use, and several are free through Australian government programs (listed below), but they will not teach your team to fix your own workflows.
 
-That is the real test of an AI project. It is not whether the build works on handover day. It is whether your team can run it, fix small problems and extend it six months later without calling anyone. This guide covers how to get there: who owns what, what to document, what to train on and a 30-day plan you can adapt.
+This matters because things change after launch. A form gets a new field, a supplier changes their invoice layout or a staff member leaves. If the only person who understands the workflow is the contractor who built it, the business waits on someone else's calendar. The real test of an AI project is whether your team can run it, fix small problems and extend it six months later without calling anyone.
 
 ## Why training matters more than the build
 
@@ -109,8 +112,39 @@ Whoever builds your automations, protect your independence with a few simple rul
 - **Prefer common tools.** Mainstream platforms with good documentation are easier to hire for and learn. Our [n8n vs Make vs Zapier comparison](/blog/n8n-vs-make-vs-zapier-australia) covers the trade-offs.
 - **Make support optional.** Ongoing support should be for convenience and larger changes, not because nobody else can touch the system.
 
-## How we approach this at bajwaa.dev
+## Free and low-cost Australian training options
 
-We are a remote-only agency, so training is built into how we deliver. Handovers happen by video, with written documentation and recordings your team keeps. Our [how it works](/how-it-works) page sets out each stage. The [AI Operations Audit](/ai-operations-audit) is a fixed-scope A$1,000 engagement that maps your workflows and gives you a written plan you can use with or without us. [Implementation](/ai-implementation) starts from A$3,500, depending on the systems involved, and includes documentation and team handover. Support afterwards is optional. You can see the kinds of systems we build on our [work page](/work).
+You do not need to pay for generic AI courses. These government options were checked on 30 November 2026:
 
-If you want AI working in your business and a team that can run it without you calling us, book a free 20-minute [discovery call](/contact#book). Bring one workflow you would like your team to own.
+- **Digital Solutions (Australian Small Business Advisory Services).** For small businesses with fewer than 20 full-time equivalent staff, and sole traders. Workshops, webinars and self-paced tutorials are free, and "AI and emerging technologies" is one of the listed topics. Up to 5 hours of one-on-one advice is also available for a small fee set by the local provider. See [business.gov.au/digitalsolutions](https://business.gov.au/digitalsolutions).
+- **AI Adopt Centres.** Free specialist services, including training courses, one-on-one consultations and roadmaps, but only for SMEs in National Reconstruction Fund priority sectors that trade interstate or internationally. The centres include SMEC AI, ARM Hub, SAAM (an online hub of free AI safety tools) and the Australian Regional AI Network. See [AI Adopt Centres on business.gov.au](https://business.gov.au/expertise-and-advice/ai-adopt-centres).
+- **National AI Centre guidance and templates.** The [Guidance for AI adoption: foundations](https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/guidance-ai-adoption-foundations) and the [planning tools and templates](https://www.ai.gov.au/practical-guides-and-learning/planning-tools-and-templates) are free and make good material for an internal session on your own rules.
+
+Use these for general skills and safe use. Train on your actual workflows yourself, using the plan above.
+
+## Questions people ask
+
+### Is there free AI training for Australian small businesses?
+
+Yes. Digital Solutions runs free workshops and webinars for businesses under 20 staff, and AI Adopt Centres offer free training to SMEs in eligible sectors. The National AI Centre's guidance and templates are free for anyone.
+
+### How do I train staff to use AI safely?
+
+Give them a short list of approval rules, a shared prompt library, and clear guidance on what data must never go into which tools. The OAIC recommends, as best practice, not entering personal information into publicly available AI tools.
+
+### How long does it take for a team to run a workflow on its own?
+
+For one workflow, about a month using a shadow, supervised, hands-on and independent sequence like the plan above. More complex workflows, or teams new to the tools, may need longer.
+
+### Who should get the most training?
+
+The workflow owner and the systems admin. Everyone else needs enough to use the output and raise a flag when something looks wrong.
+
+## Sources
+
+- business.gov.au, Digital Solutions, viewed 30 November 2026: https://business.gov.au/digitalsolutions
+- business.gov.au, AI Adopt Centres, viewed 30 November 2026: https://business.gov.au/expertise-and-advice/ai-adopt-centres
+- National AI Centre, Guidance for AI adoption: foundations, October 2025: https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/guidance-ai-adoption-foundations
+- OAIC, Guidance on privacy and the use of commercially available AI products, 21 October 2024: https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products
+
+Our [how it works](/how-it-works) page shows how training and handover are built into each project.

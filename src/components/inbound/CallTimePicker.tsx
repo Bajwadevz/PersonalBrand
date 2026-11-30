@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { callDays, callPeriods, callTimeZones, maxCallTimes, zoneFromBrowser } from "@/lib/scheduling";
 
 /**
- * Preferred call windows (1–3) plus the visitor's time zone. Works as plain
+ * Preferred call windows (1 to 3) plus the visitor's time zone. Works as plain
  * checkboxes without JavaScript; the server enforces the same limits.
  */
 export default function CallTimePicker({ error, onChange }: { error?: string; onChange?: (times: string[]) => void }) {
@@ -29,8 +29,8 @@ export default function CallTimePicker({ error, onChange }: { error?: string; on
   const full = times.length >= maxCallTimes;
   return <div className="call-request">
     <fieldset className="call-times" aria-describedby={`call-times-hint${error ? " call-times-error" : ""}`} aria-invalid={error ? true : undefined}>
-      <legend>When could you talk? <span className="field-note">Pick 1–3 windows</span></legend>
-      <p id="call-times-hint" className="field-hint">Weekdays, in your time zone. We’ll confirm one of these by email{full ? " — you’ve picked three" : ""}.</p>
+      <legend>When could you talk? <span className="field-note">Pick 1 to 3 windows</span></legend>
+      <p id="call-times-hint" className="field-hint">Weekdays, in your time zone. We’ll confirm one of these by email.{full ? " You’ve picked three." : ""}</p>
       {error && <p id="call-times-error" className="field-error">{error}</p>}
       <div className="time-grid" role="presentation">
         <span aria-hidden="true" />

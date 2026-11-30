@@ -3,8 +3,8 @@ import Logo from "./Logo";
 import { WavePath } from "./ui/wave-path";
 
 const groups = [
-  [["AI implementation", "/ai-implementation"], ["Operations audit", "/ai-operations-audit"], ["CRM automation", "/solutions/crm-automation"], ["Business process automation", "/solutions/business-process-automation"]],
-  [["Perth & Western Australia", "/ai-implementation-perth"], ["Work", "/work"], ["Insights", "/blog"], ["About", "/about"], ["Contact", "/contact"]],
+  [["AI implementation", "/ai-implementation"], ["Operations audit", "/ai-operations-audit"], ["AI receptionist", "/solutions/ai-receptionist"], ["CRM automation", "/solutions/crm-automation"], ["Business process automation", "/solutions/business-process-automation"], ["Pricing", "/pricing"]],
+  [["Industries", "/industries"], ["Integrations", "/integrations"], ["Perth & Western Australia", "/ai-implementation-perth"], ["Work", "/work"], ["Insights", "/blog"], ["About", "/about"], ["Contact", "/contact"]],
   [["Privacy", "/privacy"], ["Terms", "/terms"], ["Sitemap", "/sitemap.xml"]],
 ];
 export default function Footer() {

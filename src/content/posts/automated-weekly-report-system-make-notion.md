@@ -1,90 +1,113 @@
 ---
-title: "How I Built an Automated Weekly Report System in Under 2 Hours"
-seoTitle: "Automated Weekly Reports with Make + Notion"
+title: "A weekly report from Xero and your job software, built once"
+seoTitle: "Weekly report from Xero and job software"
 date: "2025-02-23"
-description: "I built a fully automated weekly business report system using Make, Notion, and OpenAI in under 2 hours. Here's the exact workflow, prompts, and setup."
-keywords: "automated weekly report system, Make Notion automation, auto-generate reports AI, operator reporting automation"
-tags: ["Automation", "AI Tools", "Strategy", "Make"]
+updated: "2026-11-30"
+description: "A weekly business report that pulls jobs from ServiceM8 or simPRO and invoices from Xero, adds the totals and lands every Monday without manual work."
+keywords: "automated weekly report xero, xero weekly report automation, servicem8 weekly report, make xero report, small business weekly report automation"
+tags: ["Integrations", "Tools"]
 readingTime: "7 min read"
-author: Shahzaib Bajwa
+author: "Shahzaib Bajwa"
 ogImage: /og-automated-weekly-report-system-make-notion.png
 ---
 
-Before this build, I was spending about three hours every Friday pulling numbers from Notion, Airtable, and spreadsheets, then writing a summary by hand. Now a **automated weekly report system** runs on a schedule: it pulls the data, sends it to OpenAI for a concise summary, and drops the result into Notion and my inbox. I built it in under two hours with Make, Notion, and OpenAI. Here’s the exact setup.
+You can have a weekly report land in your inbox every Monday at 7am with last week's jobs booked and completed, quotes sent and won, invoices raised, cash received and the overdue list, without anyone copying numbers. An automation platform such as Make or n8n reads ServiceM8 (or simPRO) and Xero on a schedule, adds up the figures itself, and sends the result by email, with an optional AI-written summary on top. A build like this sits at the simple end of our work (builds start from A$3,500) and costs tens of dollars a month to run.
 
-## The Before: 3 Hours Every Friday Manually Compiling Reports
+## What goes in the report
 
-Every Friday I’d open Notion databases, Airtable views, and a couple of Google Sheets. I’d copy metrics, paste them into a doc, and write a narrative. Same structure every week: revenue, pipeline, support tickets, top wins, but fully manual. It was the perfect candidate for [AI automation stack](/blog/ai-automation-stack-operators-2025) treatment: repeatable, structured, and time-consuming.
+Start with the five or six numbers you already look up by hand. For a trade or service business, that is usually:
 
-## The After: Zero-Touch Weekly Report in Your Inbox
+| Section | Comes from | Example (made up) |
+| --- | --- | --- |
+| Jobs booked and completed last week | ServiceM8 or simPRO | 42 booked, 38 completed |
+| Quotes sent, accepted, still open | Job software | 19 sent, 7 accepted, 23 open |
+| Invoices raised and their total | Xero | 36 invoices, A$41,280 |
+| Cash received | Xero payments | A$37,900 |
+| Overdue invoices, oldest first | Xero | 9 invoices over 30 days, A$12,450 |
+| Bank balance | Xero bank summary | Operating account balance |
 
-Now: Make runs on a schedule (e.g. Friday 5 p.m.). It reads from Notion and/or Airtable/Sheets, builds a text summary of the week’s data, sends that to OpenAI with a fixed prompt, gets back a short narrative, and then creates a new Notion page and sends an email (or Slack) with the report. I don’t touch it unless I want to tweak the prompt or add a source.
+The overdue list earns its place. Xero's small business data shows Australian invoices took 22.9 days to be paid on average in the June 2026 quarter, and were paid 6.0 days late. A list of who owes what, every Monday, is often the most used part of the report.
 
-## What the System Pulls (Notion DB, Airtable, Google Sheets)
+Leave out anything nobody acts on. A report that grows to two pages stops being read.
 
-My scenario pulls:
+## How the workflow runs
 
-- **Notion:** A database of deals (stage, value, close date) and a tasks database (completed this week).
-- **Airtable (optional):** Support or ops metrics if you track them there.
-- **Google Sheets (optional):** Revenue or other numbers that live in a sheet.
+The steps below describe the design and the modules each platform lists today. They are not a tested recipe for your accounts, so check each module against your own setup before relying on it.
 
-Make has native modules for all three. I use "Search Records" or "List Records" with a date filter (e.g. "Last 7 days") and map the key fields into a single text block for the AI.
+1. **Schedule.** The workflow starts every Monday at 7am in your time zone (set it to AWST, AEST or whichever applies).
+2. **Read the job software.** In Make, the ServiceM8 app has List Jobs and Watch Jobs modules, and a Make an API Call module for anything else, such as quotes. n8n has a ServiceM8 node that ServiceM8 maintains. simPRO connects through Zapier or a Make community app with an API key.
+3. **Read Xero.** Make's Xero app can search invoices and payments, and has a Get a Bank Summary report module. For a profit and loss or aged receivables report, use Make an API Call against [Xero's reports API](https://developer.xero.com/documentation/api/accounting/reports). n8n's Xero node covers contacts and invoices, and its HTTP Request node reaches the rest with the same login.
+4. **Do the arithmetic in the workflow.** Count jobs, total invoices and sort the overdue list with the platform's own functions. Do not ask an AI model to add up numbers. Language models can get sums wrong, and a report with a wrong total is worse than no report.
+5. **Optional AI summary.** Send the finished totals (not customer records) to an AI model with a short instruction, such as "Write three sentences on what changed from last week. Do not add numbers that are not in the data."
+6. **Send it.** Email to the owner and office manager. Optionally save a copy to Notion or a Google Sheet so you can look back over the year, or post a short version to Teams or Slack.
 
-## The Make Scenario (Step-by-Step)
+One linear flow is enough for a first version. Add branches later if you need a different report per branch or per team.
 
-1. **Trigger:** "Schedule", every Friday at 5 p.m. (or your preferred time).
-2. **Module 2, Notion:** "Search Records" or "List Records" for your deals DB. Filter: updated or created in last 7 days. Map: deal name, stage, value, close date. Repeat for tasks if you use them. Output: one text block per source (e.g. "Deals this week: …").
-3. **Module 3, (Optional) Airtable/Sheets:** Same idea: pull the views you care about, output a text summary of the numbers.
-4. **Module 4, OpenAI:** One HTTP or native "OpenAI" module. System prompt (see below). User message: the concatenated text from steps 2–3.
-5. **Module 5, Notion:** "Create a Page" in your Reports database (or a dedicated parent page). Title: "Weekly Report: [current date]". Body: the AI output (use "Build a string" if you need to add markdown).
-6. **Module 6, Email or Slack:** Send yourself (and optionally team) the same summary. I use Gmail "Send an Email" with a fixed subject like "Weekly Report: [date]."
+## Things that trip people up
 
-No routers required for a first version: one linear flow is enough.
+- **Date windows.** Decide whether "last week" means Monday to Sunday or the last seven days, and use the same rule in every source. Xero dates invoices by invoice date, while payments have their own date.
+- **Xero search limits.** Make notes that Xero applies volume limits to its search modules for invoices, payments and contacts. A business with thousands of invoices a month may need the API call approach with date filters instead.
+- **Job status names.** ServiceM8 and simPRO statuses are set up differently in each business. Map your own statuses ("Quote", "Work order", "Completed") before counting.
+- **Empty weeks.** Over Christmas, some sections will be zero. Make sure the report still sends and says so, rather than failing.
+- **Failures.** Turn on error alerts so a failed Xero login sends you a message instead of a missing report you do not notice until Wednesday.
+- **Customer information.** Keep names and contact details out of anything sent to a public AI tool. The OAIC's guidance on commercially available AI products recommends against entering personal information into them. Totals are enough for a summary.
 
-## The AI Summarization Prompt
+## Worked example
 
-**System prompt:**
+This is a worked example with stated assumptions, not a client result.
 
-```
-You are a concise business reporter. Given raw data from the past week (deals, tasks, metrics), write a short weekly report (under 300 words) with: 1) Headline and 2–3 bullet highlights, 2) Key numbers (revenue, pipeline, tasks), 3) One short paragraph of narrative and next-week focus. Use clear headings. No fluff. Output in markdown.
-```
+An electrical contractor with 18 staff uses ServiceM8 and Xero. Every Monday the office manager spends about 2.5 hours pulling numbers into a spreadsheet and emailing it to the two directors.
 
-**User message:** The concatenated text from your Notion/Airtable/Sheets steps. Example: "Deals this week: Deal A: Stage: Proposal, $5k. Deal B: Stage: Negotiation, $12k. Tasks completed: 14."
+Assumptions:
+- Time saved: 2.5 hours a week, valued at A$38.98 per working hour (Clerks Award Level 2, Year 1, plus 12% super, spread over working hours after leave)
+- Build: A$3,500
+- Running cost: Zapier Professional at US$29.99 a month, about A$44, or a similar Make or n8n plan
+- No paid support
 
-The AI returns a formatted report; that string goes into the Notion page and the email body.
+Time value:
+- 2.5 × A$38.98 × 48 weeks = **A$4,678 a year**, or A$390 a month
 
-## Output Format: Slack Message + Email + Notion Page
+Net monthly value:
+- A$390 − A$44 = **A$346**
 
-- **Notion:** New page in your Reports DB (or under a "Reports" parent) with the full markdown. Easy to search and link.
-- **Email:** Same content in the body so you and stakeholders get it in inbox.
-- **Slack (optional):** Add a "Slack: Create a Message" step with a shortened version (e.g. first 2 bullets + link to Notion).
+Payback:
+- A$3,500 ÷ A$346 = **about 10 months**
 
-## Lessons Learned and Edge Cases
+The time saved is real but modest. The case is stronger if the Monday overdue list helps collect money sooner, which this example does not count. Our [ROI guide](/blog/ai-workflow-roi-calculator-how-to-measure-automation) shows how the award rate figure is worked out.
 
-- **Empty weeks:** If no deals or tasks, the text might be very short. Prompt the AI to still output a valid structure: "No new deals this week; focus was on X."
-- **Date range:** Use "last 7 days" from the run date so the report is always aligned to the same window.
-- **Errors:** Add error handling in Make so a failed Notion or OpenAI call sends you an alert instead of failing silently.
-- **Sensitive data:** Don’t put raw PII in the prompt if your OpenAI usage isn’t locked down; aggregate to counts and deal names only if needed.
+## When this is not worth building
 
----
-**Want the exact workflows and system prompts?**
-[Get the Playbook →](/ai-implementation-os)
----
+- Xero's own reports and dashboards already show what you need, and someone opens them weekly. A saved report in Xero costs nothing.
+- Your job software has a built-in dashboard that the directors are happy to log into.
+- Your numbers live in one system only. Then a scheduled email from that system, if it offers one, does the job.
+- Nobody reads the report now. Automating it will not change that.
 
-## FAQ
+## Questions people ask
 
-### Can I use this with only Notion (no Airtable/Sheets)?
+### Can Xero send a weekly report automatically?
 
-Yes. Use one or more Notion "List/Search Records" modules, combine the output into one text block, and send that to OpenAI. Then create the report page and email.
+Xero has reports you can save and run, but a combined report with your job software figures needs a connection through an automation platform or a reporting app. Check what your Xero plan includes before building anything.
 
-### How do I change the report structure?
+### Do I need AI for this?
 
-Edit the system prompt. Ask for different sections (e.g. "Risks," "Wins," "Metrics table"). The rest of the scenario stays the same.
+No. The counting and totals are plain automation. AI only adds a short written summary, and you can leave it out.
 
-### What if I want the report in a different format (e.g. PDF)?
+### Can I use n8n instead of Make?
 
-Add a step after OpenAI: use a "Create PDF" service (e.g. via API) or a tool that turns markdown to PDF, then attach that to the email or store in Notion.
+Yes. The logic is the same: schedule, read the job software, read Xero, total the figures, send the email. n8n's Xero node covers contacts and invoices, and its HTTP Request node handles reports.
 
-### Does this work with n8n instead of Make?
+### Will it work with MYOB?
 
-Yes. Same logic: schedule trigger → read from Notion/Sheets/Airtable → build text → call OpenAI → write to Notion and send email/Slack.
+It can, but there is no native n8n node for MYOB, so the build usually goes through Zapier or MYOB's API directly, which takes longer.
+
+## Sources
+
+- [Late payments in Australia](https://www.xero.com/au/guides/xsbi-late-payments-australia/), Xero Small Business Insights, June 2026 quarter
+- [Xero app modules](https://apps.make.com/xero) and [ServiceM8 app modules](https://apps.make.com/servicem8), Make, viewed 30 November 2026
+- [Xero node](https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.xero/), n8n documentation, viewed 30 November 2026
+- [ServiceM8 integration](https://n8n.io/integrations/servicem8/), n8n, viewed November 2026
+- [Guidance on privacy and the use of commercially available AI products](https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products), OAIC
+- [Clerks Private Sector Award 2020 minimum rates](https://awards.fairwork.gov.au/MA000002.html), Fair Work Commission, from 1 July 2026
+- [Zapier pricing](https://zapier.com/pricing), Zapier, viewed 30 November 2026
+
+For more on connecting Xero to the rest of your tools, see how we approach [business process automation](/solutions/business-process-automation).

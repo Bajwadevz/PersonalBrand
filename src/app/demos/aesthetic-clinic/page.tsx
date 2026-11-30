@@ -19,7 +19,7 @@ const jost = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Lumière — Aesthetic Clinic Concept Demo",
+  title: "Lumière: Aesthetic Clinic Concept Demo",
   description: "Concept aesthetic-clinic website by bajwaa.dev: treatment menu, recovery timeline, consultation booking.",
   robots: { index: false },
 };

@@ -19,7 +19,7 @@ const sizeClasses: Record<FeatureIconSize, string> = {
   lg: "h-8 w-8",
 };
 
-/** Inline SVG icons — no external URLs, work in light/dark, no layout shift */
+/** Inline SVG icons: no external URLs, work in light/dark, no layout shift */
 function OpenAIIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={cn("shrink-0", className)} aria-hidden>

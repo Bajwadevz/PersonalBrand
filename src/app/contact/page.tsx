@@ -15,7 +15,7 @@ export const metadata = pageMetadata("/contact", title, description);
 const agenda = [
   ["Your process", "Who does the task today, how often, and which systems it touches."],
   ["Where it slows down", "The retyping, chasing and checking that eats the time."],
-  ["Is AI worth it here?", "An honest view on whether automation or an AI step would help — or not."],
+  ["Is AI worth it here?", "An honest view on whether automation or an AI step would help, or not."],
   ["The next step", "If it fits, what the A$1,000 fixed-scope audit would cover. No obligation."],
 ] as const;
 
@@ -59,7 +59,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         </section>
         <section aria-labelledby="after-title">
           <h2 id="after-title">After you send a request</h2>
-          <p>We aim to reply within one business day (AEST/AWST) to confirm one of your chosen times with a video-call link. That’s a target, not a guarantee — if we can’t make your times, we’ll suggest others.</p>
+          <p>We aim to reply within one business day (AEST/AWST) to confirm one of your chosen times with a video-call link. That’s a target, not a guarantee. If we can’t make your times, we’ll suggest others.</p>
           <p>Prefer email? <a href={`mailto:${agencyEmail}?subject=Discovery%20call%20request`}>{agencyEmail}</a></p>
         </section>
       </div>

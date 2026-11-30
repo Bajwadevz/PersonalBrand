@@ -9,7 +9,7 @@ export default function CaseStudyCards({ limit = 3, headingLevel = 3 }: { limit?
       {caseStudies.slice(0, limit).map((c, i) => {
         return (
           <Link key={c.slug} href={`/work/${c.slug}`} className="case-card glass" data-reveal style={{ ["--d" as string]: `${i * 90}ms` }}>
-            <span className="case-tag">Client work · anonymised</span>
+            <span className="case-tag">Client work</span>
             <CaseHeadline study={c} valueClass="case-metric" labelClass="case-metric-label" />
             <H>{c.shortTitle}</H>
             <span className="case-client">{c.client}</span>

@@ -3,7 +3,7 @@ import Image from "next/image";
 import HeroShutterText from "@/components/ui/hero-shutter-text";
 import { MessageSquare, Hammer, Rocket } from "lucide-react";
 
-/** Floating text-chip labels — decorative, desktop only */
+/** Floating text-chip labels (decorative, desktop only) */
 const FLOAT_CHIPS = [
     { text: "Manual work eliminated", top: "12%", left: "3%", delay: "0s", dot: true },
     { text: "Any CRM. Any stack.", top: "10%", right: "4%", delay: "1.2s", dot: false },
@@ -24,7 +24,7 @@ export default function Hero() {
     return (
         <section className="relative min-h-screen w-full px-6 pt-36 pb-24 overflow-hidden">
 
-            {/* ── Floating chip labels (desktop only) ── */}
+            {/* Floating chip labels (desktop only) */}
             {FLOAT_CHIPS.map((chip) => (
                 <div
                     key={chip.text}
@@ -45,7 +45,7 @@ export default function Hero() {
                 </div>
             ))}
 
-            {/* ── Ghost brand icons (desktop only) ── */}
+            {/* Ghost brand icons (desktop only) */}
             {FLOAT_ICONS.map((icon) => (
                 <div
                     key={icon.src + icon.delay}
@@ -65,7 +65,7 @@ export default function Hero() {
                 </div>
             ))}
 
-            {/* ── Main hero content ── */}
+            {/* Main hero content */}
             <div className="container-shell relative z-10 flex min-h-[70vh] flex-col items-center justify-center text-center">
                 <h1 className="sr-only">AI Lead Response and Booking Systems for Service Businesses</h1>
                 <HeroShutterText text="YOUR BUSINESS. AUTOMATED." />
@@ -87,7 +87,7 @@ export default function Hero() {
                 </div>
             </div>
 
-            {/* ── How It Works section ── */}
+            {/* How It Works section */}
             <section className="container-shell relative z-10 pb-8 pt-10">
                 <div className="grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-start">
                     <div className="space-y-4">

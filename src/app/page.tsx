@@ -58,8 +58,8 @@ export default function Home() {
     <BeforeAfter />
     <section className="agency-wrap agency-section ambient-zone" aria-labelledby="work-heading">
       <p className="kicker">Selected work</p>
-      <h2 id="work-heading" data-reveal>Results our clients reported.</h2>
-      <p className="section-lead" data-reveal>Anonymised client case studies, with the problem, the build and the numbers.</p>
+      <h2 id="work-heading" data-reveal>Work for businesses like yours.</h2>
+      <p className="section-lead" data-reveal>Client case studies from trades, construction and clinics: the problem, what we built and what changed.</p>
       <CaseStudyCards />
       <Link className="work-link" href="/work">See all work and example builds <span aria-hidden="true">↗</span></Link>
     </section>

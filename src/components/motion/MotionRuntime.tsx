@@ -20,7 +20,7 @@ declare global {
  * The observers live for the whole session. Next.js keeps visited routes
  * mounted in the background, so on every route change we re-observe every
  * element that hasn't been revealed yet (observe() is idempotent) instead of
- * tracking which nodes were seen before — otherwise returning to a page
+ * tracking which nodes were seen before. Otherwise returning to a page
  * leaves unrevealed sections invisible until a hard refresh.
  */
 export default function MotionRuntime() {

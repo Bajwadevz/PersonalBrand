@@ -1,10 +1,17 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/api";
 import { caseStudies, exampleBuilds } from "@/lib/case-studies";
+import { hubPages, routedTopicPaths, topicHubs } from "@/components/pages/topic/registry";
 
 const origin = "https://bajwaa.dev";
 // Date of the last substantive content change for the commercial pages.
 const updated = "2026-11-21";
+// Industry, integration, solution and pricing pages, their hubs and the missed-call calculator.
+const topicUpdated = "2026-11-30";
+// Merged posts that now redirect (see next.config.ts). Kept out even if the old file is still on disk.
+const redirectedPosts = new Set([
+  "ai-automation-stack-operators-2025", "n8n-vs-make-vs-zapier-ai-automation-2025", "why-operators-fail-ai-automation-mindset",
+]);
 
 const pages: [string, number][] = [
   ["/", 1], ["/ai-implementation", 0.9], ["/ai-operations-audit", 0.9], ["/how-it-works", 0.8],
@@ -26,6 +33,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...caseStudies.map(c => ({ url: `${origin}/work/${c.slug}`, lastModified: updated, priority: 0.7 })),
     ...exampleBuilds.map(e => ({ url: `${origin}/work/${e.slug}`, lastModified: "2026-11-21", priority: 0.6 })),
     ...tools.map(slug => ({ url: `${origin}/tools/${slug}`, priority: 0.3 })),
-    ...getAllPosts().map(post => ({ url: `${origin}/blog/${post.slug}`, lastModified: post.date || undefined, priority: 0.6 })),
+    // A hub is listed only once it has pages. Fixed pages are listed only once their content exists.
+    ...(["industry", "integration"] as const).filter(kind => hubPages(kind).length > 0)
+      .map(kind => ({ url: origin + topicHubs[kind].path, lastModified: topicUpdated, priority: 0.7 })),
+    ...routedTopicPaths().map(path => ({ url: origin + path, lastModified: topicUpdated, priority: 0.8 })),
+    { url: `${origin}/tools/missed-call-calculator`, lastModified: topicUpdated, priority: 0.6 },
+    ...getAllPosts().filter(post => !redirectedPosts.has(post.slug) && !post.noindex)
+      .map(post => ({ url: `${origin}/blog/${post.slug}`, lastModified: post.updated || post.date || undefined, priority: 0.6 })),
   ];
 }

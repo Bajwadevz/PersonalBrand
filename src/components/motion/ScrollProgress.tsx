@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Writes `--progress` (0–1) and `data-lit` (number of steps passed) onto the
+ * Writes `--progress` (0 to 1) and `data-lit` (number of steps passed) onto the
  * closest `[data-progress-root]` ancestor as it moves through the viewport.
  * CSS decides what to do with them, so the static markup stays complete.
  */

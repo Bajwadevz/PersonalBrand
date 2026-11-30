@@ -64,7 +64,7 @@ export function PageHero({ kicker, title, lead, actions, visual, children, id }:
   );
 }
 
-export function Closing({ title = "Know a process that’s taking too much time?", copy = "Tell us what’s happening. On a free 20-minute call we’ll work out whether an AI implementation is worthwhile — and what the next step should be." }: { title?: string; copy?: string }) {
+export function Closing({ title = "Know a process that’s taking too much time?", copy = "Tell us what’s happening. On a free 20-minute call we’ll work out whether an AI implementation is worthwhile and what the next step should be." }: { title?: string; copy?: string }) {
   return (
     <section className="agency-close">
       <GlobalGridBackground />

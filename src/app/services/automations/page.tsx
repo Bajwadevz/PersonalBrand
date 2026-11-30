@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 const problemLeaks = [
   {
-    title: "Missed Calls & After-Hours Inquiries",
+    title: "Missed Calls & After-Hours Enquiries",
     desc: "Callers hang up and call the next contractor if they get voicemail.",
     Icon: Phone,
     offerKey: "missedCallTextBack" as const,
@@ -34,7 +34,7 @@ const problemLeaks = [
   },
   {
     title: "Unqualified Lead Time Waste",
-    desc: "Owner spends hours talking to tire-kickers outside the service area.",
+    desc: "Owner spends hours talking to tyre-kickers outside the service area.",
     Icon: Bot,
     offerKey: "aiLeadQualificationRouting" as const,
   },
@@ -61,7 +61,7 @@ const problemLeaks = [
 const faqs = [
   {
     q: "Do you use AI for every single workflow?",
-    a: "No. We prioritize deterministic, reliable logic (webhooks, simple field mapping, standard triggers) whenever possible. AI is introduced specifically for tasks requiring classification, messy text extraction, lead scoring, or constrained draft generation.",
+    a: "No. We prioritise deterministic, reliable logic (webhooks, simple field mapping, standard triggers) whenever possible. AI is introduced specifically for tasks requiring classification, messy text extraction, lead scoring, or constrained draft generation.",
   },
   {
     q: "What happens when an automation fails?",
@@ -86,7 +86,7 @@ export default function AutomationServicesPage() {
             Fix the workflow that keeps leaking time or leads
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg muted-copy leading-relaxed">
-            Start with one clear trigger, one measurable outcome, and the simplest reliable implementation. Every build includes testing, visibility, documentation, and a human fallback where judgment matters.
+            Start with one clear trigger, one measurable outcome, and the simplest reliable implementation. Every build includes testing, visibility, documentation, and a human fallback where judgement matters.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -199,7 +199,7 @@ export default function AutomationServicesPage() {
             </div>
             <div className="flex items-start">
               <Check className="h-4 w-4 text-[var(--color-ocean)] mr-2 mt-0.5 shrink-0" />
-              <span>Testing with real or production-like sanitized data</span>
+              <span>Testing with real or production-like sanitised data</span>
             </div>
             <div className="flex items-start">
               <Check className="h-4 w-4 text-[var(--color-ocean)] mr-2 mt-0.5 shrink-0" />

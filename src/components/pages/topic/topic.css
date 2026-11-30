@@ -1,0 +1,78 @@
+/* Topic pages (industries, integrations, solution, pricing) and their hubs.
+   All classes prefixed topic-. Colours come from the agency tokens, so light and dark both work.
+   Link cards set no text-decoration here: the global link rules in agency.css own that. */
+
+.topic-page .page-hero h1 { font-size: clamp(2.3rem, 4.6vw, 4rem); max-width: 22ch; }
+
+/* ---------- Answer-first panel ---------- */
+.topic-answer-wrap { padding-top: clamp(28px, 4vw, 52px); }
+.topic-answer { display: grid; gap: 14px; padding: clamp(20px, 3vw, 36px); border-radius: 20px; }
+.topic-answer.glass { border-left: 3px solid var(--accent-text); }
+.topic-answer .kicker { margin-bottom: 0; }
+.topic-answer p:not(.kicker) { max-width: 74ch; color: var(--ink); font-size: clamp(1.04rem, 1.45vw, 1.18rem); }
+
+/* ---------- Sections ---------- */
+.topic-page .topic-section h2 { font-size: clamp(1.8rem, 3.2vw, 2.8rem); max-width: 26ch; }
+.topic-page .topic-section + .topic-section { padding-top: 0; }
+.topic-section .section-lead { margin: 16px 0 0; }
+.topic-split { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 20px clamp(28px, 5vw, 72px); align-items: start; }
+.topic-copy { display: grid; gap: 16px; }
+.topic-copy p, .topic-bullets li { max-width: 68ch; color: var(--ink); font-size: 1.03rem; line-height: 1.7; }
+.topic-bullets { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.topic-bullets li { position: relative; padding-left: 24px; }
+.topic-bullets li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-text); }
+
+/* Text links inside copy, sources and related lists. */
+.agency .topic-a { color: var(--accent-text); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+
+/* ---------- Card grids (cards, link cards, hub cards) ---------- */
+.topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin: 30px 0 0; padding: 0; list-style: none; }
+@media (min-width: 700px) {
+  .topic-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.topic-card, .topic-link-card, .topic-hub-card { display: grid; align-content: start; gap: 8px; padding: 24px; border-radius: 18px; color: var(--ink); }
+.topic-card p, .topic-hub-card p, .topic-link-note { color: var(--muted); font-size: .95rem; line-height: 1.55; }
+.topic-link-card, .topic-hub-card { min-height: 44px; transition: translate .24s var(--ease-snap), box-shadow .24s var(--ease-snap), border-color .24s var(--ease-snap); }
+.topic-link-card:hover, .topic-hub-card:hover { translate: 0 -3px; border-color: var(--accent-text); box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow-hover); }
+.topic-link-label { font-family: var(--font-heading); font-size: 1.12rem; font-weight: 750; letter-spacing: -.03em; line-height: 1.3; }
+.topic-arrow { display: inline-block; margin-top: 6px; color: var(--accent-text); font-size: 1.2rem; line-height: 1; transition: translate .2s var(--ease-snap); }
+.topic-link-card:hover .topic-arrow, .topic-hub-card:hover .topic-arrow { translate: 4px 0; }
+.topic-empty { max-width: 70ch; margin-top: 30px; padding: 24px; border-radius: 18px; color: var(--ink); }
+.topic-note { max-width: 74ch; margin-top: 16px; color: var(--muted); font-size: .9rem; }
+
+/* ---------- Workflows ---------- */
+.topic-workflows { display: grid; gap: 16px; margin-top: 30px; }
+.topic-workflow { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(18px, 4vw, 48px); align-items: center; padding: clamp(20px, 3vw, 32px); border-radius: 18px; }
+.topic-workflow-copy { display: grid; gap: 8px; }
+.topic-workflow-copy p { color: var(--muted); }
+.topic-num { color: var(--accent-text); font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; }
+
+/* ---------- Tables ---------- */
+.topic-table-card { margin-top: 30px; padding: clamp(10px, 2vw, 22px); border-radius: 18px; }
+.topic-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.topic-table-scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 8px; }
+.topic-table-card table { width: 100%; min-width: calc(var(--cols, 3) * 150px); border-collapse: collapse; font-size: .94rem; font-variant-numeric: tabular-nums; }
+.topic-table-card th, .topic-table-card td { padding: 12px; border-bottom: 1px solid var(--line); color: var(--ink); line-height: 1.5; text-align: left; vertical-align: top; }
+.topic-table-card thead th { color: var(--muted); font-family: var(--font-mono); font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; vertical-align: bottom; }
+.topic-table-card tbody th { color: var(--muted); font-weight: 600; }
+.topic-table-card tbody tr:last-child > * { border-bottom: 0; }
+
+/* ---------- FAQ, sources, related ---------- */
+.topic-faq details { padding-block: 8px; }
+.topic-faq summary { min-height: 44px; align-items: center; }
+.topic-faq p { max-width: 70ch; }
+.topic-foot { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px clamp(28px, 5vw, 72px); padding-block: clamp(36px, 5vw, 64px); border-top: 1px solid var(--line); }
+.topic-foot > :only-child { grid-column: 1 / -1; }
+.agency .topic-foot h2 { margin-bottom: 14px; font-size: clamp(1.3rem, 2vw, 1.6rem); letter-spacing: -.03em; }
+.topic-sources, .topic-related { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: .95rem; line-height: 1.5; }
+.topic-sources span, .topic-checked { color: var(--muted); }
+.topic-checked { margin-top: 16px; font-size: .9rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .topic-split, .topic-workflow, .topic-foot { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .topic-card, .topic-link-card, .topic-hub-card { padding: 20px; }
+  .topic-table-card th, .topic-table-card td { padding: 10px 8px; }
+}

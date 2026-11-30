@@ -1,0 +1,125 @@
+#!/usr/bin/env node
+// Copy lint for bajwaa.dev. Rules: docs/seo/writing-style-guide.md.
+//
+//   node scripts/check-copy.mjs                    check everything under src
+//   node scripts/check-copy.mjs path/a.md path/b   check only these files
+//
+// 1. No em dash (U+2014) or en dash (U+2013) in any .ts, .tsx, .md or .css file under src.
+// 2. No banned phrases in src/content/posts/*.md and src/content/pages/*.ts.
+//    Link targets, bare URLs and post frontmatter are ignored, because slugs cannot change.
+// 3. No spaced hyphen used as a dash in the body of src/content/posts/*.md.
+
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { dirname, extname, join, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const EXTENSIONS = new Set([".ts", ".tsx", ".md", ".css"]);
+const DASH = /[–—]/;
+
+const BANNED = [
+  "leverage", "leveraging", "unlock", "seamless", "seamlessly", "robust", "game-changing", "game changer",
+  "cutting-edge", "revolutionise", "revolutionize", "supercharge", "streamline", "empower", "elevate", "harness",
+  "delve", "tapestry", "testament", "holistic", "synergy", "utilise", "utilize", "fast-paced", "ever-evolving",
+  "it's worth noting", "the truth is", "here's the thing", "let's dive", "dive deep", "picture this",
+  "at the end of the day", "in conclusion", "the bottom line", "ultimate guide", "complete guide", "next level",
+  "operators",
+];
+const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// Whole words, any case. A hyphen or a space in the phrase matches either, and ' matches a curly apostrophe.
+const bannedPatterns = BANNED.map(phrase => ({
+  phrase,
+  pattern: new RegExp(
+    `(?<![\\p{L}\\p{N}])${escape(phrase).replace(/[- ]/g, "[-\\s]").replace(/'/g, "['’]")}(?![\\p{L}\\p{N}])`,
+    "iu",
+  ),
+}));
+const SPACED_HYPHEN = /[\p{L}\p{N}_] - [\p{L}\p{N}_]/u;
+const LIST_OR_TABLE = /^\s*(?:[-*+]\s|\d+[.)]\s|\|)/;
+
+/** Blank out link targets, URLs and site paths so slugs are never read as copy. */
+const withoutUrls = line => line
+  .replace(/\]\([^)]*\)/g, "]()")
+  .replace(/https?:\/\/[^\s"'<>)\]]+/gi, "")
+  .replace(/(^|[\s"'`(=:])\/[A-Za-z0-9][\w\-./#?=&%]*/g, "$1");
+
+function walk(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    const full = join(dir, entry.name);
+    return entry.isDirectory() ? walk(full) : [full];
+  });
+}
+
+function excerpt(line, at) {
+  const text = line.replace(/\t/g, " ");
+  const lead = text.length - text.trimStart().length;
+  const trimmed = text.trim();
+  const index = Math.max(0, at - lead);
+  if (trimmed.length <= 120 || index < 100) return trimmed.slice(0, 120);
+  return `...${trimmed.slice(index - 60, index + 57)}`;
+}
+
+function checkFile(file) {
+  const name = relative(root, file).split(sep).join("/");
+  const isPost = /^src\/content\/posts\/[^/]+\.md$/.test(name);
+  const isPage = /^src\/content\/pages\/[^/]+\.ts$/.test(name);
+  const lines = readFileSync(file, "utf8").split(/\r?\n/);
+  const problems = [];
+  const report = (rule, n, line, at) => problems.push({ rule, text: `${name}:${n + 1}  [${rule}]  ${excerpt(line, at)}` });
+
+  let frontmatter = isPost && lines[0]?.trim() === "---";
+  let fenced = false;
+  lines.forEach((line, n) => {
+    const dash = line.search(DASH);
+    if (dash >= 0) report(line[dash] === "—" ? "em dash" : "en dash", n, line, dash);
+
+    const inFrontmatter = frontmatter;
+    if (frontmatter && n > 0 && line.trim() === "---") frontmatter = false;
+    if (!isPost && !isPage) return;
+
+    if (!inFrontmatter) {
+      const copy = withoutUrls(line);
+      for (const { phrase, pattern } of bannedPatterns) {
+        if (pattern.test(copy)) report(`banned: ${phrase}`, n, line, Math.max(0, line.search(pattern)));
+      }
+    }
+    if (!isPost || inFrontmatter) return;
+    if (/^\s*(```|~~~)/.test(line)) { fenced = !fenced; return; }
+    if (fenced || LIST_OR_TABLE.test(line)) return;
+    const hyphen = line.search(SPACED_HYPHEN);
+    if (hyphen >= 0) report("spaced hyphen", n, line, hyphen);
+  });
+  return problems;
+}
+
+function main() {
+  const args = process.argv.slice(2);
+  let files;
+  if (args.length) {
+    files = [];
+    for (const arg of args) {
+      const full = resolve(process.cwd(), arg);
+      let stat;
+      try { stat = statSync(full); } catch { console.error(`check:copy: no such file: ${arg}`); process.exit(2); }
+      files.push(...(stat.isDirectory() ? walk(full) : [full]));
+    }
+  } else {
+    files = walk(join(root, "src"));
+  }
+  files = files.filter(file => EXTENSIONS.has(extname(file))).sort();
+
+  const problems = files.flatMap(checkFile);
+  for (const problem of problems) console.log(problem.text);
+
+  const count = rule => problems.filter(problem => problem.rule.startsWith(rule)).length;
+  const failing = new Set(problems.map(problem => problem.text.split(":")[0])).size;
+  console.log(`${problems.length ? "\n" : ""}check:copy: ${problems.length} problem${problems.length === 1 ? "" : "s"} in ${failing} of ${files.length} files checked`);
+  if (problems.length) {
+    console.log(`  em or en dash: ${count("em dash") + count("en dash")}`);
+    console.log(`  banned phrase: ${count("banned")}`);
+    console.log(`  spaced hyphen: ${count("spaced hyphen")}`);
+    process.exit(1);
+  }
+}
+
+main();

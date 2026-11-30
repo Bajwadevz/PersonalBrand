@@ -12,9 +12,9 @@ export const metadata = agencyMeta(
 
 const timeline = [
   ["Discovery call", "20 minutes", "Usually bookable within a week."],
-  ["AI Operations Audit", "About 1–2 weeks", "Target five business days once payment, intake and access are complete."],
+  ["AI Operations Audit", "About 1 to 2 weeks", "Target five business days once payment, intake and access are complete."],
   ["Implementation proposal", "A few business days", "Written scope, acceptance tests and a fixed quote after the readout."],
-  ["Build and connect", "About 2–5 weeks", "Depends on the number of systems, API access and exceptions."],
+  ["Build and connect", "About 2 to 5 weeks", "Depends on the number of systems, API access and exceptions."],
   ["Acceptance testing", "About 1 week", "Overlaps the build. Speed depends on your team’s availability to test."],
   ["Support", "Monthly, optional", "Starts after handover, under the terms in your agreement."],
 ] as const;
@@ -26,7 +26,7 @@ const covered = [
   "Periodic health checks and a short note on what changed",
 ];
 const notCovered = [
-  "New workflows, new integrations or new features — quoted as a change request",
+  "New workflows, new integrations or new features (quoted as a change request)",
   "Rebuilding after you replace a core system",
   "Third-party software subscriptions and usage fees",
   "Out-of-hours cover unless your agreement includes it",
@@ -98,11 +98,11 @@ export default function HowItWorks() {
           </div>
           <div className="hiw-support-grid">
             <section className="glass" data-reveal aria-labelledby="hiw-covered">
-              <h3 id="hiw-covered">Monitoring &amp; maintenance — covered</h3>
+              <h3 id="hiw-covered">Monitoring &amp; maintenance: covered</h3>
               <ul className="check-list">{covered.map(c => <li key={c}>{c}</li>)}</ul>
             </section>
             <section className="glass" data-reveal style={{ ["--d" as string]: "80ms" }} aria-labelledby="hiw-not-covered">
-              <h3 id="hiw-not-covered">New features — scoped separately</h3>
+              <h3 id="hiw-not-covered">New features: scoped separately</h3>
               <ul className="cross-list">{notCovered.map(c => <li key={c}>{c}</li>)}</ul>
             </section>
           </div>

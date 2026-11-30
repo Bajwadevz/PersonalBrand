@@ -1,4 +1,4 @@
-/* /ai-operations-audit — extends .audit-* rules in agency-motion.css. */
+/* /ai-operations-audit: extends .audit-* rules in agency-motion.css. */
 
 .audit-tag {
   display: inline-flex; align-items: center; padding: 3px 10px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper);

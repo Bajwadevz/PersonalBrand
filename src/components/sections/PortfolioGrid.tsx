@@ -6,7 +6,7 @@ export default function PortfolioGrid() {
     const caseStudies = [
         {
             title: "Instant Lead Response",
-            description: "Every form fill, missed call, and after-hours inquiry gets a text back in under 60 seconds. It asks the questions your best CSR would ask, then hands off to a person the moment one is free.",
+            description: "Every form fill, missed call, and after-hours enquiry gets a text back in under 60 seconds. It asks the questions your best CSR would ask, then hands off to a person the moment one is free.",
             Icon: Zap,
         },
         {
@@ -59,7 +59,7 @@ export default function PortfolioGrid() {
                         <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-ocean)]">Explore the build <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></span>
                     </div>
                     <div className="flex items-center bg-[#191919]">
-                        <Image src="/work/sales-os/command-center.jpg" alt="Small Business Sales OS command center with overdue follow-ups and connected contacts" width={1512} height={805} sizes="(max-width: 1024px) 100vw, 640px" className="h-auto w-full" />
+                        <Image src="/work/sales-os/command-center.jpg" alt="Small Business Sales OS command centre with overdue follow-ups and connected contacts" width={1512} height={805} sizes="(max-width: 1024px) 100vw, 640px" className="h-auto w-full" />
                     </div>
                 </Link>
             </div>

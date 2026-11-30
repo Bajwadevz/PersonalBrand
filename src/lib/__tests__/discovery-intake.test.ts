@@ -16,7 +16,7 @@ afterEach(() => {
 function submit(visitor: string, fields: Record<string, string> = {}, headers: Record<string, string> = {}, extra: [string, string][] = []) {
   const body = new URLSearchParams({
     name: "Example Contact", email: `${visitor}@example.test`, company: "Example Company", region: "WA",
-    teamSize: "2–10", problem: "We copy the same job details twice.", consent: "yes",
+    teamSize: "2 to 10", problem: "We copy the same job details twice.", consent: "yes",
     times: "tue-am", timezone: "Australia/Perth", ...fields,
   });
   for (const [key, value] of extra) body.append(key, value);
@@ -100,7 +100,7 @@ test("call times, time zone and qualification fields are validated server-side",
   assert.equal(response.status, 303);
   assert.match(response.headers.get("set-cookie") ?? "", /discovery-request=/);
   const payload = JSON.parse(delivered);
-  assert.equal(payload.preferredTimes, "Monday afternoon (2–5pm); Tuesday morning (9am–12pm)");
+  assert.equal(payload.preferredTimes, "Monday afternoon (2 to 5pm); Tuesday morning (9am to 12pm)");
   assert.equal(payload.systems, "Xero, HubSpot");
   assert.match(payload.callRequest, /Auckland time$/);
 });

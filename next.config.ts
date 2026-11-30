@@ -26,6 +26,10 @@ const nextConfig: NextConfig = {
       { source: '/services/system-care', destination: '/how-it-works', permanent: true },
       { source: '/product', destination: '/ai-implementation-os', permanent: true },
       { source: '/work/construction-custom-crm-perth', destination: '/work/construction-crm', permanent: true },
+      // Posts merged into stronger Australian versions.
+      { source: '/blog/ai-automation-stack-operators-2025', destination: '/blog/ai-automation-stack-local-service-businesses-2026', permanent: true },
+      { source: '/blog/n8n-vs-make-vs-zapier-ai-automation-2025', destination: '/blog/n8n-vs-make-vs-zapier-australia', permanent: true },
+      { source: '/blog/why-operators-fail-ai-automation-mindset', destination: '/blog/why-ai-automations-fail', permanent: true },
     ];
   },
   async headers() {

@@ -6,7 +6,7 @@ import InlineOptIn from "@/components/InlineOptIn";
 
 const roles = [
   "Solo Founder",
-  "Sales Team (2–10 reps)",
+  "Sales Team (2 to 10 reps)",
   "Marketing Team",
   "Operations Lead",
   "Recruiting Team",
@@ -19,7 +19,7 @@ const goals = [
   "Save time on manual data entry",
   "Automate outbound prospecting",
   "Build automated reporting",
-  "Streamline client onboarding",
+  "Speed up client onboarding",
   "Automate content production",
   "Qualify and route inbound leads",
   "Reduce back-and-forth email",
@@ -28,8 +28,8 @@ const goals = [
 
 const budgets = [
   "$0/month (free only)",
-  "$20–50/month",
-  "$50–200/month",
+  "$20 to $50/month",
+  "$50 to $200/month",
   "$200+/month",
 ];
 
@@ -50,14 +50,14 @@ type StackResult = {
 
 function buildStack(role: string, selectedGoals: string[], budget: string): StackResult {
   const isFree = budget === "$0/month (free only)";
-  const isLow = budget === "$20–50/month";
+  const isLow = budget === "$20 to $50/month";
   const needsProspecting = selectedGoals.includes("Automate outbound prospecting");
   const needsReporting = selectedGoals.includes("Build automated reporting");
-  const needsOnboarding = selectedGoals.includes("Streamline client onboarding");
+  const needsOnboarding = selectedGoals.includes("Speed up client onboarding");
   const needsInbound = selectedGoals.includes("Qualify and route inbound leads");
   const needsContent = selectedGoals.includes("Automate content production");
   const needsSync = selectedGoals.includes("Sync data across tools automatically");
-  const isSales = role === "Sales Team (2–10 reps)" || role === "Solo Founder";
+  const isSales = role === "Sales Team (2 to 10 reps)" || role === "Solo Founder";
   const isAgency = role === "Agency / Consultant";
 
   const stack: StackItem[] = [];
@@ -76,7 +76,7 @@ function buildStack(role: string, selectedGoals: string[], budget: string): Stac
       tool: "Make.com",
       role: "Core automation engine",
       why: "Best visual workflow builder for teams. Faster to set up than n8n, generous free tier, and the Starter plan at $9/month covers most early workflows. Upgrade to n8n later if you need more control.",
-      cost: "Free–$9/month",
+      cost: "Free to $9/month",
       tier: "essential",
     });
   }
@@ -86,7 +86,7 @@ function buildStack(role: string, selectedGoals: string[], budget: string): Stac
     tool: "Airtable",
     role: "Structured data layer",
     why: "Acts as your automation database: stores enriched leads, client records, and workflow outputs in a format both humans and automations can read and write. Free tier handles most solo/small team needs.",
-    cost: "Free–$20/month",
+    cost: "Free to $20/month",
     tier: "essential",
   });
 
@@ -96,7 +96,7 @@ function buildStack(role: string, selectedGoals: string[], budget: string): Stac
       tool: "Apollo.io",
       role: "Lead data and prospecting",
       why: "Best value data source for outbound. Free tier gives 50 exports/month which is enough to start. Connects natively to Make and n8n for automated list building and CRM enrichment.",
-      cost: "Free–$49/month",
+      cost: "Free to $49/month",
       tier: "recommended",
     });
   }
@@ -128,7 +128,7 @@ function buildStack(role: string, selectedGoals: string[], budget: string): Stac
       tool: "Notion",
       role: "Internal knowledge and reporting hub",
       why: "Automations write summaries, reports, and data outputs directly into Notion pages via API. Your team reads from Notion, your automations write to it. No manual compilation.",
-      cost: "Free–$10/month",
+      cost: "Free to $10/month",
       tier: "recommended",
     });
   }
@@ -139,7 +139,7 @@ function buildStack(role: string, selectedGoals: string[], budget: string): Stac
       tool: "OpenAI API",
       role: "AI text generation for content workflows",
       why: "Connect via Make or n8n to generate first drafts, summaries, subject lines, and follow-up emails at scale. Pay-per-use pricing means low cost until volume scales.",
-      cost: "~$5–20/month",
+      cost: "~$5 to $20/month",
       tier: "recommended",
     });
   }
@@ -150,7 +150,7 @@ function buildStack(role: string, selectedGoals: string[], budget: string): Stac
       tool: "Calendly",
       role: "Automated scheduling and onboarding triggers",
       why: "When a client books, Calendly fires a webhook into Make or n8n, triggering automated onboarding sequences, CRM updates, and intake form assignments without manual work.",
-      cost: "Free–$12/month",
+      cost: "Free to $12/month",
       tier: "recommended",
     });
   }
@@ -168,10 +168,10 @@ function buildStack(role: string, selectedGoals: string[], budget: string): Stac
 
   // Build summaries
   const summaries: Record<string, string> = {
-    "Solo Founder": "A lean, low-cost stack built for one operator to run like a team of five. The automation layer connects your data and handles the repetitive work so you focus on decisions only you can make.",
-    "Sales Team (2–10 reps)": "A sales-focused stack that eliminates manual research, CRM updates, and follow-up writing. Reps spend time selling. The system handles everything else.",
+    "Solo Founder": "A lean, low-cost stack built for one owner to run like a team of five. The automation layer connects your data and handles the repetitive work so you focus on decisions only you can make.",
+    "Sales Team (2 to 10 reps)": "A sales-focused stack that eliminates manual research, CRM updates, and follow-up writing. Reps spend time selling. The system handles everything else.",
     "Marketing Team": "An automation stack that turns one piece of content into many, runs reporting automatically, and keeps your tools in sync without manual exports.",
-    "Operations Lead": "A system-first stack for eliminating data entry, syncing tools, and delivering automated reports. Designed to give ops leverage without adding headcount.",
+    "Operations Lead": "A system-first stack for eliminating data entry, syncing tools, and delivering automated reports. Designed to give ops more capacity without adding headcount.",
     "Recruiting Team": "A recruiting stack that automates candidate sourcing, outreach sequencing, and pipeline updates so your team spends time on conversations, not admin.",
     "Agency / Consultant": "A client-delivery stack that automates onboarding, reporting, and communication so you can serve more clients without proportionally more time.",
     "Product Team": "An ops stack for product teams: automated user feedback collection, reporting, and internal tool syncing so your team ships faster with better information.",
@@ -179,23 +179,23 @@ function buildStack(role: string, selectedGoals: string[], budget: string): Stac
   };
 
   const firstBuilds: Record<string, string> = {
-    "Solo Founder": "Start with an automated weekly summary: pull data from your CRM, Airtable, or any tool you track in, and have Make or n8n format and send it to your inbox every Monday. Takes 2–3 hours to build and immediately gives you back your Sunday evenings.",
-    "Sales Team (2–10 reps)": "Build a lead research workflow first: when a new lead is added to your CRM, Make or n8n automatically pulls company data, writes a 3-bullet briefing, and updates the CRM record before the rep opens it. Saves 20–40 minutes of prep per call.",
+    "Solo Founder": "Start with an automated weekly summary: pull data from your CRM, Airtable, or any tool you track in, and have Make or n8n format and send it to your inbox every Monday. Takes 2 to 3 hours to build and immediately gives you back your Sunday evenings.",
+    "Sales Team (2 to 10 reps)": "Build a lead research workflow first: when a new lead is added to your CRM, Make or n8n automatically pulls company data, writes a 3-bullet briefing, and updates the CRM record before the rep opens it. Saves 20 to 40 minutes of prep per call.",
     "Marketing Team": "Start with a content repurposing workflow: when a blog post is published, Make automatically generates social captions for LinkedIn and Twitter, creates a newsletter excerpt, and logs everything to your content calendar in Airtable.",
-    "Operations Lead": "Build your first automated report: pull data from the tools your team uses most, have Make format it into a clean weekly summary, and send it automatically every Friday. You will never compile a manual report again.",
-    "Recruiting Team": "Start with an inbound application router: when a form is submitted, n8n scores the application against your ICP criteria, routes qualified candidates to a Notion board, and sends an automated acknowledgment. Zero manual triage.",
-    "Agency / Consultant": "Build an automated client onboarding sequence first: when Calendly fires a booking webhook, n8n creates the client record in Airtable, sends the intake form, creates the project folder, and notifies your team in Slack. All in under 10 seconds.",
+    "Operations Lead": "Build your first automated report: pull data from the tools your team uses most, have Make format it into a clean weekly summary, and send it automatically every Friday. That report no longer needs compiling by hand.",
+    "Recruiting Team": "Start with an inbound application router: when a form is submitted, n8n scores the application against your ICP criteria, routes qualified candidates to a Notion board, and sends an automated acknowledgement, with no manual triage.",
+    "Agency / Consultant": "Build an automated client onboarding sequence first: when Calendly fires a booking webhook, n8n creates the client record in Airtable, sends the intake form, creates the project folder, and notifies your team in Slack, all in under 10 seconds.",
     "Product Team": "Start with automated user feedback aggregation: pull NPS responses, support tickets, and app reviews into a single Airtable base daily via Make. Tag them by theme automatically. Your team reads a structured digest instead of raw noise.",
     "Customer Success Team": "Build a health score alert workflow: when a customer metric drops below a threshold in your CRM or product analytics, n8n automatically creates a follow-up task, drafts a check-in email, and notifies the account owner in Slack.",
   };
 
   const readMoreLinks: Record<string, { label: string; href: string }> = {
-    "Solo Founder": { label: "Read: AI Automation Stack for Operators →", href: "/blog/ai-automation-stack-operators-2025" },
-    "Sales Team (2–10 reps)": { label: "Read: AI Automation for Sales Professionals →", href: "/blog/ai-automation-for-sales-professionals-a-practical-guide" },
+    "Solo Founder": { label: "Read: AI Automation Stack for Business Owners →", href: "/blog/ai-automation-stack-local-service-businesses-2026" },
+    "Sales Team (2 to 10 reps)": { label: "Read: AI Automation for Sales Professionals →", href: "/blog/ai-automation-for-sales-professionals-a-practical-guide" },
     "Marketing Team": { label: "Read: AI Productivity Systems for Small Teams →", href: "/blog/ai-productivity-systems-for-small-teams" },
     "Operations Lead": { label: "Read: From Manual Tasks to Autonomous Systems →", href: "/blog/manual-tasks-to-autonomous-systems" },
     "Recruiting Team": { label: "Read: AI Workflows That Replace Entire Hiring Categories →", href: "/blog/ai-workflows-replace-hiring-roles" },
-    "Agency / Consultant": { label: "Read: Best No-Code AI Tools for Operators →", href: "/blog/best-no-code-ai-tools-for-operators-2026" },
+    "Agency / Consultant": { label: "Read: Best No-Code AI Tools for Business Owners →", href: "/blog/best-no-code-ai-tools-for-operators-2026" },
     "Product Team": { label: "Read: Building Internal AI Tools for Small Teams →", href: "/blog/building-internal-ai-tools" },
     "Customer Success Team": { label: "Read: Designing AI Workflows That Actually Ship →", href: "/blog/designing-ai-workflows-that-actually-ship" },
   };
@@ -265,7 +265,7 @@ export default function StackBuilderClient() {
 
           <div>
             <label className="block text-[#0F172A] font-bold text-sm uppercase tracking-wider mb-1">
-              Your main goals <span className="font-normal text-gray-400 normal-case tracking-normal">(pick 1–4)</span>
+              Your main goals <span className="font-normal text-gray-400 normal-case tracking-normal">(pick 1 to 4)</span>
             </label>
             <p className="text-xs text-gray-400 mb-3">{selectedGoals.length}/4 selected</p>
             <div className="flex flex-wrap gap-2">

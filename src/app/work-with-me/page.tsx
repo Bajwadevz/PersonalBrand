@@ -159,7 +159,7 @@ export default function WorkWithMePage() {
       <section className="container-shell mb-20">
         <div className="mb-10 text-center sm:text-left">
           <span className="text-xs font-bold uppercase tracking-widest text-[var(--color-ocean)]">
-            POST-LAUNCH MAINTENANCE & OPTIMIZATION
+            POST-LAUNCH MAINTENANCE & OPTIMISATION
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold mt-1">System Care Plans</h2>
           <p className="text-sm muted-copy mt-2 max-w-2xl">
@@ -182,7 +182,7 @@ export default function WorkWithMePage() {
             </span>
             <h3 className="text-xl md:text-2xl font-bold mt-3 mb-2">Lead Flow & Website Audit</h3>
             <p className="text-sm muted-copy leading-relaxed">
-              Unsure where leads are dropping? Get a complete intake review, landing page audit, lead journey map, and prioritized recommendations in 2 business days.
+              If you are unsure where leads are dropping, get a complete intake review, landing page audit, lead flow map, and prioritised recommendations in 2 business days.
             </p>
             <p className="text-xs font-semibold text-[var(--color-ocean)] mt-2">
               ★ Paid audit fee ($250 early rate) is 100% credited toward any qualifying implementation started within 14 days.

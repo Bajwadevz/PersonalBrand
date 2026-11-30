@@ -87,7 +87,7 @@ export type Lead = NonNullable<ReturnType<typeof validateLead>>;
 /** Human-readable call request, used in notifications and the CRM note. */
 export function describeCallRequest(lead: Pick<Lead, "preferredTimes" | "timezone" | "timezoneOther">) {
   const zone = lead.timezone === "Other" ? (lead.timezoneOther || "Other (not specified)") : timeZoneLabel(lead.timezone);
-  return `${lead.preferredTimes.map(callTimeLabel).join("; ")} — ${zone} time`;
+  return `${lead.preferredTimes.map(callTimeLabel).join("; ")}, in ${zone} time`;
 }
 
 type Config = NonNullable<ReturnType<typeof intakeConfig>>;

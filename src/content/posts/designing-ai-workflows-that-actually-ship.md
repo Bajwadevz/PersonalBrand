@@ -1,87 +1,119 @@
 ---
-title: 'Designing AI Workflows That Actually Ship'
-seoTitle: "Designing AI Workflows That Ship"
-date: '2026-03-10'
-description: 'Why most AI workflows never reach production, and a validation-to-deployment pipeline that ships. Tactical guide to avoiding overengineering.'
-keywords: 'AI workflows, AI automation systems, production AI systems'
+title: "Designing an AI workflow that survives real use"
+seoTitle: "Designing AI workflows that survive real use"
+date: "2026-03-10"
+updated: "2026-11-30"
+description: "How to design an AI workflow for a small business so it keeps working after launch: check it is worth building, design for messy data, and hand it over."
+keywords: "designing ai workflows, ai workflow design small business, ai automation that works, how to plan an automation"
+tags: ["Getting started"]
+readingTime: "8 min read"
+author: "Shahzaib Bajwa"
 ---
 
-# Designing AI Workflows That Actually Ship
+An AI workflow survives real use when three things are settled before anyone builds it: the task is worth automating, the design covers what happens when information is missing or wrong, and someone in the business owns it after launch. Most workflows that fail in a small business were tested on tidy examples, then met real enquiries with no phone number, a misspelt suburb and a customer who already exists under a different email.
 
-Most AI workflows never reach production. They die in Figma, in documentation, or in a half-built Make scenario that everyone is afraid to touch. The gap between "we could automate this" and "this is running every day" is where operator leverage is won or lost.
+## Phase 1: check it is worth building
 
-This guide covers why workflows stall, a clear validation → design → deployment pipeline, how to avoid overengineering, and a step-by-step shipping framework you can use this week.
+Before designing anything, answer three questions in writing.
 
-## Why Most AI Workflows Never Reach Production
+**What does a person do today?** Write the real steps, including the shortcuts. "If there is no address, the office manager rings them" is a step. So is "we skip anything from the strata company because they go to the commercial team".
 
-Three patterns kill production readiness before a single API is called.
+**How often, and how similar?** Count a normal week. Thirty quote enquiries a week that all need the same details is a strong candidate. Four a month, each different, is not.
 
-**No validation gate.** Teams skip the "should we build this?" step. They assume every manual task is a candidate for automation. The result is backlogs of "someday" workflows and no clear priority. Before you design anything, you need a [workflow audit](/blog/how-to-audit-your-workflow-for-ai-automation) that identifies high-leverage, high-frequency, low-variance work. If it does not show up there, do not build it yet.
+**What will be better if it works?** Pick one measure: hours saved a week, time to first reply, invoices paid sooner. If you cannot say what success looks like, do not build it yet.
 
-**Design without constraints.** Workflows are specified in abstract terms: "When a lead comes in, we enrich it and notify sales." That leaves trigger, data source, error handling, and ownership undefined. In production, every one of those gaps becomes a failure mode. Design must be concrete: trigger (webhook? schedule? manual?), inputs (which fields from which system?), outputs (where does the result go?), and who owns monitoring.
+If the answers are weak, stop. Our guide to [auditing one workflow](/blog/how-to-audit-your-workflow-for-ai-automation) helps you find a better candidate.
 
-**No deployment path.** The workflow runs in a sandbox or on one person's machine. There is no handoff to "production": no logging, no alerts, no runbook. When something breaks, nobody notices until a customer complains. Production means: runs in a stable environment, logs are visible, failures are visible, and someone is responsible.
+## Phase 2: design for real data
 
-## The Validation → Design → Deployment Pipeline
+Write the design on one page. Each part should be specific enough that a builder cannot misread it.
 
-Treat workflow development as three phases with clear exits.
+1. **Trigger.** Exactly what starts it. "A new submission on the website quote form" or "a ServiceM8 job marked completed", not "when a lead comes in".
+2. **Inputs.** Which fields, from which system. What happens when each one is missing.
+3. **The AI step.** One job only: classify, extract, summarise or draft. Write down the categories it may choose from and allow an "unsure" answer that goes to a person.
+4. **Rules after the AI step.** Where each result goes. These should be plain rules, not more AI.
+5. **Output.** Where the result lands: a draft in an inbox, a job in simPRO, a note in HubSpot, a message in Teams.
+6. **Approval.** What a person must check before it goes out. Anything to a customer, anything with a price, anything that touches Xero.
+7. **Failure.** What happens when a step fails: retry, alert whom, and where the item waits.
 
-### Phase 1: Validation
+Collect 20 to 30 real past examples before building, including the messy ones. Incomplete forms, duplicate customers, enquiries about two jobs at once, a message that is really a complaint. These become your test set.
 
-Validate that the workflow is worth building.
+## Keep the first version small
 
-1. **Define the manual process.** Write down the exact steps a human takes today. No "we kind of do this"; document the real sequence, including edge cases (e.g., "if the field is empty we skip it").
-2. **Measure volume and variance.** How often does this run? How much do inputs and outputs vary? High frequency + low variance = strong candidate. Low frequency or high variance = defer or scope down.
-3. **Set a success metric.** "We will save X hours per week" or "We will reduce time-to-response to under Y minutes." If you cannot state the win, do not build.
+The most common reason a workflow never launches is that it tries to handle everything. Every "what if" adds a branch, and the flow becomes too hard to test.
 
-If validation fails (low impact, too fuzzy, or no owner), stop. Revisit after you've [audited your workflow](/blog/how-to-audit-your-workflow-for-ai-automation) and cleared higher-leverage work.
+- **Build the main path first.** One trigger, one path, one output. Send anything unusual to a person.
+- **Fit it on one screen.** If you cannot see the whole flow without scrolling, split it into two workflows.
+- **Add branches from evidence.** After two weeks of real use, look at what went to a person and add handling only for the cases that happen often.
+- **Say no to extras.** "Could it also update the marketing list?" can wait for version two.
 
-### Phase 2: Design
+## Phase 3: hand it over properly
 
-Design the workflow with production in mind.
+A workflow is not finished when it runs once. It is finished when someone in the business can look after it.
 
-1. **Trigger.** Webhook, cron, or manual run? Be explicit.
-2. **Inputs.** Which system(s)? Which fields? What happens if data is missing?
-3. **Logic.** Steps in order: fetch → transform/LLM → route. One responsibility per step.
-4. **Outputs.** Where does the result go? Who is notified? What is logged?
-5. **Errors.** On failure: retry? Alert? Fallback to human? Document it.
+- **Business accounts.** It runs in the business's own Make, Zapier or n8n account, connected with business logins, not a contractor's personal account.
+- **Run history and alerts.** Each run is recorded, and failures send an alert to a named person.
+- **One owner.** The person who did the task by hand is often the best owner. They know what good output looks like.
+- **One-page note.** What it does, what starts it, where results go, how to pause it, what to do when it fails, and a change log.
+- **A first change made by the team.** Before handover is complete, the owner should edit a template or a prompt themselves.
 
-Keep the first version minimal. One trigger, one path, one output. Add branching and retries only after the happy path runs reliably.
+Our post on [training your team to use AI](/blog/train-your-team-to-use-ai) has a 30-day plan for this.
 
-### Phase 3: Deployment
+## Checklist for each new workflow
 
-Deployment is "running in a way that can be monitored and maintained."
+1. Real steps written down, including shortcuts and exceptions.
+2. Weekly volume counted.
+3. One success measure agreed.
+4. Trigger, inputs, AI step, rules, output, approval and failure written on one page.
+5. 20 to 30 real examples collected for testing, including messy ones.
+6. Main path built and tested against those examples.
+7. Runs in business-owned accounts with alerts on.
+8. Owner named, note written, owner has made one change.
+9. Two weeks of supervised running before adding anything.
 
-1. **Run in a shared environment.** Not a personal Make/Zapier account. Use a team account or a dedicated automation environment.
-2. **Log and alert.** Know when it runs and when it fails. At minimum: success/failure per run; failures trigger an alert (email or Slack).
-3. **Assign an owner.** One person responsible for fixing breaks and updating the workflow when the underlying process changes.
-4. **Document the runbook.** One page: what it does, how to trigger it, how to check logs, what to do when it fails.
+## Worked example: what a small first version costs and saves
 
-Without these four, the workflow is not production-grade; it is a prototype.
+Assumed numbers for illustration, not a client result.
 
-## How to Avoid Overengineering
+A builder gets 25 renovation enquiries a week through the website and email. The office spends 10 minutes on each: reading it, entering it in the CRM and writing a first reply. That is 25 × 10 = 250 minutes, about 4.2 hours a week.
 
-Overengineering is the main reason delivery slips. You add retries, branches, and "nice-to-haves" before the core path works.
+**Version one** extracts the details, creates the CRM record and drafts a reply for a person to check. If that brings each enquiry down to 3 minutes, the time is 25 × 3 = 75 minutes, 1.25 hours. The saving is about 2.9 hours a week. At about A$33 an hour (Clerks Award Level 2 for 2026 plus 12 percent super, see sources), that is about A$96 a week, or about A$4,620 over 48 weeks.
 
-**Ship the happy path first.** One trigger, one path, one outcome. No "what if" branches until the primary flow has run in production for at least a week.
+**An over-built version** that also tries to price the job, book a site visit and add the customer to a newsletter might take three times as long to build and test, and if any part misbehaves, the whole thing gets switched off. The extra features would save little more time, because pricing and site visits need a person anyway.
 
-**Cap complexity.** If you cannot draw the flow on one screen without scrolling, split it into smaller workflows or simplify. Prefer two simple workflows over one "flexible" monster.
+The speed of the first reply also matters for builders. In an OpenAI-commissioned survey published 6 September 2026, 45 percent of Australian construction respondents said they had lost work through slow response.
 
-**Reuse, do not rebuild.** Use existing [AI productivity systems for small teams](/blog/ai-productivity-systems-for-small-teams) patterns: shared briefing workflows, triage rules, notification channels. Do not reinvent logging or alerting for each new workflow.
+## When this is not worth it
 
-**Kill scope early.** If validation says "low impact" or design keeps growing, pause. Either narrow the scope (e.g., one segment, one use case) or drop it and pick something from your audit that has clearer payoff.
+- **Low volume.** If the task happens a handful of times a week, use templates and good prompts instead.
+- **Software already does it.** Check built-in automations in ServiceM8, simPRO, Cliniko, HubSpot or Xero first.
+- **The process is still changing.** Settle it, then design the workflow.
+- **No owner.** Do not launch a workflow nobody will look after.
 
-## Step-by-Step Shipping Framework
+## Questions people ask
 
-Use this as a checklist for each new workflow.
+### How long should it take to design and build a first AI workflow?
 
-1. **Validate.** Document the manual process, measure volume/variance, set a success metric. Exit if impact or clarity is low.
-2. **Design.** Define trigger, inputs, steps, outputs, and error behavior. Keep to a single path.
-3. **Build.** Implement in your chosen platform (e.g., Make, n8n). No extras; only what the design specifies.
-4. **Test.** Run with real or sanitized data. Confirm outputs and error handling. Fix until the happy path is stable.
-5. **Deploy.** Move to shared environment, enable logging and alerts, assign owner, write runbook.
-6. **Run.** Let it run for at least one week. Monitor failures and fix. Only then consider enhancements.
+A focused first workflow connecting two or three systems usually takes from several days to a few weeks, including testing with real examples. Allow two weeks of supervised running after that before adding features.
 
-If you skip validation or deployment, you will accumulate workflows that "almost" ship but never fully do. If you skip simplicity, you will accumulate unmaintainable flows. The operators who win are the ones who ship fewer, clearer workflows that actually run.
+### Should we test with real customer data?
 
-> Ready to turn your audit into shipped workflows? [Get the Playbook](/ai-implementation-os) for step-by-step implementation frameworks.
+Test with real past examples so you see real mess. If they contain personal information, use them only in business accounts with terms you have checked, and remove details you do not need. The OAIC recommends not putting personal information into publicly available AI tools.
+
+### What makes a workflow hard to maintain?
+
+Too many branches, logic spread across several platforms, personal accounts, and no written note. Keep it to one platform and one page of documentation.
+
+### Who should own the workflow?
+
+Usually the person who did the task by hand. They do not need to be technical, but they need time each week to check alerts and a sample of output.
+
+## Sources
+
+- OpenAI-commissioned survey of Australian SMB owners, reported by Dynamic Business, 6 September 2026: https://dynamicbusiness.com/news/commbank-and-openai-are-betting-ai-can-fix-the-tradie-admin-problem
+- OAIC, Guidance on privacy and the use of commercially available AI products, 21 October 2024: https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products
+- Fair Work Commission, Clerks Private Sector Award 2020, clause 16 minimum rates from 1 July 2026: https://awards.fairwork.gov.au/MA000002.html
+- Fair Work Ombudsman, Annual Wage Review 2026, 2 June 2026: https://www.fairwork.gov.au/about-us/workplace-laws/annual-wage-review/annual-wage-review-2026
+- ATO, superannuation guarantee rate of 12 percent from 1 July 2025: https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/the-final-sg-rate-increase-is-coming-on-1-july
+
+To see how we take a workflow from design to handover, read [how it works](/how-it-works).

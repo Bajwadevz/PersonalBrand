@@ -16,7 +16,7 @@ const theme: DemoTheme = {
 
 const ISSUES = ["Not cooling", "Not heating", "Strange noise or smell", "Tune-up / maintenance", "Replace my system"];
 const SYSTEMS = ["Central AC", "Furnace", "Heat pump", "Not sure"];
-const URGENCY = ["Today — it is urgent", "This week", "Just planning ahead"];
+const URGENCY = ["Today, it is urgent", "This week", "Just planning ahead"];
 
 const PROMISES = ["Arrival window texted to you", "Flat-rate, approved before work", "2-year repair guarantee", "NATE-certified technicians"];
 const STATS = [
@@ -291,7 +291,7 @@ export default function NorthlineAir() {
                 </p>
                 <div style={{ display: "grid", gap: 10, borderTop: "1px solid currentColor", paddingTop: 16 }}>
                   {p.items.map((it) => (
-                    <span key={it} style={{ fontSize: 15 }}>— {it}</span>
+                    <span key={it} style={{ fontSize: 15 }}>• {it}</span>
                   ))}
                 </div>
                 <a href="#book" className={`btn ${p.dark ? "btn-primary" : "btn-secondary"} btn-row`} style={{ marginTop: "auto", padding: "14px 16px", color: p.dark ? "var(--d-bg)" : undefined }}>
@@ -336,7 +336,7 @@ export default function NorthlineAir() {
 
       <footer className="wrap faint" style={{ padding: "40px var(--d-pad)", display: "flex", gap: 24, justifyContent: "space-between", flexWrap: "wrap", fontSize: 14 }}>
         <span>Northline Air · Licensed &amp; insured in Minnesota · Minneapolis, St. Paul, Edina, Bloomington, Plymouth</span>
-        <span>(555) 010-2400 · Fictional business — design by bajwaa.dev</span>
+        <span>(555) 010-2400 · Fictional business, design by bajwaa.dev</span>
       </footer>
 
       <div className="mbar">

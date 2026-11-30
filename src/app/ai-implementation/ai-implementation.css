@@ -1,4 +1,4 @@
-/* /ai-implementation — service page. All classes prefixed impl-. */
+/* /ai-implementation: service page. All classes prefixed impl-. */
 
 .impl-tag {
   display: inline-flex; align-items: center; width: fit-content; padding: 2px 8px; border: 1px solid var(--line); border-radius: 99px;

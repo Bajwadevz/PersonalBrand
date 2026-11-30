@@ -39,7 +39,7 @@ const TIMES = [
 const small = { fontSize: 13, color: "var(--d-faint)" } as const;
 const plain = { all: "unset", cursor: "pointer" } as const;
 
-/** Next three days — only rendered after a click, so server/client dates never need to match. */
+/** Next three days. Only rendered after a click, so server/client dates never need to match. */
 function Slots({ onPick }: { onPick: (slot: string) => void }) {
   const now = new Date();
   const days = [1, 2, 3].map((k) => {
@@ -266,7 +266,7 @@ export default function Halden() {
 
       <footer className="wrap faint" style={{ maxWidth: 1200, padding: "48px var(--d-pad)", display: "flex", gap: 24, justifyContent: "space-between", flexWrap: "wrap", fontSize: 14 }}>
         <span>Halden Advisory · London · New York</span>
-        <span>hello@halden.example · Fictional business — design by bajwaa.dev</span>
+        <span>hello@halden.example · Fictional business, design by bajwaa.dev</span>
       </footer>
     </DemoRoot>
   );

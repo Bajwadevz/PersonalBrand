@@ -2,7 +2,7 @@
 // The server validates against these same lists, so the UI and API cannot drift.
 
 export const callDays = [["mon", "Monday"], ["tue", "Tuesday"], ["wed", "Wednesday"], ["thu", "Thursday"], ["fri", "Friday"]] as const;
-export const callPeriods = [["am", "Morning", "9am–12pm"], ["mid", "Midday", "12–2pm"], ["pm", "Afternoon", "2–5pm"]] as const;
+export const callPeriods = [["am", "Morning", "9am to 12pm"], ["mid", "Midday", "12 to 2pm"], ["pm", "Afternoon", "2 to 5pm"]] as const;
 export const maxCallTimes = 3;
 export const callTimeValues: readonly string[] = callDays.flatMap(([day]) => callPeriods.map(([period]) => `${day}-${period}`));
 

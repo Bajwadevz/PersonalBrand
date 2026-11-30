@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "Small Business Sales OS | bajwaa.dev",
     description: "A next step for every open deal. Explore a Notion CRM built around the places small businesses lose track of sales.",
     url: "https://bajwaa.dev/work/small-business-sales-os",
-    images: [{ url: "/work/sales-os/command-center.jpg", width: 1512, height: 805, alt: "Small Business Sales OS command center with fictional demo records" }],
+    images: [{ url: "/work/sales-os/command-center.jpg", width: 1512, height: 805, alt: "Small Business Sales OS command centre with fictional demo records" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
 
 const leaks = [
   { number: "01", Icon: Inbox, title: "Enquiries never get captured", answer: "One place to start", detail: "A New Leads queue and shared Contacts database give enquiries from calls, email and WhatsApp a home. Capture is manual in this version." },
-  { number: "02", Icon: Clock3, title: "Follow-ups depend on memory", answer: "Make the next step visible", detail: "Every open deal needs an action and a date. Missing either marks it at risk; overdue, today and upcoming views organize the work." },
+  { number: "02", Icon: Clock3, title: "Follow-ups depend on memory", answer: "Make the next step visible", detail: "Every open deal needs an action and a date. Missing either marks it at risk; overdue, today and upcoming views organise the work." },
   { number: "03", Icon: ReceiptText, title: "Quotes sit without an answer", answer: "Bring waiting quotes back", detail: "Open quotes, follow-up dates and quote values stay together. A recovery playbook helps the owner choose what to say next." },
-  { number: "04", Icon: Layers3, title: "The owner cannot see what is moving", answer: "Start with a command center", detail: "Urgent work, the pipeline and sales insights share the same source records, so the daily view stays connected to the wider picture." },
+  { number: "04", Icon: Layers3, title: "The owner cannot see what is moving", answer: "Start with a command centre", detail: "Urgent work, the pipeline and sales insights share the same source records, so the daily view stays connected to the wider picture." },
 ];
 
 export default function SalesOsCaseStudy() {
@@ -39,7 +39,7 @@ export default function SalesOsCaseStudy() {
       <PageHero
         kicker={<><Link href="/work">Work</Link> · Demo · product build · fictional records</>}
         title={<>Small Business Sales OS</>}
-        lead="A next step for every open deal. A practical Notion sales workspace for owners juggling spreadsheets, messages and memory — built around the leads, follow-ups and quotes that are easiest to lose track of."
+        lead="A next step for every open deal. A practical Notion sales workspace for owners juggling spreadsheets, messages and memory, built around the leads, follow-ups and quotes that are easiest to lose track of."
         actions={<><a href={GUMROAD_URL} className="agency-button">Get the template, $59 <span aria-hidden="true">↗</span></a><SecondaryLink href={CUSTOM_BUILD_URL}>Discuss a custom build</SecondaryLink></>}
         visual={
           <aside className="work-legend glass" aria-label="Project details">
@@ -128,7 +128,7 @@ export default function SalesOsCaseStudy() {
           <div className="rounded-3xl bg-[#16394e] p-8 md:p-12">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#a9d8f4]">Built by bajwaa.dev</p>
             <h2 id="custom-build-heading" className="mt-4 text-3xl font-bold tracking-tight !text-white md:text-4xl">Make it fit the way your business sells.</h2>
-            <p className="mt-5 leading-relaxed text-white/80">Need a CRM shaped around your stages, services and team? I can scope a custom sales system, data migration and the integrations your process needs.</p>
+            <p className="mt-5 leading-relaxed text-white/80">If you need a CRM shaped around your stages, services and team, I can scope a custom sales system, data migration and the integrations your process needs.</p>
             <p className="mt-4 text-sm leading-relaxed text-white/70">Forms, booking tools, notifications and follow-up automation can be scoped separately. Custom implementation is quoted after we review your workflow.</p>
             <Link href={CUSTOM_BUILD_URL} className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-[#16394e] transition-colors hover:bg-[#e5f2fa]">Discuss your sales workflow <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
           </div>

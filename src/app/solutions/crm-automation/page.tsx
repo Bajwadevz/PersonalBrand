@@ -60,10 +60,20 @@ const problems = [
 const includes = [
   ["Enquiry capture", "Forms, a shared inbox and missed calls create or update the right record."],
   ["Matching rules", "Agreed identifiers for de-duplication, with unclear matches sent to a reviewer."],
-  ["Owner assignment", "Routing by service, region or round-robin — and a fallback when nobody fits."],
+  ["Owner assignment", "Routing by service, region or round-robin, with a fallback when nobody fits."],
   ["Follow-up tasks", "Every open deal gets a dated next step; overdue ones surface to a manager."],
   ["Accounting handoff", "Won deals create the Xero contact and a draft invoice for accounts to check."],
   ["Exception queue & handover", "Failed updates are queued and retried, with a written runbook for your team."],
+] as const;
+
+// Facts from src/content/posts/hubspot-xero-integration-guide.md (HubSpot setup guide, updated 29 October 2026).
+const hubspotXero = [
+  [true, "sync contacts and products", "Sync one way or both ways. Set these up first, because Xero needs an invoice’s contact and products to exist."],
+  [true, "sync invoices and payments", "Invoices sync from Xero to HubSpot or both ways, and applied payments from Xero show in HubSpot."],
+  [false, "sync quotes or draft invoices", "Quotes never sync, and an invoice must be open before it moves to Xero."],
+  [false, "send HubSpot tax rates or old records", "GST rates flow from Xero to HubSpot only, and records created before you connect stay where they are."],
+  [false, "accept edits made in Xero", "Invoices created in HubSpot must be edited in HubSpot. Changes made in Xero cause sync failures."],
+  [false, "update the deal by itself", "Moving a deal to paid needs a HubSpot workflow (Professional or Enterprise) or middleware."],
 ] as const;
 
 const related = ["salesforce-crm-hygiene-agent", "construction-crm", "clinic-call-tracking-crm"].map(s => getCaseStudy(s)!).filter(Boolean);
@@ -91,16 +101,34 @@ export default function Page() {
             </ol>
           </div>
         </section>
+        <section className="agency-wrap agency-section" aria-labelledby="crm-hubspot-xero">
+          <div className="sol-split">
+            <div>
+              <p className="kicker">HubSpot and Xero</p>
+              <h2 id="crm-hubspot-xero" data-reveal>HubSpot and Xero integration.</h2>
+              <p className="section-lead" data-reveal>HubSpot builds a free app, Data sync by HubSpot, that syncs contacts, products, invoices and payments with Xero, with a direction you choose for each. If your contacts are clean and invoices only ever start in one system, it is probably enough. When its rules clash with how your team works, a middleware build adds the missing steps, such as draft-then-approve invoices, payment status written back to the deal and mismatched contacts routed to a person.</p>
+              <p data-reveal><Link href="/blog/hubspot-xero-integration-guide">Read our HubSpot and Xero integration guide: setup steps, sync errors and the GST gaps</Link></p>
+            </div>
+            <ul className="sol-includes">
+              {hubspotXero.map(([ok, t, c], i) => (
+                <li key={t} data-reveal style={{ ["--d" as string]: `${i * 60}ms` }}>
+                  <span className={`sol-flag ${ok ? "sol-flag-ok" : "sol-flag-bad"}`} aria-hidden="true">{ok ? "✓" : "✕"}</span>
+                  <div><h3>{ok ? "Does: " : "Does not: "}{t}</h3><p>{c}</p></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
         <section className="blueprint-band" aria-labelledby="crm-proof">
           <div className="agency-wrap agency-section">
             <p className="kicker">Related work</p>
             <h2 id="crm-proof" data-reveal>CRM workflows we’ve built.</h2>
-            <p className="section-lead" data-reveal>Anonymised client work. Results were reported by each client and are not a promise for another business.</p>
+            <p className="section-lead" data-reveal>Client work. Results were reported by each client and are not a promise for another business.</p>
             <div className="sol-related">
               {related.map(c => {
                 return (
                   <Link key={c.slug} href={`/work/${c.slug}`} className="sol-related-card glass-blueprint" data-reveal>
-                    <span className="sol-tag">Client work · anonymised</span>
+                    <span className="sol-tag">Client work</span>
                     <CaseHeadline study={c} valueClass="sol-related-metric" labelClass="sol-related-label" />
                     <h3>{c.shortTitle}</h3>
                     <span className="sol-related-go">Read the case study <span aria-hidden="true">↗</span></span>

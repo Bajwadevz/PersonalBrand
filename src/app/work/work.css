@@ -200,3 +200,19 @@
 .work-results-outcomes .work-result { display: flex; align-items: flex-start; gap: 12px; }
 .work-result-check { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: color-mix(in srgb, var(--accent-text) 15%, transparent); color: var(--accent-text); font-weight: 800; font-size: .85rem; }
 .work-results-outcomes .work-result-label { color: var(--ink); font-weight: 600; }
+
+/* Worked dollar example on a case study. Labelled so it is never read as a client result. */
+.work-tag-quiet { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+.work-keymetric-money { font-size: clamp(2.6rem, 5.4vw, 4.2rem); }
+.work-worked { display: grid; gap: 14px; margin-top: 18px; padding: clamp(18px, 2.6vw, 28px); border-radius: 18px; }
+.work-worked-scroll { overflow-x: auto; }
+.work-worked table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.work-worked th, .work-worked td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.work-worked th[scope="row"], .work-worked thead th:first-child { text-align: left; white-space: normal; font-weight: 500; color: var(--muted); }
+.work-worked thead th { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.work-worked tbody tr:last-child th, .work-worked tbody tr:last-child td { border-bottom: 0; }
+.work-worked td:nth-child(3) { color: var(--accent-text); font-weight: 700; }
+.work-worked-sub { margin-top: 26px; font-size: 1.05rem; }
+.work-worked-notes { display: grid; gap: 8px; margin: 12px 0 18px; padding-left: 18px; list-style: disc; color: var(--muted); max-width: 70ch; font-size: .94rem; }
+.work-worked-sources { margin-top: 14px; color: var(--muted); font-size: .82rem; max-width: 70ch; }
+.work-worked-sources a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }

@@ -6,14 +6,14 @@ import OfferCard from "@/components/OfferCard";
 export const metadata: Metadata = {
   title: "System Care & Post-Launch Support Plans | Bajwaa Dev",
   description:
-    "Ongoing monitoring, monthly health reports, minor fixes, prompt tuning, and growth optimization for deployed website and automation systems.",
+    "Ongoing monitoring, monthly health reports, minor fixes, prompt tuning, and growth optimisation for deployed website and automation systems.",
   alternates: {
     canonical: "https://bajwaa.dev/services/system-care",
   },
   openGraph: {
     title: "System Care & Post-Launch Support Plans | Bajwaa Dev",
     description:
-      "Ongoing monitoring, monthly health reports, minor fixes, prompt tuning, and growth optimization for deployed website and automation systems.",
+      "Ongoing monitoring, monthly health reports, minor fixes, prompt tuning, and growth optimisation for deployed website and automation systems.",
     url: "https://bajwaa.dev/services/system-care",
   },
 };
@@ -43,10 +43,10 @@ export default function SystemCarePage() {
             POST-LAUNCH SYSTEM CARE
           </div>
           <h1 className="text-[clamp(2.5rem,6vw,4.5rem)] font-bold tracking-tight leading-[1.1]">
-            Peace of mind for your deployed website & automations
+            Ongoing care for your deployed website & automations
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg muted-copy leading-relaxed">
-            Continuous monitoring, incident review, monthly performance reporting, and controlled workflow updates so your lead intake never skips a beat.
+            Continuous monitoring, incident review, monthly performance reporting, and controlled workflow updates so your lead intake keeps running.
           </p>
 
           <div className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-[var(--color-ocean)] bg-[rgba(45,106,143,0.08)] px-4 py-2 rounded-full">
@@ -121,13 +121,13 @@ export default function SystemCarePage() {
         <div className="glass-card rounded-3xl p-10 md:p-16 flex flex-col items-center">
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Need post-launch system care?</h2>
           <p className="mt-3 mb-8 muted-copy max-w-xl">
-            Select a plan or inquire about a takeover audit for your existing automation stack.
+            Select a plan or enquire about a takeover audit for your existing automation stack.
           </p>
           <Link
             href="/contact?offer=system-care"
             className="btn-primary min-h-[52px] px-10 text-base pulse-glow inline-flex items-center justify-center"
           >
-            Inquire About System Care
+            Enquire About System Care
           </Link>
         </div>
       </section>

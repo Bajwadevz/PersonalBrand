@@ -9,7 +9,7 @@ import "../solutions.css";
 const detail: Detail = {
   "path": "/solutions/business-process-automation",
   "title": "Business Process Automation Australia",
-  "description": "Automate the admin your team repeats every week — forms, inboxes, quotes, invoices and job updates across Xero, MYOB and your job-management software.",
+  "description": "Automate the admin your team repeats every week: forms, inboxes, quotes, invoices and job updates across Xero, MYOB and your job-management software.",
   "label": "Admin & operations",
   "heading": "Business process automation that takes recurring work out of copy-and-paste.",
   "lead": "We help operations teams automate repeatable steps in reporting, document intake and handovers while keeping judgement calls with the people responsible.",
@@ -51,14 +51,14 @@ const options = [
   {
     name: "Native feature",
     line: "Turn on what you already pay for.",
-    best: "Your CRM, Xero or job software already has the setting — workflows, bank rules, repeating invoices.",
+    best: "Your CRM, Xero or job software already has the setting, such as workflows, bank rules or repeating invoices.",
     cost: "Usually included in your current plan.",
     watch: "Limited to one system, and easy to forget who set it up or why.",
     example: "Xero bank rules for recurring supplier payments.",
   },
   {
     name: "Rules-based integration",
-    line: "If this, then that — across systems.",
+    line: "If this, then that, across systems.",
     best: "The data is already in fields and you can write the rule in one sentence.",
     cost: "Low monthly platform cost plus the build.",
     watch: "Fails quietly when a field changes, so it needs monitoring and a retry path.",
@@ -69,7 +69,7 @@ const options = [
     line: "Reads the messy input; a person approves.",
     best: "The input is free text, emails or PDFs and someone currently interprets it.",
     cost: "Build plus per-use model costs, and a little review time each run.",
-    watch: "Can be confidently wrong — a person approves anything that pays, sends or commits.",
+    watch: "Can be confidently wrong, so a person approves anything that pays, sends or commits.",
     example: "A supplier invoice PDF becomes suggested coding for accounts to check.",
   },
 ] as const;
@@ -124,7 +124,7 @@ export default function Page() {
           <h2 id="bpa-next" data-reveal>See it in practice, then scope yours.</h2>
           <div className="sol-next-grid">
             <Link href={`/work/${study.slug}`} className="sol-next-card glass" data-reveal>
-              <span className="sol-tag">Client work · anonymised</span>
+              <span className="sol-tag">Client work</span>
               <span className="sol-related-metric"><CountUp value={m.value} prefix={m.prefix} suffix={m.suffix} decimals={m.decimals} /></span>
               <span className="sol-related-label">{m.label} (client-reported)</span>
               <h3>{study.shortTitle}</h3>
@@ -145,7 +145,7 @@ export default function Page() {
         <div className="agency-wrap agency-section">
           <p className="kicker">Three ways to automate</p>
           <h2 id="bpa-options" data-reveal>Pick the cheapest option that works.</h2>
-          <p className="section-lead" data-reveal>An honest comparison. AI is not always the answer — and sometimes the right answer is to leave a task manual.</p>
+          <p className="section-lead" data-reveal>An honest comparison. AI is not always the answer, and sometimes the right answer is to leave a task manual.</p>
           <div className="sol-options">
             {options.map((o, i) => (
               <article key={o.name} className="sol-option glass-blueprint" data-reveal style={{ ["--d" as string]: `${i * 90}ms` }}>

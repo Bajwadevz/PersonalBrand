@@ -5,7 +5,7 @@ import { exampleBuilds, type ExampleBuild } from "@/lib/case-studies";
 
 /**
  * Same layout as a client case study, but for an illustrative example build:
- * no client, no results — "designed to" outcomes and "what we'd measure".
+ * no client, no results. It shows "designed to" outcomes and "what we'd measure".
  */
 export default function ExampleBuildPage({ build }: { build: ExampleBuild }) {
   const origin = "https://bajwaa.dev";

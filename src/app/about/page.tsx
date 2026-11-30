@@ -116,7 +116,7 @@ export default function Page() {
           <Link href="/work" className="about-next-card glass" data-reveal>
             <span className="kicker">Case studies</span>
             <h3>Watch the implementation walkthrough</h3>
-            <p>Anonymised client work, published with approval, with the workflow shown end to end.</p>
+            <p>Client work, published with approval, with the workflow shown end to end.</p>
             <span className="about-next-arrow" aria-hidden="true">→</span>
           </Link>
           <Link href="/how-it-works" className="about-next-card glass" data-reveal style={{ ["--d" as string]: "90ms" }}>

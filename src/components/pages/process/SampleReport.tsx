@@ -1,6 +1,6 @@
 /**
  * Hero visual for /ai-operations-audit: three stylised report pages fanned
- * out — workflow map, bottleneck register, 30/60/90 roadmap. Fictional data,
+ * out: workflow map, bottleneck register, 30/60/90 roadmap. Fictional data,
  * labelled as such. Pages fan out on load under .motion-ok only.
  */
 const register = [
@@ -17,7 +17,7 @@ export default function SampleReport() {
       <div className="audit-pages" aria-hidden="true">
         <div className="audit-page audit-page-map" style={{ ["--p" as string]: 0 }}>
           <p className="audit-page-k">02 · Workflow map</p>
-          <p className="audit-page-t">Supplier invoices — current</p>
+          <p className="audit-page-t">Supplier invoices: current</p>
           <div className="audit-map">
             <span>Inbox</span><i /><span>Manual entry</span><i /><span className="is-hot">Approval</span><i /><span>Accounting</span>
           </div>

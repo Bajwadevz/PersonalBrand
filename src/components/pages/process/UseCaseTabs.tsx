@@ -11,7 +11,7 @@ const cases: UseCase[] = [
     id: "admin",
     tab: "Admin & operations",
     title: "Supplier invoices from inbox to accounting",
-    summary: "Bills arrive by email in different formats. The workflow reads them, checks them and prepares a draft — a person still approves payment.",
+    summary: "Bills arrive by email in different formats. The workflow reads them, checks them and prepares a draft. A person still approves payment.",
     steps: [
       { system: "Shared inbox", text: "Invoice email arrives with a PDF attached" },
       { system: "AI extraction", text: "Supplier, amount, due date and line items are read" },
@@ -30,7 +30,7 @@ const cases: UseCase[] = [
     steps: [
       { system: "Web form", text: "A prospect submits an enquiry" },
       { system: "AI classification", text: "Free-text request sorted by service, region and urgency" },
-      { system: "CRM", text: "Contact and deal created or updated — no duplicates" },
+      { system: "CRM", text: "Contact and deal created or updated, with no duplicates" },
       { system: "Review", text: "Unclear or high-value enquiries flagged for a person", human: true },
       { system: "Team chat", text: "Owner notified with a drafted reply to check and send" },
     ],
@@ -54,7 +54,7 @@ const cases: UseCase[] = [
   },
 ];
 
-/** "What we build" — accessible tabs, each showing one example flow. */
+/** "What we build": accessible tabs, each showing one example flow. */
 export default function UseCaseTabs() {
   const [active, setActive] = useState(0);
   const base = useId();

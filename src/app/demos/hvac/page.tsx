@@ -11,7 +11,7 @@ const archivo = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Northline Air — HVAC Concept Demo",
+  title: "Northline Air: HVAC Concept Demo",
   description: "Concept HVAC website by bajwaa.dev: same-day booking flow, flat-rate services, comfort plans.",
   robots: { index: false },
 };

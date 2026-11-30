@@ -21,22 +21,22 @@ export const metadata: Metadata = {
 
 const deliveryPlan = [
   {
-    days: "Days 1–2",
+    days: "Days 1 to 2",
     title: "Mapping & Access Setup",
     desc: "Map all intake sources, required fields, qualification rules, urgency levels, calendar availability, escalation paths, and consent boundaries.",
   },
   {
-    days: "Days 3–5",
+    days: "Days 3 to 5",
     title: "Response & Qualification Logic",
     desc: "Build under-60-second automated response paths, qualification scoring, and message templates on your existing stack.",
   },
   {
-    days: "Days 6–7",
+    days: "Days 6 to 7",
     title: "Routing & CRM Integration",
     desc: "Connect calendar booking handoffs, CRM property tagging, sheet logging, and real-time team notification alerts.",
   },
   {
-    days: "Days 8–9",
+    days: "Days 8 to 9",
     title: "Scenario & Fail-Safe Testing",
     desc: "Test normal happy-path leads, urgent after-hours cases, incomplete form fills, duplicate submissions, and failure alert fallbacks.",
   },
@@ -176,7 +176,7 @@ export default function LeadResponsePage() {
             <div className="p-5 rounded-2xl bg-[rgba(45,106,143,0.06)] border border-[rgba(45,106,143,0.2)]">
               <span className="text-xs font-mono font-bold text-[var(--color-ocean)]">01. INTAKE</span>
               <h3 className="font-bold text-base mt-1">Lead Source</h3>
-              <p className="text-xs muted-copy mt-1">Form fill, missed phone call, or after-hours inquiry arrives.</p>
+              <p className="text-xs muted-copy mt-1">Form fill, missed phone call, or after-hours enquiry arrives.</p>
             </div>
             <div className="p-5 rounded-2xl bg-[rgba(45,106,143,0.06)] border border-[rgba(45,106,143,0.2)]">
               <span className="text-xs font-mono font-bold text-[var(--color-ocean)]">02. RESPONSE</span>

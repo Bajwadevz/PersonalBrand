@@ -11,7 +11,7 @@ const grotesk = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "ClearFlow Plumbing — Plumbing Concept Demo",
+  title: "ClearFlow Plumbing: Plumbing Concept Demo",
   description: "Concept plumbing website by bajwaa.dev: emergency vs. routine dispatch, upfront price list, service-area radius checker.",
   robots: { index: false },
 };

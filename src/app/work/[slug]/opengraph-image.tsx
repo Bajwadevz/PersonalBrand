@@ -14,7 +14,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const example = getExampleBuild(slug);
   const study = getCaseStudy(slug);
   const metric = study?.metrics[0];
-  const kicker = example ? "Example build · illustrative" : "Case study · client work, anonymised";
+  const kicker = example ? "Example build · illustrative" : "Case study · client work";
   const heading = example?.title ?? study?.title ?? "bajwaa.dev";
   return new ImageResponse(
     (

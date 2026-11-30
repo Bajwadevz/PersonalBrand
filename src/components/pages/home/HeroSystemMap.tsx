@@ -1,5 +1,5 @@
 /**
- * Hero illustration: AI implementation in a business, generically — inputs
+ * Hero illustration: AI implementation in a business, shown generically. Inputs
  * (email, documents, calls) flow through AI + rules with human approval into
  * business systems, and the team is trained to own it. Pure SVG + CSS.
  * The static map is always visible; the travelling pulses only run under
@@ -70,7 +70,7 @@ export default function HeroSystemMap() {
     <figure className="agency-wrap home-map">
       <MapSvg layout={desktop} className="home-map-wide" />
       <MapSvg layout={mobile} className="home-map-narrow" />
-      <figcaption>Illustration: how AI implementation fits a business — everyday inputs go through AI and your rules, people approve what matters, systems stay updated, and your team is trained to run it.</figcaption>
+      <figcaption>Illustration: how AI implementation fits a business. Everyday inputs go through AI and your rules, people approve what matters, systems stay updated, and your team is trained to run it.</figcaption>
     </figure>
   );
 }

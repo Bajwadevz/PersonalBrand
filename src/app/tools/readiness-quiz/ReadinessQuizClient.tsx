@@ -10,8 +10,8 @@ const questions = [
     question: "How many hours per week does your team spend on repetitive manual tasks?",
     options: [
       { label: "Less than 2 hours", score: 1 },
-      { label: "2–5 hours", score: 2 },
-      { label: "5–15 hours", score: 3 },
+      { label: "2 to 5 hours", score: 2 },
+      { label: "5 to 15 hours", score: 3 },
       { label: "More than 15 hours", score: 4 },
     ],
   },
@@ -20,7 +20,7 @@ const questions = [
     question: "Do you currently use any of these: Notion, Airtable, Google Sheets, or a CRM?",
     options: [
       { label: "None of these", score: 1 },
-      { label: "1–2 of these", score: 2 },
+      { label: "1 or 2 of these", score: 2 },
       { label: "3 of these", score: 3 },
       { label: "All of them", score: 4 },
     ],
@@ -70,8 +70,8 @@ const questions = [
     question: "How much budget could you allocate to automation tools monthly?",
     options: [
       { label: "$0, must be free", score: 1 },
-      { label: "$20–50/month", score: 2 },
-      { label: "$50–200/month", score: 3 },
+      { label: "$20 to $50/month", score: 2 },
+      { label: "$50 to $200/month", score: 3 },
       { label: "$200+/month", score: 4 },
     ],
   },
@@ -97,7 +97,7 @@ const questions = [
   },
   {
     id: 10,
-    question: "Who owns automation decisions in your organization?",
+    question: "Who owns automation decisions in your organisation?",
     options: [
       { label: "No one, it's unclear", score: 1 },
       { label: "IT or an external vendor", score: 2 },
@@ -132,7 +132,7 @@ function getResult(score: number): Result {
   if (score <= 25) {
     return {
       label: "Automation Ready",
-      description: "You have the tools, the processes, and the awareness. What is missing is a system that connects them. You are 1–2 focused builds away from serious leverage.",
+      description: "You have the tools, the processes, and the awareness. What is missing is a system that connects them. You are one or two focused builds away from real time savings.",
       nextSteps: [
         "Map your top 3 manual workflows and rank by time cost per week. Work on number one only. Do not split focus.",
         "Choose n8n or Make as your primary automation layer and commit to one platform. Read the n8n vs Make comparison to decide.",
@@ -144,12 +144,12 @@ function getResult(score: number): Result {
   }
   if (score <= 35) {
     return {
-      label: "Automation Operator",
+      label: "Automation Builder",
       description: "You are already building. The gap now is architecture: making your automations resilient and compounding instead of brittle one-off fixes.",
       nextSteps: [
         "Audit your existing automations for single points of failure. Add error handling and fallback logic to your top 3 workflows.",
-        "Read the guide on designing AI workflows that actually ship: most operator automations break at deployment, not design.",
-        "Book a discovery call. At your stage, a second set of eyes on your architecture will unlock the next level faster than more solo building.",
+        "Read the guide on designing AI workflows that actually ship: most owner-built automations break at deployment, not design.",
+        "Book a discovery call. At your stage, a second set of eyes on your architecture will move you forward faster than more solo building.",
       ],
       ctaLabel: "Join the Waitlist →",
       ctaHref: "/product",
@@ -157,7 +157,7 @@ function getResult(score: number): Result {
   }
   return {
     label: "Automation Architect",
-    description: "You think in systems. You are ready for compound automation: multi-step workflows that self-correct and run without you. This is where serious leverage lives.",
+    description: "You think in systems. You are ready for compound automation: multi-step workflows that self-correct and run without you. This is where automation saves you the most time.",
     nextSteps: [
       "Map your current automations and identify every point where a human decision is still required. Those are your next AI nodes.",
       "Implement a modular architecture in n8n using sub-workflows, this makes each piece reusable and your whole system maintainable.",
@@ -209,7 +209,7 @@ export default function ReadinessQuizClient() {
           Automation Readiness Quiz
         </h1>
         <p className="text-xl max-w-2xl text-gray-600 font-medium leading-relaxed">
-          Answer 10 questions. Get a readiness score and 3 personalized next steps based on where you actually are, not generic advice.
+          Answer 10 questions. Get a readiness score and 3 personalised next steps based on where you actually are, not generic advice.
         </p>
       </section>
 

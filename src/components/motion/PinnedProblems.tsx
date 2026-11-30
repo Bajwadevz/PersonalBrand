@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { SecondaryLink } from "@/components/Agency";
 
 const statements = [
-  ["Busywork", "Your best people spend hours on work a system could do.", "We find the repetitive admin — data entry, chasing, copy-paste reporting — and automate the parts that don’t need judgement."],
-  ["AI that didn’t stick", "You’ve tried AI tools, but nothing changed how the business runs.", "We build AI into real workflows with rules, approvals and logs, so it’s trusted and used every day — not another login."],
+  ["Busywork", "Your best people spend hours on work a system could do.", "We find the repetitive admin (data entry, chasing, copy-paste reporting) and automate the parts that don’t need judgement."],
+  ["AI that didn’t stick", "You’ve tried AI tools, but nothing changed how the business runs.", "We build AI into real workflows with rules, approvals and logs, so it’s trusted and used every day instead of becoming another login."],
   ["Disconnected systems", "Your tools don’t talk, so the same details get typed twice.", "We connect the CRM, inbox, accounts and job tools you already pay for, so information moves once and stays correct."],
   ["Dependence", "You don’t want to rely on a consultant forever.", "We train your team, document every workflow and hand over the accounts, so you can run and extend it yourselves."],
 ] as const;
@@ -49,8 +49,8 @@ export default function PinnedProblems() {
         <div className="agency-wrap pin-inner">
           <div>
             <p className="kicker">The problem we solve</p>
-            <h2 id="handoff-heading">AI should take work off your plate — not add more.</h2>
-            <p className="section-lead">Most growing businesses hit the same four walls. We implement the fix inside your business — and equip your team to own it.</p>
+            <h2 id="handoff-heading">AI should take work off your plate, not add more.</h2>
+            <p className="section-lead">Most growing businesses hit the same four walls. We implement the fix inside your business and set your team up to own it.</p>
             <div className="pin-progress" aria-hidden="true"><span style={{ transform: `scaleX(${progress})` }} /></div>
             <p className="home-pin-count" aria-hidden="true"><span>{String(active + 1).padStart(2, "0")}</span> / {String(statements.length).padStart(2, "0")}</p>
             <div className="home-pin-cta"><SecondaryLink href="/contact#book">Recognise one? Talk it through on a free call</SecondaryLink></div>

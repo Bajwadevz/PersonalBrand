@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Drives a vertical timeline from scroll position. Writes `--progress` (0–1)
+ * Drives a vertical timeline from scroll position. Writes `--progress` (0 to 1)
  * onto the closest `[data-timeline]` ancestor and marks each `[data-step]`
  * child as "done", "active" or "next". The server markup is complete without
  * it: no JS or reduced motion leaves every step fully visible and the line drawn.

@@ -1,82 +1,135 @@
 ---
-title: "Clay vs Apollo vs LinkedIn Sales Nav: Which Data Tool Wins for AI Outreach?"
+title: "Clay vs Apollo vs LinkedIn Sales Navigator for Australian B2B teams"
 seoTitle: "Clay vs Apollo vs Sales Navigator"
 date: "2025-03-04"
-description: "Comparing Clay, Apollo, and LinkedIn Sales Navigator for AI-powered outreach in 2025. Which gives the cleanest data for GPT personalization? Honest breakdown."
-keywords: "Clay vs Apollo for sales outreach, best lead data tool 2025, Clay.com review, Apollo.io review, AI-powered prospecting"
-tags: ["Sales", "AI Tools", "Comparison", "Outreach"]
-readingTime: "7 min read"
-author: Shahzaib Bajwa
-ogImage: /og-clay-vs-apollo-vs-linkedin-sales-nav-ai-outreach.png
+updated: "2026-11-30"
+description: "Clay, Apollo and LinkedIn Sales Navigator compared for small Australian sales teams: what each does, AUD prices, testing data and Spam Act rules."
+keywords: "clay vs apollo, apollo vs sales navigator, clay vs apollo vs linkedin sales navigator, sales navigator price australia, b2b data tool australia"
+tags: ["Tools", "Compliance"]
+readingTime: "9 min read"
+author: "Shahzaib Bajwa"
 ---
 
-Data quality is the #1 variable in **AI-powered outreach**. If your enrichment is stale or thin, GPT can’t personalize; you get generic drafts. **Clay vs Apollo vs LinkedIn Sales Nav** is the real choice for operators building [automated sales outreach](/blog/automate-sales-outreach-ai-playbook). Here’s an honest, opinionated breakdown: data freshness, enrichment depth, AI-readiness, price, and UX.
+Sales Navigator is for finding the right people and seeing who is active on LinkedIn. Apollo is a contact database with built-in email sequences. Clay is a workflow tool that pulls data from many providers and runs AI steps on it. For a small Australian team, the usual sensible order is Sales Navigator first (A$154.99 a month per seat for Core), then Apollo or Clay only once you have a defined list and a lawful way to contact it.
 
-## Why Data Quality Is the #1 Variable in AI Outreach
+None of the three publishes how good its data is for Australian businesses, so test before you commit. And whichever you choose, the Spam Act 2003 decides who you can email. Prices below were checked on each vendor's page on 30 November 2026.
 
-Your AI is only as good as its inputs. Give it "VP, Acme Corp" with no company size, no news, no signals; you get filler. Give it "VP Ops, Acme Corp, 200 employees, just raised Series B, hiring for support lead" and you get a hook. So the tool that feeds your [AI lead research](/blog/ai-lead-research-system-make-openai) and outreach workflows matters more than the model. Clay, Apollo, and LinkedIn Sales Nav each play a different role.
+## What each tool does
 
-## What Each Tool Does (Quick Summary)
+| | LinkedIn Sales Navigator | Apollo | Clay |
+| --- | --- | --- | --- |
+| Core job | Search LinkedIn, save leads, InMail, activity alerts | Contact and company database, email sequences | Build tables, pull data from many providers, run AI steps |
+| Where the data comes from | LinkedIn profiles | Apollo's own database | 150+ third-party providers in a "waterfall" |
+| Built-in sending | InMail (50 a month on listed plans) | Email sequences | Email sending from Launch plan up |
+| CRM sync | Advanced CRM integrations on Advanced Plus | Yes | CRM auto-sync on Growth plan |
+| Learning curve | Low | Low | High |
+| Price | A$154.99 a month (Core, monthly) | Seat-based plans, check live page | From about US$167 a month (Launch) |
 
-| Tool | Core job | Best for |
-|------|----------|----------|
-| **Clay** | Enrichment workflows, waterfall enrichment, native AI | Operators who want one place to build lists + enrich + plug into AI |
-| **Apollo** | Database of contacts/companies, search, sequences, basic enrichment | Volume prospecting and budget-conscious teams |
-| **LinkedIn Sales Nav** | LinkedIn search, InMails, intent signals, lead lists | Reps who live on LinkedIn and care about intent over bulk |
+## LinkedIn Sales Navigator
 
-## Head-to-Head: Data Freshness, Enrichment Depth, AI-Readiness, Price, UX
+Sales Navigator works off LinkedIn profiles, so it is only as complete as the profiles people keep. Its strengths are search filters, saved lead lists, alerts when a prospect changes jobs or posts, and InMail to people you are not connected to.
 
-**Data freshness:** Clay and Apollo both aggregate from many sources; freshness varies by field. Apollo’s database can be stale on smaller companies. Clay’s waterfall (try source A, then B, then C) often yields fresher results because it’s built to fill gaps. LinkedIn is real-time for profile and activity; company data is still derived.
+LinkedIn lists [Australian prices](https://business.linkedin.com/sales-solutions/compare-plans) per licence:
 
-**Enrichment depth:** Clay wins for depth and control: you chain enrichments (company → funding → news → role). Apollo gives you a fixed set of fields per contact/company. Sales Nav gives you LinkedIn-centric signals (job changes, posts, InMail opens) but less structured company data.
+- **Core:** A$154.99 a month, or A$1,499.88 a year.
+- **Advanced:** A$189.99 a month, or A$2,159.88 a year.
+- **Advanced Plus:** custom pricing, aimed at teams that need CRM integration.
 
-**AI-readiness:** Clay is built for it: native AI steps, structured output into columns, easy to send to GPT. Apollo has AI features but they’re more bolt-on. Sales Nav is about sourcing and intent; you’d export and enrich elsewhere (e.g. Clay or Make) for AI.
+LinkedIn says prices may exclude GST. Sales Navigator does not hand you email addresses or phone numbers, and LinkedIn's [User Agreement](https://www.linkedin.com/legal/user-agreement) restricts scraping and automated tools, so be wary of add-ons that promise to export or automate it.
 
-**Price:** Apollo is often the cheapest for large contact lists. Clay is pricier but includes workflow and enrichment in one. Sales Nav is a per-seat license; add enrichment tools on top.
+## Apollo
 
-**UX:** Apollo is the simplest. Clay has a learning curve but is more powerful. Sales Nav is familiar to anyone on LinkedIn; it’s not a "data platform" so much as a sourcing and engagement layer.
+Apollo combines a searchable database of contacts and companies with email sequences, so one person can find contacts and send to them from one tool. Its [pricing page](https://www.apollo.io/pricing) lists Free, Basic, Professional and Custom plans. Credits are pooled across the team, granted at the start of each billing cycle and do not roll over. Free plans can only connect Gmail for email campaigns. The page we read did not show prices as text, so check the live page and the currency before you buy.
 
-## Clay: Best for AI Workflows (Waterfall Enrichment Is a Game-Changer)
+Apollo is the cheapest way to get a list and a sending tool in one place. The risk is the same convenience: it makes it very easy to send to people who have never agreed to hear from you.
 
-For **Clay vs Apollo** in an AI-outreach context, **Clay wins** when you want: one place to build the list, enrich (with fallbacks), and pipe clean data into GPT or Make. Waterfall enrichment ("try Clearbit, if empty try Apollo, if empty try …") means fewer blank fields and better prompts. If you’re serious about [AI automation stack](/blog/ai-automation-stack-operators-2025) and outreach, Clay is the best default for the data layer.
+## Clay
 
-## Apollo: Best Budget Option, Solid for Volume
+Clay is a spreadsheet-like tool where each row is a company or person and each column can call a data provider or an AI model. Its "waterfall" tries one provider, then the next, until it finds a value. Its [pricing page](https://www.clay.com/pricing) lists:
 
-Apollo is the workhorse for teams that need a big database and simple search/export. Enrichment is good enough for many use cases; AI features are improving. Choose Apollo when budget is tight and you’re okay doing more workflow logic in Make or n8n and accepting slightly thinner data on some records.
+- **Free:** 100 data credits and 500 actions a month, up to 200 rows per table.
+- **Launch:** about US$167 a month on the plan card (the FAQ on the same page says US$185), with phone enrichment and job-change signals.
+- **Growth:** about US$446 a month on the plan card (US$495 in the FAQ), adding CRM auto-sync, HTTP API calls and webhooks.
 
-## LinkedIn Sales Nav: Best for Intent Signals, Worst for Bulk
+Clay is powerful but takes real time to learn. It suits a team with a defined customer profile and someone who enjoys building. It is overkill for two reps working a list of 200 accounts.
 
-Sales Nav is unmatched for "who’s active, who changed jobs, who’s engaging." It’s weak for bulk export and structured company enrichment. Use it to build lists and spot intent; then run those leads through Clay or Apollo (and into your AI workflow) for the data your prompts need.
+## How to test Australian data quality yourself
 
-## My Recommendation by Use Case
+Because none of the three publishes Australian coverage figures that we could find, run a simple test before paying for a year:
 
-- **AI-first outreach, best possible personalization:** Clay.
-- **High volume, limited budget:** Apollo.
-- **LinkedIn-centric motion, need intent:** Sales Nav + Clay or Apollo for enrichment and AI.
+1. Write down 50 Australian businesses you already know well, in your target industry and size.
+2. For each, note the real decision-maker and their correct work email, from your own CRM.
+3. On each tool's free plan or trial, look up the same 50.
+4. Count how many it finds, how many details are correct, and how many are out of date.
 
----
-**Want the exact workflows and system prompts?**
-[Get the Playbook →](/ai-implementation-os)
----
+A tool that gets 15 out of 50 right is not worth a year's subscription, however good its overseas reputation.
 
-## FAQ
+## A worked example in AUD
 
-### Can I use Apollo data in Clay?
+Assumptions, for illustration only: two reps, monthly billing. Exchange rate US$0.66 per Australian dollar (20 November 2026).
 
-Yes. You can use Apollo as a source inside Clay (or export from Apollo and import into Clay). Many teams use Apollo for initial list build and Clay for deeper enrichment and AI.
+- **Sales Navigator Core only:** 2 × A$154.99 = **A$309.98 a month**. On annual billing, 2 × A$1,499.88 ÷ 12 = about A$250 a month.
+- **Sales Navigator Core plus Clay Launch:** A$309.98 + US$167 (about A$252) = **about A$562 a month**.
+
+If one extra new customer a quarter is worth A$5,000 in gross profit to you, the Sales Navigator-only option (about A$930 a quarter) pays for itself with one win. Adding Clay roughly doubles the cost, so it needs to produce at least one more win a quarter than Sales Navigator alone. Test that over three months before committing to a year.
+
+## The Spam Act rules apply whichever tool you use
+
+The data tool finds a contact. The [Spam Act 2003](https://www.legislation.gov.au/C2004A01214/latest/text) decides whether you can email or SMS them. Business.gov.au summarises the rules in its guide to [promoting your business by email or text](https://business.gov.au/online/promoting-your-business-by-email-or-text-messages):
+
+- **Consent.** You need express consent, or inferred consent such as an existing business relationship where they would reasonably expect your marketing. Keep a record of how you got it.
+- **Identify yourself.** Every message must say who sent it and how to contact you.
+- **Unsubscribe.** Every message needs a free, simple opt-out, actioned within five working days.
+
+For B2B teams in particular:
+
+- **Buying a contact does not buy consent.** An email address in Apollo or Clay comes with no consent from the person.
+- **Conspicuous publication** is a narrow exception. It can apply where an address is published, for example on a company website, and your message relates to the person's role. It does not apply if the publication says they do not want marketing.
+- **Address harvesting.** The Act prohibits using address-harvesting software, or lists made with it, to send commercial messages.
+- **Penalties.** The ACMA announced in November 2026 that [SpinTel paid a A$653,000 penalty](https://www.acma.gov.au/articles/2026-11/spintel-pays-653k-penalty-spamming-former-customers) over messages to former customers.
+
+LinkedIn messages and InMail sit on LinkedIn's own rules. Cold phone calls fall under the Do Not Call Register rules. If your business is covered by the Privacy Act, the [Australian Privacy Principles](https://www.oaic.gov.au/privacy/australian-privacy-principles) also apply to personal information you collect about contacts, including APP 7 on direct marketing.
+
+We are not lawyers. Get advice for your situation before running outbound email at volume. Our [outreach playbook](/blog/automate-sales-outreach-ai-playbook) shows how to design a programme around these rules.
+
+## Which one to choose
+
+- **You sell to a known list of a few hundred businesses:** Sales Navigator Core, plus your CRM.
+- **You need contact details and a simple sending tool, and have a lawful basis to email:** Apollo, after testing its data against your 50 known businesses.
+- **You have a defined customer profile, a builder on the team and want AI-written research on every account:** Clay, starting on the free plan.
+
+## When none of them is worth it
+
+If most of your work comes from referrals, repeat customers and inbound enquiries, spend the money on replying faster and following up quotes. If your customers are mostly consumers rather than businesses, B2B data tools are the wrong category. And if nobody has time to work the list, a data subscription only produces a bigger list that nobody works.
+
+## Questions people ask
 
 ### Is Clay worth the cost over Apollo?
 
-If you’re building multi-step AI workflows and care about enrichment depth and reliability, yes. If you’re doing simple sequences and basic personalization, Apollo may be enough.
+Only if you will use its workflow features: multiple data providers, AI research columns and CRM sync. For simple list building and sequences, Apollo is cheaper and easier. Test both on 50 businesses you already know.
 
-### How do I get LinkedIn data into Make or n8n?
+### Can I use Apollo data inside Clay?
 
-Export from Sales Nav (or use a connector if available), or use Clay/Phantom Buster to pull LinkedIn-derived data into a sheet or API. Then trigger your Make/n8n scenario from that data.
+Yes. At the simplest, export a list from Apollo as a CSV and import it into a Clay table to add research columns. Check Clay's integrations list for a direct connection. Either way you pay for credits in both tools.
 
-### Which tool is best for GDPR/compliance?
+### Does Sales Navigator give email addresses?
 
-All three handle data differently; review their DPA and data residency. In general, limit export and enrichment to what you need, and use tools that let you suppress or delete on request.
+No. It gives LinkedIn profiles, InMail and alerts. Tools that claim to extract emails from it may breach LinkedIn's terms, and emailing those addresses still needs a lawful basis under the Spam Act.
 
-## Next step
+### Is it legal to cold email Australian businesses?
 
-Choosing tools is the easy part; connecting them to your CRM is where teams get stuck. See how we built an [AI lead research pipeline](/work/ai-lead-research-pipeline) and an [outbound engine with HubSpot sync](/work/outbound-automation-crm-sync), or read about [CRM automation](/solutions/crm-automation).
+Sometimes. You need consent, which can be inferred in limited cases such as an existing business relationship or a conspicuously published address where your message relates to the person's role. Every message must identify you and include an unsubscribe. Get advice before you start.
+
+## Sources
+
+- LinkedIn, [Sales Navigator plans and pricing](https://business.linkedin.com/sales-solutions/compare-plans), viewed 30 November 2026
+- LinkedIn, [User Agreement](https://www.linkedin.com/legal/user-agreement), viewed 30 November 2026
+- Apollo, [Pricing](https://www.apollo.io/pricing), viewed 30 November 2026
+- Clay, [Pricing](https://www.clay.com/pricing), viewed 30 November 2026
+- Spam Act 2003, [Federal Register of Legislation](https://www.legislation.gov.au/C2004A01214/latest/text), current compilation viewed 30 November 2026
+- business.gov.au, [Promoting your business by email or text messages](https://business.gov.au/online/promoting-your-business-by-email-or-text-messages), viewed 30 November 2026
+- ACMA, [SpinTel pays A$653k penalty for spamming former customers](https://www.acma.gov.au/articles/2026-11/spintel-pays-653k-penalty-spamming-former-customers), November 2026
+- OAIC, [Australian Privacy Principles](https://www.oaic.gov.au/privacy/australian-privacy-principles)
+- Federal Reserve, [AUD exchange rate (H.10, via FRED)](https://fred.stlouisfed.org/series/DEXUSAL), 20 November 2026
+
+To see these tools connected to a CRM with a person approving every message, read our [outbound automation and CRM sync case study](/work/outbound-automation-crm-sync).

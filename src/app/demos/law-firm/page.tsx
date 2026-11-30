@@ -27,7 +27,7 @@ const plexMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Ashford & Cole — Law Firm Concept Demo",
+  title: "Ashford & Cole: Law Firm Concept Demo",
   description: "Concept boutique law-firm website by bajwaa.dev: practice index, matter docket, confidential three-step intake.",
   robots: { index: false },
 };

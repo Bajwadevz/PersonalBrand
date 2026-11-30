@@ -9,7 +9,7 @@ interface HeroShutterTextProps {
 }
 
 export default function HeroShutterText({
-  text = "PRACTICAL AI FOR OPERATORS",
+  text = "PRACTICAL AI FOR SMALL BUSINESS",
   className = "",
 }: HeroShutterTextProps) {
   // Split by word so words never break across lines
@@ -27,7 +27,7 @@ export default function HeroShutterText({
             const wordStartIndex = word.index;
 
             return (
-              /* Each word is non-breaking — wrap happens between words only */
+              /* Each word is non-breaking, so wrapping happens between words only */
               <span key={`word-${wi}`} className="inline-flex items-center whitespace-nowrap">
                 {wordChars.map((char, ci) => {
                   const i = wordStartIndex + ci;
@@ -43,7 +43,7 @@ export default function HeroShutterText({
                         {char}
                       </motion.span>
 
-                      {/* Top slice — Ocean accent */}
+                      {/* Top slice: Ocean accent */}
                       <motion.span
                         initial={{ x: "-100%", opacity: 0 }}
                         animate={{ x: "100%", opacity: [0, 1, 0] }}
@@ -65,7 +65,7 @@ export default function HeroShutterText({
                         {char}
                       </motion.span>
 
-                      {/* Bottom slice — Ocean accent */}
+                      {/* Bottom slice: Ocean accent */}
                       <motion.span
                         initial={{ x: "-100%", opacity: 0 }}
                         animate={{ x: "100%", opacity: [0, 1, 0] }}

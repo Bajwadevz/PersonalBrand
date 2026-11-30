@@ -1,4 +1,4 @@
-/* /how-it-works — definitive process page. All classes prefixed hiw-. */
+/* /how-it-works: definitive process page. All classes prefixed hiw-. */
 
 .hiw-tag {
   display: inline-flex; align-items: center; padding: 2px 8px; border: 1px solid var(--line); border-radius: 99px;
@@ -51,7 +51,7 @@
 .hiw-cols li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-text); opacity: .6; }
 .hiw-step-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 12px; color: var(--accent-text); font-weight: 650; }
 
-/* Scroll states — only when the driver is running under motion-ok. */
+/* Scroll states: only when the driver is running under motion-ok. */
 .motion-ok .hiw-timeline[data-driven] .hiw-step[data-state="next"] .hiw-step-body { opacity: .55; }
 .motion-ok .hiw-timeline[data-driven] .hiw-step[data-state="active"] .hiw-step-body { border-color: color-mix(in srgb, var(--accent-text) 55%, var(--line)); box-shadow: 0 18px 48px rgb(14 42 71 / 10%); }
 .motion-ok .hiw-timeline[data-driven] .hiw-step[data-state="active"] .hiw-node { border-color: var(--accent-text); box-shadow: 0 0 0 6px var(--paper), 0 0 0 10px color-mix(in srgb, var(--cyan) 22%, transparent); }

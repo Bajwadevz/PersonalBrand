@@ -38,6 +38,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
             url: `https://bajwaa.dev/blog/${post.slug}`,
             type: "article",
             publishedTime: post.date,
+            ...(post.updated ? { modifiedTime: post.updated } : {}),
             images: [
                 {
                     url: socialImage,
@@ -53,8 +54,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
             description: post.excerpt,
             images: [socialImage],
         },
+        robots: post.noindex ? { index: false, follow: true } : undefined,
         alternates: {
             canonical: `https://bajwaa.dev/blog/${post.slug}`,
+            languages: { "en-AU": `https://bajwaa.dev/blog/${post.slug}`, "x-default": `https://bajwaa.dev/blog/${post.slug}` },
         }
     };
 }
@@ -92,7 +95,7 @@ export default async function BlogPost(props: Props) {
             "@id": "https://bajwaa.dev/#organisation"
         },
         datePublished: post.date,
-        dateModified: post.date,
+        dateModified: post.updated || post.date,
         image: "https://bajwaa.dev/opengraph-image",
         description: post.excerpt
     };
@@ -101,6 +104,9 @@ export default async function BlogPost(props: Props) {
     const topic = post.tags?.[0] ?? guide?.label;
     const dateLabel = post.date
         ? new Date(post.date).toLocaleDateString("en-AU", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" })
+        : "";
+    const updatedLabel = post.updated && post.updated.slice(0, 10) > post.date.slice(0, 10)
+        ? new Date(post.updated).toLocaleDateString("en-AU", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" })
         : "";
 
     return (
@@ -115,8 +121,9 @@ export default async function BlogPost(props: Props) {
                 {topic && <p className="kicker ins-article-kicker">{topic}</p>}
                 <h1>{post.title}</h1>
                 <p className="ins-article-meta">
-                    <span>By {post.author || "bajwaa.dev"}</span>
+                    <span>By {post.author === "Shahzaib Bajwa" ? <Link href="/about" rel="author" className="underline underline-offset-4">{post.author}</Link> : (post.author || "bajwaa.dev")}</span>
                     {dateLabel && <time dateTime={post.date}>{dateLabel}</time>}
+                    {updatedLabel && <span>Updated <time dateTime={post.updated}>{updatedLabel}</time></span>}
                     {post.readingTime && <span>{post.readingTime}</span>}
                 </p>
             </header>

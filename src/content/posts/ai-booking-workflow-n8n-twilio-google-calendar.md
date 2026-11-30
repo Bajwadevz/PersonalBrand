@@ -1,58 +1,128 @@
 ---
-title: "How to Build an AI Booking Workflow with n8n, Twilio, and Google Calendar"
-seoTitle: "AI Booking Workflow: n8n, Twilio, Calendar"
+title: "Booking jobs by SMS with n8n, Twilio and Google Calendar in Australia"
+seoTitle: "SMS booking with n8n, Twilio and Calendar"
 date: "2026-08-17"
-description: "A practical step-by-step guide to building a simple AI booking workflow with n8n, Twilio, and Google Calendar for service businesses."
-keywords: "AI booking workflow, n8n Twilio Google Calendar, automated scheduling, service business booking system, n8n booking automation"
-tags: ["Automation", "AI Tools", "Service Business"]
-readingTime: "8 min read"
+updated: "2026-11-30"
+description: "Step by step: an SMS booking workflow with n8n, Twilio and Google Calendar, set up for Australian mobile numbers, Twilio costs and Spam Act consent."
+keywords: "n8n twilio google calendar, sms booking workflow, ai booking workflow, twilio australia sms, n8n booking automation"
+tags: ["Tools", "Integrations"]
+readingTime: "9 min read"
 author: "Shahzaib Bajwa"
 ---
 
-# How to Build an AI Booking Workflow with n8n, Twilio, and Google Calendar
+You can build a workflow that books jobs by text message using three tools: Twilio for an Australian mobile number that sends and receives SMS, n8n to run the logic and an AI step, and Google Calendar to hold the bookable slots. A customer texts, the workflow asks one or two questions, offers open times, confirms the booking and logs it. At about 200 conversations a month, Twilio usage comes to roughly $54 a month on its published price list, before n8n and AI model costs.
 
-This is a tactical build guide, not a theory piece. It walks through the exact structure of an AI booking workflow that takes a lead from first text to a confirmed slot on your calendar, using n8n, Twilio, and Google Calendar. You do not need a CRM for version one. Sheets and Gmail are enough to start.
+If you already use ServiceM8 or simPRO, the same workflow can write the booking into your job software instead of a calendar.
 
-## What this workflow actually does
+## What the workflow does
 
-A prospect texts your business number. Within seconds, the system replies, asks one or two qualifying questions, checks your calendar for the next open slot, offers it, confirms the booking, and logs everything. No human touches the first exchange unless the request needs one.
+A customer texts your business mobile, or replies to a missed-call text. Within seconds the workflow replies, asks what they need, checks the calendar for open slots, offers two or three, confirms the one they pick and creates the calendar event with their details. Anything urgent or unusual goes to a person.
 
-This is the same booking layer referenced in the [10-day AI lead response build](/blog/ai-lead-response-service-businesses-10-day-build) and the [missed-call text-back system](/blog/missed-call-text-back-systems-home-services). Those two posts cover the intake side. This one covers the scheduling side specifically.
+This is the booking half of a lead response system. The intake half, which catches missed calls and web forms, is covered in [missed-call text-back for Australian trades](/blog/missed-call-text-back-systems-home-services).
 
 ## The stack
 
-- **Twilio** handles SMS in and out. It is the cheapest, most reliable way to send and receive texts programmatically, and it plugs into almost any automation platform.
-- **n8n** runs the workflow logic: receiving the webhook, calling an AI model for qualification, checking the calendar, and sending replies. n8n's native AI nodes make this simpler than stitching together separate services, which is covered in more depth in [n8n vs Make vs Zapier for AI automation](/blog/n8n-vs-make-vs-zapier-ai-automation-2025).
-- **Google Calendar** holds your actual bookable slots. It has a solid free API, which makes it the easiest starting point before you invest in a trade-specific tool like Housecall Pro or Jobber.
+- **Twilio** sends and receives the texts through an Australian mobile number.
+- **n8n** receives each message by webhook, keeps track of the conversation, calls an AI model, checks the calendar and sends replies. You can use n8n Cloud or run the self-hosted version on an Australian server. See [n8n's pricing page](https://n8n.io/pricing/) for current plans.
+- **Google Calendar** holds your bookable time, and most owners already know how to use it.
+
+Make or Zapier can do the same job. Our [comparison of n8n, Make and Zapier](/blog/n8n-vs-make-vs-zapier-australia) covers the differences.
+
+## Australian setup: the number
+
+- **Buy an Australian mobile number, not a local one.** Twilio's Australian mobile numbers (+614) send and receive SMS. Its local landline-style numbers do not support texting. Twilio lists mobile numbers at $8.25 a month.
+- **Expect a regulatory check.** Twilio requires a regulatory bundle for Australian numbers, including identity and address details, and says review can take up to three business days. See [Twilio's Australian regulatory guidelines](https://www.twilio.com/en-us/guidelines/au/regulatory).
+- **Do not use a branded sender name.** A business name (alphanumeric sender ID) is one-way, so customers cannot reply, and since 1 July 2026 unregistered business names show as "Unverified". Texts from an ordinary number need no registration ([business.gov.au](https://business.gov.au/news/new-rules-for-businesses-sending-text-messages), 8 May 2026).
+
+## Australian setup: consent under the Spam Act
+
+The [Spam Act 2003](https://www.legislation.gov.au/C2004A01214/latest/text) covers commercial electronic messages, including SMS. They need consent, must identify the sender, and must offer a way to unsubscribe, which you must act on within 5 working days ([business.gov.au](https://business.gov.au/online/promoting-your-business-by-email-or-text-messages)).
+
+A customer who texts you to book has started the conversation, and replies about that booking are a different thing from marketing. In practice:
+
+- Name your business in the first reply.
+- Keep messages about the booking they asked for.
+- Do not add the number to promotional lists or send offers unless they agreed, and record when and how they agreed.
+- Handle "STOP" replies: the workflow should mark the number and send nothing further.
+
+We are not lawyers, so get advice for your situation.
 
 ## Step-by-step build
 
-**1. Trigger.** Set up a Twilio phone number and configure its incoming-message webhook to point at an n8n webhook node. Every inbound text now lands in your workflow the moment it arrives.
+**1. Trigger.** In Twilio, point the mobile number's incoming message webhook at an n8n Webhook node. Every inbound text now starts the workflow.
 
-**2. SMS handling.** The webhook node receives the message body and the sender's phone number. Pass both into the next step. At this point you also check: is this a new conversation, or a reply in an existing thread? A simple lookup against a Sheet or lightweight database (keyed on phone number) tells you which.
+**2. Conversation lookup.** The webhook passes the message and the sender's number. Look up the number in a Google Sheet or small database to see whether this is a new conversation or a reply, and what stage it reached.
 
-**3. Qualification logic.** For a new conversation, send an AI node (Claude or GPT-4o both work well here) a short, strict system prompt: identify what the issue is, whether it sounds urgent, and whether you have enough information to offer a booking slot. Keep this to one or two exchanges. If the message already contains enough detail ("my AC stopped cooling yesterday, not an emergency, just need someone out this week"), skip straight to scheduling.
+**3. Opt-out check.** If the message is STOP or similar, mark the number as opted out, send nothing more and end the run.
 
-**4. Scheduling logic.** Call the Google Calendar API to check the next three to five open slots that fit your business hours and any buffer rules you set (for example, no bookings inside two hours of now, so a tech has time to get there). Format these as plain text options: "I've got Tuesday 10am, Wednesday 2pm, or Thursday 9am. Which works?"
+**4. Sorting with AI.** For a new conversation, send the message to an AI model with a short, strict instruction: identify the job type, whether it sounds urgent, the suburb, and whether there is enough to offer a time. Ask for the answer in a fixed format so n8n can branch on it. If the customer already said "aircon not cooling, Baldivis, any day this week", skip the questions.
 
-**5. Calendar checks.** When the prospect replies with a choice, re-check that slot is still open (someone else may have booked it in the meantime) before confirming. This second check is easy to skip and is the most common source of double-bookings in a first version of this workflow.
+**5. Urgent branch.** If the AI flags it as urgent, text the person on call with the customer's message and number, and tell the customer someone will call shortly. Do not offer a slot.
 
-**6. Confirmation messages.** Once the slot is locked, send a confirmation text with the date, time, and what to expect ("A tech will call 30 minutes before arrival"). Create the calendar event with the customer's phone number and issue description in the event notes, so whoever shows up has context without needing to ask again.
+**6. Find slots.** Query Google Calendar for the next open slots inside your hours, with buffer rules such as no bookings within two hours of now and travel time between jobs. Offer two or three as plain text: "We can do Tuesday 10am, Wednesday 2pm or Thursday 9am. Which suits?"
 
-**7. Logging.** Write every conversation, outcome, and booked slot to a Sheet or your CRM. This is your data for measuring response time, booking rate, and no-shows later.
+**7. Re-check before confirming.** When the customer picks one, check the slot is still free before booking it. Skipping this step is the most common cause of double bookings in a first version.
 
-**8. Exception handling.** Build explicit fallbacks for what happens when things do not go as planned: the prospect does not pick a slot, the calendar has no open slots in the next few days, or the message reads as an emergency instead of a routine booking. Each of these should route somewhere specific, not just fail silently.
+**8. Confirm and create the event.** Create the calendar event with the customer's number, suburb and description in the notes, then text a confirmation with the day, time and what happens next.
 
-**9. Human handoff.** Anything that reads as urgent, anything with a pricing question the system cannot answer, or any conversation that goes more than three or four messages without resolving should escalate to a real person by SMS or Slack alert. This is not a failure of the workflow. It is the workflow working correctly, the same principle covered in [why most AI automations fail](/blog/why-ai-automations-fail): AI should support judgment calls, not make them.
+**9. Log it.** Write each conversation, outcome and booking to the sheet so you can measure reply rate, booking rate and no-shows.
 
-## Keep version one simple
+**10. Exceptions and handover.** Decide where each odd case goes: no reply after the first message, no free slots in the next few days, a pricing question, or more than four messages without a booking. Each should send an alert to a person rather than fail quietly.
 
-Do not start with a full CRM integration, multi-technician routing, or dynamic pricing logic. Start with one calendar, one set of business hours, and one confirmation message format. [Overengineering is the most common reason automations stall before they ship](/blog/designing-ai-workflows-that-actually-ship). Get the simplest version running for a week, watch it handle real leads, and only then add complexity.
+## Where job software fits
 
-A Sheet for logging and Gmail for any manual follow-ups is genuinely enough to launch. CRM integration (Housecall Pro, Jobber, or a general CRM) is worth adding once you have proven the flow works and you know exactly what data you want synced.
+The steps above were written for Google Calendar. Most trade businesses schedule in job software instead, and the same workflow can write to it in place of, or as well as, the calendar:
 
-## What to test before you trust it
+- **ServiceM8** has a developer API, an n8n node maintained by ServiceM8, and its own [online booking forms](https://www.servicem8.com/features-online-booking) that check staff schedules and travel time. For simple jobs, replying with a link to those forms may be all you need.
+- **simPRO** has a [developer API](https://developer.simprogroup.com/apidoc/). Check with simPRO what API access your plan includes.
 
-Run at least 15 to 20 real or simulated conversations through the workflow before pointing your live business number at it. Specifically test: a routine booking request, an emergency request, someone who goes silent mid-conversation, someone who asks a pricing question, and someone who tries to book a slot that just got taken by someone else. If all five behave the way you expect, you are ready to go live.
+Writing into job software adds work and testing, so treat it as a second version once the calendar flow is proven.
 
-> See how the [AI operations audit](/ai-operations-audit) maps the current process, exceptions and practical next steps before implementation.
+## Worked example: monthly running cost
+
+This is a worked example with stated assumptions. A business handles 200 SMS booking conversations a month, averaging 4 outgoing and 3 incoming texts each, every text short enough to be one segment. Prices are from Twilio's Australian [SMS price list](https://www.twilio.com/en-us/sms/pricing/au), which shows dollars without naming the currency, so treat them as US dollars.
+
+- Mobile number: $8.25.
+- Outgoing: 200 × 4 × $0.0515 = $41.20.
+- Incoming: 200 × 3 × $0.0075 = $4.50.
+- Total: $8.25 + $41.20 + $4.50 = $53.95 a month.
+
+Add your n8n plan or hosting, and AI model usage, which is small at this volume. Long messages are split into several segments and cost more, so keep replies short.
+
+## When this is not worth it
+
+- **Your job software already offers online booking** and customers are happy to use a link.
+- **Most jobs need a site visit or a quote before booking.** Then the workflow should collect details and hand over, not offer slots.
+- **You take fewer than a handful of bookings a week.** Answering texts by hand costs less than maintaining a workflow.
+- **Nobody keeps the calendar accurate.** The workflow can only offer times the calendar shows correctly.
+
+## Questions people ask
+
+### Can it book straight into ServiceM8 or simPRO?
+
+Yes, through their APIs, but that is more work than Google Calendar and needs testing against your setup. Start with the calendar or ServiceM8's own booking forms, then connect the job software once the flow works.
+
+### Do I need consent to text customers who contact me first?
+
+Replying to someone about the booking they asked for is different from sending marketing. Anything promotional needs consent, sender identification and an unsubscribe option under the Spam Act. Get advice if you are unsure where a message falls.
+
+### Can I use my existing business number?
+
+Only if it can send and receive SMS through an API. Many landline and VoIP numbers cannot. A common setup keeps your main number for calls and uses a Twilio mobile number for texting.
+
+### What should I test before going live?
+
+Run 15 to 20 test conversations: a routine booking, an urgent job, someone who goes quiet, a pricing question, a STOP reply, and two people trying to book the same slot.
+
+## Sources
+
+- Twilio, SMS pricing for Australia, viewed 30 November 2026: https://www.twilio.com/en-us/sms/pricing/au
+- Twilio, Australia regulatory guidelines, viewed 30 November 2026: https://www.twilio.com/en-us/guidelines/au/regulatory
+- business.gov.au, "New rules for businesses sending text messages", 8 May 2026: https://business.gov.au/news/new-rules-for-businesses-sending-text-messages
+- business.gov.au, Promoting your business by email or text messages, viewed 30 November 2026: https://business.gov.au/online/promoting-your-business-by-email-or-text-messages
+- Spam Act 2003, Federal Register of Legislation: https://www.legislation.gov.au/C2004A01214/latest/text
+- n8n, Pricing, viewed 30 November 2026: https://n8n.io/pricing/
+- ServiceM8, Online booking, viewed 30 November 2026: https://www.servicem8.com/features-online-booking
+- simPRO, Developer Center, viewed 30 November 2026: https://developer.simprogroup.com/apidoc/
+
+If you would rather have this built and connected to your job software, see how our [ServiceM8 automation](/integrations/servicem8) work is scoped.

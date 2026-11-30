@@ -7,13 +7,13 @@ export default function About() {
                     I&apos;m Shahzaib (Bajwa Dev), a computer science graduate and SaaS operator building toward AI-first engineering.
                 </p>
                 <p>
-                    My focus is systems: how software is structured, deployed, monetized, and scaled.
+                    My focus is systems: how software is structured, deployed, monetised, and scaled.
                 </p>
                 <p>
                     I write about cloud architecture, backend engineering, AI workflows, and the intersection of technical execution and commercial awareness.
                 </p>
                 <p className="font-medium text-[var(--color-heading)]">
-                    Software isn&apos;t just code, it&apos;s leverage.
+                    Good software lets a small team do the work of a bigger one.
                 </p>
             </div>
         </section>

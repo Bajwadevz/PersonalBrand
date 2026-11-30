@@ -46,7 +46,7 @@ const tools = [
     },
     {
         title: "AI System Prompt Library",
-        description: "Access tested system prompts organized by role and workflow.",
+        description: "Access tested system prompts organised by role and workflow.",
         href: "/tools/prompt-library",
         badge: "Free",
         category: "Prompts",
@@ -96,7 +96,7 @@ export default function ToolsPage() {
         <div className="section-shell relative w-full overflow-hidden">
             <section className="container-shell mb-12 max-w-4xl">
                 <h1 className="text-[clamp(2.25rem,5vw,4rem)] font-bold tracking-tight">Free Tools</h1>
-                <p className="mt-4 text-lg muted-copy">Practical calculators for operators. No account needed.</p>
+                <p className="mt-4 text-lg muted-copy">Practical calculators for business owners. No account needed.</p>
             </section>
 
             <section className="container-shell">

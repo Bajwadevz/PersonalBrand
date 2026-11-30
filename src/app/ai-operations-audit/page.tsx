@@ -46,12 +46,12 @@ const detail: Detail = {
 export const metadata = agencyMeta(detail.path, detail.title, detail.description);
 
 const deliverables = [
-  ["Executive summary", "The operational problem in plain English — including a clear “not worth automating” if that’s the honest answer."],
+  ["Executive summary", "The operational problem in plain English, including a clear “not worth automating” if that’s the honest answer."],
   ["Workflow maps", "Current and proposed maps showing inputs, steps, systems and handoffs."],
   ["Bottleneck register", "Frequency, minutes per occurrence, rework and how each figure was verified."],
   ["Integration feasibility", "A data-flow diagram, API and tool limits, and where a person must approve."],
   ["Three options", "Native feature, rules-based integration or AI-assisted process, compared side by side."],
-  ["Value model", "The inputs and assumptions behind any time estimate — capacity released, not promised savings."],
+  ["Value model", "The inputs and assumptions behind any time estimate, shown as capacity released, not promised savings."],
   ["30/60/90-day roadmap", "Prioritised actions you can take with us, your own team or another provider."],
   ["First build scope", "A fixed-scope recommendation with indicative ongoing software costs."],
   ["Risk notes", "Privacy, data-handling and operational risks to resolve before building."],
@@ -61,9 +61,9 @@ const steps = ["Free 20-minute fit call", "Agree the boundary and invoice", "Inf
 
 const compareRows = ["Cost", "Your time", "Looks at your real workflows", "Checks integrations", "What you end up with", "Good when"] as const;
 const compare = [
-  { name: "Free readiness quiz", href: "/tools/readiness-quiz", link: "Take the quiz", cells: ["Free", "About 5 minutes", "No — general questions", "No", "A general readiness score", "You’re curious where to start"] },
+  { name: "Free readiness quiz", href: "/tools/readiness-quiz", link: "Take the quiz", cells: ["Free", "About 5 minutes", "No, general questions only", "No", "A general readiness score", "You’re curious where to start"] },
   { name: "DIY checklist or template", href: "/blog/ai-operations-audit-checklist-australia", link: "Read the checklist", cells: ["Free", "Several hours of your team’s time", "Yes, if you map them yourselves", "Only if someone in-house knows how", "Your own notes and estimates", "You have time and technical skills in-house"] },
-  { name: "AI Operations Audit", featured: true, cells: ["A$1,000 fixed", "Intake plus two stakeholder sessions", "Yes — traced with your process owner", "Yes — APIs, limits and approval points", "Written report, maps, roadmap and first-build scope", "You want a decision before paying for a build"] },
+  { name: "AI Operations Audit", featured: true, cells: ["A$1,000 fixed", "Intake plus two stakeholder sessions", "Yes, traced with your process owner", "Yes: APIs, limits and approval points", "Written report, maps, roadmap and first-build scope", "You want a decision before paying for a build"] },
 ];
 
 const faqs = [
@@ -110,7 +110,7 @@ export default function Page() {
       <div className="audit-fit" data-reveal>
         <h2>Who it’s for</h2>
         <ul className="check-list">
-          <li>Australian businesses with roughly 5–50 staff and real recurring admin or CRM work.</li>
+          <li>Australian businesses with roughly 5 to 50 staff and real recurring admin or CRM work.</li>
           <li>Teams already using systems such as HubSpot, Xero, MYOB, a job-management tool or a shared inbox.</li>
           <li>A named process owner who can share examples and approve decisions.</li>
         </ul>

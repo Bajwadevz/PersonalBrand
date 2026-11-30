@@ -92,7 +92,7 @@ export function DemoRoot({
   return (
     <div ref={ref} className={`mdn ${className}`} style={themeVars(theme)}>
       <div className="mdn-concept">
-        <span>Concept demo by bajwaa.dev — not a live service business</span>
+        <span>Concept demo by bajwaa.dev, not a live service business</span>
         <Link href="/services/websites">Build a site like this →</Link>
       </div>
       {children}
@@ -144,7 +144,7 @@ export function DemoImage({
       ) : (
         <>
           <span className="plate-hatch" aria-hidden />
-          <figcaption className="plate-cap">Photo — {brief}</figcaption>
+          <figcaption className="plate-cap">Photo · {brief}</figcaption>
         </>
       )}
     </figure>

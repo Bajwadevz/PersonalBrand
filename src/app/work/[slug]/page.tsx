@@ -61,15 +61,17 @@ export default async function CaseStudyPage({ params }: Params) {
   const nm = next.metrics[0];
   const hasFigures = Boolean(key);
   const outcomes = study.outcomes ?? [];
+  const worked = study.worked;
+  const workedFigure = worked ? `${worked.headline.prefix ?? ""}${worked.headline.value.toLocaleString("en-AU")}${worked.headline.suffix ?? ""}` : "";
 
   return (
     <article className="agency case-study">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PageHero
-        kicker={<><Link href="/work">Work</Link> · Client work · anonymised</>}
+        kicker={<><Link href="/work">Work</Link> · Client work</>}
         title={study.title}
         lead={study.summary}
-        actions={<><CallLink /><SecondaryLink href="#results">{hasFigures ? "See the results" : "See what changed"}</SecondaryLink></>}
+        actions={<><CallLink /><SecondaryLink href={worked && !hasFigures ? "#numbers" : "#results"}>{hasFigures ? "See the results" : worked ? "See the numbers" : "See what changed"}</SecondaryLink></>}
         visual={hasFigures ? (
           <div className="work-keymetric glass">
             <span className="work-tag">Key result · client-reported</span>
@@ -77,6 +79,16 @@ export default async function CaseStudyPage({ params }: Params) {
             <span className="work-keymetric-label">{key.label}</span>
             <ul className="work-case-mini">
               {more.slice(0, 2).map(x => <li key={x.label}><strong>{x.prefix}{x.value.toFixed(x.decimals ?? 0)}{x.suffix}</strong> {x.label}</li>)}
+            </ul>
+            <span className="work-keymetric-note">{study.client} · {study.sector}</span>
+          </div>
+        ) : worked ? (
+          <div className="work-keymetric glass">
+            <span className="work-tag">{worked.label}</span>
+            <span className="work-keymetric-value work-keymetric-money">{workedFigure}</span>
+            <span className="work-keymetric-label">{worked.headline.label}</span>
+            <ul className="work-case-mini">
+              {worked.points.map(point => <li key={point}>{point}</li>)}
             </ul>
             <span className="work-keymetric-note">{study.client} · {study.sector}</span>
           </div>
@@ -96,9 +108,8 @@ export default async function CaseStudyPage({ params }: Params) {
             <dl>
               <div><dt>Client type</dt><dd>{study.client}</dd></div>
               <div><dt>Sector</dt><dd>{study.sector}</dd></div>
-              <div><dt>Client name</dt><dd>Withheld</dd></div>
               <div><dt>Stack</dt><dd><ul className="work-stack">{study.stack.map(s => <li key={s}>{s}</li>)}</ul></dd></div>
-              <div><dt>Results</dt><dd>{hasFigures ? "Client-reported, not audited" : "Described in words; figures not published"}</dd></div>
+              <div><dt>Results</dt><dd>{hasFigures ? "Client-reported, not audited" : worked ? "Described in words, with a worked example" : "Described in words"}</dd></div>
             </dl>
             <CallLink className="work-cs-cta" />
           </div>
@@ -159,9 +170,34 @@ export default async function CaseStudyPage({ params }: Params) {
               </div>
             )}
             <p className="work-honesty"><strong>Honesty note.</strong> {hasFigures
-              ? "Results reported by the client for the period described. Client name withheld. Figures are not independently audited and aren’t a promise of results for another business."
-              : "Client name withheld. We describe what changed rather than publish figures the client hasn’t confirmed. Outcomes depend on each business and aren’t a promise of results for another."}</p>
+              ? "Results reported by the client for the period described. Figures are not independently audited and aren’t a promise of results for another business."
+              : "We describe what changed rather than publish figures the client hasn’t confirmed. Outcomes depend on each business and aren’t a promise of results for another."}</p>
           </section>
+
+          {worked && (
+            <section className="work-cs-block" id="numbers" aria-labelledby="cs-numbers">
+              <h2 id="cs-numbers" data-reveal>{worked.heading}</h2>
+              <p className="work-cs-copy">{worked.intro}</p>
+              <div className="work-worked glass" data-reveal>
+                <span className="work-tag">{worked.label}</span>
+                <div className="work-worked-scroll">
+                  <table>
+                    <thead><tr>{worked.columns.map((column, i) => <th key={i} scope="col">{column || <span className="sr-only">Input or result</span>}</th>)}</tr></thead>
+                    <tbody>
+                      {worked.rows.map(([label, ...cells]) => (
+                        <tr key={label}><th scope="row">{label}</th>{cells.map((cell, i) => <td key={i}>{cell}</td>)}</tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <h3 className="work-worked-sub">What these numbers assume</h3>
+              <ul className="work-worked-notes">{worked.assumptions.map(a => <li key={a}>{a}</li>)}</ul>
+              <p className="work-honesty"><strong>Read it honestly.</strong> {worked.takeaway}</p>
+              <p className="work-cs-copy"><Link className="work-link" href="/tools/missed-call-calculator">Put in your own numbers with the missed-call calculator <span aria-hidden="true">→</span></Link></p>
+              <p className="work-worked-sources">Sources: {worked.sources.map((source, i) => <span key={source.url}>{i > 0 && ", "}<a href={source.url} rel="noopener" target="_blank">{source.label}</a> ({source.date})</span>)}.</p>
+            </section>
+          )}
 
           <section className="work-cs-block" aria-labelledby="cs-applies">
             <h2 id="cs-applies" data-reveal>What this means for your business</h2>

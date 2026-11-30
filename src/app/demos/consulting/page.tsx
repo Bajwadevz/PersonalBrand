@@ -19,7 +19,7 @@ const serif = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Halden Advisory — Consulting Concept Demo",
+  title: "Halden Advisory: Consulting Concept Demo",
   description: "Concept advisory-firm website by bajwaa.dev: editorial restraint, case carousel, three-step call booking.",
   robots: { index: false },
 };

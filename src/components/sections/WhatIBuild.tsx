@@ -48,7 +48,7 @@ export default function WhatIBuild() {
                     </h3>
                     <ul className="space-y-4">
                         <li className="text-gray-600 font-medium">Lightweight scalable setups</li>
-                        <li className="text-gray-600 font-medium">Operator leverage focus</li>
+                        <li className="text-gray-600 font-medium">Built to save owners time</li>
                         <li className="text-gray-600 font-medium">Direct execution support</li>
                     </ul>
                 </div>
