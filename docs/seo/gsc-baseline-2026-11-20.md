@@ -81,5 +81,7 @@ Commit 8fc6963 (Australian SEO launch) deployed to production. All new pages ret
 - Sitemap resubmitted in Search Console: 74 URLs discovered (was 67).
 - IndexNow: 74 URLs submitted, response 202.
 - Indexing requested (11, about the daily quota): /solutions/ai-receptionist, /pricing, /industries/air-conditioning, /work/hvac-enquiry-response-system (recrawl), /solutions/crm-automation (recrawl), /ai-implementation-perth (recrawl), /integrations/servicem8, /tools/missed-call-calculator, /blog/ai-receptionist-cost-australia, /industries/builders, /industries/clinics.
-- Next batch (1 December): /industries, /integrations, /blog/n8n-vs-make-vs-zapier-australia, /blog/ai-automation-stack-local-service-businesses-2026, the HubSpot and Xero guide, and the most-searched rewritten posts.
+- A 12th request (HubSpot and Xero guide) returned "Quota exceeded", so the daily limit is about 11.
+- Next batch (1 December, in this order, stop at the quota): /blog/hubspot-xero-integration-guide, /, /industries, /integrations, /work, /blog/ai-implementation-cost-australia, /blog/ai-for-wa-small-businesses, /blog/missed-call-text-back-systems-home-services, /blog/n8n-vs-make-vs-zapier-australia, /blog/ai-use-cases-small-business-australia, /blog/ai-operations-audit-checklist-australia.
+- Batch after (2 December): /blog, /blog/ai-automation-stack-local-service-businesses-2026, /blog/speed-to-lead-2026-service-businesses, /blog/reduce-manual-crm-updates, /blog/ai-lead-response-service-businesses-10-day-build, /blog/business-process-automation-vs-ai-agents, /blog/train-your-team-to-use-ai, /work/construction-crm, /work/clinic-call-tracking-crm, /integrations/servicem8 if still not indexed.
 - Re-check AU position and Pages report on 20 December against the baseline above.
