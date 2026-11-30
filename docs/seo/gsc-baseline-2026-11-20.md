@@ -73,3 +73,13 @@ Top AU queries (7d): ai automation perth 21, hubspot xero integration 20, ai con
 1. Strengthen the Perth cluster, since impressions sit at position ~40: add internal links to `/ai-implementation-perth` from the home page, `/work` and the Perth/WA blog post, and tighten titles around "ai automation perth", "ai consulting perth" and "business process automation perth".
 2. Work on the HubSpot-Xero guide (the top non-Perth AU query): expand it, add links to `/solutions/crm-automation`, and check title/meta for CTR.
 3. Triage the 7 "Crawled, currently not indexed" and 4 noindex pages: confirm none are commercial pages meant to rank, then re-check the Pages report and AU position again at 30 days (about 20 Dec).
+
+## Launch log, 30 November 2026
+
+Commit 8fc6963 (Australian SEO launch) deployed to production. All new pages return 200, the three merged posts 308 to their replacements, and the two legal guides serve `noindex, follow`.
+
+- Sitemap resubmitted in Search Console: 74 URLs discovered (was 67).
+- IndexNow: 74 URLs submitted, response 202.
+- Indexing requested (10, the daily quota): /solutions/ai-receptionist, /pricing, /industries/air-conditioning, /work/hvac-enquiry-response-system (recrawl), /solutions/crm-automation (recrawl), /ai-implementation-perth (recrawl), /integrations/servicem8, /tools/missed-call-calculator, /blog/ai-receptionist-cost-australia, /industries/builders, /industries/clinics.
+- Next batch (1 December): /industries, /integrations, /blog/n8n-vs-make-vs-zapier-australia, /blog/ai-automation-stack-local-service-businesses-2026, the HubSpot and Xero guide, and the most-searched rewritten posts.
+- Re-check AU position and Pages report on 20 December against the baseline above.
