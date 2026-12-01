@@ -8,7 +8,7 @@ Prepared 30 November 2026 for workstream E of `launch-plan.md`. Everything here 
 | --- | --- | --- |
 | ABN (yes or no, and the legal entity name) | National AI Centre AI Directory, Clutch verification, Australian citations and invoices | _to fill_ |
 | City the business is run from | Every profile's location field must be true. Never Perth unless that is where you work from | _to fill_ |
-| Canonical LinkedIn | The site links to linkedin.com/in/shahzeb-bajwa and linkedin.com/in/shahzaibahmad | _to fill_ |
+| Canonical LinkedIn | The site links to linkedin.com/in/shahzeb-bajwa and linkedin.com/in/shahzaibahmad | linkedin.com/in/shahzebbajwa (confirmed 1 Dec 2026, site updated) |
 | Canonical GitHub | The site links to github.com/Bajwadevz and github.com/shahzo | _to fill_ |
 | Canonical X account | The site links to x.com/shahzo_12 and twitter.com/shahzo | _to fill_ |
 

@@ -233,6 +233,27 @@
 .next-steps { display: grid; gap: .6rem; padding-left: 1.3rem; list-style: decimal; line-height: 1.55; }
 .enquiry-status a { color: var(--accent-text); text-decoration: underline; }
 
+/* Short call-back request: topic pages, blog posts, the Perth page and the
+   no-JavaScript reply on /contact. Reuses the enquiry panel and field styles. */
+.callback-wrap { padding-block: 0 clamp(2.5rem, 6vw, 5rem); }
+.callback-panel { container-type: inline-size; }
+.agency .callback-panel h2 { max-width: none; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; margin: 0 0 .5em; }
+.callback-intro > p:not(.kicker) { margin: 0; color: var(--muted); line-height: 1.65; }
+.callback-panel form { margin-top: 1.25rem; }
+.callback-panel .enquiry-status { margin: 0 0 1rem; }
+.callback-panel .field-error { margin: -.4rem 0 0; }
+.ins-article-body .callback-panel { margin-top: 32px; }
+@container (min-width: 50rem) {
+  .callback-inner {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+  .callback-panel form { margin-top: 0; }
+  .callback-panel .agency-button { justify-self: start; }
+}
+
 @media (max-width: 800px) {
   .discovery-layout {
     grid-template-columns: minmax(0, 1fr);

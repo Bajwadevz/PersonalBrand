@@ -1,6 +1,8 @@
 import { getPostBySlug, getAllPosts } from "@/lib/api";
 import { insightGuides } from "@/lib/insight-guides";
 import { CallLink, SecondaryLink } from "@/components/Agency";
+import CallbackForm from "@/components/CallbackForm";
+import { extractFaq, faqJsonLd } from "@/lib/post-faq";
 import ReadingProgress from "@/components/pages/insights/ReadingProgress";
 import { extractToc, headingId, textOf } from "@/components/pages/insights/toc";
 import "../insights.css";
@@ -100,6 +102,7 @@ export default async function BlogPost(props: Props) {
         description: post.excerpt
     };
 
+    const faqLd = faqJsonLd(url, extractFaq(post.content));
     const toc = extractToc(post.content);
     const topic = post.tags?.[0] ?? guide?.label;
     const dateLabel = post.date
@@ -115,6 +118,12 @@ export default async function BlogPost(props: Props) {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd).replace(/</g, "\\u003c") }}
             />
+            {faqLd && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, "\\u003c") }}
+                />
+            )}
             <ReadingProgress />
             <header className="article-head ins-article-head">
                 <Link className="work-link" href="/blog">← All insights</Link>
@@ -164,6 +173,8 @@ export default async function BlogPost(props: Props) {
                             <SecondaryLink href="/ai-operations-audit">What the A$1,000 audit includes</SecondaryLink>
                         </div>
                     </section>
+
+                    <CallbackForm placement="blog" />
 
                     <nav className="article-related ins-related" aria-label="Related reading">
                         <h2>Related reading</h2>

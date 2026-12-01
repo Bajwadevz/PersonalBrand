@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CallbackForm from "@/components/CallbackForm";
 import CaseStudyCards from "@/components/CaseStudyCards";
 import { agencyMeta, DetailPage, type Detail } from "@/components/Agency";
 import PerthClock from "@/components/pages/perth/PerthClock";
@@ -73,6 +74,14 @@ const faq = [
   ["What happens after handover?", "You own the accounts, logins and workflows. Handover includes written documentation and a recorded session showing your team how the system works and what to do when something fails. Optional support from A$490 a month covers monitoring and fixes. Without it you keep everything and can maintain it yourself or with another provider."],
 ] as const;
 
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `https://bajwaa.dev${detail.path}#perth-faq`,
+  url: `https://bajwaa.dev${detail.path}`,
+  mainEntity: faq.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })),
+};
+
 const honest = [
   "No Perth office or shopfront: every stage runs remotely",
   "Calls booked in Perth hours (AWST)",
@@ -85,7 +94,8 @@ export default function Page() {
     <DetailPage
       detail={detail}
       visual={<PerthClock />}
-      after={
+      after={<>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
         <section className="agency-wrap agency-section" aria-labelledby="perth-faq">
           <p className="kicker">Perth AI automation FAQs</p>
           <h2 id="perth-faq" data-reveal>Questions Perth owners ask before a call.</h2>
@@ -96,7 +106,10 @@ export default function Page() {
             More detail: <Link href="/blog/ai-for-wa-small-businesses">free AI help and grants for WA small businesses</Link> and <Link href="/blog/ai-call-recording-laws-australia">AI call recording laws in Australia, state by state</Link>.
           </p>
         </section>
-      }
+        <div className="agency-wrap callback-wrap">
+          <CallbackForm placement="perth" />
+        </div>
+      </>}
     >
       <section className="agency-wrap agency-section" aria-labelledby="perth-answer">
         <p className="kicker">AI automation and consulting in Perth</p>

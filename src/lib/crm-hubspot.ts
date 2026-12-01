@@ -1,4 +1,4 @@
-import { describeCallRequest, type Lead } from "./lead-intake";
+import { describeCallRequest, isCallback, type AnyLead, type CallbackLead, type Lead } from "./lead-intake";
 import { frequencies } from "./scheduling";
 
 // Optional HubSpot hand-off. Server-only: the token is read from the environment
@@ -43,6 +43,22 @@ export function hubspotNoteBody(lead: Lead, receivedAt = new Date()) {
     `<p>Stage: New enquiry. Move to “Discovery booked” only after a time is confirmed.</p>`;
 }
 
+/** Note for a call-back request: the phone number leads, because the next step is to ring it. */
+export function hubspotCallbackNoteBody(lead: CallbackLead, receivedAt = new Date()) {
+  const campaign = Object.entries(lead.campaign).filter(([, value]) => value).map(([key, value]) => `${key}=${value}`).join(", ");
+  const rows: [string, string][] = [
+    ["Phone", lead.phone],
+    ["Email", lead.email || "Not given"],
+    ["Campaign", campaign || "None"],
+    ["Consent", lead.consent],
+    ["Received", receivedAt.toISOString()],
+  ];
+  return `<p><strong>Call-back request (website)</strong></p>` +
+    `<p>${escapeHtml(lead.problem)}</p>` +
+    `<ul>${rows.map(([label, value]) => `<li><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value)}</li>`).join("")}</ul>` +
+    `<p>Stage: New enquiry. Ring the number above to follow up.</p>`;
+}
+
 async function hubspot(token: string, path: string, body: unknown) {
   const response = await fetch(`${api}${path}`, {
     method: "POST",
@@ -53,27 +69,47 @@ async function hubspot(token: string, path: string, body: unknown) {
   return response.json() as Promise<Record<string, unknown>>;
 }
 
-/** Upsert the contact by email, then attach the full enquiry as a note. */
-export async function syncLeadToHubspot(lead: Lead, token = hubspotToken()) {
-  if (!token) return { synced: false as const };
-  const properties: Record<string, string> = { email: lead.email, ...splitName(lead.name), company: lead.company };
-  if (lead.website) properties.website = lead.website;
+async function upsertByEmail(token: string, email: string, properties: Record<string, string>) {
   const upsert = await hubspot(token, "/crm/v3/objects/contacts/batch/upsert", {
-    inputs: [{ idProperty: "email", id: lead.email, properties }],
+    inputs: [{ idProperty: "email", id: email, properties }],
   });
   const results = Array.isArray(upsert.results) ? upsert.results as { id?: unknown }[] : [];
-  const contactId = typeof results[0]?.id === "string" ? results[0].id : null;
+  return typeof results[0]?.id === "string" ? results[0].id : null;
+}
+
+/**
+ * Call-backs with an email upsert like any enquiry. Without one there is no unique key
+ * to match on, so a new contact is created with the phone number.
+ */
+async function callbackContact(token: string, lead: CallbackLead) {
+  const properties: Record<string, string> = { ...splitName(lead.name), phone: lead.phone };
+  if (lead.email) return upsertByEmail(token, lead.email, { email: lead.email, ...properties });
+  const created = await hubspot(token, "/crm/v3/objects/contacts", { properties });
+  return typeof created.id === "string" ? created.id : null;
+}
+
+/** Upsert the contact (by email where there is one), then attach the full enquiry as a note. */
+export async function syncLeadToHubspot(lead: AnyLead, token = hubspotToken()) {
+  if (!token) return { synced: false as const };
+  let contactId: string | null;
+  if (isCallback(lead)) contactId = await callbackContact(token, lead);
+  else {
+    const properties: Record<string, string> = { email: lead.email, ...splitName(lead.name), company: lead.company };
+    if (lead.website) properties.website = lead.website;
+    contactId = await upsertByEmail(token, lead.email, properties);
+  }
   if (!contactId) throw new Error("HubSpot upsert returned no contact id");
   const receivedAt = new Date();
+  const body = isCallback(lead) ? hubspotCallbackNoteBody(lead, receivedAt) : hubspotNoteBody(lead, receivedAt);
   await hubspot(token, "/crm/v3/objects/notes", {
-    properties: { hs_timestamp: receivedAt.toISOString(), hs_note_body: hubspotNoteBody(lead, receivedAt) },
+    properties: { hs_timestamp: receivedAt.toISOString(), hs_note_body: body },
     associations: [{ to: { id: contactId }, types: [{ associationCategory: "HUBSPOT_DEFINED", associationTypeId: noteToContact }] }],
   });
   return { synced: true as const, contactId };
 }
 
 /** Never throws. Logs a stable, non-personal event name on failure. */
-export async function handOffToHubspot(lead: Lead) {
+export async function handOffToHubspot(lead: AnyLead) {
   if (!hubspotToken()) return;
   try { await syncLeadToHubspot(lead); }
   catch (error) { console.warn("discovery_crm_unavailable", error instanceof Error ? error.message : "unknown"); }

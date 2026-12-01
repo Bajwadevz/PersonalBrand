@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { pageMetadata } from "@/lib/page-metadata";
+import CallbackForm from "@/components/CallbackForm";
 import ContactForm from "@/components/ContactForm";
 import { OfferPath, PageHero } from "@/components/Agency";
 import BookingOptions from "@/components/inbound/BookingOptions";
@@ -19,14 +20,16 @@ const agenda = [
   ["The next step", "If it fits, what the A$1,000 fixed-scope audit would cover. No obligation."],
 ] as const;
 
-export default async function ContactPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
-  const { status } = await searchParams;
+export default async function ContactPage({ searchParams }: { searchParams: Promise<{ status?: string; request?: string }> }) {
+  const { status, request: kind } = await searchParams;
   const jar = await cookies();
   const receipt = jar.get("discovery-receipt")?.value;
   const successRequested = status === "saved" || status === "duplicate";
   // A success status only shows when the server set the matching short-lived receipt.
   const formState = successRequested && receipt !== status ? undefined : status;
-  const request = formState === status && successRequested ? decodeCallReceipt(jar.get("discovery-request")?.value) : null;
+  // A call-back form submitted without JavaScript returns here with request=callback.
+  const callbackState = kind === "callback" && status ? formState : undefined;
+  const request = !callbackState && formState === status && successRequested ? decodeCallReceipt(jar.get("discovery-request")?.value) : null;
   const calendar = calendarLink();
   const embed = calendarEmbed(calendar);
 
@@ -64,8 +67,9 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         </section>
       </div>
       <div className="discovery-actions">
+        {callbackState !== undefined && <CallbackForm placement="contact" initialState={callbackState} />}
         {calendar && <BookingOptions calendar={calendar} embed={embed} />}
-        <ContactForm initialState={formState} initialRequest={request} calendar={calendar} />
+        <ContactForm initialState={callbackState === undefined ? formState : undefined} initialRequest={request} calendar={calendar} />
       </div>
     </div>
   </div>;

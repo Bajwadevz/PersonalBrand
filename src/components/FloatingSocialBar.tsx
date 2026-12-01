@@ -20,7 +20,7 @@ const socialLinks = [
     ),
   },
   {
-    href: "https://www.linkedin.com/in/shahzeb-bajwa/",
+    href: "https://www.linkedin.com/in/shahzebbajwa/",
     label: "LinkedIn",
     icon: (
       <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden>

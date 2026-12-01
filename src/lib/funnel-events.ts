@@ -1,7 +1,8 @@
 import { track } from "@vercel/analytics";
 import { campaignKeys, campaignValue } from "./discovery";
 
-export type FunnelEvent = "cta_click" | "booking_link_open" | "lead_form_start" | "lead_form_submit_success" | "lead_form_submit_error";
+export type FunnelEvent = "cta_click" | "booking_link_open" | "lead_form_start" | "lead_form_submit_success" | "lead_form_submit_error"
+  | "callback_form_start" | "callback_form_submit_success" | "callback_form_submit_error";
 /**
  * Properties are limited to short non-personal labels (for example a CTA id or a
  * page path). Anything else is dropped so enquiry content can never leak in.

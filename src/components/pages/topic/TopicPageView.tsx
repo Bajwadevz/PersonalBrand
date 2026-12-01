@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CallLink, Closing, PageHero, SecondaryLink } from "@/components/Agency";
+import CallbackForm from "@/components/CallbackForm";
 import FlowDiagram from "@/components/FlowDiagram";
 import type { TopicPage, TopicSection } from "@/lib/topic-pages";
 import { headingIds, isExternalHref, plainText, renderInline, TextLink } from "./inline";
@@ -39,6 +40,18 @@ export default function TopicPageView({ page }: { page: TopicPage }) {
       provider: { "@id": `${origin}/#organisation` },
       areaServed: { "@type": "Country", name: "Australia" },
       serviceType: "AI implementation",
+    });
+  }
+  if (hasFaq) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      url,
+      mainEntity: page.faq.map(([question, answer]) => ({
+        "@type": "Question",
+        name: plainText(question),
+        acceptedAnswer: { "@type": "Answer", text: plainText(answer) },
+      })),
     });
   }
   const jsonLd = { "@context": "https://schema.org", "@graph": graph };
@@ -107,6 +120,10 @@ export default function TopicPageView({ page }: { page: TopicPage }) {
             </ul>
           </nav>
         )}
+      </div>
+
+      <div className="agency-wrap callback-wrap">
+        <CallbackForm placement="topic" />
       </div>
 
       <Closing />

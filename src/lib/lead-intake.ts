@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { campaignKeys, campaignValue, teamSizes } from "./discovery";
+import { callbackLimits, campaignKeys, campaignValue, cleanPhone, teamSizes } from "./discovery";
 import { callTimeLabel, callTimeValues, callTimeZones, frequencies, maxCallTimes, systemOptions, timeZoneLabel } from "./scheduling";
 
 export function intakeConfig() {
@@ -84,6 +84,31 @@ export function validateLead(data: FormData) {
 
 export type Lead = NonNullable<ReturnType<typeof validateLead>>;
 
+/**
+ * The short "call me back" request: name, phone and one line about the need.
+ * Email is optional. None of the discovery-call fields (times, time zone, company,
+ * team size) apply. Sent with kind=callback.
+ */
+export function validateCallback(data: FormData) {
+  const read = (name: string) => String(data.get(name) ?? "").trim();
+  const name = read("name").replace(/\s+/g, " ");
+  const phone = cleanPhone(read("phone"));
+  const email = read("email").toLowerCase();
+  const need = read("problem").replace(/\s+/g, " ");
+  const [needMin, needMax] = callbackLimits.need;
+  const invalid = read("kind") !== "callback" || !name || name.length > callbackLimits.name || !phone ||
+    email.length > callbackLimits.email || (email !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ||
+    need.length < needMin || need.length > needMax || read("consent") !== "yes" || read("fax");
+  if (invalid) return null;
+  const campaign = Object.fromEntries(campaignKeys.map(key => [key, campaignValue(read(key))]));
+  return { kind: "callback" as const, name, phone, email, problem: need, campaign, consent: "callback-v1" };
+}
+
+export type CallbackLead = NonNullable<ReturnType<typeof validateCallback>>;
+export type AnyLead = Lead | CallbackLead;
+export const isCallback = (lead: AnyLead): lead is CallbackLead => "kind" in lead && lead.kind === "callback";
+const phoneKey = (phone: string) => phone.replace(/\D/g, "");
+
 /** Human-readable call request, used in notifications and the CRM note. */
 export function describeCallRequest(lead: Pick<Lead, "preferredTimes" | "timezone" | "timezoneOther">) {
   const zone = lead.timezone === "Other" ? (lead.timezoneOther || "Other (not specified)") : timeZoneLabel(lead.timezone);
@@ -108,11 +133,19 @@ redis.call('EXPIRE', KEYS[3], 7776000)
 return 'saved'
 `;
 
-export async function storeLead(config: Config, lead: Lead, visitor: string) {
+export async function storeLead(config: Config, lead: AnyLead, visitor: string) {
   const hash = (value: string) => createHmac("sha256", process.env.LEAD_HASH_SECRET || config.token).update(value).digest("hex");
-  const companyKey = lead.company.replace(/\s+/g, " ").toLowerCase();
-  const record = `discovery:v1:contact:${hash(JSON.stringify([lead.email, companyKey]))}`;
-  const fingerprint = hash(JSON.stringify([lead.name, lead.region, lead.teamSize, lead.problem, lead.software, lead.website, lead.preferredTimes, lead.timezone, lead.timezoneOther, lead.systems, lead.frequency]));
+  let record: string;
+  let fingerprint: string;
+  if (isCallback(lead)) {
+    // Call-backs are keyed by phone number. They share the inbox and the per-visitor limit.
+    record = `discovery:v1:callback:${hash(phoneKey(lead.phone))}`;
+    fingerprint = hash(JSON.stringify(["callback", lead.name, lead.email, lead.problem]));
+  } else {
+    const companyKey = lead.company.replace(/\s+/g, " ").toLowerCase();
+    record = `discovery:v1:contact:${hash(JSON.stringify([lead.email, companyKey]))}`;
+    fingerprint = hash(JSON.stringify([lead.name, lead.region, lead.teamSize, lead.problem, lead.software, lead.website, lead.preferredTimes, lead.timezone, lead.timezoneOther, lead.systems, lead.frequency]));
+  }
   const receivedAt = new Date();
   const response = await fetch(config.url, {
     method: "POST", headers: { Authorization: `Bearer ${config.token}`, "Content-Type": "application/json" },
@@ -127,16 +160,28 @@ export async function storeLead(config: Config, lead: Lead, visitor: string) {
 }
 
 // Reuse the site's existing Formspree destination. A separate ID can be used for staging.
-export async function deliverLead(lead: Lead) {
+export function notificationPayload(lead: AnyLead) {
+  if (isCallback(lead)) {
+    const subject = `Call-back request: ${lead.name}, ${lead.phone}`;
+    return {
+      subject, _subject: subject, request: "Call-back request", callRequest: `Call back on ${lead.phone}`,
+      name: lead.name, phone: lead.phone, email: lead.email || undefined, helpWith: lead.problem,
+      ...lead.campaign, consent: lead.consent, kind: lead.kind,
+    };
+  }
+  return {
+    ...lead, campaign: undefined, ...lead.campaign,
+    preferredTimes: lead.preferredTimes.map(callTimeLabel).join("; "), callRequest: describeCallRequest(lead),
+    systems: lead.systems.join(", "), subject: `Discovery call request: ${lead.company}`,
+  };
+}
+
+export async function deliverLead(lead: AnyLead) {
   const formId = process.env.LEAD_FORMSPREE_ID || "xlgprbwd";
   if (!/^[a-z0-9]+$/i.test(formId)) throw new Error("Invalid form configuration");
   const response = await fetch(`https://formspree.io/f/${formId}`, {
     method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" },
-    body: JSON.stringify({
-      ...lead, campaign: undefined, ...lead.campaign,
-      preferredTimes: lead.preferredTimes.map(callTimeLabel).join("; "), callRequest: describeCallRequest(lead),
-      systems: lead.systems.join(", "), subject: `Discovery call request: ${lead.company}`,
-    }),
+    body: JSON.stringify(notificationPayload(lead)),
     signal: AbortSignal.timeout(8000), cache: "no-store", redirect: "error",
   });
   if (!response.ok) throw new Error("Enquiry delivery unavailable");
@@ -154,7 +199,7 @@ const visits = new Map<string, { until: number; count: number }>();
 const digest = (value: string) => createHmac("sha256", instanceSalt).update(value).digest("hex");
 const instanceSalt = crypto.randomUUID();
 
-export async function deliverOnce(lead: Lead, visitor: string) {
+export async function deliverOnce(lead: AnyLead, visitor: string) {
   const now = Date.now();
   for (const [key, entry] of recent) if (entry.until <= now) recent.delete(key);
   for (const [key, entry] of visits) if (entry.until <= now) visits.delete(key);
@@ -166,7 +211,9 @@ export async function deliverOnce(lead: Lead, visitor: string) {
     visits.set(visitorKey, visit);
   }
   if (++visit.count > 10 || recent.size >= 4096) return "limited";
-  const key = digest(JSON.stringify([lead.email, lead.company.toLowerCase().replace(/\s+/g, " "), lead.name, lead.region, lead.software, lead.teamSize, lead.website, lead.problem, lead.preferredTimes, lead.timezone, lead.timezoneOther, lead.systems, lead.frequency]));
+  const key = isCallback(lead)
+    ? digest(JSON.stringify(["callback", phoneKey(lead.phone), lead.name, lead.email, lead.problem]))
+    : digest(JSON.stringify([lead.email, lead.company.toLowerCase().replace(/\s+/g, " "), lead.name, lead.region, lead.software, lead.teamSize, lead.website, lead.problem, lead.preferredTimes, lead.timezone, lead.timezoneOther, lead.systems, lead.frequency]));
   const existing = recent.get(key);
   if (existing) { await existing.delivery; return "duplicate"; }
   const delivery = deliverLead(lead);

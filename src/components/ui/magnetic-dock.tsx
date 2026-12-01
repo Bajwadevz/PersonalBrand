@@ -6,7 +6,7 @@ import { Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 
 const DOCK_ITEMS = [
   { href: "https://github.com/shahzo", label: "GitHub", icon: Github },
-  { href: "https://linkedin.com/in/shahzaibahmad", label: "LinkedIn", icon: Linkedin },
+  { href: "https://www.linkedin.com/in/shahzebbajwa/", label: "LinkedIn", icon: Linkedin },
   { href: "https://twitter.com/shahzo", label: "Twitter", icon: MessageCircle },
   { href: "mailto:shahzo@bajwaa.dev", label: "Email", icon: Mail },
 ] as const;
