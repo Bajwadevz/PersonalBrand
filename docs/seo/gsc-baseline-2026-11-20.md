@@ -85,3 +85,10 @@ Commit 8fc6963 (Australian SEO launch) deployed to production. All new pages ret
 - Next batch (1 December, in this order, stop at the quota): /blog/hubspot-xero-integration-guide, /, /industries, /integrations, /work, /blog/ai-implementation-cost-australia, /blog/ai-for-wa-small-businesses, /blog/missed-call-text-back-systems-home-services, /blog/n8n-vs-make-vs-zapier-australia, /blog/ai-use-cases-small-business-australia, /blog/ai-operations-audit-checklist-australia.
 - Batch after (2 December): /blog, /blog/ai-automation-stack-local-service-businesses-2026, /blog/speed-to-lead-2026-service-businesses, /blog/reduce-manual-crm-updates, /blog/ai-lead-response-service-businesses-10-day-build, /blog/business-process-automation-vs-ai-agents, /blog/train-your-team-to-use-ai, /work/construction-crm, /work/clinic-call-tracking-crm, /integrations/servicem8 if still not indexed.
 - Re-check AU position and Pages report on 20 December against the baseline above.
+
+## Indexing batch, 1 December 2026
+Automated run. Every URL returned HTTP 200 (curl) before its request, so none were skipped. All 11 already showed "URL is on Google"; these requests ask for a recrawl.
+
+- "Indexing requested" (10): /blog/hubspot-xero-integration-guide, /, /industries, /integrations, /work, /blog/ai-implementation-cost-australia, /blog/ai-for-wa-small-businesses, /blog/missed-call-text-back-systems-home-services, /blog/n8n-vs-make-vs-zapier-australia, /blog/ai-use-cases-small-business-australia.
+- "Quota Exceeded" on the 11th: /blog/ai-operations-audit-checklist-australia. Carry it into the 2 December batch.
+- Skipped: none.
