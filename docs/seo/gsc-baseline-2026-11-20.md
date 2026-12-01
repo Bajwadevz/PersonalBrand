@@ -92,3 +92,12 @@ Automated run. Every URL returned HTTP 200 (curl) before its request, so none we
 - "Indexing requested" (10): /blog/hubspot-xero-integration-guide, /, /industries, /integrations, /work, /blog/ai-implementation-cost-australia, /blog/ai-for-wa-small-businesses, /blog/missed-call-text-back-systems-home-services, /blog/n8n-vs-make-vs-zapier-australia, /blog/ai-use-cases-small-business-australia.
 - "Quota Exceeded" on the 11th: /blog/ai-operations-audit-checklist-australia. Carry it into the 2 December batch.
 - Skipped: none.
+
+## Round 2 launch, 1 December 2026
+Commit aac874d deployed to production (page map: docs/seo/round-2-plan.md). All 11 new URLs return 200. Sitemap now lists 85 URLs (was 74). robots.txt names GPTBot, ClaudeBot, PerplexityBot, Google-Extended and other AI crawlers.
+
+- New pages: /ai-implementation-sydney, /ai-implementation-melbourne, /ai-implementation-brisbane, /ai-implementation-adelaide, /integrations/xero, /integrations/n8n, /industries/plumbing, /industries/electricians, /blog/servicem8-vs-tradify-vs-simpro-vs-aroflo, /blog/virtual-receptionist-vs-ai-receptionist-australia, /blog/how-to-choose-ai-automation-agency-australia.
+- Retargeted: home (AI automation agency), /ai-implementation (AI consultant), /solutions/ai-receptionist (AI receptionist Australia, AI answering service), /solutions/business-process-automation, both cost guides, the Xero HubSpot guide.
+- New site-wide: call-back form on topic pages, city pages and posts; FAQPage schema; ProfessionalService schema.
+- IndexNow: 85 URLs submitted, response 200.
+- Google indexing quota for 1 December was already used by the scheduled batch. Scheduled: 2 December (sitemap resubmit plus the 11 new URLs), 3 December (pages changed in round 2), 4 December (remaining posts and case studies).
