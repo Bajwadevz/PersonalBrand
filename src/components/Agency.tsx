@@ -82,10 +82,17 @@ export function Closing({ title = "Know a process that’s taking too much time?
 }
 
 export type Detail = {path:string;title:string;description:string;label:string;heading:string;lead:string;sections:[string,string][];links:[string,string][]};
+/** City pages served remotely: areaServed is the city, inside Australia. Perth keeps its Western Australia state value. */
+const cityAreas:Record<string,string>={"/ai-implementation-sydney":"Sydney","/ai-implementation-melbourne":"Melbourne","/ai-implementation-brisbane":"Brisbane","/ai-implementation-adelaide":"Adelaide"};
+function areaServed(path:string){
+  if(path.endsWith("perth")) return {"@type":"State",name:"Western Australia"};
+  const city=cityAreas[path];
+  return city?{"@type":"City",name:city,containedInPlace:{"@type":"Country",name:"Australia"}}:{"@type":"Country",name:"Australia"};
+}
 export function detailJsonLd(d: Detail) {
   const origin="https://bajwaa.dev";
   const graph:object[]=[{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:origin},{"@type":"ListItem",position:2,name:d.label,item:origin+d.path}]}];
-  if(d.path.includes("implementation") || d.path.includes("audit") || d.path.startsWith("/solutions/")) graph.push({"@type":"Service",name:d.title,description:d.description,url:origin+d.path,provider:{"@id":origin+"/#organisation"},areaServed:d.path.endsWith("perth")?{"@type":"State",name:"Western Australia"}:{"@type":"Country",name:"Australia"},serviceType:"AI implementation",...(d.path==="/ai-operations-audit"?{offers:{"@type":"Offer",price:"1000",priceCurrency:"AUD",url:origin+d.path,description:"Fixed-scope AI Operations Audit"}}:d.path==="/ai-implementation"?{offers:{"@type":"Offer",priceSpecification:{"@type":"PriceSpecification",minPrice:"3500",priceCurrency:"AUD"},url:origin+d.path}}:{})});
+  if(d.path.includes("implementation") || d.path.includes("audit") || d.path.startsWith("/solutions/")) graph.push({"@type":"Service",name:d.title,description:d.description,url:origin+d.path,provider:{"@id":origin+"/#organisation"},areaServed:areaServed(d.path),serviceType:"AI implementation",...(d.path==="/ai-operations-audit"?{offers:{"@type":"Offer",price:"1000",priceCurrency:"AUD",url:origin+d.path,description:"Fixed-scope AI Operations Audit"}}:d.path==="/ai-implementation"?{offers:{"@type":"Offer",priceSpecification:{"@type":"PriceSpecification",minPrice:"3500",priceCurrency:"AUD"},url:origin+d.path}}:{})});
   return <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@graph":graph}).replace(/</g,"\\u003c")}}/>;
 }
 export function DetailPage({detail:d,children,visual,after}:{detail:Detail;children?:ReactNode;visual?:ReactNode;after?:ReactNode}) {

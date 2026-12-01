@@ -13,10 +13,16 @@ const redirectedPosts = new Set([
   "ai-automation-stack-operators-2025", "n8n-vs-make-vs-zapier-ai-automation-2025", "why-operators-fail-ai-automation-mindset",
 ]);
 
-const pages: [string, number][] = [
-  ["/", 1], ["/ai-implementation", 0.9], ["/ai-operations-audit", 0.9], ["/how-it-works", 0.8],
-  ["/work", 0.8], ["/ai-implementation-perth", 0.8], ["/solutions/crm-automation", 0.8],
-  ["/solutions/business-process-automation", 0.8], ["/about", 0.6], ["/contact", 0.7],
+// SEO round 2: home, /ai-implementation, business process automation and the city pages.
+const round2 = "2026-12-01";
+
+// [path, priority, lastModified when it differs from `updated`]
+const pages: [string, number, string?][] = [
+  ["/", 1, round2], ["/ai-implementation", 0.9, round2], ["/ai-operations-audit", 0.9], ["/how-it-works", 0.8],
+  ["/work", 0.8], ["/ai-implementation-perth", 0.8, round2], ["/ai-implementation-sydney", 0.8, round2],
+  ["/ai-implementation-melbourne", 0.8, round2], ["/ai-implementation-brisbane", 0.8, round2],
+  ["/ai-implementation-adelaide", 0.8, round2], ["/solutions/crm-automation", 0.8],
+  ["/solutions/business-process-automation", 0.8, round2], ["/about", 0.6], ["/contact", 0.7],
   ["/work/small-business-sales-os", 0.5], ["/blog", 0.7], ["/tools", 0.4], ["/workflows", 0.3],
   ["/privacy", 0.2], ["/terms", 0.2],
 ];
@@ -29,7 +35,7 @@ const tools = [
 export default function sitemap(): MetadataRoute.Sitemap {
   if (process.env.VERCEL_ENV === "preview") return [];
   return [
-    ...pages.map(([path, priority]) => ({ url: origin + path, lastModified: updated, priority })),
+    ...pages.map(([path, priority, lastModified = updated]) => ({ url: origin + path, lastModified, priority })),
     ...caseStudies.map(c => ({ url: `${origin}/work/${c.slug}`, lastModified: updated, priority: 0.7 })),
     ...exampleBuilds.map(e => ({ url: `${origin}/work/${e.slug}`, lastModified: "2026-11-21", priority: 0.6 })),
     ...tools.map(slug => ({ url: `${origin}/tools/${slug}`, priority: 0.3 })),

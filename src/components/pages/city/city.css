@@ -1,0 +1,61 @@
+/* Shared frames for the remote city pages. Classes prefixed city-. */
+
+.city-band { border-block: 1px solid var(--line); background: var(--surface); }
+.city-note { margin-top: 18px; max-width: 70ch; color: var(--muted); font-size: .88rem; }
+.city-others { margin-top: 22px; max-width: 70ch; color: var(--muted); font-size: .95rem; }
+.city-others a, .city-note a, .city-prose a { color: var(--accent-text); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.city-prose { max-width: 68ch; margin-top: 22px; }
+.city-prose p + p { margin-top: 14px; }
+.city-prose p { color: var(--muted); }
+.city-prose strong { color: var(--ink); }
+
+/* Hero facts card */
+.city-facts { max-width: 460px; margin-inline: auto; padding: clamp(20px, 3vw, 30px); border-radius: 22px; }
+.city-facts-title { color: var(--accent-text); font-family: var(--font-mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
+.city-facts dl { display: grid; gap: 18px; margin-top: 18px; }
+.city-facts dl > div { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.city-facts dt { font-family: var(--font-heading); font-size: clamp(2rem, 4.4vw, 2.9rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.city-facts dd { margin-top: 6px; color: var(--muted); font-size: .92rem; }
+.city-facts-source { margin-top: 14px; color: var(--muted); font-size: .78rem; }
+
+/* Tables */
+.city-table { margin-top: 30px; padding: clamp(10px, 2vw, 22px); border-radius: 18px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.city-table:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.city-table table { width: 100%; min-width: calc(var(--cols, 3) * 150px); border-collapse: collapse; font-size: .94rem; font-variant-numeric: tabular-nums; }
+.city-table th, .city-table td { padding: 12px; border-bottom: 1px solid var(--line); color: var(--ink); line-height: 1.5; text-align: left; vertical-align: top; }
+.city-table thead th { color: var(--muted); font-family: var(--font-mono); font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; vertical-align: bottom; }
+.city-table tbody th { color: var(--muted); font-weight: 600; }
+.city-table tbody tr:last-child > * { border-bottom: 0; }
+
+/* Worked example */
+.city-example { margin-top: 30px; padding: clamp(20px, 3vw, 30px); border: 1px dashed color-mix(in srgb, var(--accent-text) 45%, var(--line)); border-radius: 18px; }
+.city-tag { display: inline-block; padding: 3px 9px; border-radius: 99px; background: color-mix(in srgb, var(--accent-text) 12%, transparent); color: var(--accent-text); font-family: var(--font-mono); font-size: .64rem; letter-spacing: .06em; text-transform: uppercase; }
+.city-example h3 { margin-top: 14px; }
+.city-example ol, .city-example ul { display: grid; gap: 8px; margin-top: 14px; padding-left: 1.2em; list-style: decimal; color: var(--muted); }
+.city-example ul { list-style: disc; }
+.city-example li strong { color: var(--ink); }
+.city-example p { margin-top: 14px; color: var(--muted); }
+
+/* Remote delivery steps */
+.city-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 30px; counter-reset: city-step; }
+.city-steps li { padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); counter-increment: city-step; }
+.city-steps li::before { content: counter(city-step, decimal-leading-zero); display: block; margin-bottom: 10px; color: var(--accent-text); font-family: var(--font-mono); font-size: .72rem; }
+.city-steps p { margin-top: 6px; color: var(--muted); font-size: .94rem; }
+
+/* Not worth it */
+.city-not { display: grid; gap: 10px; margin-top: 26px; max-width: 780px; }
+.city-not li { position: relative; padding: 16px 18px 16px 46px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); }
+.city-not li::before { content: "×"; position: absolute; left: 18px; top: 13px; color: var(--accent-text); font-size: 1.2rem; font-weight: 800; }
+
+/* Sources */
+.city-sources { padding-block: 0 clamp(40px, 6vw, 72px); }
+.city-sources h2 { font-size: 1.1rem; }
+.city-sources ol { display: grid; gap: 8px; margin-top: 12px; padding-left: 1.2em; list-style: decimal; color: var(--muted); font-size: .86rem; }
+.city-sources a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 860px) {
+  .city-steps { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  .city-steps { grid-template-columns: 1fr; }
+}

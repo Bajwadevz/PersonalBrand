@@ -1,9 +1,10 @@
 ---
-title: "AI receptionist vs a receptionist vs an answering service: 2026 costs"
-seoTitle: "AI receptionist cost in Australia (2026)"
+title: "How much does an AI receptionist cost in Australia?"
+seoTitle: "AI receptionist cost Australia: 2026 prices"
 date: "2026-11-30"
-description: "What an AI receptionist, a receptionist, an answering service and a text-back app cost an Australian business in 2026, with a worked monthly comparison."
-keywords: "ai receptionist cost australia, ai receptionist vs human receptionist, virtual receptionist cost australia, answering service cost, ai phone answering cost"
+updated: "2026-12-01"
+description: "AI receptionist costs in Australia: A$49 to A$199 a month off the shelf or builds from A$3,500, against a receptionist and an answering service."
+keywords: "ai receptionist cost australia, how much does an ai receptionist cost, ai receptionist pricing australia, ai receptionist vs human receptionist, ai phone answering cost"
 tags: ["Costs"]
 readingTime: "8 min read"
 author: "Shahzaib Bajwa"
@@ -11,7 +12,19 @@ author: "Shahzaib Bajwa"
 
 A full-time receptionist on the Clerks Award costs an Australian business about A$5,431 a month in wages and super before payroll tax, workers' compensation and leave cover. An AI receptionist costs roughly US$80 a month in usage for 600 minutes of calls, plus whatever you pay to have it set up and looked after. An answering service starts from A$35 a month plus GST, and a missed-call text-back app costs about A$39 to A$49 a month. Which one is cheapest for you depends less on the price list than on how many calls you get and what has to happen on each one.
 
-Every figure below was checked on 30 November 2026 and is linked in the sources. Vendor prices change, so check the page before you sign up.
+## Quick answer: prices at a glance
+
+| Option | Published price | Source |
+| --- | --- | --- |
+| Off-the-shelf AI receptionist plan | A$49 to A$199 a month including GST, for 200 to 1,000 minutes | TalxIQ |
+| AI agent inside your job software | $49 a month for 500 minutes, then 8c a minute | ServiceM8 Phone Connect Plus |
+| AI voice platform usage, for a custom set-up | US$0.07 to US$0.31 a minute | Retell |
+| Custom AI receptionist with bajwaa.dev | Free 20-minute call, optional A$1,000 audit, build from A$3,500, support from A$490 a month, plus usage | Our [pricing](/pricing) |
+| Human answering service | From A$25 to A$35 a month plus GST, plus call charges | OfficeHQ |
+| Missed-call text-back | A$39 a month plus GST for 50 missed calls | BizEdge |
+| Receptionist on the Clerks Award, with super | A$2,859 a month part time (20 hours), A$5,431 full time | Fair Work Commission, ATO |
+
+Every figure was checked on 30 November or 1 December 2026 and is linked in the sources. Vendor prices change, so check the page before you sign up.
 
 ## The four options
 
@@ -21,7 +34,9 @@ An answering service puts your calls through to a team of receptionists who take
 
 A missed-call text-back app sends an SMS to anyone whose call you miss. It does not answer the call. BizEdge's text-back is listed at A$39 a month plus GST for 50 missed calls ([Software Advice](https://www.softwareadvice.com.au/software/777592/BizEdge-Missed-Call-Text-Back)). Texts cannot reach landlines or withheld numbers, which our [missed-call text-back guide](/blog/missed-call-text-back-systems-home-services) covers.
 
-An AI receptionist answers the call with a voice agent, asks the questions you set, and passes the details to your job software or a person. You either use one built into software you already have, buy an off-the-shelf product, or have one built for your tools.
+An AI receptionist answers the call with a voice agent, asks the questions you set, and passes the details to your job software or a person. You either use one built into software you already have, buy an off-the-shelf product, or have one built for your tools. Off-the-shelf plans in Australia include TalxIQ at A$49, A$99 or A$199 a month including GST for 200, 450 or 1,000 minutes, with extra minutes at 20c to 25c ([TalxIQ](https://talxiq.com.au/pricing)).
+
+If you are choosing between a person, an AI and a text-back rather than pricing one of them, our [virtual receptionist vs AI receptionist comparison](/blog/virtual-receptionist-vs-ai-receptionist-australia) works through the choice on your own call volume.
 
 ## What a human receptionist costs
 
@@ -101,11 +116,12 @@ Per-minute overage, a separate phone number fee, SMS charges, and prices in US d
 
 - Fair Work Commission, Clerks (Private Sector) Award 2020, clause 16 minimum rates, effective 1 July 2026: [awards.fairwork.gov.au/MA000002.html](https://awards.fairwork.gov.au/MA000002.html) (viewed 30 November 2026)
 - ATO, superannuation guarantee rate of 12% from 1 July 2025: [ato.gov.au](https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/the-final-sg-rate-increase-is-coming-on-1-july)
-- OfficeHQ, pricing: [officehq.com.au/pricing](https://www.officehq.com.au/pricing) (viewed 30 November 2026)
+- OfficeHQ, pricing: [officehq.com.au/pricing](https://www.officehq.com.au/pricing) (viewed 1 December 2026)
+- TalxIQ, pricing (AUD including GST): [talxiq.com.au/pricing](https://talxiq.com.au/pricing) (viewed 1 December 2026)
 - Software Advice, BizEdge Missed Call Text Back listing: [softwareadvice.com.au](https://www.softwareadvice.com.au/software/777592/BizEdge-Missed-Call-Text-Back) (November 2026)
-- Retell AI, pricing (US$): [retellai.com/pricing](https://www.retellai.com/pricing) (viewed 30 November 2026)
+- Retell AI, pricing (US$): [retellai.com/pricing](https://www.retellai.com/pricing) (viewed 1 December 2026)
 - Vapi, pricing (US$): [vapi.ai/pricing](https://vapi.ai/pricing) (viewed 30 November 2026)
 - Twilio, Australia voice pricing: [twilio.com](https://www.twilio.com/en-us/voice/pricing/au) (viewed 30 November 2026)
-- ServiceM8, phone plans (Australia): [servicem8.com/au/phone](https://www.servicem8.com/au/phone) (viewed 30 November 2026)
+- ServiceM8, phone plans (Australia): [servicem8.com/au/phone](https://www.servicem8.com/au/phone) (viewed 1 December 2026)
 
 If you want the numbers run on your own call log, book a [free 20-minute call](/contact#book).

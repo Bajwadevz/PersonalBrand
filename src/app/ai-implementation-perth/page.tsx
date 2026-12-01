@@ -2,7 +2,8 @@ import Link from "next/link";
 import CallbackForm from "@/components/CallbackForm";
 import CaseStudyCards from "@/components/CaseStudyCards";
 import { agencyMeta, DetailPage, type Detail } from "@/components/Agency";
-import PerthClock from "@/components/pages/perth/PerthClock";
+import CityClock from "@/components/pages/city/CityClock";
+import { CitySources, CityTable, OtherCities, type CitySource } from "@/components/pages/city/CityParts";
 import "./perth.css";
 
 const detail: Detail = {
@@ -82,6 +83,20 @@ const faqJsonLd = {
   mainEntity: faq.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })),
 };
 
+const waIndustries = [
+  ["Construction", "17.3%"],
+  ["Professional, scientific and technical services", "12.67%"],
+  ["Rental, hiring and real estate services", "11.31%"],
+  ["Transport, postal and warehousing", "11.02%"],
+  ["Agriculture, forestry and fishing", "5.97%"],
+];
+
+const sources: CitySource[] = [
+  { publisher: "Small Business Development Corporation (WA)", title: "Small business in WA", date: "statistics at 30 June 2025, viewed 1 December 2026", href: "https://www.smallbusiness.wa.gov.au/about/small-business-landscape" },
+  { publisher: "Australian Small Business and Family Enterprise Ombudsman", title: "Location of Australia’s small businesses by state and territory", date: "February 2024 (data at 30 June 2023)", href: "https://www.asbfeo.gov.au/sites/default/files/2024-03/Location%20of%20Australia%E2%80%99s%20small%20businesses%20by%20state%20and%20territory.pdf" },
+  { publisher: "bajwaa.dev", title: "Google Ads monthly search volume for searches made from inside Perth, and Google Trends interest by state", date: "collected 1 December 2026", note: "Pulled through third-party keyword tools. Search volume shows interest, not the number of customers a vendor has." },
+];
+
 const honest = [
   "No Perth office or shopfront: every stage runs remotely",
   "Calls booked in Perth hours (AWST)",
@@ -93,7 +108,15 @@ export default function Page() {
   return (
     <DetailPage
       detail={detail}
-      visual={<PerthClock />}
+      visual={<CityClock
+        zone="Australia/Perth"
+        city="Perth"
+        compareZone="Australia/Sydney"
+        compareShort="Syd / Melb"
+        compareName="Sydney and Melbourne"
+        fallback={{ label: "AWST (UTC+8)", day: "No daylight saving in WA, all year.", caption: "Sydney and Melbourne are 2 hours ahead of Perth (3 during eastern daylight saving)." }}
+        closing="We book Perth calls in Perth hours."
+      />}
       after={<>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
         <section className="agency-wrap agency-section" aria-labelledby="perth-faq">
@@ -105,7 +128,9 @@ export default function Page() {
           <p className="perth-note">
             More detail: <Link href="/blog/ai-for-wa-small-businesses">free AI help and grants for WA small businesses</Link> and <Link href="/blog/ai-call-recording-laws-australia">AI call recording laws in Australia, state by state</Link>.
           </p>
+          <OtherCities current={detail.path} />
         </section>
+        <CitySources id="perth-sources" items={sources} />
         <div className="agency-wrap callback-wrap">
           <CallbackForm placement="perth" />
         </div>
@@ -127,6 +152,20 @@ export default function Page() {
         <ul className="perth-honest-list">
           {honest.map((item, i) => <li key={item} data-reveal style={{ ["--d" as string]: `${i * 70}ms` }}>{item}</li>)}
         </ul>
+      </section>
+
+      <section className="perth-stacks-band" aria-labelledby="perth-mix">
+        <div className="agency-wrap agency-section">
+          <p className="kicker">Perth’s business mix</p>
+          <h2 id="perth-mix" data-reveal>Who runs a small business in Perth.</h2>
+          <p className="section-lead">Western Australia had 257,933 small businesses at 30 June 2025, and 78.1% of them were in the Perth metro area, according to the Small Business Development Corporation. Construction is the largest group, followed by professional services and real estate.</p>
+          <p className="section-lead">Most are sole traders or very small. At 30 June 2023 Greater Perth had 18,303 small businesses employing 5 to 19 people and another 5,226 businesses employing 20 to 99, the range we work with. The areas with the most small businesses were Perth City (25,532), Stirling (21,176, including Osborne Park), Wanneroo (14,468), Joondalup (12,506) and Swan (11,875, including Malaga). From inside Perth each month there are about 2,400 searches for ServiceM8, 2,400 for Cliniko, 1,000 for simPRO and 590 for AroFlo, and Google Trends shows simPRO with a larger share of interest in WA than in NSW. Search volume shows interest, not how many businesses use a tool.</p>
+          <CityTable
+            label="Western Australia’s top five small business industries, 30 June 2025"
+            columns={["Industry", "Share of WA small businesses"]}
+            rows={waIndustries}
+          />
+        </div>
       </section>
 
       <section className="agency-wrap agency-section" aria-labelledby="perth-first">

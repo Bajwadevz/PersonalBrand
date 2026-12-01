@@ -60,7 +60,7 @@ Most businesses that do this find a cluster of enquiries with no logged reply an
 - **Web forms and emails.** An instant acknowledgement plus a record in your job software, so nothing waits for someone to check the inbox at night.
 - **Urgent jobs.** A rule that pushes anything urgent to whoever is on call, by text or phone.
 - **Quote follow-up.** Reminders at set intervals that stop on acceptance or decline.
-- **Calls you want answered live.** An [AI receptionist](/solutions/ai-receptionist) or answering service, if missed-call texts are not enough.
+- **Calls you want answered live.** An [AI receptionist](/solutions/ai-receptionist) or answering service, if missed-call texts are not enough. Our [virtual receptionist vs AI receptionist comparison](/blog/virtual-receptionist-vs-ai-receptionist-australia) prices both on your call volume.
 
 ## Worked example: what an hour's delay costs
 

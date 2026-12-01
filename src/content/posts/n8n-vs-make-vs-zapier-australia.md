@@ -100,7 +100,7 @@ All three can call OpenAI and Anthropic models. The difference is how much contr
 
 **Choose Make when** workflows need branching, filtering, loops or reshaping data (such as splitting invoice line items), you want a visual map a trained staff member can follow, or you want EU hosting from a cloud service.
 
-**Choose n8n when** workflows are long with many AI calls or custom code, data must stay on infrastructure you choose (including in Australia), and someone in the team or a support partner can maintain a server.
+**Choose n8n when** workflows are long with many AI calls or custom code, data must stay on infrastructure you choose (including in Australia), and someone in the team or a support partner can maintain a server. Our [n8n page](/integrations/n8n) explains what we build and support on n8n.
 
 ## A decision list for your business
 

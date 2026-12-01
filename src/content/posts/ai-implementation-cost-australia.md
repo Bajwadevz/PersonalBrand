@@ -1,8 +1,8 @@
 ---
-title: "AI automation cost in Australia: the 2026 price guide"
-seoTitle: "AI automation cost in Australia (2026)"
+title: "How much does AI automation cost in Australia?"
+seoTitle: "AI automation cost Australia: from A$3,500"
 date: "2026-11-19"
-updated: "2026-11-30"
+updated: "2026-12-01"
 description: "What AI automation costs an Australian small business in 2026: audit, build and support prices in AUD, tool running costs, and a worked first-year example."
 keywords: "ai automation cost australia, how much does ai automation cost, ai implementation cost australia, ai agency pricing australia, ai automation pricing"
 tags: ["Costs", "Getting started"]
@@ -12,7 +12,19 @@ author: "Shahzaib Bajwa"
 
 For an Australian business with 5 to 50 staff, a first AI automation usually means one workflow: our builds start at A$3,500, and the monthly running cost is tool subscriptions (often under A$100 for one workflow, see the table below) plus optional support from A$490 a month. Before that there is a free 20-minute call and, if you want it, a fixed A$1,000 audit. Other Australian agencies publish prices from about A$750 for an audit to A$50,000 for a large project. The rest of this guide shows what drives the number, what the tools cost each month, and how our prices sit against other published Australian prices.
 
-## Our prices
+## Quick answer: prices at a glance
+
+| Item | bajwaa.dev | Published by other Australian agencies |
+| --- | --- | --- |
+| First call | Free, 20 minutes | Stated as free on some agency sites |
+| Audit or strategy session | A$1,000 fixed | About A$750 to A$5,000 |
+| Build | From A$3,500 for one workflow | From about A$2,500, up to A$50,000 for large projects |
+| Monthly support | From A$490 a month | About A$1,500 to A$3,500 a month |
+| Tools, paid to vendors | Often under A$100 a month for one workflow | The same tools at the same prices |
+
+Agency prices were collected from Australian agency websites and comparison guides on 29 November 2026. Tool prices are in the table further down.
+
+## What each of our steps includes
 
 | Step | Price | What you get |
 | --- | --- | --- |

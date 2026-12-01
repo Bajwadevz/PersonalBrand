@@ -59,7 +59,7 @@ Avoid survey language and long lists of questions. Two or three exchanges is the
 
 ## Hand over to a person early
 
-Escalate straight away, not after a delay, when the reply mentions anything on your emergency list, asks about price, or has gone three messages without a clear answer. The AI sorts and routes. It does not quote, promise a time or argue. If you also want calls answered live, an [AI receptionist](/solutions/ai-receptionist) is the next step up, and it reaches landline callers too.
+Escalate straight away, not after a delay, when the reply mentions anything on your emergency list, asks about price, or has gone three messages without a clear answer. The AI sorts and routes. It does not quote, promise a time or argue. If you also want calls answered live, an [AI receptionist](/solutions/ai-receptionist) is the next step up, and it reaches landline callers too. Our page for [plumbing businesses](/industries/plumbing) covers how this works for a plumbing business.
 
 ## Worked example: when it pays for itself
 
@@ -76,7 +76,7 @@ Now the low case: 5 missed calls a week, 30% winnable, 30% booking and A$400 job
 ## When this is not worth it
 
 - **You miss only a few calls a week** and call them all back within the hour.
-- **Most of your callers ring from landlines**, such as commercial and strata work. Live answering suits you better.
+- **Most of your callers ring from landlines**, such as commercial and strata work. Live answering suits you better. Our [virtual receptionist vs AI receptionist comparison](/blog/virtual-receptionist-vs-ai-receptionist-australia) prices the options.
 - **Your phone system already does it.** Check before building. ServiceM8 Phone, for example, lets staff text a booking form to a caller, and its AI Phone Agent can answer calls on higher plans.
 - **Nobody will act on the replies.** A text-back that leads to a slow human reply just moves the delay.
 

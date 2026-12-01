@@ -88,7 +88,7 @@ You receive:
 | Risk notes | Privacy, data-handling and operational risks to resolve before building |
 | Report and readout | A written report you keep, plus one review meeting with your team |
 
-Prices are in AUD, and we confirm the total payable, including any applicable tax, before invoicing. Building the recommended workflow is quoted separately, from A$3,500. You are under no obligation to build with us.
+Prices are in AUD, and we confirm the total payable, including any applicable tax, before invoicing. Building the recommended workflow is quoted separately, from A$3,500. You are under no obligation to build with us. If you are comparing providers for the build, our [checklist for choosing an AI automation agency](/blog/how-to-choose-ai-automation-agency-australia) lists the questions to ask.
 
 ## Worked example: what the numbers might look like
 

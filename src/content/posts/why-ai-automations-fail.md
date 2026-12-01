@@ -99,7 +99,7 @@ If it fails silently for 6 weeks, the business loses 6 × A$132 = A$792 in staff
 
 - **The task happens a few times a month.** The time to build and maintain it will not pay back.
 - **The process changes every week.** Settle it first, then automate.
-- **Your software already does it.** ServiceM8, simPRO, Tradify and Xero all have built-in reminders and follow-ups. Check those before paying for a custom build.
+- **Your software already does it.** ServiceM8, simPRO, Tradify and Xero all have built-in reminders and follow-ups. Check those before paying for a custom build. Our [job software comparison](/blog/servicem8-vs-tradify-vs-simpro-vs-aroflo) lists the AI features each one includes.
 - **Nobody will own it.** An unowned automation becomes a liability.
 
 ## Questions people ask

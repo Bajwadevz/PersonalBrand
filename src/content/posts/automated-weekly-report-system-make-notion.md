@@ -110,4 +110,4 @@ It can, but there is no native n8n node for MYOB, so the build usually goes thro
 - [Clerks Private Sector Award 2020 minimum rates](https://awards.fairwork.gov.au/MA000002.html), Fair Work Commission, from 1 July 2026
 - [Zapier pricing](https://zapier.com/pricing), Zapier, viewed 30 November 2026
 
-For more on connecting Xero to the rest of your tools, see how we approach [business process automation](/solutions/business-process-automation).
+For more on connecting Xero to the rest of your tools, see how we approach [business process automation](/solutions/business-process-automation) and our [Xero integration page](/integrations/xero).

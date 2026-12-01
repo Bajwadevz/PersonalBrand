@@ -1,16 +1,18 @@
 ---
-title: "HubSpot and Xero integration: a practical Australian guide"
-seoTitle: "HubSpot and Xero integration guide (AU)"
+title: "Xero HubSpot integration: a practical Australian guide"
+seoTitle: "Xero HubSpot integration guide (Australia)"
 date: "2026-11-20"
-updated: "2026-11-30"
-description: "Does HubSpot integrate with Xero? Yes, with limits. What the native sync covers, what it cannot do, the GST and contact gaps, and who can build the rest."
-keywords: "hubspot xero integration, xero hubspot integration, does hubspot integrate with xero, hubspot xero sync problems, hubspot xero integration australia"
+updated: "2026-12-01"
+description: "The Xero HubSpot integration explained for Australian businesses: what the free sync covers, what it cannot do, the GST and contact gaps, and the fixes."
+keywords: "xero hubspot integration, hubspot xero integration, does hubspot integrate with xero, hubspot xero sync problems, hubspot xero integration australia"
 tags: ["Integrations", "CRM"]
 readingTime: "11 min read"
 author: "Shahzaib Bajwa"
 ---
 
-Yes, HubSpot integrates with Xero. HubSpot builds a free app, called Data sync by HubSpot on the Xero App Store, that syncs contacts, products, invoices and payments between the two. It does not sync quotes, will not send draft invoices, does not push HubSpot tax rates into Xero and only moves records created after you connect it. Whether it is enough depends on which system creates your invoices and how clean your contact records are.
+The Xero HubSpot integration is a free app built by HubSpot, listed as Data sync by HubSpot on the Xero App Store, that syncs contacts, products, invoices and payments between the two systems. It does not sync quotes or draft invoices, does not send HubSpot tax rates to Xero, and only moves records created after you connect it. If those gaps matter to you, a workflow in Make, Zapier or n8n can fill them.
+
+Whether the free app is enough depends on which system creates your invoices and how clean your contact records are.
 
 The typical problem it is meant to solve: a deal is marked closed won in HubSpot, someone in accounts retypes the customer, line items and price into Xero, and later a salesperson asks whether the invoice has been paid.
 
@@ -99,7 +101,7 @@ Older guides mention a Xero-built HubSpot app. Check the current [Xero App Store
 | Middleware (Zapier, Make or n8n) | Conditional logic: only invoice approved deals, write payment status back to the deal, route exceptions to a person | Someone has to monitor and maintain it |
 | Custom build against the APIs | Unusual data models, high volumes, strict audit needs | Highest build and maintenance cost |
 
-Zapier lists ready-made [HubSpot and Xero workflows](https://zapier.com/apps/hubspot/integrations/xero). Make's Xero app can search invoices and payments and create draft invoices, which covers the draft-then-approve order the native app cannot. n8n has a [Xero node](https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.xero/) for contacts and invoices and a [HubSpot node](https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.hubspot/). For a platform comparison in AUD, see [n8n vs Make vs Zapier for Australian businesses](/blog/n8n-vs-make-vs-zapier-australia).
+Zapier lists ready-made [HubSpot and Xero workflows](https://zapier.com/apps/hubspot/integrations/xero). Make's Xero app can search invoices and payments and create draft invoices, which covers the draft-then-approve order the native app cannot. n8n has a [Xero node](https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.xero/) for contacts and invoices and a [HubSpot node](https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.hubspot/). For a platform comparison in AUD, see [n8n vs Make vs Zapier for Australian businesses](/blog/n8n-vs-make-vs-zapier-australia). Our [Xero integration page](/integrations/xero) covers the Xero workflows we build, including HubSpot.
 
 ## An illustrative workflow: quote to paid
 
@@ -141,6 +143,10 @@ If you raise a handful of invoices a month, retyping is cheaper than any integra
 ### Does HubSpot integrate with Xero?
 
 Yes. HubSpot's free Data sync app connects the two and syncs contacts, products, invoices and payments, with a direction you choose for each. It does not sync quotes or draft invoices.
+
+### Is the Xero HubSpot integration free?
+
+The app itself is listed as free on the HubSpot marketplace. You still pay for your HubSpot and Xero subscriptions, and custom field mappings need a HubSpot Data Hub Starter subscription or higher.
 
 ### Why doesn't HubSpot push invoices to Xero?
 

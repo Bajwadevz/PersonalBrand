@@ -26,7 +26,7 @@ This is the booking half of a lead response system. The intake half, which catch
 - **n8n** receives each message by webhook, keeps track of the conversation, calls an AI model, checks the calendar and sends replies. You can use n8n Cloud or run the self-hosted version on an Australian server. See [n8n's pricing page](https://n8n.io/pricing/) for current plans.
 - **Google Calendar** holds your bookable time, and most owners already know how to use it.
 
-Make or Zapier can do the same job. Our [comparison of n8n, Make and Zapier](/blog/n8n-vs-make-vs-zapier-australia) covers the differences.
+Make or Zapier can do the same job. Our [comparison of n8n, Make and Zapier](/blog/n8n-vs-make-vs-zapier-australia) covers the differences. If you would rather have it set up and looked after for you, see our [n8n set-up and support page](/integrations/n8n).
 
 ## Australian setup: the number
 

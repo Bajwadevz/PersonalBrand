@@ -49,7 +49,7 @@ const graph = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "ProfessionalService"],
       "@id": "https://bajwaa.dev/#organisation",
       name: "bajwaa.dev",
       url: "https://bajwaa.dev/",
@@ -57,6 +57,7 @@ const graph = {
       founder: { "@id": "https://bajwaa.dev/about#founder" },
       description: "AI implementation agency for Australian small businesses. Reduces repetitive admin, automates CRM workflows and connects business systems, delivered remotely.",
       areaServed: { "@type": "Country", name: "Australia" },
+      priceRange: "A$1,000 audit, builds from A$3,500",
       knowsAbout: ["AI implementation", "Business process automation", "CRM automation", "HubSpot", "Xero", "MYOB", "Salesforce", "n8n", "Make", "Workflow automation"],
       sameAs: ["https://github.com/Bajwadevz", "https://www.linkedin.com/in/shahzebbajwa/"],
       contactPoint: { "@type": "ContactPoint", contactType: "sales", url: "https://bajwaa.dev/contact", areaServed: "AU", availableLanguage: "en-AU" },

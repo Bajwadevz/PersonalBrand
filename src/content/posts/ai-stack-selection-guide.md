@@ -45,7 +45,7 @@ For automation, Xero and MYOB are not equal.
 - **Xero** has maintained connectors on Zapier, Make (verified and [maintained by Make](https://www.make.com/en/integrations/xero)) and n8n. Most AI and automation tools list Xero as a standard integration.
 - **MYOB** has fewer options. We could not find an official MYOB app on Zapier or Make, or a native n8n node, in November 2026. Connecting MYOB usually means calling its API through a generic HTTP step, or paying for a third-party connector. That adds build time and testing.
 
-If you are on MYOB, the most practical path is often to let your job software handle the sync to MYOB (Tradify, for example, syncs with both Xero and MYOB) and connect AI tools to the job software instead.
+If you are on MYOB, the most practical path is often to let your job software handle the sync to MYOB (Tradify, for example, syncs with both Xero and MYOB) and connect AI tools to the job software instead. Our [comparison of ServiceM8, Tradify, simPRO and AroFlo](/blog/servicem8-vs-tradify-vs-simpro-vs-aroflo) shows how each one connects to Xero and MYOB, and what each charges.
 
 ## Job software connectors at a glance
 

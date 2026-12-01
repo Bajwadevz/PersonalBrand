@@ -6,11 +6,11 @@ import "./ai-implementation.css";
 
 const detail: Detail = {
   "path": "/ai-implementation",
-  "title": "AI Implementation & Integration Services",
-  "description": "AI implementation from A$3,500. We scope, build and test automations inside the software you already use, then hand over the accounts and documentation.",
+  "title": "AI consultant and implementation services",
+  "description": "AI consultant and implementation for Australian businesses. Builds from A$3,500. We scope, build and test automations in the software you already use.",
   "label": "AI implementation",
-  "heading": "AI implementation services for Australian businesses.",
-  "lead": "Make your existing systems work together. We map, build and test the workflow with your team, whether it routes enquiries into a CRM, sends documents for review or prepares a report from several tools.",
+  "heading": "AI consultant and implementation services for Australian businesses.",
+  "lead": "We act as your AI consultant and your build team. We map, build and test the workflow with your team, whether it routes enquiries into a CRM, sends documents for review or prepares a report from several tools.",
   "sections": [
     [
       "Start with a handoff",
@@ -74,6 +74,13 @@ export default function Page() {
       visual={<IntegrationMap />}
       after={
         <>
+          <section className="agency-wrap detail-list" aria-label="Where we work">
+            <section data-reveal>
+              <h2>AI consultant for businesses across Australia</h2>
+              <p>All work is delivered remotely. See how we work with businesses in <Link href="/ai-implementation-perth">Perth</Link>, <Link href="/ai-implementation-sydney">Sydney</Link>, <Link href="/ai-implementation-melbourne">Melbourne</Link>, <Link href="/ai-implementation-brisbane">Brisbane</Link> and <Link href="/ai-implementation-adelaide">Adelaide</Link>.</p>
+            </section>
+          </section>
+
           <section className="agency-wrap agency-section impl-scope" aria-labelledby="impl-scope-heading">
             <p className="kicker">A typical build</p>
             <h2 id="impl-scope-heading" data-reveal>What’s in a build from A$3,500, and what isn’t.</h2>

@@ -8,11 +8,11 @@ import "../solutions.css";
 
 const detail: Detail = {
   "path": "/solutions/business-process-automation",
-  "title": "Business Process Automation Australia",
-  "description": "Automate the admin your team repeats every week: forms, inboxes, quotes, invoices and job updates across Xero, MYOB and your job-management software.",
+  "title": "Business process automation in Australia",
+  "description": "Business process automation for Australian small businesses. Automate forms, inboxes, quotes, invoices and job updates across Xero, MYOB and job software.",
   "label": "Admin & operations",
   "heading": "Business process automation that takes recurring work out of copy-and-paste.",
-  "lead": "We help operations teams automate repeatable steps in reporting, document intake and handovers while keeping judgement calls with the people responsible.",
+  "lead": "We set up business process automation for Australian small businesses, taking the repeatable steps out of reporting, document intake and handovers while judgement calls stay with the people responsible.",
   "sections": [
     [
       "Map one recurring job",

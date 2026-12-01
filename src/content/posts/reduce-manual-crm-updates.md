@@ -43,7 +43,7 @@ This table stops a sync from overwriting a colleague's work, which is the most c
 - **Workflows** can set properties, create tasks, rotate owners and move deals when a condition is met. HubSpot lists workflows on Professional and Enterprise subscriptions, not Starter.
 - **Duplicate management** surfaces likely duplicate contacts and companies by comparing names, email, phone, company name and domain, and lets you merge them. It runs as records are created and once a day. The duplicates tool is on Professional and Enterprise plans.
 - **Email and calendar logging** records emails and meetings against contacts, which removes a lot of manual activity entry.
-- **Xero**: HubSpot's free data sync app moves contacts, products, invoices and payments. See our [HubSpot and Xero guide](/blog/hubspot-xero-integration-guide) for what it cannot do.
+- **Xero**: HubSpot's free data sync app moves contacts, products, invoices and payments. See our [HubSpot and Xero guide](/blog/hubspot-xero-integration-guide) for what it cannot do, and our [Xero integration page](/integrations/xero) for connections from job software and CRMs into Xero.
 
 ### Pipedrive
 

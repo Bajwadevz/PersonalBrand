@@ -12,7 +12,7 @@ import PinnedProblems from "@/components/motion/PinnedProblems";
 import CaseStudyCards from "@/components/CaseStudyCards";
 import { ClipboardCheck, FileText, KeyRound, LifeBuoy, LockKeyhole, Activity } from "lucide-react";
 
-export const metadata = { ...agencyMeta("/", "AI Implementation Agency for Australian SMEs", "Done-for-you AI implementation for Australian small businesses. Cut repetitive admin, fix CRM workflows and connect HubSpot, Xero and MYOB, remotely."), title: { absolute: "AI Implementation Agency for Australian SMEs | bajwaa.dev" } };
+export const metadata = { ...agencyMeta("/", "AI automation agency for Australian SMEs", "AI automation agency for Australian small businesses. We cut repetitive admin, fix CRM workflows and connect HubSpot, Xero and MYOB, delivered remotely."), title: { absolute: "AI automation agency for Australian SMEs | bajwaa.dev" } };
 const problems = [
   ["Admin & operations", "Someone rebuilds the weekly report by hand. We trace the source data and automate the repeatable steps.", "/solutions/business-process-automation", Layers3, ["Recurring reports", "Data entry", "Document prep"]],
   ["CRM & customer workflows", "An enquiry lands in the inbox and waits for an owner. We connect intake, validation and follow-up.", "/solutions/crm-automation", GitBranch, ["Enquiry intake", "Lead routing", "Follow-ups"]],
@@ -40,8 +40,8 @@ export default function Home() {
     <section className="agency-hero">
       <GlobalGridBackground />
       <div className="agency-wrap hero-content hero-seq">
-        <h1><span className="kicker h1-kicker"><span className="signal-dot" aria-hidden="true" /> AI implementation for Australian businesses</span><span className="sr-only">: </span><span className="line"><span>Your business,</span></span> <span className="line"><span>without the <em>busywork.</em></span></span></h1>
-        <p className="lead">We implement AI-powered workflows that reduce repetitive admin, improve your CRM and help your existing systems work together.</p>
+        <h1><span className="kicker h1-kicker"><span className="signal-dot" aria-hidden="true" /> AI automation agency for Australian businesses</span><span className="sr-only">: </span><span className="line"><span>Your business,</span></span> <span className="line"><span>without the <em>busywork.</em></span></span></h1>
+        <p className="lead">We are an AI automation agency that implements AI-powered workflows to reduce repetitive admin, improve your CRM and help your existing systems work together.</p>
         <div className="hero-cta"><CallLink /></div>
         <p className="hero-note">Built around the tools you already use. Scoped, tested and handed over with training, so your team can run it.</p>
         <Link className="hero-process-link" href="#how-engagements-work">See how it works <span aria-hidden="true">↓</span></Link>
@@ -73,6 +73,7 @@ export default function Home() {
       <section data-reveal>
         <h2>AI implementation across Australia.</h2>
         <p>We work remotely with Australian teams. If you’re in Western Australia, see how we scope workflows and schedule discovery in Perth time. <Link href="/ai-implementation-perth">AI implementation for Perth and WA →</Link></p>
+        <p>We also work remotely with businesses in <Link href="/ai-implementation-sydney">Sydney</Link>, <Link href="/ai-implementation-melbourne">Melbourne</Link>, <Link href="/ai-implementation-brisbane">Brisbane</Link> and <Link href="/ai-implementation-adelaide">Adelaide</Link>.</p>
       </section>
     </section>
     <section className="agency-wrap agency-section" aria-labelledby="home-insights">

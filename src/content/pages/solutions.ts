@@ -7,20 +7,20 @@ export const solutionsPages: TopicPage[] = [
     path: "/solutions/ai-receptionist",
     name: "AI receptionist and missed-call response",
     summary: "Calls answered or texted back, details captured, urgent jobs flagged and booking requests sent to your job software for a person to confirm.",
-    title: "AI receptionist set up for your business",
-    description: "An AI receptionist and missed-call text-back set up in your own phone and job software. What it does, what it will not do, and what it costs in AUD.",
+    title: "AI receptionist Australia: AI answering service",
+    description: "An AI receptionist and AI answering service for Australian businesses, set up in your own phone and job software. What it does, its limits and AUD costs.",
     kicker: "Solution · AI receptionist",
-    h1: "An AI receptionist set up for the tools you already use",
-    lead: "When nobody can get to the phone, the call is answered or texted back, the details are captured, urgent jobs are flagged and a booking request lands in your job software for a person to confirm.",
+    h1: "AI receptionist for Australian businesses, set up for the tools you already use",
+    lead: "Our AI answering service picks up when nobody can get to the phone, or texts back the calls you miss. The details are captured, urgent jobs are flagged and a booking request lands in your job software for a person to confirm.",
     answer: [
-      "An AI receptionist answers calls you cannot take, or texts back the ones you miss, asks the questions your office would ask, and turns the answers into a booking request in ServiceM8, simPRO, AroFlo, Fergus or your CRM. A person in your business confirms the time and the price. It does not quote, negotiate or make promises it cannot keep.",
+      "An AI receptionist, also sold in Australia as an AI answering service, answers calls you cannot take, or texts back the ones you miss, asks the questions your office would ask, and turns the answers into a booking request in ServiceM8, simPRO, AroFlo, Fergus or your CRM. A person in your business confirms the time and the price. It does not quote, negotiate or make promises it cannot keep.",
       "We set it up remotely in accounts your business owns. Builds start at A$3,500 and support from A$490 a month, plus call and AI usage you pay directly. A full-time receptionist on the Clerks Award costs about A$65,176 a year with super, and a staffed answering service starts from tens of dollars a month. For some businesses a A$39 to A$49 a month text-back app is enough, and we will say so.",
     ],
     sections: [
       {
         type: "workflows",
         heading: "What it does when the phone rings",
-        intro: "Each part can be switched on alone. Most businesses start with missed-call text-back and add live answering once they trust the questions.",
+        intro: "Each part of the AI answering service can be switched on alone. Most businesses start with missed-call text-back and add live AI receptionist answering once they trust the questions.",
         items: [
           {
             title: "Answers when nobody else can",
