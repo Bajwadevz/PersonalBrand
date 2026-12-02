@@ -111,3 +111,16 @@ Automated run (the scheduled 2 December batch had not run: the sitemap still sho
 - "Quota Exceeded" on the 12th request: /blog/how-to-choose-ai-automation-agency-australia.
 - Skipped: none.
 - Carry to 3 December: /blog/how-to-choose-ai-automation-agency-australia (today's quota is used, so in practice this goes first in the 4 December batch, ahead of the round 2 changed pages).
+
+## Round 3 launch, 3 December 2026
+Commit be79e26 deployed to production (plan: docs/seo/round-3-plan.md; research: docs/seo/research/2026-12-03-*.md and docs/seo/ai-visibility/2026-12-03-engines-and-sources.md; off-site kit: docs/seo/offsite-round-3.md). Every sitemap URL and every internal link returned 200 on a local production build before release; all new URLs return 200 live.
+
+- New pages: /integrations/simpro, /integrations/cliniko, /integrations/myob, /blog/christmas-january-call-cover-australia, /blog/xero-jax-explained, /blog/quote-follow-up-automation-tradies.
+- Changed: home, /about, /ai-implementation, all five city pages, industries and integrations hubs and entries, /solutions/ai-receptionist, /pricing, 16 posts, post template (BreadcrumbList, topic-matched service link, call-back jump line), mobile sticky call-back, /contact cut to 4 required fields plus "Any time this week".
+- Redirects (308): www.bajwaa.dev to apex, /workflows to /work, /product to /ai-implementation, two outreach posts to the Clay post, the sales-professionals post to /blog/quote-follow-up-automation-tradies.
+- Noindex, follow: /ai-implementation-os, /services/websites, 7 sales tools, /tools/readiness-quiz. Both legal guides stay noindex pending owner sign-off.
+- Sitemap: 79 URLs (was 85; noindexed and redirected URLs removed), per-page lastmod.
+- IndexNow: 79 URLs submitted, response 200.
+- Indexing schedule: the 3 Dec and 4 Dec scheduled batches were re-pointed at the round 3 pages (3 Dec: Christmas guide, simPRO, Cliniko, how-to-choose guide, plumbing, electricians, Xero, Brisbane, Adelaide, n8n, ServiceM8 comparison; 4 Dec: MYOB, JAX, quote follow-up, home, AI receptionist, Xero HubSpot guide, Perth, Sydney, Melbourne, /industries, /integrations).
+- Carry to 5 December: /pricing, /blog/virtual-receptionist-vs-ai-receptionist-australia, /blog/missed-call-text-back-systems-home-services, /blog/ai-implementation-cost-australia, /industries/air-conditioning, /industries/clinics, /industries/builders, /integrations/servicem8, /ai-implementation, /about, /contact. Resubmit the sitemap in Google and Bing.
+- The 2 Dec indexing batch session was still open in Chrome with no activity since 2 Dec 21:31 UTC; its results are not logged here.
