@@ -101,3 +101,13 @@ Commit aac874d deployed to production (page map: docs/seo/round-2-plan.md). All 
 - New site-wide: call-back form on topic pages, city pages and posts; FAQPage schema; ProfessionalService schema.
 - IndexNow: 85 URLs submitted, response 200.
 - Google indexing quota for 1 December was already used by the scheduled batch. Scheduled: 2 December (sitemap resubmit plus the 11 new URLs), 3 December (pages changed in round 2), 4 December (remaining posts and case studies).
+
+## Indexing batch, 3 December 2026
+Automated run (the scheduled 2 December batch had not run: the sitemap still showed 30 Nov). Every URL returned HTTP 200 (curl) before its request, so none were skipped. All 10 inspected new URLs showed "URL is not on Google" (most "URL is unknown to Google"; /integrations/xero and /ai-implementation-adelaide "Discovered - currently not indexed").
+
+- Sitemap resubmitted: https://bajwaa.dev/sitemap.xml, 85 URLs discovered (was 74), status Success.
+- "Indexing requested" (10): /ai-implementation-sydney, /ai-implementation-melbourne, /integrations/xero, /blog/virtual-receptionist-vs-ai-receptionist-australia, /blog/servicem8-vs-tradify-vs-simpro-vs-aroflo, /ai-implementation-brisbane, /ai-implementation-adelaide, /integrations/n8n, /industries/plumbing, /industries/electricians.
+- /ai-implementation-melbourne was requested twice by mistake (the inspection box did not take the next URL), which used one quota slot.
+- "Quota Exceeded" on the 12th request: /blog/how-to-choose-ai-automation-agency-australia.
+- Skipped: none.
+- Carry to 3 December: /blog/how-to-choose-ai-automation-agency-australia (today's quota is used, so in practice this goes first in the 4 December batch, ahead of the round 2 changed pages).
