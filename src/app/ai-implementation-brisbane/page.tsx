@@ -6,7 +6,7 @@ import { CityFaq, CityPrices, CitySources, CityTable, OtherCities, type CitySour
 
 const detail: Detail = {
   path: "/ai-implementation-brisbane",
-  title: "AI agency and AI automation for Brisbane",
+  title: "Brisbane AI agency: remote AI automation",
   description: "AI automation for Brisbane and Queensland businesses with 5 to 50 staff, set up remotely on Queensland time. Free call, A$1,000 audit, builds from A$3,500.",
   label: "Brisbane and Queensland",
   heading: "An AI agency for Brisbane businesses: AI automation set up remotely, on Queensland time.",
@@ -21,6 +21,11 @@ const detail: Detail = {
     ["Missed-call cost calculator", "/tools/missed-call-calculator"],
     ["Case study: HVAC enquiry response", "/work/hvac-enquiry-response-system"],
     ["Missed-call text-back for trades", "/blog/missed-call-text-back-systems-home-services"],
+    ["AI for builders", "/industries/builders"],
+    ["AI for plumbers", "/industries/plumbing"],
+    ["simPRO AI and automation", "/integrations/simpro"],
+    ["Xero automation", "/integrations/xero"],
+    ["Christmas and January call cover", "/blog/christmas-january-call-cover-australia"],
     ["Pricing", "/pricing"],
   ],
 };
@@ -36,11 +41,9 @@ const areas = [
 ];
 
 const faq = [
-  ["Are you based in Brisbane?", "No. bajwaa.dev works remotely and has no Brisbane office, address or staff, and we do not do site visits. Calls, workflow reviews, testing and handover all happen over video and screen share, booked in Queensland business hours."],
   ["Does daylight saving change our call times?", "Not for you. Queensland does not use daylight saving, so Brisbane stays on AEST (UTC+10) all year. The booking form offers weekday slots from 9am to 5pm in your own time zone, so a 10am Brisbane call is 10am Brisbane time in January and in July."],
-  ["Can an AI receptionist answer calls for a Brisbane trade business?", "Yes. It can answer, take the job details, separate urgent work from routine quotes and pass calls to a person when needed. Queensland’s Invasion of Privacy Act 1971 generally lets a party to a call record it, but callers interstate may be covered by stricter laws, so every system we build announces the recording and the AI at the start. We are not lawyers, so get advice for your situation."],
-  ["How much does an AI agency cost in Brisbane?", "Our prices are the same across Australia: a free 20-minute call, a fixed A$1,000 audit, builds from A$3,500 and optional support from A$490 a month. Phone work adds usage costs for numbers, SMS and call minutes, billed by the vendor directly."],
-  ["We are in regional Queensland. Is that a problem?", "No. The process is identical for Townsville, Toowoomba or the Gold Coast, because none of it depends on being in the same room. The only thing we need is a decent internet connection for the video calls."],
+  ["Can an AI receptionist answer calls for a Brisbane trade business?", "Yes. It can answer, take the job details, separate urgent work from routine quotes and pass calls to a person when needed. Recording is covered in Queensland by the Invasion of Privacy Act 1971, consent rules differ between states, and callers from interstate may be covered by their own state’s law, so every system we build announces the recording and the AI at the start. We are not lawyers, so get advice for your situation."],
+  ["We are in regional Queensland. Is that a problem?", "No. We have no Brisbane office and do no site visits, so the process is identical wherever you are in Queensland. None of it depends on being in the same room. The only thing we need is a decent internet connection for the video calls."],
 ] as const;
 
 const sources: CitySource[] = [
@@ -48,6 +51,9 @@ const sources: CitySource[] = [
   { publisher: "Australian Small Business and Family Enterprise Ombudsman", title: "Location of Australia’s small businesses: regional and metropolitan areas", date: "February 2024 (data at 30 June 2023)", href: "https://www.asbfeo.gov.au/sites/default/files/2024-04/Small%20Businesses%20in%20Regional%20and%20Metropolitan%20Areas%202024%20update.pdf" },
   { publisher: "Queensland Government Statistician’s Office, Queensland Treasury", title: "Small business in Queensland, June 2025", date: "2026 (data at 30 June 2025)", href: "https://www.qgso.qld.gov.au/issues/2881/small-business-qld-202506.pdf" },
   { publisher: "NSW Government", title: "Daylight saving (lists Queensland among the states that do not observe it)", date: "viewed 1 December 2026", href: "https://www.nsw.gov.au/living-in-nsw/daylight-saving" },
+  { publisher: "Queensland Legislation", title: "Invasion of Privacy Act 1971 (Qld)", date: "current version, viewed 3 December 2026", href: "https://www.legislation.qld.gov.au/view/html/inforce/current/act-1971-050" },
+  { publisher: "business.gov.au", title: "Digital Solutions: providers by state", date: "viewed 3 December 2026", href: "https://business.gov.au/digitalsolutions" },
+  { publisher: "Queensland Government", title: "Public holidays", date: "2026 to 2027 dates, viewed 3 December 2026", href: "https://www.qld.gov.au/recreation/travel/holidays/public" },
   { publisher: "bajwaa.dev", title: "Google Ads monthly search volume for searches made from inside Brisbane, and Google Trends interest by state", date: "collected 1 December 2026", note: "Pulled through third-party keyword tools. Search volume shows interest, not the number of customers a vendor has." },
 ];
 
@@ -111,7 +117,29 @@ export default function Page() {
         <h2 id="brisbane-software" data-reveal>What Brisbane businesses run, by the searches they make.</h2>
         <div className="city-prose">
           <p>From inside Brisbane each month there are about 2,900 searches for ServiceM8, 1,600 for simPRO, 1,000 for AroFlo and 1,900 for Cliniko. Google Trends shows simPRO taking a larger share of interest in Queensland than in NSW. “ai receptionist” gets 210 searches a month from inside Brisbane, close to Sydney’s 260 even though Greater Sydney has more than twice as many small businesses. Search volume shows interest, not how many businesses use a tool.</p>
-          <p>The common Brisbane trade setup is a job tool, Xero or MYOB for accounts, a business mobile and a website form. That is enough to build on. We connect them through Make, n8n or Zapier, and for phone work add a number, SMS and, if it is worth it, an AI voice agent.</p>
+          <p>The common Brisbane trade setup is a job tool, Xero or MYOB for accounts, a business mobile and a website form. That is enough to build on. We connect them through Make, n8n or Zapier, and for phone work add a number, SMS and, if it is worth it, an AI voice agent. If you run simPRO, our <Link href="/integrations/simpro">simPRO page</Link> covers what simPRO’s own AI now does and what still needs connecting, and our <Link href="/integrations/xero">Xero automation page</Link> covers getting finished jobs invoiced without retyping.</p>
+          <p>Construction is Queensland’s biggest small business group, so the pages most Brisbane owners start with are <Link href="/industries/builders">AI for builders and renovators</Link> and <Link href="/industries/plumbing">AI for plumbing businesses</Link>.</p>
+        </div>
+      </section>
+
+      <section className="agency-wrap agency-section" aria-labelledby="brisbane-rules">
+        <p className="kicker">Queensland rules and programs</p>
+        <h2 id="brisbane-rules" data-reveal>Queensland rules and programs to know first.</h2>
+        <div className="city-prose">
+          <p>Call recording in Queensland is covered by the <a href="https://www.legislation.qld.gov.au/view/html/inforce/current/act-1971-050">Invasion of Privacy Act 1971</a>. Consent rules for recording differ between states, and a Brisbane business may take calls from interstate, so get advice for your situation before any system records calls. We are not lawyers. Every system we build announces the recording and the AI at the start of the call.</p>
+          <p>The federal <a href="https://business.gov.au/digitalsolutions">Digital Solutions</a> program offers businesses with fewer than 20 full-time staff up to 5 hours of one-on-one digital advice for a small fee, plus free workshops, with AI as one of its topics. In Queensland it is delivered by BUSY Business.</p>
+          <p>We found no Queensland state grant open for small businesses adopting AI when we checked on 3 December 2026. Check Business Queensland before you plan around one.</p>
+        </div>
+      </section>
+
+      <section className="city-band" aria-labelledby="brisbane-after-hours">
+        <div className="agency-wrap agency-section">
+          <p className="kicker">After hours</p>
+          <h2 id="brisbane-after-hours" data-reveal>After-hours and overflow calls in Brisbane.</h2>
+          <div className="city-prose">
+            <p>Brisbane stays on AEST (UTC+10) over summer, an hour behind Sydney and Melbourne, so 6pm in Brisbane is 7pm in Sydney and Melbourne. Queensland’s public holidays over the break are a part-day from 6pm to midnight on Christmas Eve, then 25 December, 26 December, Monday 28 December (the additional day for Boxing Day) and 1 January. If nobody will be answering, our <Link href="/blog/christmas-january-call-cover-australia">Christmas and January call cover guide</Link> compares a Brisbane answering service, an AI receptionist and missed-call text-back, with prices checked on 3 December 2026.</p>
+            <p>For overflow the rest of the year, when every tech is on a job, our <Link href="/solutions/ai-receptionist">AI receptionist page</Link> explains how calls are answered, urgent work is sorted from quotes, and details reach your job software for a person to confirm.</p>
+          </div>
         </div>
       </section>
 

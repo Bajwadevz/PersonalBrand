@@ -2,17 +2,17 @@
 title: "Xero HubSpot integration: a practical Australian guide"
 seoTitle: "Xero HubSpot integration guide (Australia)"
 date: "2026-11-20"
-updated: "2026-12-01"
+updated: "2026-12-03"
 description: "The Xero HubSpot integration explained for Australian businesses: what the free sync covers, what it cannot do, the GST and contact gaps, and the fixes."
 keywords: "xero hubspot integration, hubspot xero integration, does hubspot integrate with xero, hubspot xero sync problems, hubspot xero integration australia"
 tags: ["Integrations", "CRM"]
-readingTime: "11 min read"
+readingTime: "12 min read"
 author: "Shahzaib Bajwa"
 ---
 
-The Xero HubSpot integration is a free app built by HubSpot, listed as Data sync by HubSpot on the Xero App Store, that syncs contacts, products, invoices and payments between the two systems. It does not sync quotes or draft invoices, does not send HubSpot tax rates to Xero, and only moves records created after you connect it. If those gaps matter to you, a workflow in Make, Zapier or n8n can fill them.
+The Xero HubSpot integration is a free app built by HubSpot that syncs contacts, products, invoices and payments, but it does not sync quotes or draft invoices and does not send HubSpot tax rates to Xero. If those gaps matter, we build the workflow around it remotely across Australia, from A$3,500 for one workflow.
 
-Whether the free app is enough depends on which system creates your invoices and how clean your contact records are.
+The app is listed as Data sync by HubSpot on the Xero App Store, and it only moves records created after you connect it. Whether it is enough on its own depends on which system creates your invoices and how clean your contact records are.
 
 The typical problem it is meant to solve: a deal is marked closed won in HubSpot, someone in accounts retypes the customer, line items and price into Xero, and later a salesperson asks whether the invoice has been paid.
 
@@ -92,6 +92,8 @@ The app's ratings are low on both marketplaces. On the Australian Xero App Store
 
 Older guides mention a Xero-built HubSpot app. Check the current [Xero App Store collection for HubSpot](https://apps.xero.com/au/collection/connect-xero-and-hubspot), which also lists third-party apps that create Xero invoices from HubSpot deals.
 
+If your invoices start in job software rather than HubSpot, this guide is the wrong one. ServiceM8 and Tradify each have their own Xero connection, and our [Xero automation page](/integrations/xero) covers what they sync and what we add around them.
+
 ## Your options: native, marketplace app, middleware or custom
 
 | Option | Suits | Trade-off |
@@ -124,7 +126,9 @@ Every step has an owner and a stopping point. That matters more than which tool 
 - Decide what happens to historical invoices.
 - Write one page on field ownership, sync direction and who to call when something breaks.
 
-## We need to integrate Xero with HubSpot. Who can build this in Australia?
+## Who can build a Xero HubSpot integration in Australia?
+
+We do. bajwaa.dev builds Xero HubSpot workflows remotely across Australia, from A$3,500 for one workflow such as an approved deal becoming a draft Xero invoice with the payment written back to the deal, plus optional support from A$490 a month. Before quoting, we check whether the free Data sync app already covers what you need. It is enough when your contacts are clean, invoices only start in one system and nobody needs to approve a draft in Xero first, and in that case we will tell you to use it.
 
 Three kinds of provider do this work:
 
@@ -162,7 +166,11 @@ Payments can sync to HubSpot, but updating the deal stage or a deal property nee
 
 ### How much does a HubSpot and Xero integration cost?
 
-The native app is free with your subscriptions. A middleware build with rules and exception handling starts from A$3,500 with us. Our [cost guide](/blog/ai-implementation-cost-australia) explains what changes the price.
+The native app is free with your subscriptions. A middleware build with rules and exception handling starts from A$3,500 with us. Our [pricing page](/pricing) explains what changes the price.
+
+### Who can build a Xero HubSpot integration for us?
+
+HubSpot partners, Xero advisors and automation specialists all do parts of this work. We build the workflow between the two remotely across Australia from A$3,500 for one workflow, and ask your bookkeeper to sign off the GST mapping.
 
 ## Sources
 

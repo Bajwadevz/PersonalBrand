@@ -2,15 +2,17 @@
 title: "How much does AI automation cost in Australia?"
 seoTitle: "AI automation cost Australia: from A$3,500"
 date: "2026-11-19"
-updated: "2026-12-01"
+updated: "2026-12-03"
 description: "What AI automation costs an Australian small business in 2026: audit, build and support prices in AUD, tool running costs, and a worked first-year example."
-keywords: "ai automation cost australia, how much does ai automation cost, ai implementation cost australia, ai agency pricing australia, ai automation pricing"
+keywords: "ai automation cost australia, how much does ai automation cost, ai consultant cost, ai consulting cost australia, ai implementation cost australia, ai automation pricing"
 tags: ["Costs", "Getting started"]
-readingTime: "8 min read"
+readingTime: "10 min read"
 author: "Shahzaib Bajwa"
 ---
 
 For an Australian business with 5 to 50 staff, a first AI automation usually means one workflow: our builds start at A$3,500, and the monthly running cost is tool subscriptions (often under A$100 for one workflow, see the table below) plus optional support from A$490 a month. Before that there is a free 20-minute call and, if you want it, a fixed A$1,000 audit. Other Australian agencies publish prices from about A$750 for an audit to A$50,000 for a large project. The rest of this guide shows what drives the number, what the tools cost each month, and how our prices sit against other published Australian prices.
+
+If you searched for AI consultant cost or AI consulting cost in Australia, the same split applies. A consultant's audit or strategy session is published at about A$750 to A$5,000, and the build is priced separately. Our own prices, and what each stage includes, are on our [pricing page](/pricing).
 
 ## Quick answer: prices at a glance
 
@@ -23,6 +25,23 @@ For an Australian business with 5 to 50 staff, a first AI automation usually mea
 | Tools, paid to vendors | Often under A$100 a month for one workflow | The same tools at the same prices |
 
 Agency prices were collected from Australian agency websites and comparison guides on 29 November 2026. Tool prices are in the table further down.
+
+## Cost by type of automation
+
+The type of work changes the price more than the amount of AI in it. These are our published starting prices and the running costs to expect, not quotes. Running cost figures come from the tool table further down.
+
+| Type of automation | Example | Our build price | Running costs to expect |
+| --- | --- | --- | --- |
+| Enquiry into job software | Website and email enquiries land in ServiceM8 as jobs, with an SMS acknowledgement | From A$3,500. The worked example below is A$4,500 with SMS | Automation platform, often under A$100 a month, plus SMS |
+| Accounting step with rules | An accepted quote or approved deal becomes a draft Xero or MYOB invoice for your bookkeeper | From A$3,500 for one or two systems. Approvals and GST testing add to it | Automation platform |
+| Weekly report or summary | A Monday report from Xero and your job software | From A$3,500 | Automation platform and a little AI usage |
+| Missed-call text-back | A text goes out when a call is missed | Often cheaper as an off-the-shelf app than a build. See our [text-back guide](/blog/missed-call-text-back-systems-home-services) | A number and SMS |
+| AI receptionist that answers calls | Calls answered, sorted and booked into job software | Quoted once mapped, above A$3,500, because voice needs testing on real calls | Call minutes, about US$0.05 to US$0.31 a minute on the platforms we checked, plus a number |
+| Several systems or teams | A form into HubSpot, then ServiceM8, then Xero | Fixed quote once the workflow is mapped. Other agencies publish A$15,000 to A$50,000 for large projects | Platform tier set by volume |
+
+## AI consultant cost in Australia
+
+An AI consultant in Australia usually charges for advice and planning separately from the build. Published prices for an audit or strategy session run from about A$750 to A$5,000. Ours is the [AI Operations Audit](/ai-operations-audit) at a fixed A$1,000, covering up to two workflows and three systems. Some consultants stop at the plan. Others, like us, also build. Ask whether the plan's price is credited against the build, and whether the plan names the systems and the running costs or only the opportunity.
 
 ## What each of our steps includes
 
@@ -115,6 +134,10 @@ The example also shows when support is optional. For a single stable workflow, s
 ### How much does AI automation cost in Australia?
 
 Our builds start at A$3,500 for one workflow, with tools often under A$100 a month and optional support from A$490 a month. Published Australian agency prices run from about A$2,500 to A$50,000 for a build, depending on scope.
+
+### How much does an AI consultant cost in Australia?
+
+Published Australian prices for an AI audit or strategy session run from about A$750 to A$5,000, with the build priced separately. Our audit is a fixed A$1,000, and builds start at A$3,500 for one workflow.
 
 ### What hidden costs come with AI tools?
 

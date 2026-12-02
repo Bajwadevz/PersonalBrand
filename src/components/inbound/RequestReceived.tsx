@@ -12,10 +12,13 @@ export default function RequestReceived({ duplicate = false, request, calendar }
       <p>You asked for a call at one of these times ({zone}):</p>
       <ul>{request.times.map(time => <li key={time}>{callTimeLabel(time)}</li>)}</ul>
     </div>}
+    {request?.anyTime && request.times.length === 0 && <div className="received-times">
+      <p>You said any time this week suits ({zone}).</p>
+    </div>}
     <h3>What happens next</h3>
     <ol className="next-steps">
       <li>A person (not an automated sequence) reads your note.</li>
-      <li>We aim to reply within one business day (AEST/AWST) to confirm one of your times with a video-call link, or suggest another time if none work.</li>
+      <li>We aim to reply within one business day (AEST/AWST) to confirm a time with a video-call link, or suggest another time if yours do not work.</li>
       <li>On the 20-minute call we look at the task together. If a paid audit makes sense, we’ll say so; if not, we’ll tell you that too.</li>
     </ol>
     <p>Curious what comes after the call? <Link href="/ai-operations-audit">See what the A$1,000 AI Operations Audit includes</Link>.</p>

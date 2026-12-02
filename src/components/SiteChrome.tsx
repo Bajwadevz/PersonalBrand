@@ -6,6 +6,7 @@ import MotionRuntime from "./motion/MotionRuntime";
 import { usePathname } from "next/navigation";
 import Header from "./Header";
 import Footer from "./Footer";
+import StickyCallback from "./StickyCallback";
 
 /**
  * Concept demo pages under /demos/* render their own bespoke header, nav,
@@ -24,6 +25,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
         {children}
       </main>
       {!isDemo && <Footer />}
+      {!isDemo && <StickyCallback />}
       <MotionRuntime />
     </>
   );

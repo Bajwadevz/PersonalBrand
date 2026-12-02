@@ -5,7 +5,7 @@ import { CityFactsCard, CityFaq, CityPrices, CitySources, CityTable, OtherCities
 
 const detail: Detail = {
   path: "/ai-implementation-sydney",
-  title: "AI consultant and automation agency in Sydney",
+  title: "Sydney AI consultant for AI automation",
   description: "Remote AI consulting and automation for Sydney businesses with 5 to 50 staff, booked on Sydney time. Free call, A$1,000 audit, builds from A$3,500.",
   label: "Sydney and NSW",
   heading: "AI consultant and automation agency for Sydney businesses, working remotely.",
@@ -19,6 +19,10 @@ const detail: Detail = {
     ["CRM automation", "/solutions/crm-automation"],
     ["HubSpot and Xero integration guide", "/blog/hubspot-xero-integration-guide"],
     ["AI for clinics", "/industries/clinics"],
+    ["AI for builders", "/industries/builders"],
+    ["Cliniko AI and automation", "/integrations/cliniko"],
+    ["Xero automation", "/integrations/xero"],
+    ["Christmas and January call cover", "/blog/christmas-january-call-cover-australia"],
     ["Case study: clinic call-tracking CRM", "/work/clinic-call-tracking-crm"],
     ["Pricing", "/pricing"],
   ],
@@ -35,17 +39,19 @@ const mix = [
 ];
 
 const faq = [
-  ["Do you have an office in Sydney?", "No. bajwaa.dev works remotely and has no Sydney office, address or local team, and we do not visit sites. Calls, workflow reviews, testing and handover happen over video and screen share, booked on Sydney time. If you need someone in the room, a Sydney-based consultant will suit you better."],
-  ["How much does an AI consultant cost for a Sydney business?", "Our prices are the same everywhere in Australia. The first call is free, the AI Operations Audit is a fixed A$1,000, a build starts at A$3,500 for one workflow across one or two systems, and optional support starts at A$490 a month. Software and usage costs are billed to you directly, often under A$100 a month for one text-based workflow."],
-  ["What times are calls?", "The booking form offers weekday slots from 9am to 5pm in your time zone, split into morning, midday and afternoon. Sydney is on AEST (UTC+10), and on AEDT (UTC+11) during daylight saving, which runs from 4 October 2026 to 4 April 2027."],
-  ["Can you work with our bookkeeper or IT provider?", "Yes. We build in accounts your business owns and hand over written documentation and a recorded walkthrough, so your bookkeeper or IT provider can see what runs where and what to do when something fails."],
-  ["Do we have to change software?", "Usually not. Most projects connect what you already use, such as HubSpot, Xero, MYOB, Cliniko, ServiceM8 or simPRO, through an automation platform like Make, n8n or Zapier. The audit checks what your current plans allow before anything is quoted."],
+  ["What times are calls, and does daylight saving change them?", "Every call is a video call booked in Sydney time, because we have no Sydney office and do not visit sites. The booking form offers weekday slots from 9am to 5pm in your time zone. Sydney is on AEST (UTC+10), and on AEDT (UTC+11) during daylight saving, which runs from 4 October 2026 to 4 April 2027, so a 10am booking stays 10am for you either way."],
+  ["Can an AI receptionist record calls in NSW?", "Recording is covered in NSW by the Surveillance Devices Act 2007, and consent rules differ between states, so a caller ringing from interstate may be covered by a different law. Get advice for your situation before you record. Every system we build tells callers at the start that the call is recorded and that they are speaking with an automated assistant."],
+  ["Is there NSW government help with AI for a small business?", "The federal Digital Solutions program offers low-cost one-on-one digital advice, including on AI, and in NSW it is delivered by the Australian School of Employment. We found no NSW state grant open for AI or digital adoption on 3 December 2026."],
 ] as const;
 
 const sources: CitySource[] = [
   { publisher: "Australian Small Business and Family Enterprise Ombudsman", title: "Location of Australia’s small businesses by state and territory", date: "February 2024 (data at 30 June 2023)", href: "https://www.asbfeo.gov.au/sites/default/files/2024-03/Location%20of%20Australia%E2%80%99s%20small%20businesses%20by%20state%20and%20territory.pdf" },
   { publisher: "NSW Government", title: "NSW Charter for Small Business progress report: small business figures", date: "current at 18 September 2025", href: "https://www.nsw.gov.au/working-and-business/charter-for-small-business-progress-report/small-business-landscape" },
   { publisher: "NSW Government", title: "Daylight saving", date: "dates for 2026 to 2027, viewed 1 December 2026", href: "https://www.nsw.gov.au/living-in-nsw/daylight-saving" },
+  { publisher: "NSW Legislation", title: "Surveillance Devices Act 2007 (NSW)", date: "current version, viewed 3 December 2026", href: "https://legislation.nsw.gov.au/view/html/inforce/current/act-2007-064" },
+  { publisher: "business.gov.au", title: "Digital Solutions: providers by state", date: "viewed 3 December 2026", href: "https://business.gov.au/digitalsolutions" },
+  { publisher: "NSW Government", title: "Public holidays", date: "2026 to 2027 dates, viewed 3 December 2026", href: "https://www.nsw.gov.au/about-nsw/public-holidays" },
+  { publisher: "Cliniko", title: "Connected apps: artificial intelligence", date: "viewed 3 December 2026", href: "https://www.cliniko.com/connected-apps/artificial-intelligence/" },
   { publisher: "bajwaa.dev", title: "Google Ads monthly search volume for searches made from inside Sydney", date: "collected 1 December 2026", note: "Pulled through a third-party keyword tool. Search volume shows interest, not the number of customers a vendor has." },
 ];
 
@@ -101,7 +107,29 @@ export default function Page() {
         <h2 id="sydney-software" data-reveal>The software Sydney businesses look up most.</h2>
         <div className="city-prose">
           <p>Search volume is not a customer count, but it shows which tools people in a city are researching. From inside Sydney each month there are about 5,400 searches for Cliniko, 4,400 for ServiceM8, 1,900 each for simPRO and AroFlo, and 5,400 for the automation tool n8n. Searches for “hubspot xero integration” from inside Sydney (50 a month) are the highest of the five capitals we checked.</p>
-          <p>For a business with 5 to 50 staff that usually means clinics on Cliniko, trades on ServiceM8 or simPRO, and professional firms running HubSpot beside Xero. We connect them through Make, n8n or Zapier, chosen by your volumes and who will maintain it. Our <Link href="/blog/hubspot-xero-integration-guide">HubSpot and Xero integration guide</Link> explains the most common pairing.</p>
+          <p>For a business with 5 to 50 staff that usually means clinics on Cliniko, trades on ServiceM8 or simPRO, and professional firms running HubSpot beside Xero. We connect them through Make, n8n or Zapier, chosen by your volumes and who will maintain it. Our <Link href="/blog/hubspot-xero-integration-guide">HubSpot and Xero integration guide</Link> explains the most common pairing, our <Link href="/integrations/cliniko">Cliniko page</Link> covers what Cliniko already does for reminders and recalls, and our <Link href="/integrations/xero">Xero automation page</Link> covers getting jobs and clients into Xero without retyping.</p>
+          <p>Construction and health care are two of the five biggest small business groups in NSW, so the pages most Sydney owners start with are <Link href="/industries/builders">AI for builders and renovators</Link> and <Link href="/industries/clinics">AI for clinics and allied health</Link>.</p>
+        </div>
+      </section>
+
+      <section className="agency-wrap agency-section" aria-labelledby="sydney-rules">
+        <p className="kicker">NSW rules and programs</p>
+        <h2 id="sydney-rules" data-reveal>NSW rules and programs to know first.</h2>
+        <div className="city-prose">
+          <p>Call recording in NSW is covered by the <a href="https://legislation.nsw.gov.au/view/html/inforce/current/act-2007-064">Surveillance Devices Act 2007</a>. Consent rules for recording differ from state to state, and a caller ringing from interstate may be covered by their own state’s law, so get advice for your situation before any system records calls. Ours announce the recording and the AI at the start of every call. We are not lawyers.</p>
+          <p>The federal <a href="https://business.gov.au/digitalsolutions">Digital Solutions</a> program offers businesses with fewer than 20 full-time staff up to 5 hours of one-on-one digital advice for a small fee, plus free workshops, and AI is one of its topics. In NSW it is delivered by the Australian School of Employment. It is a sensible first step before paying anyone, including us.</p>
+          <p>We found no NSW state grant open for AI or digital adoption by small businesses when we checked on 3 December 2026. Rounds open and close, so check Service NSW before you plan around one.</p>
+        </div>
+      </section>
+
+      <section className="city-band" aria-labelledby="sydney-after-hours">
+        <div className="agency-wrap agency-section">
+          <p className="kicker">After hours</p>
+          <h2 id="sydney-after-hours" data-reveal>After-hours and overflow calls in Sydney.</h2>
+          <div className="city-prose">
+            <p>Sydney spends the whole summer close-down on AEDT (UTC+11). The NSW public holidays over the break are Friday 25 December, Saturday 26 December, Monday 28 December (the additional day for Boxing Day) and Friday 1 January. If nobody will be answering then, our <Link href="/blog/christmas-january-call-cover-australia">Christmas and January call cover guide</Link> compares a Sydney answering service, an AI receptionist and missed-call text-back, with prices checked on 3 December 2026.</p>
+            <p>Overflow is a year-round problem for Sydney clinics, where the front desk is checking someone in when the phone rings. Cliniko’s connected-apps directory listed about ten AI receptionist products that book into Cliniko when we checked on 3 December 2026. Our <Link href="/solutions/ai-receptionist">AI receptionist page</Link> explains how calls are answered, sorted and passed to a person, and what we check before recommending any product.</p>
+          </div>
         </div>
       </section>
 

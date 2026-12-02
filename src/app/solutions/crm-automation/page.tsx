@@ -149,6 +149,7 @@ export default function Page() {
       <section className="agency-wrap agency-section" aria-labelledby="crm-problems">
         <p className="kicker">Common CRM problems we fix</p>
         <h2 id="crm-problems" data-reveal>Where customer records go wrong.</h2>
+        <p className="section-lead" data-reveal>If HubSpot and Xero are part of the problem, start with our <Link className="underline underline-offset-4" href="/blog/hubspot-xero-integration-guide">Xero HubSpot integration guide</Link>. If quotes go cold before anyone follows them up, read <Link className="underline underline-offset-4" href="/blog/quote-follow-up-automation-tradies">quote follow-up automation for tradies</Link>.</p>
         <ul className="sol-problems">
           {problems.map(([t, c], i) => (
             <li key={t} className="glass" data-reveal style={{ ["--d" as string]: `${(i % 3) * 70}ms` }}>

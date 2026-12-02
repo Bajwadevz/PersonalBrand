@@ -2,17 +2,18 @@
 title: "Automated decisions and the Privacy Act: a small business checklist"
 seoTitle: "Privacy Act automated decisions checklist"
 date: "2026-11-30"
-description: "The Privacy Act's automated decision rules start 10 December 2026. Who they cover, whether your AI receptionist or lead scoring counts, and what to change."
-keywords: "privacy act automated decision making small business, app 1.7 automated decisions, privacy act ai small business, 10 december 2026 privacy changes, privacy policy automated decisions"
+updated: "2026-12-03"
+description: "The Privacy Act automated decision rules start 10 December 2026: who is covered, how broadly the OAIC reads them, and a sample privacy policy clause."
+keywords: "automated decision making privacy act, privacy act automated decision making small business, app 1.7 automated decisions, automated decision making privacy policy, does the privacy act apply to small business"
 tags: ["Compliance"]
-readingTime: "9 min read"
+readingTime: "11 min read"
 author: "Shahzaib Bajwa"
 noindex: true
 ---
 
 From 10 December 2026, a business covered by the Privacy Act must say in its privacy policy when it uses a computer program and personal information to make, or substantially help make, decisions that could reasonably be expected to significantly affect people's rights or interests. The rule is in Australian Privacy Principles 1.7 to 1.9. Most businesses with turnover of A$3 million or less are exempt, but some are covered whatever their size, including any business that provides a health service and holds health information.
 
-This is general information, not legal advice. We are not lawyers. The rule and the exemption below were read on the Federal Register of Legislation on 30 November 2026, and you should get advice for your own business.
+This is general information, not legal advice. We are not lawyers. The rule and the exemption below were read on the Federal Register of Legislation on 30 November 2026, the law firm summaries were re-read on 3 December 2026, and you should get advice for your own business.
 
 ## What the new rule says
 
@@ -40,20 +41,27 @@ Section 6D(4) lists businesses that are covered regardless of turnover. A busine
 
 So a physio, dental or allied health clinic with turnover well under A$3 million is covered. So is a business that buys or sells lead lists.
 
-The exemption is staying for now. The exposure draft of the Privacy Amendment (Personal Data Protection) Bill 2026, released on 31 August 2026, leaves the A$3 million small business exemption in place ([A&O Shearman, 4 September 2026](https://www.aoshearman.com/en/insights/new-rules-of-engagement-australias-draft-privacy-bill-and-what-it-means-for-your-business)). It is a draft and could change before it reaches Parliament, so check again before relying on it.
+The exemption is staying for now. The exposure draft of the Privacy Amendment (Personal Data Protection) Bill 2026, often called tranche 2 of the privacy reforms, was released on 31 August 2026 and leaves the A$3 million small business exemption in place ([A&O Shearman, 4 September 2026](https://www.aoshearman.com/en/insights/new-rules-of-engagement-australias-draft-privacy-bill-and-what-it-means-for-your-business)). Consultation closed on 18 September 2026 ([DLA Piper, 4 September 2026](https://privacymatters.dlapiper.com/2026/09/australia-privacy-reform-consultation-draft-outlines-proposed-next-steps/)). A&O Shearman notes the draft's commencement table is blank, and as of 3 December 2026 we found no date for the bill to be introduced to Parliament. It is a draft and could change, so check again before relying on it.
 
 ## What the OAIC guidance says
 
 The Office of the Australian Information Commissioner released its final guidance, including updated APP 1 guidelines and a fact sheet, on 30 September 2026. According to a summary by law firm Allens ([2 October 2026](https://www.allens.com.au/insights-news/insights/2026/10/mandatory-automated-decision-making-disclosure-requirements-are-coming-key-takeaways-from-the-oaic-guidance/)):
 
-- The scope is broad. It covers rule-based tools, AI and machine learning, spreadsheets, and generative AI and chatbots.
-- A program is in scope if its output is a key factor with a direct connection to the decision, whether it decides or only advises.
-- Having a person review the output does not take a tool out of scope if the output is a material input to the decision.
-- Significant interests include health, housing, finance, employment and utilities. Differential or personalised pricing can be in scope.
+- The scope is broad. It covers rule-based tools, AI and machine learning, everyday software including spreadsheets, and generative AI and chatbots.
+- A program is "substantially and directly related" to a decision if its output is a key factor with a direct connection to the human's decision. The guidance weighs how much people rely on the output, how likely they are to override it, whether it advises or decides, and how built-in the tool is to the process.
+- Having a person review the output does not take a tool out of scope. Where the output is a material input to the decision, it should be captured regardless of human oversight. In plain words, a tool that materially assists a person can count.
+- Significant interests include health, housing, finance, employment and utilities. There is also a vulnerability test: a decision can be in scope if it produces materially different outcomes for a vulnerable group compared with the general population.
+- Targeted content or advertising may be captured if it results in differential or personalised pricing. Allens notes the boundary for targeted advertising is still unclear.
 - The obligation sits with the business that uses the tool, not with the software vendor. You may need information from your suppliers to describe what their products do.
 - The guidance is not prescriptive about detail. You can group decisions into kinds, but processes with different purposes, outcomes or data should be listed separately.
 
 The OAIC's own [APP 1.7 to 1.9 fact sheet](https://www.oaic.gov.au/__data/assets/pdf_file/0021/269013/APP-1.7-1.9-Transparency-Obligation-Fact-Sheet.PDF) and [announcement](https://www.oaic.gov.au/news/media-centre/new-resources-on-transparency-for-use-of-ai-and-automated-decision-making) are the primary sources.
+
+## What this means for clinics
+
+A clinic is the small business most likely to be caught. The health service exception in s6D(4) means a physio, dental, psychology or allied health practice is covered by the Privacy Act whatever its turnover, so APP 1.7 to 1.9 apply to it from 10 December 2026. Health is also one of the interests the OAIC guidance names as significant.
+
+So if a clinic uses a program that triages patients, decides how soon someone is seen, or decides who is offered a cancelled appointment, assume it needs to go in the privacy policy and get advice on the wording. Reminder messages that go to everyone on a timetable are less likely to count. Our [Cliniko page](/integrations/cliniko) covers how we keep a person approving anything new that goes to patients.
 
 ## Does your AI receptionist, lead scoring or CRM automation count?
 
@@ -80,6 +88,24 @@ The test turns on whether the decision could reasonably be expected to significa
 6. Check your other privacy duties at the same time, such as telling callers about recording and where call data is stored. Our [call recording guide](/blog/ai-call-recording-laws-australia) covers both.
 7. Set a date to review it whenever you add an automation or a vendor adds an AI feature.
 
+## A sample privacy policy clause
+
+This is an example to adapt with advice, not wording to copy as it stands. It follows the three things APP 1.8 asks for: the kinds of personal information the programs use, the kinds of decisions made by programs alone, and the kinds of decisions a program substantially and directly helps a person make. Replace every square-bracketed part with what your tools actually do.
+
+> **Example only. Adapt with legal advice.**
+>
+> **Automated decisions.** We use computer programs that use personal information to make, or help our staff make, some decisions about you.
+>
+> Decisions made by a program alone: [for example, our online booking system decides which appointment times are offered to you, based on the service you choose and your location].
+>
+> Decisions where a program helps a person decide: [for example, our phone answering system records your call and marks how urgent your job appears, and a staff member reviews this before deciding when we attend].
+>
+> The kinds of personal information these programs use include [your name, contact details, address, the details of your enquiry and your history with us].
+>
+> If you have a question about a decision, contact [name] at [email].
+
+Keep it in the privacy policy you already publish. The guidance allows decisions to be grouped into kinds rather than listing every step, but processes with different purposes, outcomes or data should be listed separately.
+
 If you are building something new, it is easier to design the disclosure in at the start. When we scope an automation in an [AI Operations Audit](/ai-operations-audit), we list what each workflow decides and what data it uses, which is most of what step 3 needs.
 
 ## When you do not need to do anything
@@ -94,11 +120,15 @@ Businesses covered by the Privacy Act must describe in their privacy policy the 
 
 ### Does the small business exemption still exist?
 
-Yes. Businesses with annual turnover of A$3 million or less are generally exempt, and the August 2026 draft reform bill keeps the exemption. Health service providers holding health information, businesses that trade in personal information, Commonwealth contractors and credit reporting bodies are covered regardless.
+Yes. Businesses with annual turnover of A$3 million or less are generally exempt, and the August 2026 tranche 2 exposure draft keeps the exemption. Health service providers holding health information, businesses that trade in personal information, Commonwealth contractors and credit reporting bodies are covered regardless. No date has been set for the draft to go to Parliament.
 
 ### Does my CRM count as automated decision-making?
 
 Only if it uses personal information to make, or substantially help make, a decision that could significantly affect someone. A CRM that stores contacts and sends fixed reminders is unlikely to. A CRM that scores leads and drops low scorers, or sets prices per customer, is closer to the line.
+
+### What should my privacy policy say about automated decisions?
+
+APP 1.8 asks for three things: the kinds of personal information your programs use, the kinds of decisions they make alone, and the kinds where they substantially and directly help a person decide. The sample clause above shows one way to set that out in plain words. Adapt it with advice.
 
 ### Does having a person check the result get me out of it?
 
@@ -112,8 +142,10 @@ The OAIC enforces the Privacy Act, and penalties depend on the breach. Get advic
 
 - Privacy and Other Legislation Amendment Act 2024 (Cth), Act No. 128 of 2024, Schedule 1 Part 15 (APP 1.7 to 1.9) and commencement table: [legislation.gov.au](https://www.legislation.gov.au/C2024A00128/asmade/text) (read 30 November 2026)
 - Privacy Act 1988 (Cth), s6D, compilation of 4 June 2026: [legislation.gov.au](https://www.legislation.gov.au/C2004A03712/latest/text) (read 30 November 2026)
-- Allens, "Mandatory automated decision-making disclosure requirements are coming: key takeaways from the OAIC guidance", 2 October 2026: [allens.com.au](https://www.allens.com.au/insights-news/insights/2026/10/mandatory-automated-decision-making-disclosure-requirements-are-coming-key-takeaways-from-the-oaic-guidance/)
-- A&O Shearman, "New rules of engagement: Australia's draft privacy bill", 4 September 2026: [aoshearman.com](https://www.aoshearman.com/en/insights/new-rules-of-engagement-australias-draft-privacy-bill-and-what-it-means-for-your-business)
+- Allens, "Mandatory automated decision-making disclosure requirements are coming: key takeaways from the OAIC guidance", 2 October 2026: [allens.com.au](https://www.allens.com.au/insights-news/insights/2026/10/mandatory-automated-decision-making-disclosure-requirements-are-coming-key-takeaways-from-the-oaic-guidance/) (re-read 3 December 2026)
+- A&O Shearman, "New rules of engagement: Australia's draft privacy bill", 4 September 2026: [aoshearman.com](https://www.aoshearman.com/en/insights/new-rules-of-engagement-australias-draft-privacy-bill-and-what-it-means-for-your-business) (re-read 3 December 2026)
+- DLA Piper, "Australia: privacy reform consultation draft outlines proposed next steps", 4 September 2026: [privacymatters.dlapiper.com](https://privacymatters.dlapiper.com/2026/09/australia-privacy-reform-consultation-draft-outlines-proposed-next-steps/) (read 3 December 2026)
+- OAIC, APP guidelines chapter 1 (APP 1): [oaic.gov.au](https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-1-app-1-open-and-transparent-management-of-personal-information)
 - OAIC, APP 1.7 to 1.9 transparency obligation fact sheet, September 2026: [oaic.gov.au](https://www.oaic.gov.au/__data/assets/pdf_file/0021/269013/APP-1.7-1.9-Transparency-Obligation-Fact-Sheet.PDF)
 - OAIC, New resources on transparency for use of AI and automated decision-making: [oaic.gov.au](https://www.oaic.gov.au/news/media-centre/new-resources-on-transparency-for-use-of-ai-and-automated-decision-making)
 

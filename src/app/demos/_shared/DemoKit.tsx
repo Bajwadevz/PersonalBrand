@@ -93,7 +93,7 @@ export function DemoRoot({
     <div ref={ref} className={`mdn ${className}`} style={themeVars(theme)}>
       <div className="mdn-concept">
         <span>Concept demo by bajwaa.dev, not a live service business</span>
-        <Link href="/services/websites">Build a site like this →</Link>
+        <Link href="/contact">Talk to us about a build →</Link>
       </div>
       {children}
     </div>

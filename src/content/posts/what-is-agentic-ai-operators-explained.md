@@ -2,8 +2,8 @@
 title: "What is agentic AI, and is it safe for a small business?"
 seoTitle: "What is agentic AI? A plain-English guide"
 date: "2025-02-14"
-updated: "2026-11-30"
-description: "Agentic AI takes steps in your software instead of just answering questions. What it is, where it helps, and whether it is safe under Australian privacy law."
+updated: "2026-12-03"
+description: "Agentic AI takes steps in your software instead of only answering questions. What it is, where it helps and if it is safe under Australian privacy law."
 keywords: "what is agentic ai, ai agents explained, ai agents for small business australia, agentic ai privacy act"
 tags: ["Getting started", "Compliance"]
 readingTime: "8 min read"

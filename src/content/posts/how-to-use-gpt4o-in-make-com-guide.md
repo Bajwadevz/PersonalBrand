@@ -2,7 +2,7 @@
 title: "How to use GPT-4o and newer OpenAI models in Make.com"
 seoTitle: "How to use GPT-4o and OpenAI models in Make"
 date: "2025-03-22"
-updated: "2026-11-30"
+updated: "2026-12-03"
 description: "Connect OpenAI to Make.com step by step: which models replaced GPT-4o, module setup, prompts, AUD running costs and where your data is processed."
 keywords: "how to use gpt-4o in make.com, make.com openai module, connect openai to make, make openai generate a response, openai make cost"
 tags: ["Tools", "Integrations"]
@@ -69,7 +69,7 @@ Start with the smallest model and move up only for the steps where you see quali
 
 These use the same stack as the original guide. Swap the trigger and final step for the tools you run.
 
-1. **Research:** new CRM lead, then OpenAI (enrichment prompt with the company name), then Parse JSON, then update the CRM record. See our [lead research build](/blog/ai-lead-research-system-make-openai) for the full prompt.
+1. **Research:** new CRM lead, then fetch the company website text, then OpenAI (enrichment prompt with that text), then Parse JSON, then update the CRM record. Give the model the website text and tell it to use only that, or it will invent details. Our [Clay, Apollo and Sales Navigator comparison](/blog/clay-vs-apollo-vs-linkedin-sales-nav-ai-outreach) covers the research step and the Spam Act rules for what you do with it.
 2. **Summarise:** new document or sheet row, then OpenAI ("Summarise the following in three bullets"), then a Notion page or Slack message.
 3. **Write:** new qualified lead, then OpenAI (reply draft using the enquiry details), then a Gmail draft for a person to review and send.
 
@@ -100,7 +100,7 @@ This matters if your scenarios handle customer names, phone numbers or health de
 - **Your own OpenAI connection** sends data to OpenAI's standard API, outside Australia. OpenAI says API data is [not used to train its models](https://developers.openai.com/api/docs/guides/your-data) unless you opt in, and abuse monitoring logs are kept for up to 30 days.
 - **Processing in Australia** is possible on OpenAI's side, with limits. Its [data residency guide](https://developers.openai.com/api/docs/guides/data-residency) lists an Australian endpoint (au.api.openai.com). In-region processing covers only GPT-6 Luna, through the Responses and Chat Completions endpoints, on standard pay-as-you-go. Your organisation must be approved through OpenAI sales, the region is set per project, and OpenAI charges a 10% uplift on residency endpoints for models released on or after 5 March 2026.
 
-We could not confirm that Make's OpenAI app can be pointed at the Australian endpoint. Make's HTTP module can call any URL, so a request to au.api.openai.com with a project key is possible, but the data still passes through Make's US or EU servers on the way. If data must stay in Australia end to end, self-hosted n8n in an Australian region is the more realistic option. Our [n8n, Make and Zapier comparison](/blog/n8n-vs-make-vs-zapier-australia) covers that.
+We could not confirm that Make's OpenAI app can be pointed at the Australian endpoint. Make's HTTP module can call any URL, so a request to au.api.openai.com with a project key is possible, but the data still passes through Make's US or EU servers on the way. If data must stay in Australia end to end, self-hosted n8n in an Australian region is the more realistic option. Our [n8n, Make and Zapier comparison](/blog/n8n-vs-make-vs-zapier-australia) covers that, and our [n8n consultant page](/integrations/n8n) explains self-hosting costs and who maintains the server.
 
 The OAIC's guidance on [privacy and commercially available AI products](https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products) covers disclosing personal information overseas (APP 8). Get advice for your situation if you handle health or other sensitive information.
 

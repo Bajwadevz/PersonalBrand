@@ -11,6 +11,7 @@ import "./home.css";
 import PinnedProblems from "@/components/motion/PinnedProblems";
 import CaseStudyCards from "@/components/CaseStudyCards";
 import { ClipboardCheck, FileText, KeyRound, LifeBuoy, LockKeyhole, Activity } from "lucide-react";
+import { ORGANISATION_SENTENCE } from "@/lib/site-identity";
 
 export const metadata = { ...agencyMeta("/", "AI automation agency for Australian SMEs", "AI automation agency for Australian small businesses. We cut repetitive admin, fix CRM workflows and connect HubSpot, Xero and MYOB, delivered remotely."), title: { absolute: "AI automation agency for Australian SMEs | bajwaa.dev" } };
 const problems = [
@@ -35,15 +36,33 @@ const trust = [
   [Activity, "Monitored, with logs", "Each run is logged. Failed steps retry safely and anything that still fails lands in a queue with an alert, not in silence."],
   [LifeBuoy, "Clear support boundaries", "A defect window after launch, then optional support with defined hours and response times. New features are always quoted separately."],
 ] as const;
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://bajwaa.dev" }],
+};
+const trades = [
+  ["air conditioning and HVAC businesses", "/industries/air-conditioning"], ["plumbers", "/industries/plumbing"], ["electricians", "/industries/electricians"],
+  ["builders and renovators", "/industries/builders"], ["clinics and allied health practices", "/industries/clinics"],
+] as const;
+const software = [
+  ["ServiceM8", "/integrations/servicem8"], ["simPRO", "/integrations/simpro"], ["Xero", "/integrations/xero"],
+  ["MYOB", "/integrations/myob"], ["Cliniko", "/integrations/cliniko"], ["n8n", "/integrations/n8n"],
+] as const;
+/** "a, b, c and d" with each item linked. */
+function linkList(items: readonly (readonly [string, string])[]) {
+  return items.map(([text, href], i) => <span key={href}>{i === 0 ? "" : i === items.length - 1 ? " and " : ", "}<Link href={href}>{text}</Link></span>);
+}
 export default function Home() {
   return <article className="agency">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
     <section className="agency-hero">
       <GlobalGridBackground />
       <div className="agency-wrap hero-content hero-seq">
         <h1><span className="kicker h1-kicker"><span className="signal-dot" aria-hidden="true" /> AI automation agency for Australian businesses</span><span className="sr-only">: </span><span className="line"><span>Your business,</span></span> <span className="line"><span>without the <em>busywork.</em></span></span></h1>
-        <p className="lead">We are an AI automation agency that implements AI-powered workflows to reduce repetitive admin, improve your CRM and help your existing systems work together.</p>
+        <p className="lead">{ORGANISATION_SENTENCE}</p>
         <div className="hero-cta"><CallLink /></div>
-        <p className="hero-note">Built around the tools you already use. Scoped, tested and handed over with training, so your team can run it.</p>
+        <p className="hero-note">We act as your <Link className="underline underline-offset-4" href="/ai-implementation">AI consultant</Link> and your build team. Scoped, tested and handed over with training, so your team can run it.</p>
         <Link className="hero-process-link" href="#how-engagements-work">See how it works <span aria-hidden="true">↓</span></Link>
       </div>
       <HeroSystemMap />
@@ -69,11 +88,26 @@ export default function Home() {
       <div className="trust-grid home-trust">{trust.map(([Icon,title,copy],i)=><section key={title} className="trust-item" data-reveal style={{["--d" as string]:`${(i%3)*80}ms`}}><Icon size={22} aria-hidden="true"/><h3>{title}</h3><p>{copy}</p></section>)}</div>
       <Link className="work-link" href="/how-it-works">See the delivery process <span aria-hidden="true">↗</span></Link>
     </section>
-    <section className="agency-wrap detail-list">
+    <section className="agency-wrap detail-list" aria-label="Trades, software and where we work">
+      <section data-reveal>
+        <h2>Trades we work with.</h2>
+        <div>
+          <p>We set up AI receptionists, enquiry follow-up and admin automation for {linkList(trades)}. Each page lists the workflows we build for that trade, the software involved and what it costs.</p>
+        </div>
+      </section>
+      <section data-reveal>
+        <h2>Software we connect.</h2>
+        <div>
+          <p>Most builds join up software you already pay for: {linkList(software)}. If you run HubSpot and Xero together, our <Link href="/blog/hubspot-xero-integration-guide">Xero HubSpot integration</Link> guide covers what the free sync does and where it stops.</p>
+        </div>
+      </section>
       <section data-reveal>
         <h2>AI implementation across Australia.</h2>
-        <p>We work remotely with Australian teams. If you’re in Western Australia, see how we scope workflows and schedule discovery in Perth time. <Link href="/ai-implementation-perth">AI implementation for Perth and WA →</Link></p>
-        <p>We also work remotely with businesses in <Link href="/ai-implementation-sydney">Sydney</Link>, <Link href="/ai-implementation-melbourne">Melbourne</Link>, <Link href="/ai-implementation-brisbane">Brisbane</Link> and <Link href="/ai-implementation-adelaide">Adelaide</Link>.</p>
+        <div>
+          <p>We work remotely with Australian teams. If you’re in Western Australia, see how we scope workflows and schedule discovery in Perth time. <Link href="/ai-implementation-perth">AI implementation for Perth and WA →</Link></p>
+          <p>We also work remotely with businesses in <Link href="/ai-implementation-sydney">Sydney</Link>, <Link href="/ai-implementation-melbourne">Melbourne</Link>, <Link href="/ai-implementation-brisbane">Brisbane</Link> and <Link href="/ai-implementation-adelaide">Adelaide</Link>.</p>
+          <p>Comparing agencies first? Read our guide on <Link href="/blog/how-to-choose-ai-automation-agency-australia">how to choose an AI automation agency</Link> in Australia.</p>
+        </div>
       </section>
     </section>
     <section className="agency-wrap agency-section" aria-labelledby="home-insights">

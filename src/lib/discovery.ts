@@ -1,5 +1,20 @@
 export const agencyEmail = "shahzo@bajwaa.dev";
 export const teamSizes = ["Just me", "2 to 10", "11 to 50", "51 to 200", "201+"] as const;
+/** One-tap alternative to picking 1 to 3 call windows. Sent as the only `times` value. */
+export const anyTimeValue = "any";
+export const anyTimeLabel = "Any time this week";
+
+/** Optional "How did you hear about us?" answers. Only these keys are stored. */
+export const heardFromOptions = [
+  ["google", "Google or another search engine"],
+  ["ai-assistant", "ChatGPT or another AI assistant"],
+  ["linkedin", "LinkedIn"],
+  ["referral", "Someone recommended you"],
+  ["directory", "A directory or list of agencies"],
+  ["other", "Somewhere else"],
+] as const;
+export const heardFromLabel = (key: string) => heardFromOptions.find(([value]) => value === key)?.[1] ?? "";
+
 export const campaignKeys = ["utm_source", "utm_medium", "utm_campaign"] as const;
 
 /** Limits for the short call-back request, shared by the form and the server. */

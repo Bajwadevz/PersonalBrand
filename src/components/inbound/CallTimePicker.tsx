@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { anyTimeLabel, anyTimeValue } from "@/lib/discovery";
 import { callDays, callPeriods, callTimeZones, maxCallTimes, zoneFromBrowser } from "@/lib/scheduling";
 
 /**
- * Preferred call windows (1 to 3) plus the visitor's time zone. Works as plain
- * checkboxes without JavaScript; the server enforces the same limits.
+ * Preferred call windows (1 to 3), or one tap for "any time this week", plus the visitor's
+ * time zone, which defaults from the browser. Works as plain checkboxes without JavaScript;
+ * the server enforces the same limits.
  */
 export default function CallTimePicker({ error, onChange }: { error?: string; onChange?: (times: string[]) => void }) {
   const [times, setTimes] = useState<string[]>([]);
@@ -20,18 +22,30 @@ export default function CallTimePicker({ error, onChange }: { error?: string; on
     } catch { /* Fall back to a manual choice. */ }
   }, []);
 
-  function toggle(value: string, checked: boolean) {
-    const next = checked ? [...times, value].slice(0, maxCallTimes) : times.filter(time => time !== value);
+  function update(next: string[]) {
     setTimes(next);
     onChange?.(next);
   }
 
-  const full = times.length >= maxCallTimes;
+  // Windows and "any time" exclude each other: picking one clears the other.
+  function toggle(value: string, checked: boolean) {
+    const windows = times.filter(time => time !== anyTimeValue);
+    update(checked ? [...windows, value].slice(0, maxCallTimes) : windows.filter(time => time !== value));
+  }
+
+  const anyTime = times.includes(anyTimeValue);
+  const full = !anyTime && times.length >= maxCallTimes;
   return <div className="call-request">
     <fieldset className="call-times" aria-describedby={`call-times-hint${error ? " call-times-error" : ""}`} aria-invalid={error ? true : undefined}>
-      <legend>When could you talk? <span className="field-note">Pick 1 to 3 windows</span></legend>
-      <p id="call-times-hint" className="field-hint">Weekdays, in your time zone. We’ll confirm one of these by email.{full ? " You’ve picked three." : ""}</p>
+      <legend>When could you talk? <span className="field-note">Any time, or pick 1 to 3 windows</span></legend>
+      <p id="call-times-hint" className="field-hint">Weekdays, in your time zone. We’ll confirm a time by email.{full ? " You’ve picked three." : ""}</p>
       {error && <p id="call-times-error" className="field-error">{error}</p>}
+      <div className="chips mb-3">
+        <label className="chip">
+          <input type="checkbox" name="times" value={anyTimeValue} checked={anyTime} onChange={event => update(event.currentTarget.checked ? [anyTimeValue] : [])} />
+          <span>{anyTimeLabel}</span>
+        </label>
+      </div>
       <div className="time-grid" role="presentation">
         <span aria-hidden="true" />
         {callPeriods.map(([key, , hours]) => <span key={key} className="time-head" aria-hidden="true">{hours}</span>)}

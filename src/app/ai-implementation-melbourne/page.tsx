@@ -5,7 +5,7 @@ import { CityFactsCard, CityFaq, CityPrices, CitySources, CityTable, OtherCities
 
 const detail: Detail = {
   path: "/ai-implementation-melbourne",
-  title: "AI agency and AI consultant for Melbourne",
+  title: "Melbourne AI automation agency and consultant",
   description: "A remote AI agency and consultant for Melbourne businesses with 5 to 50 staff: quote follow-up, CRM and calls. A$1,000 audit, builds from A$3,500.",
   label: "Melbourne and Victoria",
   heading: "An AI agency and AI consultant for Melbourne businesses, delivered remotely.",
@@ -20,6 +20,10 @@ const detail: Detail = {
     ["Case study: construction CRM", "/work/construction-crm"],
     ["ServiceM8: what is built in and what to add", "/integrations/servicem8"],
     ["AI receptionist", "/solutions/ai-receptionist"],
+    ["AI for clinics", "/industries/clinics"],
+    ["Cliniko AI and automation", "/integrations/cliniko"],
+    ["Xero automation", "/integrations/xero"],
+    ["Christmas and January call cover", "/blog/christmas-january-call-cover-australia"],
     ["Pricing", "/pricing"],
   ],
 };
@@ -35,17 +39,17 @@ const areas = [
 ];
 
 const faq = [
-  ["Are you a Melbourne AI agency?", "We work with Melbourne businesses, but we are not based there. bajwaa.dev has no Melbourne office, address or local team, and we do not do site visits. Every stage runs over video calls and screen share, booked in Melbourne business hours."],
-  ["What does an AI agency actually do for a business with 5 to 50 staff?", "Mostly it connects the tools you already pay for and adds AI where a judgement call is repetitive: sorting enquiries, drafting follow-ups, summarising calls. A person still approves anything that sends money or messages a customer. The work is closer to setting up good plumbing between systems than to building a chatbot."],
-  ["How much does it cost?", "The same as everywhere in Australia: a free 20-minute call, a fixed A$1,000 audit, builds from A$3,500 for one workflow across one or two systems, and optional support from A$490 a month. Software and usage costs are billed to you directly by each vendor."],
-  ["Can AI answer our phones in Victoria?", "Yes, an AI receptionist can answer, take details and pass urgent calls to a person. Victoria’s Surveillance Devices Act 1999 deals mainly with recording conversations you are not a party to, but other laws can apply. We set every system to tell callers they are recorded and speaking with an AI. Our state-by-state call recording guide has the detail, and we are not lawyers, so get advice for your situation."],
-  ["What times are calls?", "Weekdays, 9am to 5pm in your time zone, chosen on the booking form. Melbourne is on AEST (UTC+10), moving to AEDT (UTC+11) for daylight saving from 4 October 2026 to 4 April 2027."],
+  ["Can AI answer our phones in Victoria?", "Yes, an AI receptionist can answer, take details and pass urgent calls to a person. Recording is covered in Victoria by the Surveillance Devices Act 1999, consent rules differ between states, and callers from interstate may be covered by their own state’s law. Every system we build tells callers they are recorded and speaking with an AI. We are not lawyers, so get advice for your situation."],
+  ["What times are calls, given you are not in Melbourne?", "We have no Melbourne office and do not do site visits, so every call is on video, booked on weekdays between 9am and 5pm Melbourne time. Melbourne is on AEST (UTC+10), moving to AEDT (UTC+11) for daylight saving from 4 October 2026 to 4 April 2027."],
+  ["Is there Victorian government help with AI for a small business?", "The federal Digital Solutions program offers low-cost one-on-one digital advice, including on AI, and in Victoria it is delivered by the Melbourne Innovation Centre. We found no Victorian state grant open for AI or digital adoption on 3 December 2026."],
 ] as const;
 
 const sources: CitySource[] = [
   { publisher: "Australian Small Business and Family Enterprise Ombudsman", title: "Location of Australia’s small businesses: regional and metropolitan areas", date: "February 2024 (data at 30 June 2023)", href: "https://www.asbfeo.gov.au/sites/default/files/2024-04/Small%20Businesses%20in%20Regional%20and%20Metropolitan%20Areas%202024%20update.pdf" },
   { publisher: "Australian Small Business and Family Enterprise Ombudsman", title: "Location of Australia’s small businesses by state and territory", date: "February 2024 (data at 30 June 2023)", href: "https://www.asbfeo.gov.au/sites/default/files/2024-03/Location%20of%20Australia%E2%80%99s%20small%20businesses%20by%20state%20and%20territory.pdf" },
   { publisher: "NSW Government", title: "Daylight saving (lists the states that observe it and the 2026 to 2027 dates)", date: "viewed 1 December 2026", href: "https://www.nsw.gov.au/living-in-nsw/daylight-saving" },
+  { publisher: "Victorian Legislation", title: "Surveillance Devices Act 1999 (Vic), version 048", date: "in force from 10 December 2025, viewed 3 December 2026", href: "https://www.legislation.vic.gov.au/in-force/acts/surveillance-devices-act-1999" },
+  { publisher: "business.gov.au", title: "Digital Solutions: providers by state", date: "viewed 3 December 2026", href: "https://business.gov.au/digitalsolutions" },
   { publisher: "bajwaa.dev", title: "Google Ads monthly search volume for searches made from inside Melbourne, and Google Trends interest by state", date: "collected 1 December 2026", note: "Pulled through third-party keyword tools. Search volume shows interest, not the number of customers a vendor has." },
 ];
 
@@ -104,7 +108,29 @@ export default function Page() {
         <h2 id="melbourne-software" data-reveal>The software Melbourne businesses research.</h2>
         <div className="city-prose">
           <p>Searches made from inside Melbourne each month include about 5,400 for Cliniko, 3,600 for ServiceM8, 1,900 each for simPRO and AroFlo, and 4,400 for n8n. Google Trends puts Victoria second only to NSW for interest in Cliniko. Searches for “ai receptionist” from inside Melbourne (260 a month) match Sydney’s. Search volume shows interest, not how many businesses use a tool.</p>
-          <p>For a Melbourne builder or trade, the usual pairing is a job tool (ServiceM8, simPRO, AroFlo or Tradify) with Xero or MYOB, sometimes with HubSpot for the sales side. For clinics it is Cliniko with Xero. If you run ServiceM8, check its own quote follow-up feature first: our <Link href="/integrations/servicem8">ServiceM8 page</Link> covers what is built in and what is worth adding.</p>
+          <p>For a Melbourne builder or trade, the usual pairing is a job tool (ServiceM8, simPRO, AroFlo or Tradify) with Xero or MYOB, sometimes with HubSpot for the sales side. For clinics it is Cliniko with Xero. If you run ServiceM8, check its own quote follow-up feature first: our <Link href="/integrations/servicem8">ServiceM8 page</Link> covers what is built in and what is worth adding. For clinics, our <Link href="/integrations/cliniko">Cliniko page</Link> does the same for reminders, recalls and the AI receptionists that connect to Cliniko, and our <Link href="/integrations/xero">Xero automation page</Link> covers invoices and payments.</p>
+          <p>Builders and clinics are the two groups we hear from most in Melbourne. Start with <Link href="/industries/builders">AI for builders and renovators</Link> or <Link href="/industries/clinics">AI for clinics and allied health</Link>.</p>
+        </div>
+      </section>
+
+      <section className="agency-wrap agency-section" aria-labelledby="melbourne-rules">
+        <p className="kicker">Victorian rules and programs</p>
+        <h2 id="melbourne-rules" data-reveal>Victorian rules and programs to know first.</h2>
+        <div className="city-prose">
+          <p>Call recording in Victoria is covered by the <a href="https://www.legislation.vic.gov.au/in-force/acts/surveillance-devices-act-1999">Surveillance Devices Act 1999</a>. Consent rules for recording differ between states, so a business that takes calls from interstate customers should get advice for its situation before any system records calls. We are not lawyers. Every system we build announces the recording and the AI at the start of the call.</p>
+          <p>The federal <a href="https://business.gov.au/digitalsolutions">Digital Solutions</a> program offers businesses with fewer than 20 full-time staff up to 5 hours of one-on-one digital advice for a small fee, plus free workshops, with AI as one of its topics. In Victoria it is delivered by the Melbourne Innovation Centre.</p>
+          <p>We found no Victorian state grant open for AI or digital adoption by small businesses when we checked on 3 December 2026. Check Business Victoria before you plan around one.</p>
+        </div>
+      </section>
+
+      <section className="city-band" aria-labelledby="melbourne-after-hours">
+        <div className="agency-wrap agency-section">
+          <p className="kicker">After hours</p>
+          <h2 id="melbourne-after-hours" data-reveal>After-hours and overflow calls in Melbourne.</h2>
+          <div className="city-prose">
+            <p>Melbourne’s summer close-down falls inside daylight saving, on AEDT (UTC+11). If you shut for a few weeks over Christmas, enquiries for next year’s work still arrive while you are away. If nobody will be answering, our <Link href="/blog/christmas-january-call-cover-australia">Christmas and January call cover guide</Link> compares a Melbourne answering service, an AI receptionist and missed-call text-back, with prices checked on 3 December 2026 and closure message scripts. Check Victoria’s own public holiday list for the dates.</p>
+            <p>For overflow the rest of the year, when the front desk or the office is on another call, our <Link href="/solutions/ai-receptionist">AI receptionist page</Link> explains how calls are answered, sorted and passed to a person.</p>
+          </div>
         </div>
       </section>
 

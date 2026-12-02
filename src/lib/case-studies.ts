@@ -35,6 +35,11 @@ export type CaseStudy = {
   applies: string;
   /** A worked dollar example built from published price guides and stated assumptions. Never client figures. */
   worked?: WorkedExample;
+  /** Service pages for this kind of business, linked under "What this means for your business". */
+  related?: { href: string; label: string }[];
+  /** ISO dates for the Article schema: first published, and last substantive change. */
+  published: string;
+  modified: string;
 };
 
 /**
@@ -45,11 +50,14 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "hvac-enquiry-response-system",
+    published: "2026-11-20",
+    modified: "2026-12-03",
+    related: [{ href: "/industries/air-conditioning", label: "AI and automation for air conditioning businesses" }],
     title: "An AI enquiry system for an air conditioning owner who could not answer every call",
     shortTitle: "Air conditioning enquiry response",
     client: "Air conditioning and HVAC business",
     sector: "Trades & home services",
-    description: "Case study: an air conditioning owner on the tools could not answer every call. The system acknowledges each enquiry fast, sorts urgent jobs and lines them up for booking.",
+    description: "Case study: an air conditioning owner on the tools missed calls. The system replies to each enquiry fast, sorts urgent jobs and lines them up for booking.",
     summary: "The owner was on roofs and in ceilings most of the day, so calls went to voicemail and enquiries waited until night. We built a system that acknowledges missed calls, forms and messages straight away, separates urgent breakdowns from routine quotes and turns them into booking requests.",
     challenge: "Calls went to voicemail while technicians were on roofs and in ceilings. Web forms and messages waited until someone checked the inbox after hours, and urgent no-cooling jobs sat in the same queue as routine install quotes. Quote follow-ups and service reminders depended on whoever remembered.",
     built: [
@@ -111,6 +119,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "construction-crm",
+    published: "2026-11-20",
+    modified: "2026-11-30",
+    related: [{ href: "/industries/builders", label: "AI and automation for builders and renovators" }],
     title: "A custom CRM for a construction business, from enquiry to handover",
     shortTitle: "Construction CRM to job handover",
     client: "Construction business",
@@ -140,6 +151,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "clinic-call-tracking-crm",
+    published: "2026-11-20",
+    modified: "2026-12-03",
+    related: [{ href: "/industries/clinics", label: "AI and automation for clinics" }, { href: "/integrations/cliniko", label: "Cliniko automation and integrations" }],
     title: "A custom CRM for a clinic to track calls and follow-ups",
     shortTitle: "Clinic call-tracking CRM",
     client: "Clinic",
@@ -169,6 +183,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "ai-lead-research-pipeline",
+    published: "2026-11-20",
+    modified: "2026-11-30",
     title: "AI lead research pipeline for a B2B SaaS sales team",
     shortTitle: "AI lead research pipeline",
     client: "B2B SaaS sales team · US mid-market",
@@ -196,6 +212,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "outbound-automation-crm-sync",
+    published: "2026-11-20",
+    modified: "2026-11-30",
     title: "Outbound automation and CRM sync for a three-person sales team",
     shortTitle: "Outbound engine with CRM sync",
     client: "SaaS company · three-person sales team",
@@ -223,6 +241,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "salesforce-crm-hygiene-agent",
+    published: "2026-11-20",
+    modified: "2026-11-30",
     title: "AI-assisted Salesforce hygiene for a 15-rep B2B sales team",
     shortTitle: "Salesforce CRM hygiene assistant",
     client: "Mid-size B2B company · 15 sales reps",

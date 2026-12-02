@@ -20,20 +20,34 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // www serves the same pages: send every path to the apex first, so old paths take one hop at most there.
+      { source: '/:path*', has: [{ type: 'host', value: 'www.bajwaa.dev' }], destination: 'https://bajwaa.dev/:path*', permanent: true },
       { source: '/work-with-me', destination: '/ai-implementation', permanent: true },
       { source: '/services/lead-response', destination: '/solutions/crm-automation', permanent: true },
       { source: '/services/automations', destination: '/solutions/business-process-automation', permanent: true },
       { source: '/services/system-care', destination: '/how-it-works', permanent: true },
-      { source: '/product', destination: '/ai-implementation-os', permanent: true },
+      { source: '/product', destination: '/ai-implementation', permanent: true },
+      { source: '/workflows', destination: '/work', permanent: true },
       { source: '/work/construction-custom-crm-perth', destination: '/work/construction-crm', permanent: true },
       // Posts merged into stronger Australian versions.
       { source: '/blog/ai-automation-stack-operators-2025', destination: '/blog/ai-automation-stack-local-service-businesses-2026', permanent: true },
       { source: '/blog/n8n-vs-make-vs-zapier-ai-automation-2025', destination: '/blog/n8n-vs-make-vs-zapier-australia', permanent: true },
       { source: '/blog/why-operators-fail-ai-automation-mindset', destination: '/blog/why-ai-automations-fail', permanent: true },
+      // SEO round 3: off-topic sales posts folded into stronger pages.
+      { source: '/blog/automate-sales-outreach-ai-playbook', destination: '/blog/clay-vs-apollo-vs-linkedin-sales-nav-ai-outreach', permanent: true },
+      { source: '/blog/ai-lead-research-system-make-openai', destination: '/blog/clay-vs-apollo-vs-linkedin-sales-nav-ai-outreach', permanent: true },
+      { source: '/blog/ai-automation-for-sales-professionals-a-practical-guide', destination: '/blog/quote-follow-up-automation-tradies', permanent: true },
     ];
   },
   async headers() {
     return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        ],
+      },
       {
         source: '/:all*(png|jpg|jpeg|svg|webp|avif)',
         headers: [

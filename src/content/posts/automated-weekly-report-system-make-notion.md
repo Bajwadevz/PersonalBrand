@@ -2,7 +2,7 @@
 title: "A weekly report from Xero and your job software, built once"
 seoTitle: "Weekly report from Xero and job software"
 date: "2025-02-23"
-updated: "2026-11-30"
+updated: "2026-12-03"
 description: "A weekly business report that pulls jobs from ServiceM8 or simPRO and invoices from Xero, adds the totals and lands every Monday without manual work."
 keywords: "automated weekly report xero, xero weekly report automation, servicem8 weekly report, make xero report, small business weekly report automation"
 tags: ["Integrations", "Tools"]
@@ -35,7 +35,7 @@ Leave out anything nobody acts on. A report that grows to two pages stops being 
 The steps below describe the design and the modules each platform lists today. They are not a tested recipe for your accounts, so check each module against your own setup before relying on it.
 
 1. **Schedule.** The workflow starts every Monday at 7am in your time zone (set it to AWST, AEST or whichever applies).
-2. **Read the job software.** In Make, the ServiceM8 app has List Jobs and Watch Jobs modules, and a Make an API Call module for anything else, such as quotes. n8n has a ServiceM8 node that ServiceM8 maintains. simPRO connects through Zapier or a Make community app with an API key.
+2. **Read the job software.** In Make, the ServiceM8 app has List Jobs and Watch Jobs modules, and a Make an API Call module for anything else, such as quotes. n8n has a ServiceM8 node that ServiceM8 maintains. simPRO connects through Zapier or a Make community app with an API key, and our [simPRO page](/integrations/simpro) lists the Zapier triggers and the Simpro API route. A clinic can do the same with Cliniko's API; our [Cliniko page](/integrations/cliniko) covers its limits.
 3. **Read Xero.** Make's Xero app can search invoices and payments, and has a Get a Bank Summary report module. For a profit and loss or aged receivables report, use Make an API Call against [Xero's reports API](https://developer.xero.com/documentation/api/accounting/reports). n8n's Xero node covers contacts and invoices, and its HTTP Request node reaches the rest with the same login.
 4. **Do the arithmetic in the workflow.** Count jobs, total invoices and sort the overdue list with the platform's own functions. Do not ask an AI model to add up numbers. Language models can get sums wrong, and a report with a wrong total is worse than no report.
 5. **Optional AI summary.** Send the finished totals (not customer records) to an AI model with a short instruction, such as "Write three sentences on what changed from last week. Do not add numbers that are not in the data."
@@ -86,7 +86,7 @@ The time saved is real but modest. The case is stronger if the Monday overdue li
 
 ### Can Xero send a weekly report automatically?
 
-Xero has reports you can save and run, but a combined report with your job software figures needs a connection through an automation platform or a reporting app. Check what your Xero plan includes before building anything.
+Xero has reports you can save and run, and Xero's AI companion, JAX, answers questions about your figures in chat. A combined report with your job software figures still needs a connection through an automation platform or a reporting app, because JAX only sees what is in Xero. Our guide to [what Xero JAX does](/blog/xero-jax-explained) covers the difference, and our [Xero automation page](/integrations/xero) covers the connections.
 
 ### Do I need AI for this?
 
@@ -98,7 +98,7 @@ Yes. The logic is the same: schedule, read the job software, read Xero, total th
 
 ### Will it work with MYOB?
 
-It can, but there is no native n8n node for MYOB, so the build usually goes through Zapier or MYOB's API directly, which takes longer.
+It can, but there is no native n8n node for MYOB, so the build usually goes through MYOB's API directly, which takes longer. MYOB's own Smart Invoice Reminders already show an overdue view with each customer's average days to pay, which may cover that part without a build. Our [MYOB page](/integrations/myob) has the detail.
 
 ## Sources
 

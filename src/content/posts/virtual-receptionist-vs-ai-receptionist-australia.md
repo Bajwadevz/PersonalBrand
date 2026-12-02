@@ -2,15 +2,15 @@
 title: "Virtual receptionist vs AI receptionist vs text-back in Australia"
 seoTitle: "Virtual receptionist vs AI receptionist (AU)"
 date: "2026-12-01"
-updated: "2026-12-01"
-description: "A phone answering service, an AI answering service or a missed-call text-back: what each does, Australian prices, and how to cost them on your calls."
+updated: "2026-12-03"
+description: "A virtual receptionist, an AI receptionist or a missed-call text-back: what each does, Australian prices checked on providers' pages, and how to cost them."
 keywords: "virtual receptionist, phone answering service, ai answering service, virtual receptionist australia, ai receptionist vs virtual receptionist, answering service cost australia"
 tags: ["Costs", "Trades"]
 readingTime: "9 min read"
 author: "Shahzaib Bajwa"
 ---
 
-A human virtual receptionist service suits you when callers need a person and you are happy with a message or a transfer. Australian plans start from A$25 to A$50 a month plus GST, before call charges that most providers quote rather than publish. An AI answering service answers every call at once, day or night, from about A$49 to A$199 a month including GST for a set number of minutes. A missed-call text-back app does not answer at all. It sends an SMS to the mobile you missed, from about A$39 a month plus GST. The right choice depends on how many calls you get, what has to happen on each one, and how much a missed job is worth to you.
+A human virtual receptionist service suits you when callers need a person and you are happy with a message or a transfer. Australian plans start from A$25 to A$50 a month plus GST, before call charges that most providers quote rather than publish. An [AI answering service](/solutions/ai-receptionist) answers every call at once, day or night, from about A$49 to A$199 a month including GST for a set number of minutes. A missed-call text-back app does not answer at all. It sends an SMS to the mobile you missed, from about A$39 a month plus GST. The right choice depends on how many calls you get, what has to happen on each one, and how much a missed job is worth to you.
 
 Every price below was checked on the provider's own page on 1 December 2026, unless marked otherwise, and is linked in the sources.
 
@@ -72,7 +72,7 @@ Two things change the answer more than the price list. First, what a missed call
 - **A built-in agent** such as ServiceM8's makes sense when you already use that software and the agent covers your calls. Try it before paying for anything else.
 - **A custom set-up** makes sense when the answers need to land in your job software sorted and ready to book, or when you want text-back, AI answering and a human fallback working together. That is what our [AI receptionist service](/solutions/ai-receptionist) sets up.
 
-You can also mix them: a person or the owner during the day, AI for overflow and after hours, and a text-back for anything that still slips through. If you miss calls because you are on the tools, our pages for [plumbing businesses](/industries/plumbing) and [electricians](/industries/electricians) cover how this works for those trades.
+You can also mix them: a person or the owner during the day, AI for overflow and after hours, and a text-back for anything that still slips through. If you miss calls because you are on the tools, our pages for [plumbing businesses](/industries/plumbing) and [electricians](/industries/electricians) cover how this works for those trades. If you are looking for cover over the Christmas and January break, our [Christmas and January call cover guide](/blog/christmas-january-call-cover-australia) lists options you can set up in a week, with closure message scripts.
 
 ## Things to check before you sign
 

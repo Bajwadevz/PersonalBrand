@@ -2,11 +2,11 @@
 title: "Clay vs Apollo vs LinkedIn Sales Navigator for Australian B2B teams"
 seoTitle: "Clay vs Apollo vs Sales Navigator"
 date: "2025-03-04"
-updated: "2026-11-30"
+updated: "2026-12-03"
 description: "Clay, Apollo and LinkedIn Sales Navigator compared for small Australian sales teams: what each does, AUD prices, testing data and Spam Act rules."
 keywords: "clay vs apollo, apollo vs sales navigator, clay vs apollo vs linkedin sales navigator, sales navigator price australia, b2b data tool australia"
 tags: ["Tools", "Compliance"]
-readingTime: "9 min read"
+readingTime: "10 min read"
 author: "Shahzaib Bajwa"
 ---
 
@@ -90,7 +90,22 @@ For B2B teams in particular:
 
 LinkedIn messages and InMail sit on LinkedIn's own rules. Cold phone calls fall under the Do Not Call Register rules. If your business is covered by the Privacy Act, the [Australian Privacy Principles](https://www.oaic.gov.au/privacy/australian-privacy-principles) also apply to personal information you collect about contacts, including APP 7 on direct marketing.
 
-We are not lawyers. Get advice for your situation before running outbound email at volume. Our [outreach playbook](/blog/automate-sales-outreach-ai-playbook) shows how to design a programme around these rules.
+We are not lawyers. Get advice for your situation before running outbound email at volume. The next section shows how to build the consent rule into the list itself.
+
+## Record a consent basis before anyone writes a message
+
+Whichever tool builds the list, add a "Consent basis" column and fill it in for every contact before any message is drafted:
+
+- **Express:** they signed up, asked to be contacted, or gave you their card and agreed.
+- **Inferred, existing relationship:** a current or recent customer, or someone who enquired, where your message relates to that relationship.
+- **Conspicuously published, role-related:** the address is published on their website for their role, there is no "no marketing" statement, and your message is relevant to that role.
+- **None:** do not email. Call instead (checking the Do Not Call Register rules), connect on LinkedIn, or leave them for an event or referral.
+
+If the list runs through Make or n8n, add a filter so only rows with an allowed basis continue, and store the basis and the date in your CRM. If the ACMA asks, the burden of showing consent is on you. In practice this step removes a large share of a bought list, and the contacts left are the ones most likely to reply.
+
+## If you use AI to research accounts, give it the source text
+
+Clay's AI columns, or an OpenAI step in Make, can write a short brief on each company before a rep calls. Do not ask a model for "recent news" from a company name alone. A model with no web access does not look anything up. It produces something plausible, and for small Australian businesses that is often wrong. Fetch the company's own website text, tell the model to use only that text, and have it answer "Unknown" when the text does not say. Run it on ten companies you know well and check every brief before trusting it on the rest. Our guide to [using OpenAI models in Make](/blog/how-to-use-gpt4o-in-make-com-guide) covers the set-up and the AUD running cost.
 
 ## Which one to choose
 

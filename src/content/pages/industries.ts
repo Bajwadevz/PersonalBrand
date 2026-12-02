@@ -57,6 +57,15 @@ export const industriesPages: TopicPage[] = [
         ],
       },
       {
+        type: "prose",
+        heading: "Summer overflow and after-hours calls",
+        paragraphs: [
+          "Air conditioning is the trade where the phone gets busiest while everyone else is on holiday. In Google Trends data for Australia, interest in \"aircon service\" averages 61 in December and 64 in January against 18 in April (month-of-year averages, December 2023 to November 2026, pulled 3 December 2026). The first hot week usually lands when the office is short-staffed.",
+          "There are three ways to cover the overflow. A staffed HVAC answering service takes messages and passes on urgent ones: OfficeHQ lists MyReceptionist from A$35 a month plus GST and On-Call Escalation from A$50 a month plus GST. An off-the-shelf AI receptionist answers every call at once and asks your questions. A connected set-up, which we build, sorts no-cooling breakdowns from install quotes and puts the details into your job software for the office to confirm.",
+          "If you need cover for this Christmas and January, a connected build will not be ready in time. Our [Christmas and January call cover guide](/blog/christmas-january-call-cover-australia) compares the self-serve options, with prices checked on 3 December 2026 and closure message scripts.",
+        ],
+      },
+      {
         type: "table",
         heading: "Worked example, not client figures: what missed calls could cost",
         intro: "These are not our client's figures. The client has not shared numbers. Every input is an assumption you can change, set against published Australian price guides. The two columns are a cautious case and a case where the system does as well as a person answering.",
@@ -102,6 +111,7 @@ export const industriesPages: TopicPage[] = [
           { href: "/work/hvac-enquiry-response-system", label: "Case study: air conditioning enquiry response", note: "Real client build. Results not shared by the client" },
           { href: "/tools/missed-call-calculator", label: "Missed-call calculator", note: "Put in your own call volume and job values" },
           { href: "/solutions/ai-receptionist", label: "AI receptionist set-up", note: "Live answering and missed-call text-back" },
+          { href: "/blog/christmas-january-call-cover-australia", label: "Christmas and January call cover", note: "Options you can set up in a week, with prices" },
           { href: "/pricing", label: "Pricing", note: "Audit, build and support in AUD" },
         ],
       },
@@ -138,14 +148,17 @@ export const industriesPages: TopicPage[] = [
       { label: "Zapier: AroFlo HMAC integrations", url: "https://zapier.com/apps/aroflo-hmac/integrations", date: "Checked 30 November 2026" },
       { label: "Fergus marketplace: Zapier", url: "https://fergus.com/marketplace/zapier/", date: "Checked 30 November 2026" },
       { label: "GetApp Australia: Tradie Texts listing", url: "https://www.getapp.com.au/software/2111133/tradie-texts", date: "Checked 30 November 2026" },
+      { label: "OfficeHQ: pricing", url: "https://www.officehq.com.au/pricing", date: "Checked 3 December 2026" },
+      { label: "Google Trends, Australia: \"aircon service\" month-of-year interest, December 2023 to November 2026 (relative interest, not search counts)", url: "https://trends.google.com/trends/explore?geo=AU&q=aircon%20service", date: "Pulled 3 December 2026" },
     ],
     related: [
       { href: "/work/hvac-enquiry-response-system", label: "Air conditioning case study" },
       { href: "/tools/missed-call-calculator", label: "Missed-call calculator" },
       { href: "/solutions/ai-receptionist", label: "AI receptionist set-up" },
       { href: "/integrations/servicem8", label: "ServiceM8 automation and AI" },
+      { href: "/blog/christmas-january-call-cover-australia", label: "Christmas and January call cover" },
     ],
-    checked: "30 November 2026",
+    checked: "3 December 2026",
   },
   {
     kind: "industry",
@@ -197,9 +210,22 @@ export const industriesPages: TopicPage[] = [
           },
           {
             title: "Quotes and invoices followed up",
-            copy: "Quotes get follow-ups at set intervals that stop once the customer accepts or declines. Finished jobs are invoiced in Xero from the job, and overdue invoices get Xero's reminders plus a call task for the office when they run late. See [Xero automation](/integrations/xero).",
+            copy: "Quotes get follow-ups at set intervals that stop once the customer accepts or declines. Our [quote follow-up guide for tradies](/blog/quote-follow-up-automation-tradies) has the templates. Finished jobs are invoiced in Xero from the job, and overdue invoices get Xero's reminders plus a call task for the office when they run late. See [Xero automation](/integrations/xero).",
             flow: ["Quote sent", "Follow-up until reply", "Job done", "Invoice in Xero", "Reminder and call task"],
           },
+        ],
+      },
+      {
+        type: "list",
+        heading: "What a plumber needs to know before attending",
+        intro: "Most callbacks happen because a detail is missing. The assistant asks for these in plain words, and anything the caller cannot answer is left blank for the office rather than guessed.",
+        items: [
+          "Whether water is still running, and whether the caller has found and turned off the main stop tap or meter valve. If it is still running, the call is treated as urgent.",
+          "What is affected: one fixture, a whole room, the hot water, the toilet or a drain outside. A blocked toilet with a second toilet working is a different job from the only one being blocked.",
+          "The hot water system type if it is a hot water call: electric, gas, solar or heat pump, and roughly how old. That decides which parts go in the van.",
+          "The property type and access: house, unit or strata, which floor, and where the meter and the hot water system are.",
+          "Whether the caller is the owner, a tenant or a property manager, so the office knows who approves the work and who gets the invoice.",
+          "Photos by SMS where they help, such as a leaking tap, the rating plate on a hot water unit or water coming through a ceiling.",
         ],
       },
       {
@@ -243,7 +269,7 @@ export const industriesPages: TopicPage[] = [
         type: "prose",
         heading: "Job software we connect",
         paragraphs: [
-          "We work with the job management software you already run. [ServiceM8](/integrations/servicem8) has its own Phone Agent and a Xero integration, plus apps on Zapier, Make and n8n. simPRO's Zapier app can create leads, service jobs, service quotes and schedule blocks, and can start a workflow when a job or quote is created or updated.",
+          "We work with the job management software you already run. [ServiceM8](/integrations/servicem8) has its own Phone Agent and a Xero integration, plus apps on Zapier, Make and n8n. simPRO's Zapier app can create leads, service jobs, service quotes and schedule blocks, and can start a workflow when a job or quote is created or updated. Our [simPRO page](/integrations/simpro) covers what simPRO's own AI now does and where it stops.",
           "AroFlo is on Zapier as AroFlo HMAC, with actions to create clients and tasks, add task notes and update task status. Fergus lists Zapier in its own marketplace for sending leads into Fergus and syncing contacts. Tradify syncs invoices, items and payments with Xero, but we found no Zapier app for it, so we check its options case by case.",
           "Vendors add their own AI features over time. If your job software already does what you need, using it is cheaper than a build, and the audit checks for that first.",
         ],
@@ -254,6 +280,7 @@ export const industriesPages: TopicPage[] = [
         paragraphs: [
           "If you miss fewer than about five calls a week, or most of your work is small jobs booked days ahead, the worked example does not pay back. A missed-call text-back app listed at about A$39 to A$49 a month, or ServiceM8's own Phone Agent if you already use ServiceM8 Phone, is the cheaper answer, and we will tell you so.",
           "Text-back cannot reach landlines or callers who withhold their number, so if many of your urgent callers ring from landlines you need live answering or a voicemail someone checks often. And if you would rather call every customer back yourself, an automated system adds a step you may not want.",
+          "If what you need is cover over the Christmas break rather than all year, a build will not be ready in time. Our [Christmas and January call cover guide](/blog/christmas-january-call-cover-australia) compares the options you can set up yourself in a week.",
         ],
       },
       {
@@ -285,8 +312,8 @@ export const industriesPages: TopicPage[] = [
         "No. It can read out your call-out wording if you give it, but prices and discounts stay with a person. Pricing a plumbing job depends on access and what is behind the wall, and a wrong automated price costs more than it saves.",
       ],
       [
-        "Will customers know it's AI?",
-        "Yes. Our assistants say they are automated in the first sentence of every call, and callers can ask for a person or leave a message. If calls are recorded, the recording is announced at the start, because in some states, including WA, recording a private conversation generally needs every party's consent.",
+        "Is an AI receptionist for plumbers worth it?",
+        "Only if you miss enough calls from new customers. In the worked example above it pays back in a little over three months at 12 missed calls a week and does not pay back at 5 a week on small jobs. Count your missed calls from your phone system's log first, and if the numbers are small, a text-back app is the cheaper answer.",
       ],
     ],
     sources: [
@@ -302,16 +329,18 @@ export const industriesPages: TopicPage[] = [
       { label: "Xero App Store Australia: Tradify", url: "https://apps.xero.com/au/app/tradify", date: "Viewed 1 December 2026" },
       { label: "OfficeHQ: pricing", url: "https://www.officehq.com.au/pricing", date: "Viewed 1 December 2026" },
       { label: "GetApp Australia: Tradie Texts listing", url: "https://www.getapp.com.au/software/2111133/tradie-texts", date: "Checked 30 November 2026" },
-      { label: "Surveillance Devices Act 1998 (WA)", url: "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_45890.htm/$FILE/Surveillance%20Devices%20Act%201998%20-%20%5B02-g0-00%5D.html", date: "Current version" },
     ],
     related: [
       { href: "/work/hvac-enquiry-response-system", label: "Air conditioning case study" },
       { href: "/solutions/ai-receptionist", label: "AI receptionist set-up" },
       { href: "/tools/missed-call-calculator", label: "Missed-call calculator" },
       { href: "/integrations/servicem8", label: "ServiceM8 automation and AI" },
+      { href: "/integrations/simpro", label: "simPRO AI and automation" },
       { href: "/integrations/xero", label: "Xero automation" },
+      { href: "/blog/quote-follow-up-automation-tradies", label: "Quote follow-up for tradies" },
+      { href: "/blog/christmas-january-call-cover-australia", label: "Christmas and January call cover" },
     ],
-    checked: "1 December 2026",
+    checked: "3 December 2026",
   },
   {
     kind: "industry",
@@ -358,7 +387,7 @@ export const industriesPages: TopicPage[] = [
           },
           {
             title: "Quote follow-up that stops on reply",
-            copy: "A sent quote starts follow-ups at the intervals you set. They stop as soon as the customer accepts, declines or replies, and the office sees which quotes are still open each morning.",
+            copy: "A sent quote starts follow-ups at the intervals you set. They stop as soon as the customer accepts, declines or replies, and the office sees which quotes are still open each morning. Our [quote follow-up guide for tradies](/blog/quote-follow-up-automation-tradies) has templates you can use today.",
             flow: ["Quote sent", "Follow-up at set days", "Stops on reply", "Open quotes listed daily"],
           },
           {
@@ -375,6 +404,18 @@ export const industriesPages: TopicPage[] = [
           "Electrical licensing and certificates are set by each state. In NSW, a licensed electrician must submit a Certificate of Compliance for Electrical Work (CCEW) through the BCNSW eCert portal, or an approved API, no later than 7 days after completing the work, including the safety and compliance test ([NSW Government](https://www.nsw.gov.au/housing-and-construction/compliance-and-regulation/electricians/electrical-standards-rules-and-notes/when-to-submit-a-certificate-of-compliance-for-electrical-work-ccew), updated 2 September 2026).",
           "Building Commission NSW says some work management software is integrated with eCert, so electricians can create the CCEW in their normal software, and that the electrician remains legally responsible for every CCEW submitted under their licence ([NSW Government](https://www.nsw.gov.au/housing-and-construction/compliance-and-regulation/electricians/bcnsw-ecert-user-guide-for-electricians/using-work-management-software-integrated-bcnsw-ecert), updated 29 June 2026). If your software already does this, we work around it rather than rebuild it.",
           "Other states use different certificates and deadlines, so check with your regulator. We automate reminders and the hand-off of job details. We do not automate test results or anything signed under your licence.",
+        ],
+      },
+      {
+        type: "list",
+        heading: "Paperwork after the job, and licence numbers on quotes",
+        intro: "Electricians finish more paperwork after the job than most trades. These are the steps we connect so nothing is typed twice, with the licensed electrician still doing anything that certifies work.",
+        items: [
+          "Licence numbers on every quote and message. In NSW, advertising for electrical wiring work must show the licensee's name and licence number, according to the [NSW Government's building trade advertisement rules](https://www.nsw.gov.au/business-and-economy/running-a-business/advertising-laws-and-your-business/building-trade-advertisements). Rules differ by state, so check yours. We put the licence number into quote and follow-up templates once, so no automated message goes out without it.",
+          "Customer, address and job details carried from the job card into the certificate, so they are entered once. The test results and the signature stay with the electrician.",
+          "A morning list of completed jobs still waiting on a certificate, so nothing is invoiced before the paperwork is done or forgotten after.",
+          "Invoices raised in Xero from the finished job, with the certificate reference in the notes if your customers or builders ask for it.",
+          "Jobs for builders and property managers closed out with the paperwork they ask for attached to the invoice, instead of a separate email from the office at night.",
         ],
       },
       {
@@ -410,7 +451,7 @@ export const industriesPages: TopicPage[] = [
         type: "prose",
         heading: "Job software we connect",
         paragraphs: [
-          "We work with the job management software you already run, rather than asking you to move. ServiceM8 has its own Phone Agent and a Xero integration, plus apps on Zapier, Make and n8n. simPRO's Zapier app can create leads, service jobs, service quotes and schedule blocks. AroFlo is on Zapier as AroFlo HMAC, with actions to create clients and tasks and update task status.",
+          "We work with the job management software you already run, rather than asking you to move. ServiceM8 has its own Phone Agent and a Xero integration, plus apps on Zapier, Make and n8n. simPRO's Zapier app can create leads, service jobs, service quotes and schedule blocks, and our [simPRO page](/integrations/simpro) covers what simPRO's own AI now does. AroFlo is on Zapier as AroFlo HMAC, with actions to create clients and tasks and update task status.",
           "Fergus lists Zapier in its own marketplace for sending leads into Fergus and syncing contacts. Tradify syncs invoices, items and payments with Xero, but we found no Zapier app for it, so we check its options case by case. If you use MYOB rather than Xero, expect a longer build, because we found no official MYOB app on Zapier or Make.",
         ],
       },
@@ -420,6 +461,7 @@ export const industriesPages: TopicPage[] = [
         paragraphs: [
           "If you miss only a few calls a week and most of your work is small jobs or regular builder work booked well ahead, the worked example does not pay back. A missed-call text-back app listed at about A$39 to A$49 a month is the cheaper answer. Our guide to [missed-call text-back for trades](/blog/missed-call-text-back-systems-home-services) explains how it works and where it falls short.",
           "If your job software already reminds you about certificates or submits them through eCert, do not pay for a second system to do the same thing. And if most of your callers are builders and property managers who ring from landlines, text-back will not reach them, so live answering or a voicemail someone checks often is the better fix.",
+          "If the real problem is admin hours rather than missed calls, our guide to [five admin jobs AI can take off your team](/blog/ai-workflows-replace-hiring-roles) is a better place to start. For cover over the Christmas break only, our [Christmas and January call cover guide](/blog/christmas-january-call-cover-australia) lists the options you can set up yourself.",
         ],
       },
       {
@@ -451,8 +493,8 @@ export const industriesPages: TopicPage[] = [
         "Fergus lists Zapier in its marketplace, so enquiries can reach Fergus that way. Tradify syncs with Xero, but we found no Zapier app, so we check its options case by case before quoting. ServiceM8, simPRO and AroFlo all have published connectors.",
       ],
       [
-        "Will customers know it's AI?",
-        "Yes. Our assistants say they are automated in the first sentence of every call, and callers can ask for a person or leave a message. If calls are recorded, the recording is announced at the start, because in some states, including WA, recording a private conversation generally needs every party's consent.",
+        "Is an AI receptionist for electricians worth it?",
+        "It depends on how many calls you miss from new customers and what those jobs are worth. In the worked example above it pays back in about three months at 8 missed calls a week with larger jobs in the mix, and does not pay back at 4 a week on small jobs. Count your missed calls first, and if most callers are builders on landlines, live answering suits you better.",
       ],
     ],
     sources: [
@@ -466,16 +508,19 @@ export const industriesPages: TopicPage[] = [
       { label: "Xero App Store Australia: Tradify", url: "https://apps.xero.com/au/app/tradify", date: "Viewed 1 December 2026" },
       { label: "OfficeHQ: pricing", url: "https://www.officehq.com.au/pricing", date: "Viewed 1 December 2026" },
       { label: "GetApp Australia: Tradie Texts listing", url: "https://www.getapp.com.au/software/2111133/tradie-texts", date: "Checked 30 November 2026" },
-      { label: "Surveillance Devices Act 1998 (WA)", url: "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_45890.htm/$FILE/Surveillance%20Devices%20Act%201998%20-%20%5B02-g0-00%5D.html", date: "Current version" },
+      { label: "NSW Government: building trade advertisements", url: "https://www.nsw.gov.au/business-and-economy/running-a-business/advertising-laws-and-your-business/building-trade-advertisements", date: "Viewed 3 December 2026" },
     ],
     related: [
       { href: "/work/hvac-enquiry-response-system", label: "Air conditioning case study" },
       { href: "/solutions/ai-receptionist", label: "AI receptionist set-up" },
       { href: "/tools/missed-call-calculator", label: "Missed-call calculator" },
+      { href: "/integrations/simpro", label: "simPRO AI and automation" },
       { href: "/integrations/xero", label: "Xero automation" },
+      { href: "/blog/quote-follow-up-automation-tradies", label: "Quote follow-up for tradies" },
+      { href: "/blog/ai-workflows-replace-hiring-roles", label: "Five admin jobs AI can take off your team" },
       { href: "/blog/missed-call-text-back-systems-home-services", label: "Missed-call text-back for trades" },
     ],
-    checked: "1 December 2026",
+    checked: "3 December 2026",
   },
   {
     kind: "industry",
@@ -543,6 +588,15 @@ export const industriesPages: TopicPage[] = [
         ],
       },
       {
+        type: "prose",
+        heading: "Buildxact, Xero and a CRM: where the handoffs are",
+        paragraphs: [
+          "Many residential builders estimate and run jobs in Buildxact and keep the accounts in Xero. Buildxact's own help centre says its Xero connection sends received purchase orders to Xero as bills and invoiced customer invoices as sales, brings new bills back from Xero to be assigned to a job, and marks invoices paid once Xero records the payment. Nothing goes to Xero until someone clicks Sync ([Buildxact help centre](https://help.buildxact.com/en/articles/8542921-buildxact-and-xero), viewed 3 December 2026).",
+          "That covers the money once a job exists. The gap is before it: the enquiry, the site visit and the quote follow-up usually live in an inbox, a calendar and someone's memory. A CRM holds that part, and when a job is won, the client, the site and the accepted scope are carried into the job set-up instead of being typed again. We check what your Buildxact plan allows other software to connect to before quoting, and if a setting or a sync habit fixes the problem, we say so.",
+          "If you are working out where to start, our guide on [moving one task from manual to automated](/blog/manual-tasks-to-autonomous-systems) walks through picking the first step, and our [quote follow-up guide for tradies](/blog/quote-follow-up-automation-tradies) has follow-up templates you can use straight away.",
+        ],
+      },
+      {
         type: "list",
         heading: "What we would not automate",
         items: [
@@ -587,14 +641,17 @@ export const industriesPages: TopicPage[] = [
     ],
     sources: [
       { label: "Dynamic Business: CommBank and OpenAI are betting AI can fix the tradie admin problem (OpenAI-commissioned survey of more than 1,000 Australian SMB owners)", url: "https://dynamicbusiness.com/news/commbank-and-openai-are-betting-ai-can-fix-the-tradie-admin-problem", date: "6 September 2026" },
+      { label: "Buildxact help centre: Buildxact and Xero", url: "https://help.buildxact.com/en/articles/8542921-buildxact-and-xero", date: "Viewed 3 December 2026" },
     ],
     related: [
       { href: "/work/construction-crm", label: "Construction CRM case study" },
       { href: "/solutions/crm-automation", label: "CRM automation" },
       { href: "/ai-operations-audit", label: "AI Operations Audit" },
       { href: "/blog/speed-to-lead-2026-service-businesses", label: "Why slow replies lose jobs" },
+      { href: "/blog/quote-follow-up-automation-tradies", label: "Quote follow-up for tradies" },
+      { href: "/blog/manual-tasks-to-autonomous-systems", label: "Moving one task from manual to automated" },
     ],
-    checked: "30 November 2026",
+    checked: "3 December 2026",
   },
   {
     kind: "industry",
@@ -644,7 +701,7 @@ export const industriesPages: TopicPage[] = [
           },
           {
             title: "No-show follow-up",
-            copy: "A missed appointment triggers a polite message and a task on the call list. The clinician decides whether a patient needs a personal call.",
+            copy: "If you are working out how to reduce patient no-shows, start with the ones that already happened. A missed appointment triggers a polite message and a task on the call list, and reminders before each appointment are checked against what your practice software already sends. The clinician decides whether a patient needs a personal call.",
             flow: ["No-show recorded", "Message sent", "Task on call list", "Clinician decides next step"],
           },
         ],
@@ -662,8 +719,17 @@ export const industriesPages: TopicPage[] = [
         type: "prose",
         heading: "Practice software we connect",
         paragraphs: [
-          "Cliniko has a verified app on Make, maintained by a Make partner, that covers patient profiles, appointments and invoices. That lets us create patients from online forms, sync bookings and send reminders without a custom connection. Nookal publishes an API for connecting to your account and retrieving data for synchronisation and reporting, so we check what your workflow needs against it before quoting.",
+          "Cliniko has a verified app on Make, maintained by a Make partner, that covers patient profiles, appointments and invoices. That lets us create patients from online forms, sync bookings and send reminders without a custom connection. Nookal publishes an API for connecting to your account and retrieving data for synchronisation and reporting, so we check what your workflow needs against it before quoting. Our [Cliniko page](/integrations/cliniko) covers what Cliniko's reminders, follow-ups and recalls already do and where they stop.",
           "Both products have their own reminder and online booking features. If those already do what you need, use them. The audit checks what is built in before we suggest a build, and we would rather tell you to switch on a setting than charge you to rebuild it.",
+        ],
+      },
+      {
+        type: "prose",
+        heading: "Cliniko, Halaxy and AI receptionists",
+        paragraphs: [
+          "Cliniko does not sell its own AI receptionist. Its [artificial intelligence connected-apps directory](https://www.cliniko.com/connected-apps/artificial-intelligence/) listed 36 apps when we checked on 3 December 2026, about ten of them AI receptionists that answer calls and book into Cliniko, such as AI Jane, Lyngo, Solium AI and Summit, alongside AI scribes such as Heidi. Cliniko says most of these apps are built by third parties and asks you to do your own due diligence.",
+          "We searched for an AI receptionist offered by Halaxy itself on 3 December 2026 and found none. If you run Halaxy, ask any receptionist vendor whether it reads and writes the Halaxy diary directly or only takes messages.",
+          "For any product, check four things before you sign: whether it books into your practice software or just emails you, what the caller hears when it cannot help, where call recordings and transcripts are stored, and whether clinical questions are passed to a person every time. Our [Cliniko page](/integrations/cliniko) covers Cliniko's own reminders and recalls, which may be enough on their own.",
         ],
       },
       {
@@ -682,6 +748,7 @@ export const industriesPages: TopicPage[] = [
         links: [
           { href: "/work/clinic-call-tracking-crm", label: "Case study: clinic call-tracking CRM", note: "Real client build. Results not shared by the client" },
           { href: "/blog/privacy-act-automated-decisions-small-business", label: "Automated decisions and the Privacy Act", note: "A small business checklist" },
+          { href: "/integrations/cliniko", label: "Cliniko AI and automation", note: "What Cliniko does already and where it stops" },
           { href: "/solutions/ai-receptionist", label: "AI receptionist set-up", note: "Call answering and missed-call text-back" },
           { href: "/pricing", label: "Pricing", note: "Audit, build and support in AUD" },
         ],
@@ -701,8 +768,12 @@ export const industriesPages: TopicPage[] = [
         "Not through a personal chat account. The OAIC advises against putting personal information into publicly available AI tools. Business accounts and API access have different data terms, and we choose and document them with you before any patient data goes near them.",
       ],
       [
-        "Will customers know it's AI?",
-        "Yes. Any automated message or call says it is automated. Patients are told how to reach a person, and anything clinical goes to a clinician.",
+        "Can an AI receptionist work for a medical or dental practice?",
+        "It can answer booking calls, take messages and send reminders, but it must pass anything clinical or urgent to a person and never give advice. Health service providers are covered by the Privacy Act whatever their turnover, so check where the product stores recordings and transcripts. Start with the booking and reminder features your practice software already has.",
+      ],
+      [
+        "How do we reduce patient no-shows?",
+        "Turn on the appointment reminders your practice software already offers, then follow up every no-show with a message and a call-list task so the patient is offered a new time. Recalls for patients who agreed to receive them keep people from drifting away. We add automation only where those steps are being done by hand.",
       ],
       [
         "Which AI receptionists integrate with Cliniko?",
@@ -715,13 +786,15 @@ export const industriesPages: TopicPage[] = [
       { label: "OAIC: new resources on transparency for use of AI and automated decision-making", url: "https://www.oaic.gov.au/news/media-centre/new-resources-on-transparency-for-use-of-ai-and-automated-decision-making", date: "2026" },
       { label: "Make: Cliniko integration", url: "https://www.make.com/en/integrations/cliniko", date: "Checked 30 November 2026" },
       { label: "Nookal: integrations and API", url: "https://nookal.com/integrations", date: "Checked 30 November 2026" },
+      { label: "Cliniko: connected apps, artificial intelligence", url: "https://www.cliniko.com/connected-apps/artificial-intelligence/", date: "Checked 3 December 2026" },
     ],
     related: [
       { href: "/work/clinic-call-tracking-crm", label: "Clinic call-tracking CRM case study" },
+      { href: "/integrations/cliniko", label: "Cliniko AI and automation" },
       { href: "/blog/privacy-act-automated-decisions-small-business", label: "Automated decisions and the Privacy Act" },
       { href: "/solutions/ai-receptionist", label: "AI receptionist set-up" },
       { href: "/ai-operations-audit", label: "AI Operations Audit" },
     ],
-    checked: "30 November 2026",
+    checked: "3 December 2026",
   },
 ];

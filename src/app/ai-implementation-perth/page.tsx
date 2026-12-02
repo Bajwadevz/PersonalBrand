@@ -8,7 +8,7 @@ import "./perth.css";
 
 const detail: Detail = {
   "path": "/ai-implementation-perth",
-  "title": "AI Automation & Consulting: Perth AI Consultant",
+  "title": "Perth AI automation and AI consultant",
   "description": "Remote AI automation and AI consulting for Perth and WA small businesses, with a consultant on Perth time (AWST). A$1,000 audit, builds from A$3,500.",
   "label": "Perth & Western Australia",
   "heading": "AI automation and consulting for Perth businesses, delivered remotely.",
@@ -30,6 +30,10 @@ const detail: Detail = {
   "links": [
     ["Case study: construction CRM", "/work/construction-crm"], ["Case study: HVAC enquiry response", "/work/hvac-enquiry-response-system"], ["Case study: clinic call-tracking CRM", "/work/clinic-call-tracking-crm"], 
     ["AI help for WA small businesses", "/blog/ai-for-wa-small-businesses"],
+    ["Business process automation", "/solutions/business-process-automation"],
+    ["simPRO AI and automation", "/integrations/simpro"],
+    ["Xero automation", "/integrations/xero"],
+    ["Christmas and January call cover", "/blog/christmas-january-call-cover-australia"],
     ["Client case studies", "/work"],
     ["Compare Australian implementation costs", "/blog/ai-implementation-cost-australia"],
     ["See how to match quotes to CRM records", "/blog/reduce-manual-crm-updates"],
@@ -47,9 +51,11 @@ const stacks = [
 ] as const;
 
 const examples = [
-  ["Trades business", "Quote approved in email → draft job in ServiceM8 → draft invoice in Xero once the job is marked complete. The office coordinator reviews any job with an unclear site address."],
-  ["Professional services firm", "Website enquiry → HubSpot contact and deal → follow-up email drafted for a partner to approve before it is sent."],
-  ["Regional supplier", "Orders arriving by email → draft sales order in MYOB → exception list each morning for orders that don’t match a known customer or product."],
+  ["Air conditioning", "Missed call on a hot afternoon → SMS asking what the problem is → reply sorted as no cooling, a fault or a quote → no-cooling jobs to the on-call tech, everything else as a draft job in ServiceM8 for the office to confirm.", "/industries/air-conditioning", "AI for air conditioning businesses"],
+  ["Plumbing", "After-hours call → the assistant asks whether water is still running and whether the stop tap is off → burst pipes to the on-call plumber by SMS → routine jobs as booking requests in simPRO, with photos requested by text.", "/industries/plumbing", "AI for plumbing businesses"],
+  ["Electrical", "Job marked complete in simPRO → reminder to the electrician until the compliance certificate is recorded → draft invoice in Xero for the office to approve before it goes out.", "/industries/electricians", "AI for electricians"],
+  ["Building and renovation", "Website enquiry → HubSpot contact and deal → site visit booked with the brief attached → quote follow-ups that stop when the client replies → the won job carried into the job set-up without retyping.", "/industries/builders", "AI for builders and renovators"],
+  ["Clinic", "Missed call while the front desk is with a patient → SMS saying the clinic will call back → caller added to tomorrow’s call list → no-shows get a message and a task, and the clinician decides the next step.", "/industries/clinics", "AI for clinics and allied health"],
 ] as const;
 
 const firstJobs = [
@@ -67,12 +73,10 @@ const prices = [
 ] as const;
 
 const faq = [
-  ["Are you based in Perth, and do you work on Perth time?", "We work remotely on Perth time (AWST). There is no Perth office, no local team and no on-site visits. Discovery, workflow reviews, testing and handover happen over video calls and screen shares, and we record handovers and write up process maps for staff who can’t join live."],
-  ["Which tools do you work with?", "Most projects connect some mix of HubSpot, Xero, MYOB, ServiceM8, simPRO and Tradify, plus email, website forms, phone and SMS. The workflows usually run on an automation platform such as Make, n8n or Zapier. Integration options depend on your subscription plans, so the audit checks what your accounts actually allow before anything is quoted."],
-  ["How much does AI automation cost for a Perth business?", "The same as anywhere else in Australia. The first call is free, the audit is a fixed A$1,000, a build starts at A$3,500 for one workflow across one or two systems, and support starts at A$490 a month. You also pay software and usage costs directly to each vendor, which for one text-based workflow is often under A$100 a month."],
-  ["Are there WA grants that can pay for this?", "Not open ones as at 30 November 2026. The SBDC Small Business Growth Grants are closed with no new round listed, and the Local Capability Fund is under review. The SBDC still offers free business advice. Our guide to AI help for WA small businesses lists what is available and what to check before relying on a grant."],
-  ["Can an AI receptionist record calls in WA?", "WA’s Surveillance Devices Act 1998 generally requires the consent of everyone in a private conversation before it is recorded, with narrow exceptions, and federal law also applies to phone calls. Any system we build tells callers at the start that the call is recorded and that they are speaking with an automated assistant. Our state-by-state guide to AI call recording laws covers the detail. We are not lawyers, so get advice for your situation."],
-  ["What happens after handover?", "You own the accounts, logins and workflows. Handover includes written documentation and a recorded session showing your team how the system works and what to do when something fails. Optional support from A$490 a month covers monitoring and fixes. Without it you keep everything and can maintain it yourself or with another provider."],
+  ["Do you work on Perth time?", "Yes. We work remotely on Perth time (AWST), which does not change for daylight saving. There is no Perth office, no local team and no on-site visits. Discovery, workflow reviews, testing and handover happen over video calls and screen shares, and we record handovers and write up process maps for staff who can’t join live."],
+  ["Are there WA grants that can pay for this?", "Not open ones when we checked on 3 December 2026. The SBDC plans a second round of its Small Business Growth Grants, with A$1.4 million for the program in the 2026-27 state budget, but has not announced an opening date. The SBDC still offers free business advice. Our guide to AI help for WA small businesses lists what is available and what to check before relying on a grant."],
+  ["Can an AI receptionist record calls in WA?", "Recording is covered in WA by the Surveillance Devices Act 1998, and consent rules differ between states, so get advice for your situation before you record. Any system we build tells callers at the start that the call is recorded and that they are speaking with an automated assistant. Our state-by-state guide to AI call recording laws has more general information. We are not lawyers."],
+  ["We are in regional WA. Is that a problem?", "No. Everything runs over video calls in AWST, so a business outside the Perth metro area works with us exactly as a Perth one does. Many WA small businesses are regional: 21.9% sit outside the Perth metro area, by the SBDC’s figures."],
 ] as const;
 
 const faqJsonLd = {
@@ -95,6 +99,10 @@ const sources: CitySource[] = [
   { publisher: "Small Business Development Corporation (WA)", title: "Small business in WA", date: "statistics at 30 June 2025, viewed 1 December 2026", href: "https://www.smallbusiness.wa.gov.au/about/small-business-landscape" },
   { publisher: "Australian Small Business and Family Enterprise Ombudsman", title: "Location of Australia’s small businesses by state and territory", date: "February 2024 (data at 30 June 2023)", href: "https://www.asbfeo.gov.au/sites/default/files/2024-03/Location%20of%20Australia%E2%80%99s%20small%20businesses%20by%20state%20and%20territory.pdf" },
   { publisher: "bajwaa.dev", title: "Google Ads monthly search volume for searches made from inside Perth, and Google Trends interest by state", date: "collected 1 December 2026", note: "Pulled through third-party keyword tools. Search volume shows interest, not the number of customers a vendor has." },
+  { publisher: "WA Legislation", title: "Surveillance Devices Act 1998 (WA)", date: "current version, viewed 3 December 2026", href: "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_45890.htm/$FILE/Surveillance%20Devices%20Act%201998%20-%20%5B02-g0-00%5D.html" },
+  { publisher: "Small Business Development Corporation (WA)", title: "WA Government 2026-27 Budget: small business lens (Growth Grants round two)", date: "21 May 2026, viewed 3 December 2026", href: "https://www.smallbusiness.wa.gov.au/blog/wa-government-2026-27-budget-small-business-lens" },
+  { publisher: "business.gov.au", title: "Digital Solutions: providers by state", date: "viewed 3 December 2026", href: "https://business.gov.au/digitalsolutions" },
+  { publisher: "WA Government", title: "Public holidays in Western Australia", date: "2026 to 2027 dates, viewed 3 December 2026", href: "https://www.wa.gov.au/service/employment/workplace-arrangements/public-holidays-western-australia" },
 ];
 
 const honest = [
@@ -154,6 +162,13 @@ export default function Page() {
         </ul>
       </section>
 
+      <section className="agency-wrap agency-section" aria-labelledby="perth-bpa">
+        <p className="kicker">Business process automation</p>
+        <h2 id="perth-bpa" data-reveal>Business process automation in Perth.</h2>
+        <p className="section-lead">Business process automation means connecting the steps your staff already do between tools, so a quote, an order or an enquiry moves from one system to the next without being typed again. For a Perth business that is usually quote to job to invoice, orders by email into MYOB, or enquiries into a CRM with a dated follow-up. AI is added only where a step needs judgement, such as sorting an enquiry from the customer’s own words, and a person approves anything that sends money or messages a customer.</p>
+        <p className="section-lead">Our <Link href="/solutions/business-process-automation">business process automation page</Link> explains how we scope and price this nationally. The worked examples further down show one workflow for each of the trades and clinics we work with most.</p>
+      </section>
+
       <section className="perth-stacks-band" aria-labelledby="perth-mix">
         <div className="agency-wrap agency-section">
           <p className="kicker">Perth’s business mix</p>
@@ -196,19 +211,35 @@ export default function Page() {
               </div>
             ))}
           </div>
-          <p className="perth-note">Integration options vary by plan. The audit confirms what your specific accounts support before anything is scoped. Tool names are listed for clarity, not to imply a partnership.</p>
+          <p className="perth-note">Integration options vary by plan. The audit confirms what your specific accounts support before anything is scoped. Tool names are listed for clarity, not to imply a partnership. Google Trends shows simPRO with a larger share of interest in WA than in NSW, so our <Link href="/integrations/simpro">simPRO page</Link> is a good place to see what simPRO’s own AI now does and what still needs connecting. Our <Link href="/integrations/xero">Xero automation page</Link> covers invoices and payments.</p>
+        </div>
+      </section>
+
+      <section className="agency-wrap agency-section" aria-labelledby="perth-rules">
+        <p className="kicker">WA rules and programs</p>
+        <h2 id="perth-rules" data-reveal>WA rules and programs to know first.</h2>
+        <p className="section-lead">Call recording in WA is covered by the <a href="https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_45890.htm/$FILE/Surveillance%20Devices%20Act%201998%20-%20%5B02-g0-00%5D.html">Surveillance Devices Act 1998</a>. Consent rules for recording differ between states, so get advice for your situation before any system records calls. We are not lawyers. Every system we build announces the recording and the AI at the start of the call.</p>
+        <p className="section-lead">The SBDC plans a second round of its Small Business Growth Grants, with A$1.4 million for the program in the 2026-27 state budget, but had not announced an opening date when we checked on 3 December 2026. The federal <a href="https://business.gov.au/digitalsolutions">Digital Solutions</a> program offers businesses with fewer than 20 full-time staff up to 5 hours of one-on-one digital advice for a small fee, and in WA it is delivered by BUSY Business. The SBDC’s free business advice is the other place to start before paying anyone, including us.</p>
+      </section>
+
+      <section className="perth-stacks-band" aria-labelledby="perth-after-hours">
+        <div className="agency-wrap agency-section">
+          <p className="kicker">After hours</p>
+          <h2 id="perth-after-hours" data-reveal>After-hours and overflow calls in Perth.</h2>
+          <p className="section-lead">Perth stays on AWST (UTC+8) all year, so in summer it is 3 hours behind Sydney and Melbourne. A national answering service or AI receptionist that runs on eastern hours can switch to after-hours mode at 2pm Perth time, so check which time zone any service uses for its business hours. The WA public holidays over the break are Friday 25 December, Saturday 26 December, Monday 28 December (the additional day for Boxing Day) and Friday 1 January.</p>
+          <p className="section-lead">If nobody will be answering over the break, our <Link href="/blog/christmas-january-call-cover-australia">Christmas and January call cover guide</Link> compares a Perth answering service, an AI receptionist and missed-call text-back, with prices checked on 3 December 2026. For overflow the rest of the year, our <Link href="/solutions/ai-receptionist">AI receptionist page</Link> explains how calls are answered, sorted and passed to a person.</p>
         </div>
       </section>
 
       <section className="agency-wrap agency-section" aria-labelledby="perth-examples">
         <p className="kicker">What it could look like</p>
-        <h2 id="perth-examples" data-reveal>Three WA workflows, start to finish.</h2>
+        <h2 id="perth-examples" data-reveal>Five WA workflows, start to finish.</h2>
         <ol className="perth-examples">
-          {examples.map(([title, copy], i) => (
+          {examples.map(([title, copy, href, label], i) => (
             <li key={title} data-reveal style={{ ["--d" as string]: `${i * 80}ms` }}>
               <span className="perth-tag">Illustrative example</span>
               <h3>{title}</h3>
-              <p>{copy}</p>
+              <p>{copy} More: <Link href={href}>{label}</Link>.</p>
             </li>
           ))}
         </ol>

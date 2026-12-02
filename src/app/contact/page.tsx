@@ -7,10 +7,11 @@ import BookingOptions from "@/components/inbound/BookingOptions";
 import { agencyEmail } from "@/lib/discovery";
 import { calendarEmbed, calendarLink } from "@/lib/lead-intake";
 import { decodeCallReceipt } from "@/lib/scheduling";
+import { PHONE, phoneHref } from "@/lib/site-identity";
 import "./contact.css";
 
 const title = "Book a Free 20-Minute AI Discovery Call";
-const description = "Request a free 20-minute discovery call about an admin task, CRM workflow or integration for your Australian business. Pick times; we confirm by email.";
+const description = "Request a free 20-minute discovery call about an admin task, CRM workflow or integration for your Australian business. Pick a time; we confirm by email.";
 export const metadata = pageMetadata("/contact", title, description);
 
 const agenda = [
@@ -32,6 +33,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const request = !callbackState && formState === status && successRequested ? decodeCallReceipt(jar.get("discovery-request")?.value) : null;
   const calendar = calendarLink();
   const embed = calendarEmbed(calendar);
+  const tel = phoneHref();
 
   return <div className="agency contact-page">
     <PageHero
@@ -62,8 +64,9 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         </section>
         <section aria-labelledby="after-title">
           <h2 id="after-title">After you send a request</h2>
-          <p>We aim to reply within one business day (AEST/AWST) to confirm one of your chosen times with a video-call link. That’s a target, not a guarantee. If we can’t make your times, we’ll suggest others.</p>
+          <p>We aim to reply within one business day (AEST/AWST) to confirm a time with a video-call link. That’s a target, not a guarantee. If we can’t make the times you picked, we’ll suggest others.</p>
           <p>Prefer email? <a href={`mailto:${agencyEmail}?subject=Discovery%20call%20request`}>{agencyEmail}</a></p>
+          {tel && <p>Prefer to call? <a href={tel}>{PHONE}</a></p>}
         </section>
       </div>
       <div className="discovery-actions">

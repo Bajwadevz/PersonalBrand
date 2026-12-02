@@ -10,11 +10,11 @@ export const pricingPages: TopicPage[] = [
     title: "Pricing for AI and automation in Australia",
     description: "What bajwaa.dev charges in AUD: a free call, a A$1,000 audit, builds from A$3,500 and support from A$490 a month, plus the running costs you pay directly.",
     kicker: "Pricing",
-    h1: "Pricing",
+    h1: "bajwaa.dev pricing: audit, builds and support",
     lead: "Four stages, each priced before it starts. You can stop after any of them, and the software accounts stay in your business's name.",
     answer: [
       "A first call is free and takes 20 minutes. The AI Operations Audit is a fixed A$1,000. A build starts at A$3,500 for one workflow across one or two systems, and support starts at A$490 a month. All prices are in AUD, and we confirm the total payable in writing before any work starts.",
-      "On top of that you pay the software and usage costs directly to each vendor: an automation platform, AI model usage and, for phone work, numbers, SMS and call minutes. For one text-based workflow that is often under A$100 a month. We work remotely across Australia.",
+      "On top of that you pay the software and usage costs directly to each vendor: an automation platform, AI model usage and, for phone work, numbers, SMS and call minutes. For one text-based workflow that is often under A$100 a month. We work remotely across Australia. For what AI automation costs in general, including the prices other Australian agencies publish, read our [AI automation cost guide](/blog/ai-implementation-cost-australia).",
     ],
     sections: [
       {
@@ -100,14 +100,6 @@ export const pricingPages: TopicPage[] = [
       },
     ],
     faq: [
-      [
-        "How much does AI automation cost in Australia?",
-        "Our builds start at A$3,500 for one workflow, with tools often under A$100 a month and optional support from A$490 a month. Our [cost guide](/blog/ai-implementation-cost-australia) sets these against the prices other Australian agencies publish.",
-      ],
-      [
-        "What hidden costs come with AI tools?",
-        "Plan limits and usage charges. Automation platforms charge by task, run or credit, and AI models, SMS and call minutes charge per use. We put the expected monthly volume and plan tier in writing so a busy month is not a surprise.",
-      ],
       [
         "Do I need an AI audit first?",
         "No. The audit suits owners who know something is slow but not which workflow to fix first, or who are unsure what their software allows. If you can already show the workflow and name the systems, we can quote the build directly.",

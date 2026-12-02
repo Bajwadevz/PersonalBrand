@@ -2,6 +2,7 @@ export { pageMetadata as agencyMeta } from "@/lib/page-metadata";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import GlobalGridBackground from "./GlobalGridBackground";
+import { CallbackJump } from "./StickyCallback";
 
 /**
  * The one site-wide conversion action. Every primary CTA leads to the
@@ -95,9 +96,12 @@ export function detailJsonLd(d: Detail) {
   if(d.path.includes("implementation") || d.path.includes("audit") || d.path.startsWith("/solutions/")) graph.push({"@type":"Service",name:d.title,description:d.description,url:origin+d.path,provider:{"@id":origin+"/#organisation"},areaServed:areaServed(d.path),serviceType:"AI implementation",...(d.path==="/ai-operations-audit"?{offers:{"@type":"Offer",price:"1000",priceCurrency:"AUD",url:origin+d.path,description:"Fixed-scope AI Operations Audit"}}:d.path==="/ai-implementation"?{offers:{"@type":"Offer",priceSpecification:{"@type":"PriceSpecification",minPrice:"3500",priceCurrency:"AUD"},url:origin+d.path}}:{})});
   return <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@graph":graph}).replace(/</g,"\\u003c")}}/>;
 }
+/** City pages end with the call-back form, so they get a jump line straight after the hero. */
+const isCityPage=(path:string)=>path.endsWith("perth")||path in cityAreas;
 export function DetailPage({detail:d,children,visual,after}:{detail:Detail;children?:ReactNode;visual?:ReactNode;after?:ReactNode}) {
   return <article className="agency">{detailJsonLd(d)}
     <PageHero kicker={d.label} title={d.heading} lead={d.lead} visual={visual} />
+    {isCityPage(d.path)&&<CallbackJump className="pt-6"/>}
     {children}<div className="agency-wrap detail-list">{d.sections.map(([h,p])=><section key={h} data-reveal><h2>{h}</h2><p>{p}</p></section>)}
       <nav aria-label="Related pages">{d.links.map(([label,href])=><Link key={href} href={href}>{label} →</Link>)}</nav>
     </div>{after}<Closing/></article>;

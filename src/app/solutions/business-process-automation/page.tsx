@@ -119,6 +119,15 @@ export default function Page() {
             ))}
           </div>
         </section>
+        <section className="agency-wrap detail-list" aria-label="Perth and further reading">
+          <section data-reveal>
+            <h2>Business process automation in Perth and across Australia.</h2>
+            <div>
+              <p>We deliver remotely everywhere in Australia. Perth owners can see how we handle <Link href="/ai-implementation-perth">business process automation in Perth</Link>, with calls booked on Perth time.</p>
+              <p>Wondering whether a ChatGPT subscription would do the job instead? Read <Link href="/blog/prompt-engineering-vs-ai-systems-operators">why ChatGPT alone will not fix your admin</Link>, with costs in AUD.</p>
+            </div>
+          </section>
+        </section>
         <section className="agency-wrap agency-section sol-next" aria-labelledby="bpa-next">
           <p className="kicker">Proof and next step</p>
           <h2 id="bpa-next" data-reveal>See it in practice, then scope yours.</h2>

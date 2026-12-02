@@ -9,8 +9,8 @@ const CUSTOM_BUILD_URL = "/contact?offer=operations-workflow-build&demo=small-bu
 const GUMROAD_URL = "https://shahzo.gumroad.com/l/small-business-sales-os";
 
 export const metadata: Metadata = {
-  title: "Small Business Sales OS: $59 Notion CRM template",
-  description: "A Notion CRM for small service businesses. Track every lead, quote and follow-up, and spot deals with no next step. Works on Notion Free. $59 on Gumroad.",
+  title: "Small Business Sales OS: US$59 Notion CRM template",
+  description: "A Notion CRM for small service businesses. Track every lead, quote and follow-up, and spot deals with no next step. Works on Notion Free. US$59 on Gumroad.",
   alternates: { canonical: "https://bajwaa.dev/work/small-business-sales-os" },
   openGraph: {
     title: "Small Business Sales OS | bajwaa.dev",
@@ -40,7 +40,7 @@ export default function SalesOsCaseStudy() {
         kicker={<><Link href="/work">Work</Link> · Demo · product build · fictional records</>}
         title={<>Small Business Sales OS</>}
         lead="A next step for every open deal. A practical Notion sales workspace for owners juggling spreadsheets, messages and memory, built around the leads, follow-ups and quotes that are easiest to lose track of."
-        actions={<><a href={GUMROAD_URL} className="agency-button">Get the template, $59 <span aria-hidden="true">↗</span></a><SecondaryLink href={CUSTOM_BUILD_URL}>Discuss a custom build</SecondaryLink></>}
+        actions={<><a href={GUMROAD_URL} className="agency-button">Get the template, US$59 <span aria-hidden="true">↗</span></a><SecondaryLink href={CUSTOM_BUILD_URL}>Discuss a custom build</SecondaryLink></>}
         visual={
           <aside className="work-legend glass" aria-label="Project details">
             <p className="work-legend-title">The project</p>
@@ -129,13 +129,13 @@ export default function SalesOsCaseStudy() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#a9d8f4]">Built by bajwaa.dev</p>
             <h2 id="custom-build-heading" className="mt-4 text-3xl font-bold tracking-tight !text-white md:text-4xl">Make it fit the way your business sells.</h2>
             <p className="mt-5 leading-relaxed text-white/80">If you need a CRM shaped around your stages, services and team, I can scope a custom sales system, data migration and the integrations your process needs.</p>
-            <p className="mt-4 text-sm leading-relaxed text-white/70">Forms, booking tools, notifications and follow-up automation can be scoped separately. Custom implementation is quoted after we review your workflow.</p>
+            <p className="mt-4 text-sm leading-relaxed text-white/70">Forms, booking tools, notifications and follow-up automation can be scoped separately. Custom implementation is quoted after we review your workflow. See how we approach <Link className="underline underline-offset-4 text-white" href="/solutions/crm-automation">CRM automation</Link> in the software you already use.</p>
             <Link href={CUSTOM_BUILD_URL} className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-[#16394e] transition-colors hover:bg-[#e5f2fa]">Discuss your sales workflow <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
           </div>
           <aside className="glass-card rounded-3xl p-8 md:p-10" aria-labelledby="template-heading">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-ocean)]">The template</p>
             <h2 id="template-heading" className="mt-4 text-2xl font-bold">Prefer to set it up yourself?</h2>
-            <div className="mt-6 flex items-baseline gap-2"><span className="text-4xl font-bold">$59</span><span className="text-sm muted-copy">USD · one-time</span></div>
+            <div className="mt-6 flex items-baseline gap-2"><span className="text-4xl font-bold">US$59</span><span className="text-sm muted-copy">one-time</span></div>
             <ul className="mt-5 space-y-2 text-sm muted-copy">
               <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-ocean)]" aria-hidden="true" />Works on Notion Free. Paid Notion AI and automation are optional.</li>
               <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-ocean)]" aria-hidden="true" />3 databases, 8 working pages and 4 guides</li>

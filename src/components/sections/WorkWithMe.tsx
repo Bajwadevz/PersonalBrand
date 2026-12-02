@@ -115,10 +115,10 @@ export default function WorkWithMe() {
                 <p className="text-[11px] muted-copy mt-0.5">Delivery: 5 to 25 business days depending on scope</p>
               </div>
               <Link
-                href="/services/websites"
+                href="/contact"
                 className="btn-secondary w-full min-h-[40px] text-xs inline-flex items-center justify-center"
               >
-                Explore website packages
+                Ask about a website
               </Link>
             </div>
           </div>

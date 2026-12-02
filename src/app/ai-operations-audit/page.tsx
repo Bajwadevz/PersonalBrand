@@ -7,9 +7,9 @@ import "./audit.css";
 const detail: Detail = {
   "path": "/ai-operations-audit",
   "title": "AI Readiness & Operations Audit, A$1,000",
-  "description": "A fixed-price A$1,000 AI operations audit for Australian businesses. We map your recurring admin, rank automation options and deliver a written, costed plan.",
+  "description": "A fixed-price A$1,000 AI readiness and operations audit for Australian businesses. We map your admin, rank automation options and write a costed plan.",
   "label": "AI Operations Audit",
-  "heading": "Know where AI will help before you pay for a build.",
+  "heading": "An AI readiness audit that shows where AI will help before you pay for a build.",
   "lead": "The A$1,000 fixed-scope audit covers one operating team and up to two agreed workflows and gives you a written implementation plan you can keep, whether you build with us or take it to your own team.",
   "sections": [
     [

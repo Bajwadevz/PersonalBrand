@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { callbackLimits, campaignKeys, campaignValue, cleanPhone, teamSizes } from "./discovery";
+import { anyTimeLabel, anyTimeValue, callbackLimits, campaignKeys, campaignValue, cleanPhone, heardFromLabel, heardFromOptions, teamSizes } from "./discovery";
 import { callTimeLabel, callTimeValues, callTimeZones, frequencies, maxCallTimes, systemOptions, timeZoneLabel } from "./scheduling";
 
 export function intakeConfig() {
@@ -39,6 +39,13 @@ export function calendarEmbed(link: string | null) {
   return null;
 }
 
+/** A requested call window, or "Any time this week". */
+export const preferredTimeLabel = (value: string) => value === anyTimeValue ? anyTimeLabel : callTimeLabel(value);
+
+/**
+ * Discovery-call request. Required: name, email, the task, consent and either 1 to 3 call windows
+ * or "any time this week". Company, region, team size and the rest are optional.
+ */
 export function validateLead(data: FormData) {
   const read = (name: string) => String(data.get(name) ?? "").trim();
   const name = read("name");
@@ -49,21 +56,27 @@ export function validateLead(data: FormData) {
   const teamSize = read("teamSize");
   const problem = read("problem");
   const website = read("website");
+  const heardFrom = read("heardFrom");
   const all = (name: string) => data.getAll(name).map(value => String(value).trim()).filter(Boolean);
-  const times = all("times");
+  const ticked = all("times");
+  // "Any time" stands alone. If windows were also ticked (possible without JavaScript), the windows win.
+  const windows = ticked.filter(time => time !== anyTimeValue);
+  const times = windows.length === 0 && ticked.includes(anyTimeValue) ? [anyTimeValue] : windows;
   const timezone = read("timezone");
   const timezoneOther = read("timezoneOther");
   const systems = all("systems");
   const frequency = read("frequency");
+  const anyTime = times.length === 1 && times[0] === anyTimeValue;
   const invalidSchedule = times.length < 1 || times.length > maxCallTimes || new Set(times).size !== times.length ||
-    !times.every(time => callTimeValues.includes(time)) || !callTimeZones.some(([key]) => key === timezone) ||
+    !(anyTime || times.every(time => callTimeValues.includes(time))) || !callTimeZones.some(([key]) => key === timezone) ||
     timezoneOther.length > 60 || systems.length > systemOptions.length || new Set(systems).size !== systems.length ||
     !systems.every(system => systemOptions.some(option => option === system)) ||
     (frequency !== "" && !frequencies.some(([key]) => key === frequency));
-  const invalid = invalidSchedule || !name || name.length > 100 || !company || company.length > 150 ||
-    !region || region.length > 100 || software.length > 240 || website.length > 500 ||
+  const invalid = invalidSchedule || !name || name.length > 100 || company.length > 150 ||
+    region.length > 100 || software.length > 240 || website.length > 500 ||
     email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-    !teamSizes.some(size => size === teamSize) || problem.length < 10 || problem.length > 2000 ||
+    (teamSize !== "" && !teamSizes.some(size => size === teamSize)) || problem.length < 10 || problem.length > 2000 ||
+    (heardFrom !== "" && !heardFromOptions.some(([key]) => key === heardFrom)) ||
     read("consent") !== "yes" || read("fax");
   if (invalid) return null;
   if (website) {
@@ -74,10 +87,10 @@ export function validateLead(data: FormData) {
   }
   const campaign = Object.fromEntries(campaignKeys.map(key => [key, campaignValue(read(key))]));
   // Store requested times in week order, whatever order they were ticked in.
-  const preferredTimes = callTimeValues.filter(time => times.includes(time));
+  const preferredTimes = anyTime ? times : callTimeValues.filter(time => times.includes(time));
   return {
     name, email, company, region, software, teamSize, problem, website,
-    preferredTimes, timezone, timezoneOther: timezone === "Other" ? timezoneOther : "", systems, frequency,
+    preferredTimes, timezone, timezoneOther: timezone === "Other" ? timezoneOther : "", systems, frequency, heardFrom,
     campaign, consent: "enquiry-v2",
   };
 }
@@ -112,7 +125,7 @@ const phoneKey = (phone: string) => phone.replace(/\D/g, "");
 /** Human-readable call request, used in notifications and the CRM note. */
 export function describeCallRequest(lead: Pick<Lead, "preferredTimes" | "timezone" | "timezoneOther">) {
   const zone = lead.timezone === "Other" ? (lead.timezoneOther || "Other (not specified)") : timeZoneLabel(lead.timezone);
-  return `${lead.preferredTimes.map(callTimeLabel).join("; ")}, in ${zone} time`;
+  return `${lead.preferredTimes.map(preferredTimeLabel).join("; ")}, in ${zone} time`;
 }
 
 type Config = NonNullable<ReturnType<typeof intakeConfig>>;
@@ -144,7 +157,7 @@ export async function storeLead(config: Config, lead: AnyLead, visitor: string) 
   } else {
     const companyKey = lead.company.replace(/\s+/g, " ").toLowerCase();
     record = `discovery:v1:contact:${hash(JSON.stringify([lead.email, companyKey]))}`;
-    fingerprint = hash(JSON.stringify([lead.name, lead.region, lead.teamSize, lead.problem, lead.software, lead.website, lead.preferredTimes, lead.timezone, lead.timezoneOther, lead.systems, lead.frequency]));
+    fingerprint = hash(JSON.stringify([lead.name, lead.region, lead.teamSize, lead.problem, lead.software, lead.website, lead.preferredTimes, lead.timezone, lead.timezoneOther, lead.systems, lead.frequency, lead.heardFrom]));
   }
   const receivedAt = new Date();
   const response = await fetch(config.url, {
@@ -169,10 +182,12 @@ export function notificationPayload(lead: AnyLead) {
       ...lead.campaign, consent: lead.consent, kind: lead.kind,
     };
   }
+  // Company is optional, so the subject falls back to the person's name.
+  const subject = `Discovery call request: ${lead.company || lead.name}`;
   return {
     ...lead, campaign: undefined, ...lead.campaign,
-    preferredTimes: lead.preferredTimes.map(callTimeLabel).join("; "), callRequest: describeCallRequest(lead),
-    systems: lead.systems.join(", "), subject: `Discovery call request: ${lead.company}`,
+    preferredTimes: lead.preferredTimes.map(preferredTimeLabel).join("; "), callRequest: describeCallRequest(lead),
+    systems: lead.systems.join(", "), heardFrom: heardFromLabel(lead.heardFrom) || undefined, subject,
   };
 }
 
@@ -213,7 +228,7 @@ export async function deliverOnce(lead: AnyLead, visitor: string) {
   if (++visit.count > 10 || recent.size >= 4096) return "limited";
   const key = isCallback(lead)
     ? digest(JSON.stringify(["callback", phoneKey(lead.phone), lead.name, lead.email, lead.problem]))
-    : digest(JSON.stringify([lead.email, lead.company.toLowerCase().replace(/\s+/g, " "), lead.name, lead.region, lead.software, lead.teamSize, lead.website, lead.problem, lead.preferredTimes, lead.timezone, lead.timezoneOther, lead.systems, lead.frequency]));
+    : digest(JSON.stringify([lead.email, lead.company.toLowerCase().replace(/\s+/g, " "), lead.name, lead.region, lead.software, lead.teamSize, lead.website, lead.problem, lead.preferredTimes, lead.timezone, lead.timezoneOther, lead.systems, lead.frequency, lead.heardFrom]));
   const existing = recent.get(key);
   if (existing) { await existing.delivery; return "duplicate"; }
   const delivery = deliverLead(lead);

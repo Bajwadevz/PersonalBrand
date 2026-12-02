@@ -2,7 +2,7 @@
 title: "How to choose an AI automation agency in Australia: a checklist"
 seoTitle: "How to choose an AI automation agency (AU)"
 date: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-03"
 description: "Choosing an AI automation agency in Australia: questions to ask, red flags, what prices and case studies should show, and who owns the accounts."
 keywords: "ai automation agency australia, best ai automation agency australia, ai automation agency, how to choose an ai agency, ai consultant australia"
 tags: ["Getting started"]
@@ -12,7 +12,7 @@ author: "Shahzaib Bajwa"
 
 Choose an AI automation agency that will put four things in writing before you pay for a build: a price for one defined workflow, a case study with numbers the client reported, a plan for what happens when the automation fails, and a statement that the software accounts are in your business's name. An agency that cannot do those four things is asking you to take the hard parts on trust. The checklist below turns that into questions you can ask on a first call and answers you can compare across two or three quotes.
 
-This guide does not rank agencies. We are one, so a ranking from us would not be worth much. It gives you the checks instead.
+This guide does not rank agencies. We are an [AI automation agency](/) ourselves, so a ranking from us would not be worth much. It gives you the checks instead.
 
 ## How this checklist was put together
 
@@ -126,7 +126,7 @@ For automation work, location matters less than time zone, knowledge of your sof
 
 ### What is the difference between an AI consultant and an AI automation agency?
 
-A consultant usually advises on what to do and may stop at a plan. An automation agency builds and runs the workflows. Many do both. Ask whether the person who scopes the work also builds it.
+A consultant usually advises on what to do and may stop at a plan. An automation agency builds and runs the workflows. Many do both, and our page on working with an [AI consultant](/ai-implementation) explains how we combine the two. Ask whether the person who scopes the work also builds it.
 
 ### What should be in the contract?
 

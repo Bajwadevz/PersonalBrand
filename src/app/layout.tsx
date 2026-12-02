@@ -3,6 +3,10 @@ import localFont from "next/font/local";
 import "./globals.css";
 import SiteChrome from "@/components/SiteChrome";
 import ClientAnalytics from "./ClientAnalytics";
+import {
+  FOUNDER_ID, ORGANISATION_ID, ORGANISATION_KNOWS_ABOUT, ORGANISATION_SAME_AS, ORGANISATION_SENTENCE,
+  PERSON_KNOWS_ABOUT, PERSON_SAME_AS, PERSON_SENTENCE, PHONE, SITE_ORIGIN,
+} from "@/lib/site-identity";
 
 const inter = localFont({
   variable: "--font-inter",
@@ -45,39 +49,43 @@ export const viewport = {
   initialScale: 1,
 };
 
+const telephone = PHONE ? { telephone: PHONE } : {};
 const graph = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": ["Organization", "ProfessionalService"],
-      "@id": "https://bajwaa.dev/#organisation",
+      "@id": ORGANISATION_ID,
       name: "bajwaa.dev",
-      url: "https://bajwaa.dev/",
-      logo: "https://bajwaa.dev/wave-logo.png",
-      founder: { "@id": "https://bajwaa.dev/about#founder" },
-      description: "AI implementation agency for Australian small businesses. Reduces repetitive admin, automates CRM workflows and connects business systems, delivered remotely.",
+      url: `${SITE_ORIGIN}/`,
+      logo: `${SITE_ORIGIN}/wave-logo.png`,
+      founder: { "@id": FOUNDER_ID },
+      description: ORGANISATION_SENTENCE,
       areaServed: { "@type": "Country", name: "Australia" },
       priceRange: "A$1,000 audit, builds from A$3,500",
-      knowsAbout: ["AI implementation", "Business process automation", "CRM automation", "HubSpot", "Xero", "MYOB", "Salesforce", "n8n", "Make", "Workflow automation"],
-      sameAs: ["https://github.com/Bajwadevz", "https://www.linkedin.com/in/shahzebbajwa/"],
-      contactPoint: { "@type": "ContactPoint", contactType: "sales", url: "https://bajwaa.dev/contact", areaServed: "AU", availableLanguage: "en-AU" },
+      knowsAbout: ORGANISATION_KNOWS_ABOUT,
+      ...telephone,
+      ...(ORGANISATION_SAME_AS.length ? { sameAs: ORGANISATION_SAME_AS } : {}),
+      contactPoint: { "@type": "ContactPoint", contactType: "sales", url: `${SITE_ORIGIN}/contact`, areaServed: "AU", availableLanguage: "en-AU", ...telephone },
     },
     {
       "@type": "Person",
-      "@id": "https://bajwaa.dev/about#founder",
+      "@id": FOUNDER_ID,
       name: "Shahzaib Bajwa",
-      url: "https://bajwaa.dev/about",
+      url: `${SITE_ORIGIN}/about`,
+      description: PERSON_SENTENCE,
       jobTitle: "Founder",
-      worksFor: { "@id": "https://bajwaa.dev/#organisation" },
-      sameAs: ["https://www.linkedin.com/in/shahzebbajwa/", "https://github.com/Bajwadevz"],
+      worksFor: { "@id": ORGANISATION_ID },
+      knowsAbout: PERSON_KNOWS_ABOUT,
+      sameAs: PERSON_SAME_AS,
     },
     {
       "@type": "WebSite",
-      "@id": "https://bajwaa.dev/#website",
+      "@id": `${SITE_ORIGIN}/#website`,
       name: "bajwaa.dev",
-      url: "https://bajwaa.dev/",
+      url: `${SITE_ORIGIN}/`,
       inLanguage: "en-AU",
-      publisher: { "@id": "https://bajwaa.dev/#organisation" },
+      publisher: { "@id": ORGANISATION_ID },
     },
   ],
 };
@@ -91,7 +99,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, "\\u003c") }}
         />
       </head>
       <body className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} font-sans antialiased min-h-screen flex flex-col relative overflow-x-clip`}>

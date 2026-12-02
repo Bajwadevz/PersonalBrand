@@ -62,7 +62,7 @@ Ratings are a rough signal from small samples. What matters more is which system
 | AroFlo | AroFlo Lightning, with JustAsk, JobScribe, JobBrief, JobReady and FieldReady listed under AI features on the pricing page |
 | simPRO | Simpro Lightning, Fast Cash (accounts receivable follow-up), Data Feed (pulls details from emails, forms and attachments into jobs) and Delight (a marketing agent on Simpro Premium) |
 
-Try the built-in features before paying anyone to build something. They are the cheapest AI you will get, and they keep the data in one place. Where they stop is usually at the edges: calls that come in after hours, enquiries from your website, and anything that has to pass between the job software, your CRM and Xero. Our [ServiceM8 AI page](/integrations/servicem8) shows where the Phone Agent and Office Agent stop.
+Try the built-in features before paying anyone to build something. They are the cheapest AI you will get, and they keep the data in one place. Where they stop is usually at the edges: calls that come in after hours, enquiries from your website, and anything that has to pass between the job software, your CRM and Xero. Our [ServiceM8 AI page](/integrations/servicem8) shows where the Phone Agent and Office Agent stop, and our [simPRO automation page](/integrations/simpro) does the same for Simpro Lightning.
 
 ## Worked example: what a 7-person team would pay
 

@@ -36,8 +36,18 @@ export default function BlogPage() {
     </Link>
   ) : undefined;
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://bajwaa.dev" },
+      { "@type": "ListItem", position: 2, name: "Insights", item: "https://bajwaa.dev/blog" },
+    ],
+  };
+
   return (
     <article className="agency insights-index ins-index">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <PageHero
         kicker="Insights"
         title="AI implementation guides."

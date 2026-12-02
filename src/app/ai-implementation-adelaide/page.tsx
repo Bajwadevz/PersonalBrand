@@ -6,7 +6,7 @@ import { CityFaq, CityPrices, CitySources, CityTable, OtherCities, type CitySour
 
 const detail: Detail = {
   path: "/ai-implementation-adelaide",
-  title: "AI consultant and AI agency for Adelaide",
+  title: "Adelaide AI consultant and AI automation",
   description: "A remote AI consultant for Adelaide and South Australian businesses with 5 to 50 staff, booked on Adelaide time. A$1,000 audit, builds from A$3,500.",
   label: "Adelaide and South Australia",
   heading: "AI consultant and AI agency for Adelaide businesses, working remotely on Adelaide time.",
@@ -20,6 +20,10 @@ const detail: Detail = {
     ["Business process automation", "/solutions/business-process-automation"],
     ["AI for builders", "/industries/builders"],
     ["n8n, Make or Zapier for Australian businesses", "/blog/n8n-vs-make-vs-zapier-australia"],
+    ["AI for electricians", "/industries/electricians"],
+    ["simPRO AI and automation", "/integrations/simpro"],
+    ["Xero automation", "/integrations/xero"],
+    ["Christmas and January call cover", "/blog/christmas-january-call-cover-australia"],
     ["Case study: construction CRM", "/work/construction-crm"],
     ["Pricing", "/pricing"],
   ],
@@ -36,10 +40,9 @@ const industries = [
 ];
 
 const faq = [
-  ["Do you have an office in Adelaide?", "No. bajwaa.dev has no Adelaide office, address or local team, and we do not visit sites. Discovery, workflow reviews, testing and handover happen over video and screen share, booked in Adelaide business hours."],
-  ["How does the half-hour time difference work?", "You book in Adelaide time and we work to it. The booking form offers weekday slots from 9am to 5pm in your own time zone. Adelaide is on ACST (UTC+9:30), and ACDT (UTC+10:30) during daylight saving from 4 October 2026 to 4 April 2027, so it stays half an hour behind Sydney and Melbourne all year."],
-  ["Can an AI receptionist record calls in South Australia?", "South Australia’s Surveillance Devices Act 2016 generally does not allow a party to record a private conversation unless all principal parties consent, with narrow exceptions. Every phone system we build tells callers at the start that the call is recorded and that they are speaking with an AI, so they can ask for a person. We are not lawyers, so get advice for your situation."],
-  ["How much does an AI consultant cost in Adelaide?", "The same as anywhere in Australia: a free 20-minute call, a fixed A$1,000 audit, builds from A$3,500 and optional support from A$490 a month. Software and usage costs are billed to you directly, often under A$100 a month for one text-based workflow."],
+  ["How does the half-hour time difference work?", "You book in Adelaide time and we work to it, over video, because we have no Adelaide office and do not visit sites. The booking form offers weekday slots from 9am to 5pm in your own time zone. Adelaide is on ACST (UTC+9:30), and ACDT (UTC+10:30) during daylight saving from 4 October 2026 to 4 April 2027, so it stays half an hour behind Sydney and Melbourne all year."],
+  ["Can an AI receptionist record calls in South Australia?", "Recording is covered in South Australia by the Surveillance Devices Act 2016, and consent rules differ between states, so get advice for your situation before you record. Every phone system we build tells callers at the start that the call is recorded and that they are speaking with an AI, so they can ask for a person. We are not lawyers."],
+  ["Is the SA AI Capability Pilot Program open?", "Not for new businesses when we checked on 3 December 2026. Its current intake is full and it has a waitlist. It offers 9 hours of support to adopt AI for South Australian small and family businesses, so it is worth joining the waitlist before you pay anyone, including us."],
   ["We would rather work with someone in Adelaide. Where do we look?", "The South Australian Government runs an AI Capability Directory that lists South Australian AI organisations by category and sector. It is a sensible place to start if a local provider matters to you."],
 ] as const;
 
@@ -48,6 +51,10 @@ const sources: CitySource[] = [
   { publisher: "Government of South Australia, Office for Small and Family Business", title: "South Australia’s Small Business Strategy 2023 to 2030", date: "2023", href: "https://business.sa.gov.au/file/downloads/south-australias-small-business-strategy-2023-2030" },
   { publisher: "Government of South Australia", title: "AI Capability Directory SA", date: "viewed 1 December 2026", href: "https://aidirectory.statedevelopment.sa.gov.au/" },
   { publisher: "NSW Government", title: "Daylight saving (lists the states that observe it and the 2026 to 2027 dates)", date: "viewed 1 December 2026", href: "https://www.nsw.gov.au/living-in-nsw/daylight-saving" },
+  { publisher: "South Australian Legislation", title: "Surveillance Devices Act 2016 (SA)", date: "current version, viewed 3 December 2026", href: "https://www.legislation.sa.gov.au/lz?path=%2FC%2FA%2FSURVEILLANCE%20DEVICES%20ACT%202016" },
+  { publisher: "business.gov.au", title: "AI Capability Pilot Program (SA)", date: "intake full, waitlist open, viewed 3 December 2026", href: "https://business.gov.au/grants-and-programs/ai-capability-pilot-program-sa" },
+  { publisher: "business.gov.au", title: "Digital Solutions: providers by state", date: "viewed 3 December 2026", href: "https://business.gov.au/digitalsolutions" },
+  { publisher: "SafeWork SA", title: "Public holidays", date: "2026 to 2027 dates, viewed 3 December 2026", href: "https://www.safework.sa.gov.au/resources/public-holidays" },
   { publisher: "bajwaa.dev", title: "Google Ads monthly search volume for searches made from inside Adelaide and Sydney, and Google Trends interest by state", date: "collected 1 December 2026", note: "Pulled through third-party keyword tools. Search volume shows interest, not the number of customers a vendor has." },
 ];
 
@@ -111,7 +118,29 @@ export default function Page() {
         <h2 id="adelaide-software" data-reveal>Adelaide leans further towards simPRO and AroFlo.</h2>
         <div className="city-prose">
           <p>From inside Adelaide each month there are about 1,000 searches for ServiceM8, 720 for AroFlo, 480 for simPRO and 1,300 for Cliniko. AroFlo searches are 72% of ServiceM8’s in Adelaide (720 ÷ 1,000), against 43% in Sydney (1,900 ÷ 4,400). Google Trends also shows simPRO taking a larger share of interest in South Australia than in NSW, Queensland or Western Australia. Search volume shows interest, not how many businesses use a tool.</p>
-          <p>So an Adelaide project is more likely than most to start from simPRO or AroFlo, paired with Xero or MYOB. What they connect to depends on your plan and the vendor’s current integrations, so the audit checks your account before anything is quoted. For the automation layer we compare Make, n8n and Zapier in <Link href="/blog/n8n-vs-make-vs-zapier-australia">this guide</Link>.</p>
+          <p>So an Adelaide project is more likely than most to start from simPRO or AroFlo, paired with Xero or MYOB. What they connect to depends on your plan and the vendor’s current integrations, so the audit checks your account before anything is quoted. Our <Link href="/integrations/simpro">simPRO page</Link> covers what the simPRO group’s own AI now does across simPRO and AroFlo, and our <Link href="/integrations/xero">Xero automation page</Link> covers getting jobs invoiced. For the automation layer we compare Make, n8n and Zapier in <Link href="/blog/n8n-vs-make-vs-zapier-australia">this guide</Link>.</p>
+          <p>Construction is South Australia’s biggest small business group, so the pages most Adelaide owners start with are <Link href="/industries/builders">AI for builders and renovators</Link> and <Link href="/industries/electricians">AI for electricians</Link>.</p>
+        </div>
+      </section>
+
+      <section className="agency-wrap agency-section" aria-labelledby="adelaide-rules">
+        <p className="kicker">South Australian rules and programs</p>
+        <h2 id="adelaide-rules" data-reveal>South Australian rules and programs to know first.</h2>
+        <div className="city-prose">
+          <p>Call recording in South Australia is covered by the <a href="https://www.legislation.sa.gov.au/lz?path=%2FC%2FA%2FSURVEILLANCE%20DEVICES%20ACT%202016">Surveillance Devices Act 2016</a>. Consent rules for recording differ between states, so get advice for your situation before any system records calls. We are not lawyers. Every system we build announces the recording and the AI at the start of the call.</p>
+          <p>The state’s <a href="https://business.gov.au/grants-and-programs/ai-capability-pilot-program-sa">AI Capability Pilot Program</a> offers South Australian small and family businesses 9 hours of support to adopt AI, through an AI build day, one-on-one coaching and ongoing guidance. When we checked on 3 December 2026 the current intake was full and a waitlist was open. Join it before paying anyone, including us.</p>
+          <p>The federal <a href="https://business.gov.au/digitalsolutions">Digital Solutions</a> program offers businesses with fewer than 20 full-time staff up to 5 hours of one-on-one digital advice for a small fee, plus free workshops. In South Australia business.gov.au lists Adelaide Business Hub as the provider.</p>
+        </div>
+      </section>
+
+      <section className="city-band" aria-labelledby="adelaide-after-hours">
+        <div className="agency-wrap agency-section">
+          <p className="kicker">After hours</p>
+          <h2 id="adelaide-after-hours" data-reveal>After-hours and overflow calls in Adelaide.</h2>
+          <div className="city-prose">
+            <p>South Australia’s public holidays over the break include two part-days, from 7pm to midnight on Christmas Eve and on New Year’s Eve, as well as Christmas Day, Proclamation Day on 26 December with an additional day on Monday 28 December, and New Year’s Day. Adelaide is on ACDT (UTC+10:30) through all of it. If nobody will be answering, our <Link href="/blog/christmas-january-call-cover-australia">Christmas and January call cover guide</Link> compares an Adelaide answering service, an AI receptionist and missed-call text-back, with prices checked on 3 December 2026.</p>
+            <p>For overflow the rest of the year, when the office is waiting on the field and the phone keeps ringing, our <Link href="/solutions/ai-receptionist">AI receptionist page</Link> explains how calls are answered, sorted and passed to a person.</p>
+          </div>
         </div>
       </section>
 

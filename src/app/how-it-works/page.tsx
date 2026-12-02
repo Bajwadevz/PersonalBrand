@@ -47,7 +47,7 @@ export default function HowItWorks() {
         <div className="hiw-intro">
           <p className="kicker">Four steps</p>
           <h2 id="hiw-process-heading" data-reveal>From first call to a system your team owns.</h2>
-          <p className="section-lead">You see the scope and price at every step before deciding whether to continue. Stopping after any step is a normal outcome.</p>
+          <p className="section-lead">You see the scope and price at every step before deciding whether to continue. Stopping after any step is a normal outcome. For the design side, read <Link className="underline underline-offset-4" href="/blog/designing-ai-workflows-that-actually-ship">how we design an AI workflow that survives real use</Link>.</p>
         </div>
         <ProcessTimeline />
       </section>

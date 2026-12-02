@@ -4,11 +4,15 @@ import KitEmbedForm from "@/components/KitEmbedForm";
 import GlassPanel from "@/components/GlassPanel";
 import { getDisplayedPrice, commercialConfig } from "@/lib/commercialConfig";
 
-export const metadata = pageMetadata(
-  "/ai-implementation-os",
-  "AI Implementation OS for Small Business",
-  "A 30-day learning program for scoping, building, testing and maintaining one small business AI workflow.",
-);
+export const metadata = {
+  ...pageMetadata(
+    "/ai-implementation-os",
+    "AI Implementation OS for Small Business",
+    "A 30-day learning program for scoping, building, testing and maintaining one small business AI workflow.",
+  ),
+  // Kept live for existing visitors but out of search: off-topic for the agency (SEO round 3).
+  robots: { index: false, follow: true },
+};
 
 const curriculum = [
   {

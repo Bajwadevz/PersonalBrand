@@ -191,7 +191,7 @@ function buildStack(role: string, selectedGoals: string[], budget: string): Stac
 
   const readMoreLinks: Record<string, { label: string; href: string }> = {
     "Solo Founder": { label: "Read: AI Automation Stack for Business Owners →", href: "/blog/ai-automation-stack-local-service-businesses-2026" },
-    "Sales Team (2 to 10 reps)": { label: "Read: AI Automation for Sales Professionals →", href: "/blog/ai-automation-for-sales-professionals-a-practical-guide" },
+    "Sales Team (2 to 10 reps)": { label: "Read: how to reduce manual CRM updates →", href: "/blog/reduce-manual-crm-updates" },
     "Marketing Team": { label: "Read: AI Productivity Systems for Small Teams →", href: "/blog/ai-productivity-systems-for-small-teams" },
     "Operations Lead": { label: "Read: From Manual Tasks to Autonomous Systems →", href: "/blog/manual-tasks-to-autonomous-systems" },
     "Recruiting Team": { label: "Read: AI Workflows That Replace Entire Hiring Categories →", href: "/blog/ai-workflows-replace-hiring-roles" },

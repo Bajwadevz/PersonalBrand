@@ -13,13 +13,13 @@ export const solutionsPages: TopicPage[] = [
     h1: "AI receptionist for Australian businesses, set up for the tools you already use",
     lead: "Our AI answering service picks up when nobody can get to the phone, or texts back the calls you miss. The details are captured, urgent jobs are flagged and a booking request lands in your job software for a person to confirm.",
     answer: [
-      "An AI receptionist, also sold in Australia as an AI answering service, answers calls you cannot take, or texts back the ones you miss, asks the questions your office would ask, and turns the answers into a booking request in ServiceM8, simPRO, AroFlo, Fergus or your CRM. A person in your business confirms the time and the price. It does not quote, negotiate or make promises it cannot keep.",
+      "An AI receptionist for a small business in Australia, also sold as an AI answering service or an AI voice agent, answers calls you cannot take, or texts back the ones you miss, asks the questions your office would ask, and turns the answers into a booking request in ServiceM8, simPRO, AroFlo, Fergus or your CRM. A person in your business confirms the time and the price. It does not quote, negotiate or make promises it cannot keep.",
       "We set it up remotely in accounts your business owns. Builds start at A$3,500 and support from A$490 a month, plus call and AI usage you pay directly. A full-time receptionist on the Clerks Award costs about A$65,176 a year with super, and a staffed answering service starts from tens of dollars a month. For some businesses a A$39 to A$49 a month text-back app is enough, and we will say so.",
     ],
     sections: [
       {
         type: "workflows",
-        heading: "What it does when the phone rings",
+        heading: "What an AI voice agent does when the phone rings",
         intro: "Each part of the AI answering service can be switched on alone. Most businesses start with missed-call text-back and add live AI receptionist answering once they trust the questions.",
         items: [
           {
@@ -84,7 +84,15 @@ export const solutionsPages: TopicPage[] = [
         paragraphs: [
           "The answer depends on how many calls you miss and what a job is worth. Our [air conditioning case study](/work/hvac-enquiry-response-system) includes a worked example, built from published price guides rather than client figures. At 10 missed calls a week with installs in the mix, and assuming the system books as well as a person answering, it comes out at about A$1,205 a month in gross profit after running costs. At 5 missed calls a week on small service jobs it falls about A$307 a month short. That second case is real for plenty of businesses.",
           "If most of your missed callers ring from mobiles and you only need them to know you will call back, a text-back app at about A$39 to A$49 a month is the cheaper answer. A custom set-up earns its cost when enquiries need to reach your job software with the details attached, or urgent jobs need sorting from routine ones.",
-          "Put your own numbers into the [missed-call calculator](/tools/missed-call-calculator) before you spend anything. The [AI receptionist cost guide](/blog/ai-receptionist-cost-australia) goes through each option in more detail.",
+          "Put your own numbers into the [missed-call calculator](/tools/missed-call-calculator) before you spend anything. The [AI receptionist cost guide](/blog/ai-receptionist-cost-australia) goes through each option in more detail, and our [virtual receptionist vs AI receptionist comparison](/blog/virtual-receptionist-vs-ai-receptionist-australia) helps if you are choosing between a person and an AI.",
+        ],
+      },
+      {
+        type: "prose",
+        heading: "AI receptionist for small business in Australia: trades and the holiday break",
+        paragraphs: [
+          "Most of the businesses we set this up for are trades with the owner on the tools. Our pages for [plumbing businesses](/industries/plumbing) and [electricians](/industries/electricians) show how urgent calls, quotes and paperwork are handled in each trade.",
+          "If you need cover over Christmas and January, a connected build will not be ready in time. Our [Christmas and January call cover guide](/blog/christmas-january-call-cover-australia) compares the self-serve options you can set up in a week. For what a connected build involves day by day, read [how a lead response system is built in 10 working days](/blog/ai-lead-response-service-businesses-10-day-build).",
         ],
       },
       {
@@ -93,6 +101,9 @@ export const solutionsPages: TopicPage[] = [
         links: [
           { href: "/work/hvac-enquiry-response-system", label: "Air conditioning enquiry response", note: "Real client build, with a separately labelled worked example" },
           { href: "/industries/air-conditioning", label: "AI for air conditioning businesses", note: "Summer peaks, urgent jobs and the job software we connect" },
+          { href: "/industries/plumbing", label: "AI for plumbing businesses", note: "Emergency triage and booking requests" },
+          { href: "/industries/electricians", label: "AI for electricians", note: "Urgent calls, quotes and certificates" },
+          { href: "/blog/christmas-january-call-cover-australia", label: "Christmas and January call cover", note: "Self-serve options you can set up in a week" },
           { href: "/tools/missed-call-calculator", label: "Missed-call calculator", note: "Your own numbers, your own answer" },
           { href: "/pricing", label: "Pricing", note: "What each stage includes" },
         ],
@@ -102,6 +113,10 @@ export const solutionsPages: TopicPage[] = [
       [
         "How much does an AI receptionist cost per month?",
         "With us, support is from A$490 a month after a build from A$3,500, plus usage you pay directly. Voice platforms charge roughly US$0.05 to US$0.31 a minute, so a few hundred calls a year adds a few hundred dollars. Text-back apps listed for tradies start at about A$39 to A$49 a month.",
+      ],
+      [
+        "What is the best AI receptionist for small business in Australia?",
+        "The one that fits your software and your calls. AI Staff AU's 2026 price index tracks 55 AI receptionist products, with entry prices from A$19 a month. If you use ServiceM8 Phone, its own Phone Agent comes with the Connect Plus plan. We set one up when calls need to land in your job software sorted and ready to book, and we will tell you if a product off the shelf is enough.",
       ],
       [
         "Will customers know it's AI?",
@@ -123,7 +138,9 @@ export const solutionsPages: TopicPage[] = [
     sources: [
       { label: "Fair Work Commission: Clerks Private Sector Award 2020, minimum rates", url: "https://awards.fairwork.gov.au/MA000002.html", date: "From 1 July 2026" },
       { label: "ATO: superannuation guarantee rate of 12%", url: "https://www.ato.gov.au/businesses-and-organisations/small-business-newsroom/the-final-sg-rate-increase-is-coming-on-1-july", date: "From 1 July 2025" },
-      { label: "OfficeHQ: pricing", url: "https://www.officehq.com.au/pricing", date: "Checked 30 November 2026" },
+      { label: "OfficeHQ: pricing", url: "https://www.officehq.com.au/pricing", date: "Checked 3 December 2026" },
+      { label: "AI Staff AU: 2026 AI receptionist price index", url: "https://aistaff.au/statistics/", date: "Updated 1 December 2026, viewed 3 December 2026" },
+      { label: "ServiceM8: ServiceM8 Phone plans", url: "https://www.servicem8.com/au/phone", date: "Checked 3 December 2026" },
       { label: "Vodafone Business Answering: Business Receptionist plans", url: "https://answering.vodafone.com.au/service/remote-reception/business-receptionist", date: "Checked 30 November 2026" },
       { label: "GetApp Australia: Tradie Texts listing", url: "https://www.getapp.com.au/software/2111133/tradie-texts", date: "Checked 30 November 2026" },
       { label: "Software Advice Australia: BizEdge Missed Call Text Back listing", url: "https://www.softwareadvice.com.au/software/777592/BizEdge-Missed-Call-Text-Back", date: "Checked 30 November 2026" },
@@ -135,10 +152,12 @@ export const solutionsPages: TopicPage[] = [
     related: [
       { href: "/tools/missed-call-calculator", label: "Missed-call calculator" },
       { href: "/blog/ai-receptionist-cost-australia", label: "AI receptionist costs in Australia" },
+      { href: "/blog/virtual-receptionist-vs-ai-receptionist-australia", label: "Virtual receptionist vs AI receptionist" },
+      { href: "/blog/christmas-january-call-cover-australia", label: "Christmas and January call cover" },
       { href: "/blog/ai-call-recording-laws-australia", label: "Is AI call recording legal in Australia?" },
       { href: "/industries/air-conditioning", label: "AI for air conditioning businesses" },
       { href: "/work/hvac-enquiry-response-system", label: "Air conditioning case study" },
     ],
-    checked: "30 November 2026",
+    checked: "3 December 2026",
   },
 ];

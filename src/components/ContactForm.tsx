@@ -2,14 +2,14 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { agencyEmail, teamSizes } from "@/lib/discovery";
+import { agencyEmail, anyTimeValue, heardFromOptions, teamSizes } from "@/lib/discovery";
 import { firstCampaign, funnelEvent } from "@/lib/funnel-events";
 import { frequencies, systemOptions, type CallRequest } from "@/lib/scheduling";
 import CallTimePicker from "./inbound/CallTimePicker";
 import RequestReceived from "./inbound/RequestReceived";
 
 const messages: Record<string, string> = {
-  invalid: "Please check the required fields: pick 1 to 3 call times, your time zone, a valid email and (if given) a full website address.",
+  invalid: "Please check the form: your name, a valid email, a line about the task, a call time (any time, or 1 to 3 windows), your time zone and (if given) a full website address.",
   limited: "Too many requests in a short period. Please try again in ten minutes or email us directly.",
   unavailable: "We couldn’t confirm your request was received. Please try again, or email us directly so it isn’t lost.",
 };
@@ -38,7 +38,7 @@ export default function ContactForm({ initialState = "", initialRequest = null, 
     const data = new FormData(event.currentTarget);
     const times = data.getAll("times").map(String);
     if (times.length === 0) {
-      setTimesError("Choose at least one time window that suits you.");
+      setTimesError("Tap “Any time this week” or choose up to three time windows.");
       event.currentTarget.querySelector<HTMLInputElement>("input[name=times]")?.focus();
       return;
     }
@@ -55,7 +55,8 @@ export default function ContactForm({ initialState = "", initialRequest = null, 
       const unconfirmed = !response.ok && (result?.state === "saved" || result?.state === "duplicate");
       const status = recognised && !unconfirmed ? result.state : "unavailable";
       if (status === "saved" || status === "duplicate") {
-        setRequest({ times, timezone: String(data.get("timezone") ?? ""), timezoneOther: String(data.get("timezoneOther") ?? "").trim() });
+        // "Any time this week" has no window to repeat back, so it is shown as its own line.
+        setRequest({ anyTime: times.includes(anyTimeValue), times: times.filter(time => time !== anyTimeValue), timezone: String(data.get("timezone") ?? ""), timezoneOther: String(data.get("timezoneOther") ?? "").trim() });
       }
       setState(status);
       if (status === "saved") funnelEvent("lead_form_submit_success");
@@ -77,17 +78,21 @@ export default function ContactForm({ initialState = "", initialRequest = null, 
         <CallTimePicker error={timesError} onChange={times => { if (times.length) setTimesError(""); }} />
         <div className="enquiry-fields">
           <label>Your name<input required maxLength={100} autoComplete="name" name="name" /></label>
-          <label>Work email<input required type="email" maxLength={254} autoComplete="email" name="email" /></label>
-          <label>Company<input required maxLength={150} autoComplete="organization" name="company" /></label>
-          <label>Country or region<input required maxLength={100} autoComplete="country-name" name="region" defaultValue="Australia" /></label>
-          <label>Approximate team size<select required name="teamSize" defaultValue=""><option value="" disabled>Select a size</option>
-            {teamSizes.map(value => <option key={value}>{value}</option>)}</select></label>
-          <label>Website (optional)<input type="url" maxLength={500} autoComplete="url" name="website" placeholder="https://" /></label>
+          <label>Email<input required type="email" maxLength={254} autoComplete="email" name="email" /></label>
         </div>
         <label>Which manual task takes up time?<textarea required minLength={10} maxLength={2000} name="problem" rows={4}
           placeholder="For example, we retype job details from email into Xero every afternoon." /></label>
+        <label>How did you hear about us? (optional)<select name="heardFrom" defaultValue=""><option value="">Choose one</option>
+          {heardFromOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
         <details className="enquiry-more">
-          <summary>Add detail (optional): systems involved and how often</summary>
+          <summary>Add detail (optional): your business, systems and how often</summary>
+          <div className="enquiry-fields">
+            <label>Company (optional)<input maxLength={150} autoComplete="organization" name="company" /></label>
+            <label>Country or region (optional)<input maxLength={100} autoComplete="country-name" name="region" placeholder="Australia" /></label>
+            <label>Approximate team size (optional)<select name="teamSize" defaultValue=""><option value="">Select a size</option>
+              {teamSizes.map(value => <option key={value}>{value}</option>)}</select></label>
+            <label>Website (optional)<input type="url" maxLength={500} autoComplete="url" name="website" placeholder="https://" /></label>
+          </div>
           <fieldset className="chip-set">
             <legend>Which systems are involved?</legend>
             <div className="chips">{systemOptions.map(system => <label key={system} className="chip">
@@ -102,8 +107,8 @@ export default function ContactForm({ initialState = "", initialRequest = null, 
         </details>
         <div hidden aria-hidden="true"><label>Fax<input name="fax" tabIndex={-1} autoComplete="off" /></label></div>
         <label className="enquiry-consent"><input required type="checkbox" value="yes" name="consent" /><span>I agree to be contacted about this request and have read the <Link href="/privacy">privacy notice</Link>.</span></label>
-        <p className="request-note" id="request-note">This sends a <strong>request</strong> for one of your chosen times, not a confirmed booking. We’ll email you to confirm.</p>
-        <button type="submit" disabled={state === "sending"} aria-describedby="request-note" className="agency-button">{state === "sending" ? "Sending…" : "Request a call at these times"}</button>
+        <p className="request-note" id="request-note">This sends a <strong>request</strong>, not a confirmed booking. We’ll email you to confirm a time.</p>
+        <button type="submit" disabled={state === "sending"} aria-describedby="request-note" className="agency-button">{state === "sending" ? "Sending…" : "Request my call"}</button>
       </form>
     </>}
   </div>;

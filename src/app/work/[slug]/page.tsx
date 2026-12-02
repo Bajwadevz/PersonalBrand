@@ -43,7 +43,10 @@ export default async function CaseStudyPage({ params }: Params) {
         inLanguage: "en-AU",
         author: { "@id": `${origin}/about#founder` },
         publisher: { "@id": `${origin}/#organisation` },
-        about: study.stack.map(name => ({ "@type": "Thing", name })),
+        mainEntityOfPage: url,
+        datePublished: study.published,
+        dateModified: study.modified,
+        image: `${url}/opengraph-image`,
       },
       {
         "@type": "BreadcrumbList",
@@ -202,6 +205,7 @@ export default async function CaseStudyPage({ params }: Params) {
           <section className="work-cs-block" aria-labelledby="cs-applies">
             <h2 id="cs-applies" data-reveal>What this means for your business</h2>
             <p className="work-cs-copy">{study.applies}</p>
+            {study.related?.map(link => <p key={link.href} className="work-cs-copy"><Link className="work-link" href={link.href}>{link.label} <span aria-hidden="true">→</span></Link></p>)}
             <p className="work-cs-copy"><Link className="work-link" href="/ai-operations-audit">See how the audit scopes a first workflow <span aria-hidden="true">→</span></Link></p>
           </section>
 

@@ -2,16 +2,43 @@ import { getPostBySlug, getAllPosts } from "@/lib/api";
 import { insightGuides } from "@/lib/insight-guides";
 import { CallLink, SecondaryLink } from "@/components/Agency";
 import CallbackForm from "@/components/CallbackForm";
+import { CallbackJump } from "@/components/StickyCallback";
+import { isCostPost, postServiceLink, pricingLink } from "@/lib/post-service-links";
 import { extractFaq, faqJsonLd } from "@/lib/post-faq";
 import ReadingProgress from "@/components/pages/insights/ReadingProgress";
 import { extractToc, headingId, textOf } from "@/components/pages/insights/toc";
 import "../insights.css";
 import { notFound } from "next/navigation";
-import ReactMarkdown from "react-markdown";
+import ReactMarkdown, { type Components } from "react-markdown";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+
+/**
+ * Split the body after its first section (before the second "## " heading, outside code fences),
+ * so the call-back jump line can sit between the two parts. Short posts are not split.
+ */
+function splitAfterFirstSection(content: string): [string, string] {
+    const lines = content.split("\n");
+    let fenced = false;
+    let headings = 0;
+    for (let i = 0; i < lines.length; i++) {
+        if (/^\s*(```|~~~)/.test(lines[i])) fenced = !fenced;
+        if (!fenced && /^## /.test(lines[i]) && ++headings === 2) {
+            return [lines.slice(0, i).join("\n"), lines.slice(i).join("\n")];
+        }
+    }
+    return [content, ""];
+}
+
+const proseClass = "prose prose-neutral dark:prose-invert prose-lg max-w-[65ch] prose-headings:font-semibold prose-headings:tracking-tight prose-h2:mt-12 prose-h2:mb-4 prose-h2:text-2xl prose-h3:mt-8 prose-h3:mb-3 prose-h3:text-xl prose-p:mb-5 prose-a:text-[var(--color-link)] prose-a:underline-offset-4 hover:prose-a:text-[var(--color-link-hover)] prose-a:transition-colors prose-a:duration-200 w-full text-foreground leading-relaxed";
+
+const markdownComponents: Components = {
+    h1: ({ node, ...props }) => (void node, <h2 className="text-2xl font-semibold mt-12 mb-4 tracking-tight" {...props} />),
+    h2: ({ node, ...props }) => (void node, <h2 id={headingId(textOf(props.children))} className="text-2xl font-semibold mt-12 mb-4 tracking-tight" {...props} />),
+    h3: ({ node, ...props }) => (void node, <h3 className="text-xl font-semibold mt-8 mb-3 tracking-tight" {...props} />),
+};
 
 type Props = {
     params: Promise<{
@@ -82,7 +109,25 @@ export default async function BlogPost(props: Props) {
 
     const url = `https://bajwaa.dev/blog/${post.slug}`;
     const guide = insightGuides.find(item => item.slug === post.slug);
-    const related = insightGuides.filter(item => item.slug !== post.slug).slice(0, 2);
+    const costGuide = insightGuides.find(item => item.slug === "ai-implementation-cost-australia");
+    // Related reading: this post's own service page, a cost slot (/pricing on cost posts) and a topic-matched commercial page.
+    const service = postServiceLink(post.slug, post.tags);
+    const relatedLinks: { href: string; label: string }[] = [];
+    const addLink = (href: string, label: string) => { if (!relatedLinks.some(link => link.href === href)) relatedLinks.push({ href, label }); };
+    if (guide) addLink(guide.service, guide.serviceLabel);
+    if (isCostPost(post.slug, post.tags) || post.slug === costGuide?.slug) addLink(pricingLink.href, pricingLink.label);
+    else if (costGuide) addLink(`/blog/${costGuide.slug}`, costGuide.shortTitle);
+    addLink(service.href, service.label);
+    const [firstSection, rest] = splitAfterFirstSection(post.content);
+    const breadcrumbJsonLd = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://bajwaa.dev" },
+            { "@type": "ListItem", position: 2, name: "Insights", item: "https://bajwaa.dev/blog" },
+            { "@type": "ListItem", position: 3, name: post.title, item: url },
+        ],
+    };
     const articleJsonLd = {
         "@context": "https://schema.org",
         "@type": "Article",
@@ -118,6 +163,10 @@ export default async function BlogPost(props: Props) {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd).replace(/</g, "\\u003c") }}
             />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }}
+            />
             {faqLd && (
                 <script
                     type="application/ld+json"
@@ -150,17 +199,13 @@ export default async function BlogPost(props: Props) {
                 )}
 
                 <div className="article-body ins-article-body">
-                    <div className="prose prose-neutral dark:prose-invert prose-lg max-w-[65ch] prose-headings:font-semibold prose-headings:tracking-tight prose-h2:mt-12 prose-h2:mb-4 prose-h2:text-2xl prose-h3:mt-8 prose-h3:mb-3 prose-h3:text-xl prose-p:mb-5 prose-a:text-[var(--color-link)] prose-a:underline-offset-4 hover:prose-a:text-[var(--color-link-hover)] prose-a:transition-colors prose-a:duration-200 w-full text-foreground leading-relaxed">
-                        <ReactMarkdown
-                            components={{
-                                h1: ({ node, ...props }) => (void node, <h2 className="text-2xl font-semibold mt-12 mb-4 tracking-tight" {...props} />),
-                                h2: ({ node, ...props }) => (void node, <h2 id={headingId(textOf(props.children))} className="text-2xl font-semibold mt-12 mb-4 tracking-tight" {...props} />),
-                                h3: ({ node, ...props }) => (void node, <h3 className="text-xl font-semibold mt-8 mb-3 tracking-tight" {...props} />),
-                            }}
-                        >
-                            {post.content}
-                        </ReactMarkdown>
+                    <div className={proseClass}>
+                        <ReactMarkdown components={markdownComponents}>{firstSection}</ReactMarkdown>
                     </div>
+                    {rest && <CallbackJump wrap={false} className="my-6" />}
+                    {rest && <div className={proseClass}>
+                        <ReactMarkdown components={markdownComponents}>{rest}</ReactMarkdown>
+                    </div>}
 
                     <section className="ins-cta glass" aria-labelledby="ins-article-cta">
                         <div>
@@ -179,8 +224,7 @@ export default async function BlogPost(props: Props) {
                     <nav className="article-related ins-related" aria-label="Related reading">
                         <h2>Related reading</h2>
                         <ul>
-                            {guide && <li><Link href={guide.service}>{guide.serviceLabel} →</Link></li>}
-                            {related.map(item => <li key={item.slug}><Link href={`/blog/${item.slug}`}>{item.shortTitle} →</Link></li>)}
+                            {relatedLinks.map(link => <li key={link.href}><Link href={link.href}>{link.label} →</Link></li>)}
                         </ul>
                     </nav>
                 </div>

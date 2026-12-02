@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CallLink, Closing, PageHero, SecondaryLink } from "@/components/Agency";
 import CallbackForm from "@/components/CallbackForm";
 import FlowDiagram from "@/components/FlowDiagram";
+import { CallbackJump } from "@/components/StickyCallback";
 import type { TopicPage, TopicSection } from "@/lib/topic-pages";
 import { headingIds, isExternalHref, plainText, renderInline, TextLink } from "./inline";
 import { hubFor } from "./registry";
@@ -81,6 +82,9 @@ export default function TopicPageView({ page }: { page: TopicPage }) {
           </div>
         </section>
       )}
+
+      {/* Mid-page route to the call-back form at the end of the page. */}
+      <CallbackJump />
 
       {page.sections.map((section, i) => <SectionView key={ids[i]} section={section} id={ids[i]} />)}
 

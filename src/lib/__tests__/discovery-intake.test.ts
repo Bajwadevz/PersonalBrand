@@ -121,3 +121,30 @@ test("HubSpot hand-off upserts and notes the contact but never changes the outco
   assert.equal(response.status, 200);
   assert.equal((await response.json()).state, "saved");
 });
+test("the short form needs only name, email, task, consent and one tap for any time this week", async () => {
+  let delivered = "";
+  globalThis.fetch = async (_input, init) => { delivered = String(init?.body); return Response.json({ ok: true }); };
+  const minimal = { company: "", region: "", teamSize: "", times: "any" };
+  const response = await submit("short-form", minimal);
+  assert.equal((await response.json()).state, "saved");
+  const payload = JSON.parse(delivered);
+  assert.equal(payload.preferredTimes, "Any time this week");
+  assert.equal(payload.subject, "Discovery call request: Example Contact");
+  assert.match(payload.callRequest, /^Any time this week, in Perth/);
+  assert.equal(payload.heardFrom, undefined);
+
+  // Windows ticked as well as "any time" (possible without JavaScript): the windows are kept.
+  await submit("short-form-both", { ...minimal, heardFrom: "ai-assistant" }, {}, [["times", "wed-pm"]]);
+  const both = JSON.parse(delivered);
+  assert.equal(both.preferredTimes, "Wednesday afternoon (2 to 5pm)");
+  assert.equal(both.heardFrom, "ChatGPT or another AI assistant");
+  assert.equal(both.subject, "Discovery call request: Example Contact");
+
+  globalThis.fetch = async () => { throw new Error("unexpected network call"); };
+  assert.equal((await submit("short-form-bad", { ...minimal, heardFrom: "billboard" })).status, 422);
+  assert.equal((await submit("short-form-bad", { ...minimal, teamSize: "lots" })).status, 422);
+  assert.equal((await submit("short-form-bad", { ...minimal, email: "" })).status, 422);
+  assert.equal((await submit("short-form-bad", { ...minimal, problem: "short" })).status, 422);
+  assert.equal((await submit("short-form-bad", { ...minimal, consent: "" })).status, 422);
+  assert.equal((await submit("short-form-bad", { ...minimal, times: "" })).status, 422);
+});

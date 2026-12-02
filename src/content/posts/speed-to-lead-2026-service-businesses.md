@@ -2,7 +2,7 @@
 title: "Speed to lead: why slow replies lose Australian service jobs"
 seoTitle: "Speed to lead for service businesses"
 date: "2026-08-18"
-updated: "2026-11-30"
+updated: "2026-12-03"
 description: "45% of Australian construction businesses surveyed lost work through slow replies. What the data shows, how to measure your response time and what to fix."
 keywords: "speed to lead, lead response time, how fast should i respond to a lead, slow response lost work, tradie enquiries"
 tags: ["Trades"]
@@ -30,7 +30,7 @@ The pattern is consistent even if the exact figures are not Australian. A caller
 
 ## Why speed matters more for trades
 
-In office-based sales a slow reply might cost a meeting. In trades it usually costs the job. Someone whose hot water system has failed, or whose air conditioning stopped on a 40 degree day, is not waiting until Tuesday. Switching costs nothing, and whoever responds first and sounds competent usually gets the booking.
+In office-based sales a slow reply might cost a meeting. In trades it usually costs the job. Someone whose hot water system has failed, or whose air conditioning stopped on a 40 degree day, is not waiting until Tuesday. Our page for [plumbing businesses](/industries/plumbing) shows how urgent calls can reach the on-call plumber straight away. Switching costs nothing, and whoever responds first and sounds competent usually gets the booking.
 
 Builders and renovators face a slower version of the same problem. A quote request that sits for three days tells the homeowner how the job might be run.
 
@@ -57,7 +57,7 @@ Most businesses that do this find a cluster of enquiries with no logged reply an
 ## What to fix, in order
 
 - **Missed calls.** A text to every missed mobile caller within a minute. See [missed-call text-back for Australian trades](/blog/missed-call-text-back-systems-home-services).
-- **Web forms and emails.** An instant acknowledgement plus a record in your job software, so nothing waits for someone to check the inbox at night.
+- **Web forms and emails.** An instant acknowledgement plus a record in your job software, so nothing waits for someone to check the inbox at night. Our guide to [building a lead response system in 10 working days](/blog/ai-lead-response-service-businesses-10-day-build) shows what that involves.
 - **Urgent jobs.** A rule that pushes anything urgent to whoever is on call, by text or phone.
 - **Quote follow-up.** Reminders at set intervals that stop on acceptance or decline.
 - **Calls you want answered live.** An [AI receptionist](/solutions/ai-receptionist) or answering service, if missed-call texts are not enough. Our [virtual receptionist vs AI receptionist comparison](/blog/virtual-receptionist-vs-ai-receptionist-australia) prices both on your call volume.

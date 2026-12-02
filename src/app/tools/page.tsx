@@ -1,168 +1,63 @@
-import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
+import { Closing, PageHero, SecondaryLink, CallLink } from "@/components/Agency";
+import { pageMetadata } from "@/lib/page-metadata";
+import "@/components/pages/topic/topic.css";
 
 export const metadata = pageMetadata(
   "/tools",
-  "Free AI and Workflow Automation Tools",
-  "Explore calculators, workflow planners and CRM resources for evaluating and designing business automation.",
+  "Free calculators for trades and small teams",
+  "Two free calculators for Australian businesses: what missed calls cost a trade business, and what automating a task could save your team. No sign-up.",
 );
 
+const origin = "https://bajwaa.dev";
+
 const tools = [
-    {
-        title: "AI Automation ROI Calculator",
-        description: "Estimate hours and cost savings from automation in minutes.",
-        href: "/tools/roi-calculator",
-        badge: "Free",
-        category: "Calculator",
-        iconPath: "M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 11h.01M12 11h.01M15 11h.01M4 19h16a2 2 0 002-2V7a2 2 0 00-2-2H4a2 2 0 00-2 2v10a2 2 0 002 2z",
-        status: "live",
-    },
-    {
-        title: "Workflow Automation Readiness Quiz",
-        description: "Measure readiness and get your next automation priority.",
-        href: "/tools/readiness-quiz",
-        badge: "Free",
-        category: "Quiz",
-        iconPath: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z",
-        status: "live",
-    },
-    {
-        title: "Automation Stack Builder",
-        description: "Get a practical stack recommendation based on your goals.",
-        href: "/tools/stack-builder",
-        badge: "Free",
-        category: "Architecture",
-        iconPath: "M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10",
-        status: "live",
-    },
-    {
-        title: "n8n Workflow Idea Finder",
-        description: "Discover deployable workflow ideas for your current tool stack.",
-        href: "/tools/workflow-finder",
-        badge: "Free",
-        category: "Ideas",
-        iconPath: "M13 10V3L4 14h7v7l9-11h-7z",
-        status: "live",
-    },
-    {
-        title: "AI System Prompt Library",
-        description: "Access tested system prompts organised by role and workflow.",
-        href: "/tools/prompt-library",
-        badge: "Free",
-        category: "Prompts",
-        iconPath: "M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z",
-        status: "live",
-    },
-    {
-        title: "Outbound Email Openers",
-        description: "Use proven cold email openers by role and use case.",
-        href: "/tools/email-openers",
-        badge: "Free",
-        category: "Templates",
-        iconPath: "M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75",
-        status: "live",
-    },
-    {
-        title: "Lead Enrichment Script Generator",
-        description: "Generate quick enrichment scripts for CRM-ready lead data.",
-        href: "/tools/lead-enrichment-script",
-        badge: "Free",
-        category: "Scripts",
-        iconPath: "M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5",
-        status: "live",
-    },
-    {
-        title: "Inbound Routing Logic Builder",
-        description: "Design clean inbound lead routing and scoring logic fast.",
-        href: "/tools/routing-logic-builder",
-        badge: "Free",
-        category: "Logic",
-        iconPath: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z",
-        status: "live",
-    },
-    {
-        title: "Sales Discovery Question Bank",
-        description: "Use focused discovery questions mapped to persona and stage.",
-        href: "/tools/discovery-question-bank",
-        badge: "Free",
-        category: "Sales",
-        iconPath: "M8.25 4.5l7.5 7.5-7.5 7.5",
-        status: "live",
-    }
-];
+  {
+    href: "/tools/missed-call-calculator",
+    title: "Missed call cost calculator for trades",
+    copy: "Enter your missed calls, booking rate and average job value to see the revenue, gross profit and payback time in AUD. Built for air conditioning, plumbing, electrical and other trade businesses.",
+  },
+  {
+    href: "/tools/roi-calculator",
+    title: "Automation ROI calculator",
+    copy: "Enter your team size, hourly rate and the hours a week a task takes by hand to estimate the time and money automation could give back, before you decide whether to build anything.",
+  },
+] as const;
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: origin },
+    { "@type": "ListItem", position: 2, name: "Tools", item: `${origin}/tools` },
+  ],
+};
 
 export default function ToolsPage() {
-    return (
-        <div className="section-shell relative w-full overflow-hidden">
-            <section className="container-shell mb-12 max-w-4xl">
-                <h1 className="text-[clamp(2.25rem,5vw,4rem)] font-bold tracking-tight">Free Tools</h1>
-                <p className="mt-4 text-lg muted-copy">Practical calculators for business owners. No account needed.</p>
-            </section>
-
-            <section className="container-shell">
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    {tools.map((tool) => {
-                        const isLive = tool.status === "live";
-                        const CardWrapper = isLive ? Link : "div";
-
-                        return (
-                            <CardWrapper
-                                key={tool.href}
-                                href={tool.href}
-                                className={`group glass-card card-hover rounded-2xl p-8 flex flex-col ${
-                                    isLive 
-                                        ? "cursor-pointer" 
-                                        : "opacity-60 cursor-not-allowed grayscale-[0.5]"
-                                }`}
-                            >
-                                <div className="flex items-start justify-between mb-6">
-                                    <div className={`w-12 h-12 rounded-full flex items-center justify-center border ${
-                                        isLive ? "bg-[rgba(45,106,143,0.12)] text-[#2D6A8F] border-[rgba(45,106,143,0.3)]" : "bg-gray-50 text-gray-400 border-gray-100"
-                                    }`}>
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
-                                            <path strokeLinecap="round" strokeLinejoin="round" d={tool.iconPath} />
-                                        </svg>
-                                    </div>
-                                    <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold border ${
-                                        isLive ? "bg-[rgba(45,106,143,0.1)] text-[#2D6A8F] border-[rgba(45,106,143,0.3)]" : "bg-gray-50 text-gray-500 border-gray-200"
-                                    }`}>
-                                        {isLive ? tool.badge : "Coming Soon"}
-                                    </span>
-                                </div>
-
-                                <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border self-start mb-4 ${
-                                    isLive ? "bg-[rgba(45,106,143,0.08)] text-[#2D6A8F] border-[rgba(45,106,143,0.25)]" : "bg-gray-50 text-gray-400 border-gray-100"
-                                }`}>
-                                    {tool.category}
-                                </span>
-
-                                <h2 className={`text-xl font-bold mb-3 transition-colors leading-snug ${
-                                    isLive ? "text-[var(--color-site-text)] group-hover:text-[#2D6A8F]" : "text-gray-500"
-                                }`}>
-                                    {tool.title}
-                                </h2>
-                                <p className={`text-sm leading-relaxed flex-grow ${
-                                    isLive ? "muted-copy" : "text-gray-400"
-                                }`}>
-                                    {tool.description}
-                                </p>
-
-                                <div className={`mt-6 pt-6 border-t flex items-center text-sm font-semibold transition-colors ${
-                                    isLive 
-                                        ? "border-[var(--color-site-border)] text-[#2D6A8F]" 
-                                        : "border-gray-50 text-gray-300"
-                                }`}>
-                                    {isLive ? "Open tool →" : "In development..."}
-                                </div>
-                            </CardWrapper>
-                        );
-                    })}
-                </div>
-            </section>
-            <section className="container-shell mt-20 text-center">
-                <p className="mb-5 text-lg font-semibold">Need a custom tool built?</p>
-                <Link href="/contact" className="btn-primary inline-flex min-h-[48px] items-center">Book a Free Discovery Call</Link>
-            </section>
+  return (
+    <article className="agency topic-page topic-hub">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <PageHero
+        kicker="Free tools"
+        title="Free calculators for trades and small teams"
+        lead="Two calculators that put your own numbers on a problem before you spend anything on fixing it. They run in your browser, need no account and do not store what you type."
+        actions={<><CallLink /><SecondaryLink href="#calculators">Open a calculator</SecondaryLink></>}
+      />
+      <section className="agency-wrap agency-section topic-section" id="calculators" aria-labelledby="calculators-heading">
+        <h2 id="calculators-heading" data-reveal>Pick a calculator</h2>
+        <p className="section-lead" data-reveal>Both start from your own numbers, and you can change every input. If the result says a fix is not worth it, that is a useful answer too.</p>
+        <div className="topic-grid">
+          {tools.map((tool, i) => (
+            <Link key={tool.href} href={tool.href} className="topic-hub-card glass" data-reveal style={{ ["--d" as string]: `${i * 70}ms` }}>
+              <h3>{tool.title}</h3>
+              <p>{tool.copy}</p>
+              <span className="topic-arrow" aria-hidden="true">→</span>
+            </Link>
+          ))}
         </div>
-    );
+        <p className="topic-note">Want the result checked against your real call or job data? <Link className="topic-a" href="/solutions/ai-receptionist">See how an AI receptionist handles missed calls</Link> or <Link className="topic-a" href="/ai-operations-audit">see what the A$1,000 audit covers</Link>.</p>
+      </section>
+      <Closing />
+    </article>
+  );
 }

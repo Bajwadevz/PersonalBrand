@@ -58,6 +58,45 @@ export const integrationsPages: TopicPage[] = [
       },
       {
         type: "table",
+        heading: "ServiceM8 Phone Agent or a connected AI receptionist?",
+        intro: "Searches for a ServiceM8 AI receptionist usually mean one of these two. The Phone Agent column is from ServiceM8's [phone page](https://www.servicem8.com/au/phone) and [Phone Agent help article](https://support.servicem8.com/help-center/servicem8-add-ons/servicem8-phone-agent/introducing-the-servicem8-phone-agent), checked 3 December 2026.",
+        columns: ["", "ServiceM8 Phone Agent", "A connected AI receptionist we build"],
+        rows: [
+          [
+            "Plan you need",
+            "ServiceM8 Phone on the Connect Plus or Unlimited plan. The Connect plan does not list the Phone Agent",
+            "Your current ServiceM8 account, connected through ServiceM8's API, plus a voice platform and phone number billed to your business. We check API access on your plan first",
+          ],
+          [
+            "Price",
+            "Connect Plus $49 a month with 500 minutes and 8c a minute after that. Unlimited $199 a month. One-month free trial",
+            "Build from A$3,500, plus call minutes and platform fees paid to each vendor. See [pricing](/pricing) for the running costs",
+          ],
+          [
+            "What lands in ServiceM8",
+            "Messages saved to the Inbox, an online booking submitted for the caller or a booking link texted. Every call is logged with a summary, transcript and recording. The help article does not say it creates jobs",
+            "A job created from the right template with the job type, urgency and suburb checked, and a text asking the caller for photos",
+          ],
+          [
+            "Website and email enquiries",
+            "Not covered in the help article. It answers ServiceM8 Phone calls",
+            "The same workflow can take website forms and emails, so every enquiry lands in one place",
+          ],
+          [
+            "After hours",
+            "An After Hours mode answers common questions, offers a booking form, takes messages and flags urgent issues that qualify for after-hours service. ServiceM8 Phone can also divert after-hours calls to the team member on call",
+            "Your own rules, such as urgent jobs to the on-call mobile and everything else booked for the next working day",
+          ],
+          [
+            "Suits",
+            "Most businesses already on ServiceM8 Phone. Try it for a month first",
+            "Businesses with enquiries from several places, or decisions the Phone Agent cannot make",
+          ],
+        ],
+        note: "ServiceM8 shows these prices on its Australian site without naming the currency. Customers who joined ServiceM8 Phone before 19 September 2025 get the After Hours mode at no extra cost, according to the help article. Planning for the break? Our [Christmas and January call cover guide](/blog/christmas-january-call-cover-australia) compares the options.",
+      },
+      {
+        type: "table",
         heading: "Ways to connect ServiceM8 to your other tools",
         intro: "Every route below is published by ServiceM8 or by the connector's maker. Which one we use depends on what the workflow needs to do.",
         columns: ["Route", "What it can do", "Good for"],
@@ -141,12 +180,18 @@ export const integrationsPages: TopicPage[] = [
         links: [
           { href: "/solutions/ai-receptionist", label: "AI receptionist and missed-call response", note: "Set up for ServiceM8 and your phone system" },
           { href: "/blog/missed-call-text-back-systems-home-services", label: "Missed-call text-back for Australian trades", note: "The cheapest first step" },
+          { href: "/blog/christmas-january-call-cover-australia", label: "Christmas and January call cover", note: "Roster, answering service, Phone Agent or AI receptionist over the break" },
+          { href: "/blog/quote-follow-up-automation-tradies", label: "Quote follow-up for tradies", note: "Templates, and what ServiceM8's Quote Follow Up already sends" },
           { href: "/blog/ai-call-recording-laws-australia", label: "Is it legal to record calls with an AI receptionist?", note: "Read this before turning on call recording in WA" },
           { href: "/blog/n8n-vs-make-vs-zapier-australia", label: "n8n, Make or Zapier for an Australian business" },
         ],
       },
     ],
     faq: [
+      [
+        "Does ServiceM8 have an AI receptionist?",
+        "Yes. The Phone Agent answers calls on ServiceM8 Phone's Connect Plus and Unlimited plans, in business hours, after hours or as voicemail. It takes messages, submits online bookings and transfers urgent calls. If you need calls, forms and emails turned into sorted jobs, a connected AI receptionist is the alternative, and the table above compares the two.",
+      ],
       [
         "Does ServiceM8 have built-in AI?",
         "Yes. The Phone Agent answers calls on ServiceM8 Phone, the Office Agent handles routine admin such as chasing quotes, and the MCP connection lets ChatGPT or Claude read and update your account. Features change, so check ServiceM8's updates page for the current list.",
@@ -169,13 +214,13 @@ export const integrationsPages: TopicPage[] = [
       ],
     ],
     sources: [
-      { label: "ServiceM8 Phone plans (Australia)", url: "https://www.servicem8.com/au/phone", date: "Viewed 30 November 2026" },
-      { label: "ServiceM8 help: Introducing the ServiceM8 Phone Agent", url: "https://support.servicem8.com/help-center/servicem8-add-ons/servicem8-phone-agent/introducing-the-servicem8-phone-agent", date: "Viewed 30 November 2026" },
+      { label: "ServiceM8 Phone plans (Australia)", url: "https://www.servicem8.com/au/phone", date: "Viewed 3 December 2026" },
+      { label: "ServiceM8 help: Introducing the ServiceM8 Phone Agent", url: "https://support.servicem8.com/help-center/servicem8-add-ons/servicem8-phone-agent/introducing-the-servicem8-phone-agent", date: "Viewed 3 December 2026" },
       { label: "ServiceM8 pricing comparison (Australia)", url: "https://www.servicem8.com/au/pricing-comparison", date: "Viewed 30 November 2026" },
       { label: "ServiceM8 update: Office Agent", url: "https://www.servicem8.com/updates/servicem8-office-agent", date: "September 2025, viewed 30 November 2026" },
       { label: "ServiceM8 help: Connect ServiceM8 to ChatGPT or Claude", url: "https://support.servicem8.com/help-center/tips-trick-more/more/how-to-connect-servicem8-to-chatgpt-with-mcp.md", date: "Viewed 30 November 2026" },
       { label: "ServiceM8 help: Automation overview", url: "https://support.servicem8.com/help-center/servicem8-add-ons/automation/automation-overview.md", date: "Viewed 30 November 2026" },
-      { label: "ServiceM8 help: Quote Follow Up automation", url: "https://support.servicem8.com/help-center/servicem8-add-ons/automation/quote-follow-up-automation.md", date: "Viewed 30 November 2026" },
+      { label: "ServiceM8 help: Quote Follow Up automation", url: "https://support.servicem8.com/help-center/servicem8-add-ons/automation/quote-follow-up-automation.md", date: "Viewed 3 December 2026" },
       { label: "ServiceM8 help: Simple recurring jobs", url: "https://support.servicem8.com/help-center/servicem8-add-ons/recurring-jobs-reminders/how-do-i-use-the-simple-recurring-jobs-feature.md", date: "Viewed 30 November 2026" },
       { label: "ServiceM8 and Xero integration", url: "https://www.servicem8.com/au/xero", date: "Viewed 30 November 2026" },
       { label: "ServiceM8 developer documentation", url: "https://developer.servicem8.com/docs", date: "Viewed 30 November 2026" },
@@ -189,24 +234,24 @@ export const integrationsPages: TopicPage[] = [
       { href: "/blog/ai-receptionist-cost-australia", label: "AI receptionist costs in Australia" },
       { href: "/pricing", label: "Pricing" },
     ],
-    checked: "30 November 2026",
+    checked: "3 December 2026",
   },
   {
     kind: "integration",
     slug: "xero",
     path: "/integrations/xero",
     name: "Xero",
-    summary: "What Xero already automates, what ServiceM8 and HubSpot sync to it, and the workflows we build when invoices still get retyped or chased by hand.",
+    summary: "What Xero already automates, what ServiceM8 and Tradify sync to it, and the workflows we build when invoices still get retyped or chased by hand.",
     title: "Xero automation and integrations in Australia",
     description:
-      "Xero automation for Australian small businesses: what Xero does itself, ServiceM8 and HubSpot to Xero, invoice chasing, and who builds the rest.",
+      "Xero automation for Australian small businesses: what Xero does itself, ServiceM8 and Tradify to Xero, invoice chasing, and who builds the workflows.",
     kicker: "Xero integration",
     h1: "Xero automation for Australian small businesses",
     lead:
-      "Xero already sends invoice reminders and turns quotes into invoices, and ServiceM8 and HubSpot each have their own Xero connection. Here is what each one covers, where it stops, and what we build in the gap.",
+      "Xero already sends invoice reminders and turns quotes into invoices, and ServiceM8 and Tradify each have their own Xero connection. Here is what each one covers, where it stops, and what we build in the gap.",
     answer: [
-      "Who can connect ServiceM8 or HubSpot to Xero in Australia? We do, remotely, from A$3,500 for one workflow. Before we build anything we check what the built-in connections already cover, because for many businesses they are enough.",
-      "Xero sends invoice reminders before and after the due date, adds a Pay now button and turns an accepted Xero quote into an invoice. ServiceM8 syncs clients, items and payments with Xero both ways and raises invoices in Xero from the job. HubSpot's free Data sync app moves contacts, products, invoices and payments, but it will not send draft invoices and HubSpot tax rates do not go to Xero. A build is worth it when you need the step after these: an accepted quote that creates a deposit invoice, a closed deal that becomes an approved invoice, or overdue invoices handled differently for different customers.",
+      "Who can connect ServiceM8 or Tradify to Xero in Australia? We do, remotely, from A$3,500 for one workflow. Before we build anything we check what the built-in connections already cover, because for many businesses they are enough.",
+      "Xero sends invoice reminders before and after the due date, adds a Pay now button and turns an accepted Xero quote into an invoice. ServiceM8 syncs clients, items and payments with Xero both ways and raises invoices in Xero from the job. Tradify shares invoices and items with Xero both ways and sends payments to Xero. A build is worth it when you need the step after these: an accepted quote that creates a deposit invoice, a finished job that becomes an approved invoice, or overdue invoices handled differently for different customers. If your CRM is HubSpot, our [Xero HubSpot integration guide](/blog/hubspot-xero-integration-guide) covers that connection.",
     ],
     sections: [
       {
@@ -227,7 +272,7 @@ export const integrationsPages: TopicPage[] = [
           {
             title: "JAX, Xero's AI companion",
             copy:
-              "Xero's [JAX page](https://www.xero.com/au/ai-in-accounting/jax/) says it can create invoices and quotes and match high-confidence bank transactions on the Grow plan. JAX chat is free for subscribers for now, and Xero reserves the right to change its pricing. It works on data in Xero, not in your job software or CRM.",
+              "Xero's [JAX page](https://www.xero.com/au/ai-in-accounting/jax/) says it creates invoices and quotes and, on the Grow plan, matches high-confidence bank transactions, with chat free for subscribers for now. Our guide to [what Xero JAX does](/blog/xero-jax-explained) covers what it cannot see and what still needs connecting.",
           },
           {
             title: "ServiceM8 to Xero",
@@ -237,7 +282,7 @@ export const integrationsPages: TopicPage[] = [
           {
             title: "HubSpot to Xero",
             copy:
-              "HubSpot's Data sync app moves contacts and products one way or both ways, invoices from Xero to HubSpot or both ways, and applied payments. Only open invoices sync to Xero, and only those created or changed after the sync starts ([HubSpot](https://knowledge.hubspot.com/integrations/connect-hubspot-and-xero-data-sync), updated 29 October 2026). Our [Xero HubSpot integration guide](/blog/hubspot-xero-integration-guide) covers set-up and the common errors.",
+              "HubSpot's free [Data sync app](https://knowledge.hubspot.com/integrations/connect-hubspot-and-xero-data-sync) syncs contacts, products, invoices and payments with Xero. Its limits and set-up are in our [Xero HubSpot integration guide](/blog/hubspot-xero-integration-guide).",
           },
           {
             title: "Tradify to Xero",
@@ -251,9 +296,8 @@ export const integrationsPages: TopicPage[] = [
         heading: "Where the built-in connections stop",
         items: [
           "ServiceM8's Xero page covers clients, items, invoices, payments and timesheets. It does not mention quotes, bills or purchase orders, so an accepted quote does not create anything in Xero on its own.",
-          "HubSpot's sync will not send a draft invoice to Xero. If your bookkeeper approves invoices in Xero before they go out, the native app does not support that order.",
-          "HubSpot tax rates do not sync to Xero, and invoices using HubSpot's automated sales tax will not sync. GST codes have to be set up in Xero first.",
-          "Neither sync moves history. HubSpot only syncs invoices created or changed after the sync starts, and payments created after you connect.",
+          "Tradify's listing shows payments going from Tradify to Xero. It does not list payments coming back, so check how your team will see what has been paid.",
+          "HubSpot's sync has its own rules on draft invoices, GST and history. Our [Xero HubSpot integration guide](/blog/hubspot-xero-integration-guide) sets them out.",
           "Xero's reminders follow the schedule you set. If you want different handling for different customers, such as a call task for an account that has paid late before, or reminders paused while a job is in dispute, that is a workflow built around them.",
           "Xero's own AI works on what is in Xero. It cannot see whether the job was finished in ServiceM8 or the deal was approved in HubSpot.",
         ],
@@ -346,7 +390,7 @@ export const integrationsPages: TopicPage[] = [
         heading: "When this is not worth building",
         paragraphs: [
           "If you raise a handful of invoices a week, retyping is cheaper than any integration. If your job software already invoices into Xero and payments sync back, as ServiceM8 and Tradify do, turn on Xero's reminders and Pay now button before paying anyone. If you use HubSpot, your contacts are clean and invoices only ever start in one system, the free Data sync app is probably enough.",
-          "If you run MYOB rather than Xero, expect a longer build. In our November 2026 check we found no official MYOB app on Zapier or Make and no native n8n node, so MYOB connections usually go through its API.",
+          "If you run MYOB rather than Xero, expect a longer build. In our November 2026 check we found no official MYOB app on Zapier or Make and no native n8n node, so MYOB connections usually go through its API. Our [MYOB page](/integrations/myob) covers what MYOB's own AI already does.",
           "If you are not sure which case you are in, our [AI Operations Audit](/ai-operations-audit) maps your current set-up for A$1,000 and may end with the advice to change a few settings rather than build anything. See [pricing](/pricing) for what each stage includes.",
         ],
       },
@@ -356,6 +400,9 @@ export const integrationsPages: TopicPage[] = [
         links: [
           { href: "/blog/hubspot-xero-integration-guide", label: "Xero HubSpot integration guide", note: "Set-up, limits and common sync errors" },
           { href: "/integrations/servicem8", label: "ServiceM8 AI and automation", note: "What ServiceM8 does itself and what to add" },
+          { href: "/blog/xero-jax-explained", label: "What Xero JAX does, and what it cannot see", note: "Xero's AI, its plans and the gaps around it" },
+          { href: "/integrations/myob", label: "MYOB AI and automation", note: "If you run MYOB instead of Xero" },
+          { href: "/blog/ai-stack-selection-guide", label: "Choosing AI tools around Xero, MYOB and job software", note: "Connector checks before you buy another tool" },
           { href: "/integrations/n8n", label: "n8n consultant for Australian businesses", note: "Self-hosted or cloud, and when Make or Zapier suits better" },
           { href: "/pricing", label: "Pricing", note: "Audit, build and support in AUD" },
         ],
@@ -367,12 +414,12 @@ export const integrationsPages: TopicPage[] = [
         "Yes. ServiceM8's own integration syncs clients, items and payments both ways, raises invoices in Xero from the job and imports tax rates and income accounts from Xero. Its Xero page does not mention quotes, so an accepted quote does not create anything in Xero unless you build that step.",
       ],
       [
-        "Does HubSpot integrate with Xero?",
-        "Yes. HubSpot's free Data sync app syncs contacts, products, invoices and payments, with a direction you choose for each. Draft invoices do not sync to Xero and HubSpot tax rates do not go to Xero. Our [Xero HubSpot integration guide](/blog/hubspot-xero-integration-guide) covers the rest.",
+        "Does Tradify integrate with Xero?",
+        "Yes. Tradify's Xero App Store listing shows invoices and items shared both ways, payments sent from Tradify to Xero, and contacts, accounts and tax rates brought in from Xero. Our [comparison of ServiceM8, Tradify, simPRO and AroFlo](/blog/servicem8-vs-tradify-vs-simpro-vs-aroflo) covers how each one syncs.",
       ],
       [
-        "Who can connect ServiceM8 or HubSpot to Xero in Australia?",
-        "Xero advisors and bookkeepers set up the accounting side, HubSpot partners work inside HubSpot, and automation specialists build the workflow between them. We do the last of these remotely across Australia, from A$3,500 for one workflow, and we ask your bookkeeper to sign off the GST mapping.",
+        "Who can connect ServiceM8 or Tradify to Xero in Australia?",
+        "Xero advisors and bookkeepers set up the accounting side, and automation specialists build the workflow between your job software and Xero. We do the second remotely across Australia, from A$3,500 for one workflow, and we ask your bookkeeper to sign off the GST mapping.",
       ],
       [
         "Can Xero chase overdue invoices automatically?",
@@ -380,16 +427,16 @@ export const integrationsPages: TopicPage[] = [
       ],
       [
         "What does a Xero integration cost?",
-        "The native connections in ServiceM8, Tradify and HubSpot cost nothing extra on top of your subscriptions. A workflow we build starts at A$3,500, plus a platform cost that is often under A$100 a month for one workflow. Support is optional from A$490 a month.",
+        "The native connections in ServiceM8 and Tradify cost nothing extra on top of your subscriptions. A workflow we build starts at A$3,500, plus a platform cost that is often under A$100 a month for one workflow. Support is optional from A$490 a month.",
       ],
     ],
     sources: [
-      { label: "Xero: send invoices online (Australia)", url: "https://www.xero.com/au/accounting-software/send-invoices/", date: "Viewed 1 December 2026" },
-      { label: "Xero: JAX, AI in accounting (Australia)", url: "https://www.xero.com/au/ai-in-accounting/jax/", date: "Viewed 1 December 2026" },
+      { label: "Xero: send invoices online (Australia)", url: "https://www.xero.com/au/accounting-software/send-invoices/", date: "Viewed 3 December 2026" },
+      { label: "Xero: JAX, AI in accounting (Australia)", url: "https://www.xero.com/au/ai-in-accounting/jax/", date: "Viewed 3 December 2026" },
       { label: "Xero Small Business Insights: late payments in Australia", url: "https://www.xero.com/au/guides/xsbi-late-payments-australia/", date: "June 2026 quarter, viewed 1 December 2026" },
       { label: "ServiceM8 and Xero integration (Australia)", url: "https://www.servicem8.com/au/xero", date: "Viewed 1 December 2026" },
       { label: "HubSpot Knowledge Base: connect HubSpot and Xero (data sync)", url: "https://knowledge.hubspot.com/integrations/connect-hubspot-and-xero-data-sync", date: "Updated 29 October 2026, viewed 1 December 2026" },
-      { label: "Xero App Store Australia: Tradify", url: "https://apps.xero.com/au/app/tradify", date: "Viewed 1 December 2026" },
+      { label: "Xero App Store Australia: Tradify", url: "https://apps.xero.com/au/app/tradify", date: "Viewed 3 December 2026" },
       { label: "Zapier: Xero integrations", url: "https://zapier.com/apps/xero/integrations", date: "Viewed 1 December 2026" },
       { label: "Make: Xero integration", url: "https://www.make.com/en/integrations/xero", date: "Viewed 1 December 2026" },
       { label: "n8n docs: Xero node", url: "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.xero/", date: "Viewed 1 December 2026" },
@@ -400,11 +447,12 @@ export const integrationsPages: TopicPage[] = [
     related: [
       { href: "/blog/hubspot-xero-integration-guide", label: "Xero HubSpot integration guide" },
       { href: "/integrations/servicem8", label: "ServiceM8 AI and automation" },
+      { href: "/integrations/myob", label: "MYOB AI and automation" },
       { href: "/integrations/n8n", label: "n8n consultant" },
       { href: "/ai-operations-audit", label: "AI Operations Audit" },
       { href: "/pricing", label: "Pricing" },
     ],
-    checked: "1 December 2026",
+    checked: "3 December 2026",
   },
   {
     kind: "integration",
@@ -512,6 +560,8 @@ export const integrationsPages: TopicPage[] = [
           { href: "/blog/n8n-vs-make-vs-zapier-australia", label: "n8n vs Make vs Zapier for Australian businesses", note: "Pricing in AUD, hosting and connectors" },
           { href: "/integrations/xero", label: "Xero automation", note: "ServiceM8 and HubSpot to Xero, and invoice chasing" },
           { href: "/integrations/servicem8", label: "ServiceM8 AI and automation", note: "Built-in features and add-on workflows" },
+          { href: "/blog/building-internal-ai-tools", label: "Build or buy your own AI tool", note: "When a small team should build, with a five-year cost comparison" },
+          { href: "/blog/best-no-code-ai-tools-for-operators-2026", label: "No-code AI tools worth paying for", note: "The AI already in Xero and ServiceM8, and one automation platform" },
           { href: "/pricing", label: "Pricing", note: "Audit, build and support in AUD" },
         ],
       },
@@ -553,5 +603,619 @@ export const integrationsPages: TopicPage[] = [
       { href: "/pricing", label: "Pricing" },
     ],
     checked: "1 December 2026",
+  },
+  {
+    kind: "integration",
+    slug: "simpro",
+    path: "/integrations/simpro",
+    name: "simPRO",
+    summary: "What simPRO and Simpro Lightning already automate, where they stop, and the add-on workflows we build around them.",
+    title: "simPRO automation, AI and integrations",
+    description:
+      "simPRO automation for Australian trades: what Simpro Lightning, Data Feed, Fast Cash and SMS already do, where they stop, and what an add-on build costs.",
+    kicker: "simPRO integration",
+    h1: "simPRO automation and AI: what is built in and what to add",
+    lead:
+      "simPRO now has AI for technicians, a business data assistant, two-way SMS and an add-on that reads emailed documents. Here is what each one does, where it stops, and when an independent build is worth paying for.",
+    answer: [
+      "simPRO already automates a lot. Simpro Lightning adds eight features, including AI job notes and daily job briefs for technicians, JustAsk for questions about your business data, an AI Scheduler that suggests the best-fit technician, and Two-Way Messaging. JustDo, launched in November 2026, drafts jobs, quotes and tasks from emails and attachments for staff to approve. Notifications send email or SMS on a schedule or when a workflow step is reached. Data Feed turns emails and attached documents into leads, quotes, jobs and supplier invoices, and Fast Cash follows up unpaid invoices by email.",
+      "The gaps are at the edges: phone calls, enquiries that arrive as free text from several places, and replies that need a decision. We build workflows for those gaps remotely, from A$3,500 for one workflow, with support from A$490 a month. We are an independent automation business, not a Simpro partner, and we check what your simPRO licence already includes before we quote.",
+    ],
+    sections: [
+      {
+        type: "cards",
+        heading: "What simPRO has built in",
+        intro: "Checked against Simpro's own help guide, the Xero App Store and dated trade press on 3 December 2026. Simpro's main website would not load for our checks, so we relied on its help guide and the reports linked below. Vendor features change, so check the linked page before you decide.",
+        items: [
+          {
+            title: "Simpro Lightning",
+            copy:
+              "An AI layer across Simpro Premium and the Simpro Mobile app. Simpro's [help guide](https://helpguide.simprogroup.com/articles/help-guide/about-lightning) lists eight features: FieldReady (training videos for field staff), JobReady (a summary of the day's work and materials), JobScribe (drafts job notes for the technician to review before saving), JobBrief (a summary of work completed each day), GPS Time Tracking, Two-Way Messaging, JustAsk (reports, dashboards and questions about your data) and an AI Scheduler that recommends a technician for each job. The help article does not list a price.",
+          },
+          {
+            title: "AI Scheduler (RAIN release)",
+            copy:
+              "Simpro's July 2026 RAIN release added an Intelligent AI Scheduler that weighs location, skills, certifications and real-time availability when assigning technicians. CFOtech reported that the update is available to existing Lightning customers at no additional cost ([CFOtech, 9 July 2026](https://cfotech.com.au/story/simpro-launches-rain-with-ai-tools-for-field-service)).",
+          },
+          {
+            title: "JustDo",
+            copy:
+              "An AI office agent for Simpro, AroFlo and BigChange customers on Lightning. Staff type, speak or attach an email, photo, PDF or spreadsheet, and JustDo can draft a job from an emailed repair request, check for an existing customer, start a quote, create tasks in bulk or raise a purchase order. Nothing is saved until staff review a preview, and it uses a credit-based model ([IT Brief, 12 November 2026](https://itbrief.com.au/story/simpro-launches-justdo-ai-agent-for-trade-businesses)).",
+          },
+          {
+            title: "Two-Way Messaging",
+            copy:
+              "Send and receive SMS with customers and staff inside Simpro Premium. Replies join the conversation for that phone number, are matched to customers, sites and staff, and can be linked to a quote, job or invoice. It is available on Australian builds for Lightning users with an SMS credit plan, and Australian set-up includes a compliance review that can take a few days ([Simpro help](https://helpguide.simprogroup.com/articles/help-guide/two-way-sms)).",
+          },
+          {
+            title: "Notifications and SMS",
+            copy:
+              "Notifications send email or SMS on a schedule or when a workflow requirement is met, such as a courtesy reminder before an invoice is due or a text to a contractor confirming job details ([Simpro help](https://helpguide.simprogroup.com/Content/Service-and-Enterprise/Notifications.htm)). SMS uses prepaid credits and every message is kept in an SMS log ([Simpro help](https://helpguide.simprogroup.com/Content/Service-and-Enterprise/Use-simPRO-SMS.htm)).",
+          },
+          {
+            title: "Data Feed",
+            copy:
+              "An add-on that reads forwarded emails and attached PDFs, CSVs, spreadsheets and text files, and creates new leads, service quotes, service jobs, tasks and supplier invoices in Simpro Premium. Each feed can run automatically or wait for your confirmation, and if required data is missing a person enters it ([Simpro help](https://helpguide.simprogroup.com/articles/help-guide/about-simpro-data-feed)).",
+          },
+          {
+            title: "Fast Cash AR Agent",
+            copy:
+              "Accounts receivable follow-up that evaluates customer payment risk, sends automated email outreach and routes escalations to the right person. You can view, pause and cancel the automated emails. Access is through a demo or your Simpro account manager ([Simpro help](https://helpguide.simprogroup.com/articles/help-guide/fast-cash-ar-agent)).",
+          },
+          {
+            title: "Recurring jobs",
+            copy:
+              "A recurring job is a template with the job details, materials and labour. Simpro creates the job from the template at regular intervals, with automated job creation on by default ([Simpro help](https://helpguide.simprogroup.com/articles/help-guide/recurring-jobs)).",
+          },
+          {
+            title: "Xero integration",
+            copy:
+              "Payments, invoices, contacts, tax rates and credit notes sync both ways. Accounts and tracking categories come from Xero, and timesheets and manual journals go to Xero. The listing showed 3.6 stars from 69 reviews ([Xero App Store](https://apps.xero.com/au/app/simpro)).",
+          },
+        ],
+      },
+      {
+        type: "table",
+        heading: "simPRO integrations: ways to connect it to your other tools",
+        intro: "Which route we use depends on what the workflow needs to do. Each one is published by Simpro or by the connector's maker.",
+        columns: ["Route", "What it can do", "Good for"],
+        rows: [
+          [
+            "Zapier",
+            "12 triggers, including New Job, Job Updated, New Quote and Quote Updated, and 10 actions, including Create Lead, Create Service Job, Create Service Quote, Update Job and Attach File to Job ([Zapier](https://zapier.com/apps/simpro/integrations))",
+            "Simple hand-offs, such as a web form creating a lead",
+          ],
+          [
+            "Simpro API",
+            "A REST interface to view, create and change records on Simpro Premium builds, using OAuth2 ([Simpro API FAQs](https://helpguide.simprogroup.com/articles/help-guide/api-faqs))",
+            "Workflows with several steps, AI decisions or records Zapier does not cover",
+          ],
+          [
+            "n8n",
+            "We did not find a Simpro node in n8n's integrations directory in our December 2026 check, so n8n workflows call the Simpro API with an HTTP step",
+            "Workflows with AI steps, or data kept on a server you choose. See our [n8n page](/integrations/n8n)",
+          ],
+          [
+            "Data Feed",
+            "Simpro's own add-on for turning emails and attachments into records, described above",
+            "Supplier invoices and work orders that arrive in a consistent format",
+          ],
+        ],
+      },
+      {
+        type: "list",
+        heading: "Where the built-in features stop",
+        items: [
+          "None of the eight Lightning features in Simpro's help guide answers phone calls. Missed calls and after-hours calls need their own path into simPRO.",
+          "Data Feed works from forwarded emails and attachments. Its help article does not mention AI, and when a feed cannot find the data it needs, a person enters it. A rambling enquiry from a website form or Facebook is a different job.",
+          "Notifications send the message you set up when a trigger or date is reached. Two-Way Messaging logs the reply for your team, and someone still reads it and decides what happens next.",
+          "Fast Cash's help article only mentions email. An SMS on the due date or a call task for a customer who has paid late before is not described.",
+          "Zapier's simPRO triggers cover customers, jobs, quotes, schedules and sites. There are no invoice or payment triggers, so anything around payments goes through the API or Xero.",
+          "Simpro does not publish prices on any page we could open, and the Lightning help article does not list one. Ask your account manager what your licence includes before paying anyone to rebuild it.",
+        ],
+      },
+      {
+        type: "workflows",
+        heading: "Three add-on workflows we build",
+        intro: "Each one starts where a built-in feature stops. Builds start at A$3,500 for one workflow, with support from A$490 a month if you want us to look after it.",
+        items: [
+          {
+            title: "Calls, forms and emails to a sorted lead",
+            copy:
+              "Missed-call messages, website forms and emails land in one place. An AI step reads each one, picks the job type, checks the suburb is in your service area and marks urgent work. The workflow creates the lead or service job in simPRO, texts the customer asking for photos, and sends urgent jobs to the on-call mobile. Anything it is unsure about goes to a person.",
+            flow: ["Call, form or email", "AI reads and sorts", "Service area check", "Lead or job in simPRO", "SMS for photos", "Urgent ones to on-call"],
+          },
+          {
+            title: "Accepted quote to next steps",
+            copy:
+              "When a quote changes to accepted in simPRO, the workflow sends the customer a confirmation with what happens next, creates a task for the office to order materials and raise the deposit invoice, and flags the job if the deposit has not been paid three days later. Payments already sync from Xero to simPRO, so the check reads simPRO.",
+            flow: ["Quote accepted", "Customer told next steps", "Materials and deposit task", "Deposit checked at 3 days", "Flagged if unpaid"],
+          },
+          {
+            title: "Service reminders that read the reply",
+            copy:
+              "For air con, fire and other servicing work that does not fit a fixed cycle. The workflow finds completed jobs due for a service, sends an SMS with a booking link to customers who agreed to receive one, reads the reply, and puts a job in the right queue to book. Replies it cannot understand go to a person.",
+            flow: ["Completed job due for service", "Reminder SMS", "Reply read", "Job queued to book", "Unclear replies to a person"],
+          },
+        ],
+      },
+      {
+        type: "prose",
+        heading: "When the built-in tools are enough",
+        paragraphs: [
+          "If your problem is unpaid invoices, ask Simpro about Fast Cash before paying anyone. If supplier invoices and work orders arrive by email in a consistent format, Data Feed is built for that. If your maintenance runs on a fixed cycle, recurring jobs already create the work, and Notifications can text customers at set points.",
+          "If you are on Lightning, turn on Two-Way Messaging and JobScribe and give them a month on real jobs, and try JustDo on the emails your office retypes. You will see what they miss.",
+          "Pay for an add-on when you can name the gap: calls and enquiries from several places, a step after the quote is accepted, or a decision the built-in tools cannot make. If you are not sure, our [AI Operations Audit](/ai-operations-audit) maps your current setup for A$1,000, and it may end with the advice to change a few settings rather than build anything.",
+        ],
+      },
+      {
+        type: "prose",
+        heading: "AroFlo AI: the same group, a similar AI layer",
+        paragraphs: [
+          "AroFlo belongs to the same group as Simpro. Its [Lightning page](https://aroflo.com/lightning), viewed 3 December 2026, lists JustAsk for plain-language questions about your data and four agents for field staff: FieldReady, JobReady, JobScribe and JobBrief. The page does not list a price.",
+          "The July 2026 RAIN release gave AroFlo real-time schedule re-optimisation when a job is cancelled or an urgent call comes in, and safety forms that use a photo of the workplace to identify hazards ([CFOtech, 9 July 2026](https://cfotech.com.au/story/simpro-launches-rain-with-ai-tools-for-field-service)). JustDo was announced for AroFlo Lightning customers too. As with simPRO, none of these answer the phone, so missed calls and website enquiries still need their own path in. Our [comparison of ServiceM8, Tradify, simPRO and AroFlo](/blog/servicem8-vs-tradify-vs-simpro-vs-aroflo) covers AroFlo's Xero and MYOB sync.",
+        ],
+      },
+      {
+        type: "links",
+        heading: "Related guides",
+        links: [
+          { href: "/blog/servicem8-vs-tradify-vs-simpro-vs-aroflo", label: "ServiceM8 vs Tradify vs simPRO vs AroFlo", note: "Prices, Xero and MYOB sync and AI features compared" },
+          { href: "/integrations/xero", label: "Xero automation", note: "Job software to Xero, and invoice chasing" },
+          { href: "/integrations/myob", label: "MYOB AI and automation", note: "What MYOB's own AI does, and simPRO to MYOB" },
+          { href: "/blog/quote-follow-up-automation-tradies", label: "Quote follow-up for tradies", note: "Templates and what your job software already sends" },
+          { href: "/solutions/ai-receptionist", label: "AI receptionist and missed-call response", note: "For the calls simPRO does not answer" },
+          { href: "/blog/missed-call-text-back-systems-home-services", label: "Missed-call text-back for Australian trades", note: "The cheapest first step" },
+        ],
+      },
+    ],
+    faq: [
+      [
+        "Does simPRO have built-in AI?",
+        "Yes. Simpro Lightning adds AI job notes, job briefs and training videos in the mobile app, JustAsk for questions about your data, and an AI Scheduler. Fast Cash applies AI to invoice follow-up. Features change, so check Simpro's help guide for the current list.",
+      ],
+      [
+        "Who can automate simPRO in Australia?",
+        "Simpro has its own partner network, and independent automation specialists build workflows through the Simpro API and Zapier. We are independent, not a Simpro partner, and we build remotely across Australia from A$3,500 for one workflow. We start by checking what your licence already does.",
+      ],
+      [
+        "Does simPRO integrate with Zapier?",
+        "Yes. Zapier lists 12 simPRO triggers, such as New Job and Quote Updated, and 10 actions, such as Create Lead and Create Service Job. It is fine for simple hand-offs. Workflows with several steps or AI decisions usually go through the Simpro API.",
+      ],
+      [
+        "Does simPRO integrate with Xero and MYOB?",
+        "Yes. The Xero listing shows payments, invoices, contacts, tax rates and credit notes syncing both ways. Simpro's help guide says its MYOB link works with MYOB AccountRight Plus, AccountRight Premier, Business Pro and Business Lite. Our [MYOB page](/integrations/myob) covers what MYOB's own AI adds, and our [software comparison](/blog/servicem8-vs-tradify-vs-simpro-vs-aroflo) covers both syncs.",
+      ],
+      [
+        "Does AroFlo have AI?",
+        "Yes. AroFlo Lightning adds JustAsk for questions about your data and four agents for field staff, and the July 2026 RAIN release added schedule re-optimisation and photo-based safety forms. JustDo, the office agent, was announced for AroFlo Lightning customers in November 2026. None of them answers phone calls.",
+      ],
+      [
+        "What does a simPRO add-on workflow cost?",
+        "Our builds start at A$3,500 for one workflow, plus the running cost of the tools, which is often under A$100 a month for one workflow. Support is optional from A$490 a month. simPRO's own add-ons are priced by Simpro. See [pricing](/pricing) for what we include.",
+      ],
+    ],
+    sources: [
+      { label: "Simpro help guide: About Lightning", url: "https://helpguide.simprogroup.com/articles/help-guide/about-lightning", date: "Updated 18 October 2026, viewed 3 December 2026" },
+      { label: "Simpro help guide: How to use Two-Way Messaging", url: "https://helpguide.simprogroup.com/articles/help-guide/two-way-sms", date: "Updated 5 October 2026, viewed 3 December 2026" },
+      { label: "Simpro help guide: Notifications", url: "https://helpguide.simprogroup.com/Content/Service-and-Enterprise/Notifications.htm", date: "Updated 27 November 2026, viewed 3 December 2026" },
+      { label: "Simpro help guide: Use Simpro SMS", url: "https://helpguide.simprogroup.com/Content/Service-and-Enterprise/Use-simPRO-SMS.htm", date: "Updated 1 July 2026, viewed 3 December 2026" },
+      { label: "Simpro help guide: About Simpro Data Feed", url: "https://helpguide.simprogroup.com/articles/help-guide/about-simpro-data-feed", date: "Updated 28 April 2026, viewed 3 December 2026" },
+      { label: "Simpro help guide: Fast Cash AR Agent", url: "https://helpguide.simprogroup.com/articles/help-guide/fast-cash-ar-agent", date: "Updated 28 April 2026, viewed 3 December 2026" },
+      { label: "Simpro help guide: How to create recurring jobs", url: "https://helpguide.simprogroup.com/articles/help-guide/recurring-jobs", date: "Updated 27 November 2026, viewed 3 December 2026" },
+      { label: "Simpro help guide: API FAQs", url: "https://helpguide.simprogroup.com/articles/help-guide/api-faqs", date: "Updated 11 June 2026, viewed 3 December 2026" },
+      { label: "Simpro help guide: Set up MYOB AccountRight Live with Simpro", url: "https://helpguide.simprogroup.com/Content/Service-and-Enterprise/Set-Up-MYOB-AccountRight-Live-with-simPRO.htm", date: "Updated 26 November 2026, viewed 3 December 2026" },
+      { label: "Simpro Group: product summary (llms.txt)", url: "https://www.simprogroup.com/llms.txt", date: "Updated 30 June 2026, viewed 3 December 2026" },
+      { label: "IT Brief: Simpro launches JustDo AI agent for trade businesses", url: "https://itbrief.com.au/story/simpro-launches-justdo-ai-agent-for-trade-businesses", date: "12 November 2026, viewed 3 December 2026" },
+      { label: "CFOtech: Simpro launches RAIN with AI tools for field service", url: "https://cfotech.com.au/story/simpro-launches-rain-with-ai-tools-for-field-service", date: "9 July 2026, viewed 3 December 2026" },
+      { label: "AroFlo: Lightning", url: "https://aroflo.com/lightning", date: "Viewed 3 December 2026" },
+      { label: "Xero App Store Australia: Simpro", url: "https://apps.xero.com/au/app/simpro", date: "Viewed 3 December 2026" },
+      { label: "Zapier: Simpro integrations", url: "https://zapier.com/apps/simpro/integrations", date: "Viewed 3 December 2026" },
+    ],
+    related: [
+      { href: "/blog/servicem8-vs-tradify-vs-simpro-vs-aroflo", label: "ServiceM8 vs Tradify vs simPRO vs AroFlo" },
+      { href: "/industries/electricians", label: "AI for electricians" },
+      { href: "/industries/plumbing", label: "AI for plumbers" },
+      { href: "/industries/air-conditioning", label: "AI for air conditioning businesses" },
+      { href: "/integrations/xero", label: "Xero automation" },
+      { href: "/integrations/servicem8", label: "ServiceM8 AI and automation" },
+      { href: "/pricing", label: "Pricing" },
+    ],
+    checked: "3 December 2026",
+  },
+  {
+    kind: "integration",
+    slug: "cliniko",
+    path: "/integrations/cliniko",
+    name: "Cliniko",
+    summary: "What Cliniko's reminders, follow-ups and recalls already do, where they stop, and the workflows we build for clinics with health privacy in mind.",
+    title: "Cliniko automation, reminders and recalls",
+    description:
+      "Cliniko automation for Australian clinics: what reminders, follow-ups, recalls and connected apps already do, where they stop, and what a build costs.",
+    kicker: "Cliniko integration",
+    h1: "Cliniko automation: reminders, recalls and what to add",
+    lead:
+      "Cliniko already sends reminders and follow-up messages and keeps a recall list. Here is what each feature does, where it stops, and when a workflow built around it is worth paying for.",
+    answer: [
+      "Cliniko sends appointment confirmations by email and reminders by email or SMS, sends follow-up messages from 1 day to 2 years after an appointment, keeps a wait list and takes online bookings. Recalls are a list: you set a recall date on the patient, run the Recalls report and contact patients yourself. SMS costs 10 US cents a message in prepaid credits. We found no AI built into Cliniko itself. AI tools come as connected apps, 36 of them when we checked.",
+      "Use the built-in features first. A build is worth it when you want recall messages sent from each patient's recall date with a person approving them, SMS replies sorted before the front desk reads them, or new enquiries turned into patient records. We build those remotely from A$3,500 for one workflow. Patient health information is covered by the Privacy Act whatever your turnover, so in anything we build, a person approves what goes to patients.",
+    ],
+    sections: [
+      {
+        type: "cards",
+        heading: "What Cliniko has built in",
+        intro: "Checked against Cliniko's own website, help centre and API documentation on 3 December 2026. Vendor features change, so check the linked page before you decide.",
+        items: [
+          {
+            title: "Appointment confirmations and reminders",
+            copy:
+              "Confirmations are email only and go out a couple of minutes after a booking. Reminders can be email or SMS, and each template has its own period and time. A template only sends once it is linked to an appointment type ([Cliniko help](https://help.cliniko.com/en/articles/2890282-a-quick-overview-of-appointment-reminders-confirmations)). Since March 2025 you can send more than one reminder before an appointment ([Cliniko blog](https://www.cliniko.com/blog/news/improvement-to-patient-communications-in-cliniko/)).",
+          },
+          {
+            title: "Follow-up messages",
+            copy:
+              "Email or SMS templates sent anywhere from 1 day to 2 years after an appointment. You can send to everyone, only patients who arrived or only those who did not, and limit it to patients with no future appointment booked. Follow-ups marked as marketing respect patients who opted out ([Cliniko help](https://help.cliniko.com/en/articles/9825657-a-quick-overview-of-follow-up-messages)).",
+          },
+          {
+            title: "Recalls",
+            copy:
+              "You create recall types with a duration, add a recall to the patient, then run the Recalls report to see who is due. Cliniko's help article describes contacting those patients by letter or phone and ticking them off as recalled ([Cliniko help](https://help.cliniko.com/en/articles/8410284-set-up-patient-recalls)).",
+          },
+          {
+            title: "SMS and the communications log",
+            copy:
+              "SMS uses prepaid credits at 10 US cents a message ([Cliniko pricing](https://www.cliniko.com/pricing/)). You can send bulk SMS to a group of patients, and incoming SMS replies show in the communications log ([Cliniko features](https://www.cliniko.com/features/business-management/)).",
+          },
+          {
+            title: "Online bookings and wait list",
+            copy:
+              "Patients can book online at any hour, bookings go straight into the diary, patients can cancel their own appointments, and you can fill a cancelled slot from your wait list ([Cliniko features](https://www.cliniko.com/features/appointments/)).",
+          },
+          {
+            title: "Xero integration",
+            copy:
+              "Pushes invoices and allocated payments from Cliniko to Xero. Account-wide two-factor authentication must be on. Payments made with account credit stay open in Xero and need to be recorded there by hand ([Cliniko help](https://help.cliniko.com/en/articles/1023891-integrate-cliniko-with-your-xero-account)).",
+          },
+          {
+            title: "Connected apps, including AI",
+            copy:
+              "Cliniko lists 106 connected apps, 36 of them under artificial intelligence, including AI scribes and AI receptionists. Cliniko says most were built by third parties and asks you to do your own due diligence ([Cliniko connected apps](https://www.cliniko.com/connected-apps/artificial-intelligence/)).",
+          },
+        ],
+      },
+      {
+        type: "table",
+        heading: "Cliniko integrations: connected apps, Make and the API",
+        intro: "Which route we use depends on what the workflow needs to read or change in Cliniko.",
+        columns: ["Route", "What it can do", "Good for"],
+        rows: [
+          [
+            "A connected app",
+            "Ready-made products for booking, SMS, AI notes, call answering and accounting, listed on [Cliniko's directory](https://www.cliniko.com/connected-apps/)",
+            "A common job that one product already does well",
+          ],
+          [
+            "Make",
+            "A verified Cliniko app, supported and maintained by Make partner Synergetic GmbH ([Make](https://www.make.com/en/integrations/cliniko))",
+            "Workflows with branches, such as a registration form creating a patient",
+          ],
+          [
+            "Cliniko API",
+            "A REST API covering patients, appointments, invoices, treatment notes and recalls, among others. Each user has their own API key with that user's permissions, limited to 200 requests a minute ([Cliniko API docs](https://docs.api.cliniko.com/developer-portal/))",
+            "Recall lists, reply sorting and anything a connected app does not cover",
+          ],
+          [
+            "n8n",
+            "Calls the Cliniko API with an HTTP step",
+            "Workflows with AI steps, or data kept on a server you choose. See our [n8n page](/integrations/n8n)",
+          ],
+        ],
+      },
+      {
+        type: "prose",
+        heading: "What the Cliniko API covers",
+        paragraphs: [
+          "The [Cliniko API](https://docs.api.cliniko.com/developer-portal/) is a REST API that returns JSON. Its reference lists patients, individual and group appointments, invoices, treatment notes and recalls, among many other records. Each user has their own API keys, and a key has the same permissions as the user it belongs to, so we connect with a user set up for the workflow and limited to what it needs.",
+          "Requests are limited to 200 a minute per user, and Cliniko asks every request to identify the app and a contact email. The documentation we read on 3 December 2026 does not describe webhooks, so a workflow checks Cliniko on a schedule, such as every few minutes or each morning, rather than reacting the instant something changes.",
+        ],
+      },
+      {
+        type: "list",
+        heading: "AI receptionists and scribes in Cliniko's connected apps",
+        intro: "Cliniko's directory listed 36 apps under artificial intelligence when we checked on 3 December 2026. We have not tested them and do not recommend one over another. Check each one's data storage and terms yourself, as Cliniko asks.",
+        items: [
+          "AI receptionists that answer patient calls and book into Cliniko, including Aeva, AI Jane, Lyngo, Solium AI and Verbalise.",
+          "Front-desk tools that answer by SMS, chat or WhatsApp, including Heron and DemandHub.",
+          "AI scribes and note tools that write notes and letters back into Cliniko, including Heidi, Arlo, Perci and PatientNotes.",
+          "Re-engagement tools that send follow-ups to patients who have not rebooked, such as Routiq.",
+        ],
+      },
+      {
+        type: "list",
+        heading: "Where the built-in features stop",
+        items: [
+          "Recalls are a report. Cliniko's recall help article describes contacting patients by letter or phone, and does not say it sends recall messages on its own.",
+          "Follow-up messages are timed from the last appointment, not from the recall date you set for each patient. They work for simple cases, such as everyone who has not rebooked within 6 weeks.",
+          "Incoming SMS replies land in the communications log. The pages we read do not say Cliniko acts on a reply, so someone has to read each one and decide what to do.",
+          "We found no AI built into Cliniko on its features, pricing or connected apps pages. AI comes from third-party apps, each with its own data terms.",
+          "The Xero integration is one way. Invoices and allocated payments go to Xero, and payments made with account credit do not.",
+          "The API documentation we read does not describe webhooks, so workflows we build check Cliniko on a schedule rather than reacting the instant something changes.",
+        ],
+      },
+      {
+        type: "workflows",
+        heading: "Three add-on workflows we build",
+        intro: "Each one starts where a built-in feature stops, and a person approves anything new before it goes to patients. Builds start at A$3,500 for one workflow, with support from A$490 a month.",
+        items: [
+          {
+            title: "Recalls sent from the recall date, approved by a person",
+            copy:
+              "Each morning the workflow reads the recalls due in Cliniko, checks each patient's communication preferences, and drafts an SMS or email with a booking link. The front desk approves the batch before anything is sent. Patients who book drop off the list, and the rest go onto a call list after a week.",
+            flow: ["Recalls due today", "Preferences checked", "Messages drafted", "Front desk approves", "Booked or called"],
+          },
+          {
+            title: "SMS replies sorted for the front desk",
+            copy:
+              "Replies to reminders and follow-ups are read by an AI step and sorted into confirm, reschedule, cancel or question. Anything that mentions symptoms, pain or an urgent problem is flagged for a clinician straight away. Nothing goes back to the patient without a person approving it.",
+            flow: ["Patient replies", "AI sorts the reply", "Clinical ones flagged", "Front desk reviews", "Person approves any answer"],
+          },
+          {
+            title: "Enquiries to a new patient record",
+            copy:
+              "Website forms and missed-call messages are checked against existing patients. New ones are created in Cliniko with only the details you need, and the enquiry goes onto the front desk's call list with the reason for the call. See our [AI receptionist page](/solutions/ai-receptionist) for the phone side.",
+            flow: ["Form or missed call", "Existing patient check", "Patient created in Cliniko", "On the call list"],
+          },
+        ],
+      },
+      {
+        type: "prose",
+        heading: "Patient health information and the Privacy Act",
+        paragraphs: [
+          "The OAIC says the Privacy Act covers any business that provides a health service, regardless of turnover, so the small business exemption does not help a clinic ([OAIC](https://www.oaic.gov.au/privacy/privacy-for-organisations/small-business)). Plan as if the [Australian Privacy Principles](https://www.oaic.gov.au/privacy/australian-privacy-principles) apply to everything a workflow touches.",
+          "In practice, we keep treatment notes out of automations unless a workflow needs them, we tell you where each tool stores and processes data, including any overseas provider, and a person approves anything new sent to patients. The OAIC also has [guidance on using commercially available AI products](https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products). We are not lawyers. Get advice for your situation before AI reads patient messages.",
+        ],
+      },
+      {
+        type: "prose",
+        heading: "When the built-in tools are enough",
+        paragraphs: [
+          "If no-shows are the problem, set up SMS reminders on every appointment type, add a second reminder, and use the wait list. If you want patients who have not rebooked to hear from you, a follow-up message limited to patients with no future appointment does most of the work at 10 US cents an SMS.",
+          "If you want AI notes, pick a scribe from Cliniko's connected apps and check where it stores data. That is cheaper than anything we would build.",
+          "Pay for a build when you can name the gap: recalls that depend on each patient's date, replies the front desk cannot keep up with, or enquiries arriving from several places. If you are not sure, our [AI Operations Audit](/ai-operations-audit) maps your current setup for A$1,000 and may end with the advice to change a few settings.",
+        ],
+      },
+      {
+        type: "links",
+        heading: "Related guides",
+        links: [
+          { href: "/industries/clinics", label: "AI and automation for clinics", note: "Calls, recalls and no-shows, with the privacy rules" },
+          { href: "/solutions/ai-receptionist", label: "AI receptionist set-up", note: "Call answering and missed-call text-back" },
+          { href: "/solutions/crm-automation", label: "CRM automation", note: "Call lists and follow-ups that do not slip" },
+          { href: "/pricing", label: "Pricing", note: "Audit, build and support in AUD" },
+        ],
+      },
+    ],
+    faq: [
+      [
+        "Does Cliniko send SMS appointment reminders?",
+        "Yes. Reminders can go by email or SMS, with the period and time set on each template, and you can send more than one. SMS uses prepaid credits at 10 US cents a message, and the patient needs a mobile number on file.",
+      ],
+      [
+        "Does Cliniko send recall reminders automatically?",
+        "Not from the recall itself. Recalls appear on the Recalls report for your team to contact. Follow-up messages can go automatically to patients with no future appointment, timed from their last visit. Sending from each patient's recall date needs a workflow built on the API.",
+      ],
+      [
+        "Does Cliniko have an API?",
+        "Yes. The Cliniko API is a REST API covering patients, appointments, invoices, treatment notes and recalls, among other records. Each user has their own API key with that user's permissions, and requests are limited to 200 a minute per user.",
+      ],
+      [
+        "Does Cliniko have AI?",
+        "We found no AI built into Cliniko itself. Its connected apps directory lists 36 AI apps, including scribes and receptionists, mostly made by third parties. Cliniko asks you to check each one yourself, including where it stores patient data.",
+      ],
+      [
+        "Does Cliniko integrate with Xero?",
+        "Yes. Cliniko pushes invoices and allocated payments to Xero once account-wide two-factor authentication is on. Payments made with account credit stay open in Xero. Our [Xero page](/integrations/xero) covers what we add around accounting.",
+      ],
+      [
+        "What does a Cliniko workflow cost?",
+        "Our builds start at A$3,500 for one workflow, plus running costs that are often under A$100 a month for one workflow. Support is optional from A$490 a month. See [pricing](/pricing) for what each covers.",
+      ],
+    ],
+    sources: [
+      { label: "Cliniko help: overview of appointment reminders and confirmations", url: "https://help.cliniko.com/en/articles/2890282-a-quick-overview-of-appointment-reminders-confirmations", date: "Viewed 3 December 2026" },
+      { label: "Cliniko blog: improvements to patient communications", url: "https://www.cliniko.com/blog/news/improvement-to-patient-communications-in-cliniko/", date: "20 March 2025, viewed 3 December 2026" },
+      { label: "Cliniko help: overview of follow-up messages", url: "https://help.cliniko.com/en/articles/9825657-a-quick-overview-of-follow-up-messages", date: "10 August 2026, viewed 3 December 2026" },
+      { label: "Cliniko help: set up patient recalls", url: "https://help.cliniko.com/en/articles/8410284-set-up-patient-recalls", date: "Viewed 3 December 2026" },
+      { label: "Cliniko pricing", url: "https://www.cliniko.com/pricing/", date: "Viewed 3 December 2026" },
+      { label: "Cliniko features: business management", url: "https://www.cliniko.com/features/business-management/", date: "Viewed 3 December 2026" },
+      { label: "Cliniko features: booking and scheduling", url: "https://www.cliniko.com/features/appointments/", date: "Viewed 3 December 2026" },
+      { label: "Cliniko help: integrate Cliniko with your Xero account", url: "https://help.cliniko.com/en/articles/1023891-integrate-cliniko-with-your-xero-account", date: "Viewed 3 December 2026" },
+      { label: "Cliniko connected apps: artificial intelligence", url: "https://www.cliniko.com/connected-apps/artificial-intelligence/", date: "Viewed 3 December 2026" },
+      { label: "Cliniko API developer portal", url: "https://docs.api.cliniko.com/developer-portal/", date: "Viewed 3 December 2026" },
+      { label: "Make: Cliniko integration", url: "https://www.make.com/en/integrations/cliniko", date: "Viewed 3 December 2026" },
+      { label: "OAIC: small business and the Privacy Act", url: "https://www.oaic.gov.au/privacy/privacy-for-organisations/small-business", date: "Checked 30 November 2026" },
+      { label: "OAIC: guidance on privacy and the use of commercially available AI products", url: "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products", date: "Checked 30 November 2026" },
+    ],
+    related: [
+      { href: "/industries/clinics", label: "AI for clinics and allied health" },
+      { href: "/solutions/ai-receptionist", label: "AI receptionist set-up" },
+      { href: "/integrations/xero", label: "Xero automation" },
+      { href: "/ai-operations-audit", label: "AI Operations Audit" },
+      { href: "/pricing", label: "Pricing" },
+    ],
+    checked: "3 December 2026",
+  },
+  {
+    kind: "integration",
+    slug: "myob",
+    path: "/integrations/myob",
+    name: "MYOB",
+    summary: "What MYOB's own AI now does, from AI BAS to Smart Invoice Reminders, where it stops, and the workflows we build between MYOB and your job software.",
+    title: "MYOB AI and automation in Australia",
+    description:
+      "MYOB AI for Australian businesses: what AI BAS, Smart Invoice Reminders and Smart Reconciliation do, where they stop, and what is worth connecting.",
+    kicker: "MYOB integration",
+    h1: "MYOB AI and automation: what is built in and what to add",
+    lead:
+      "MYOB now suggests BAS treatments, sends overdue reminders in a tone you choose, matches bank transactions and answers questions about your numbers. Here is what each feature does, where it stops, and when a connection to your job software is worth paying for.",
+    answer: [
+      "MYOB's own AI works on what is already in MYOB. AI BAS flags missing documents and GST issues through the quarter and suggests treatments, but it does not lodge your BAS. Smart Invoice Reminders send up to five reminder emails in a tone you choose and suggest a next step for each overdue invoice. Smart Reconciliation matches bank transactions to your records, and a connector in beta gives Claude or ChatGPT a read-only view of your figures.",
+      "What MYOB cannot see is the work before the invoice: the quote accepted in ServiceM8 or simPRO, or the customer who needs a phone call rather than another email. We build those joins remotely, from A$3,500 for one workflow, with support from A$490 a month. We check what your MYOB plan and job software already include first, because some of it may already be paid for.",
+    ],
+    sections: [
+      {
+        type: "cards",
+        heading: "What MYOB has built in",
+        intro: "Checked against MYOB's own pages and dated trade press on 3 December 2026. MYOB says availability varies by feature and plan, and several features are in beta, so check the linked page for your plan.",
+        items: [
+          {
+            title: "AI BAS",
+            copy:
+              "Turns BAS preparation into tasks through the quarter. It flags missing documents, possible GST issues and uncategorised transactions and suggests how to treat them, and you accept, reject or edit each one. MYOB's [help page](https://www.myob.com/au/support/myob-business/end-of-period/month-end-procedures/ai-bas?productview=Browser) says it covers Simple BAS (G1, 1A, 1B), cash-based accounts and PAYG withholding (W1, W2) only, and that it does not lodge with the ATO: you or your advisor do. It is a beta Premium Feature for MYOB Business Lite and Pro, charged on top of your subscription once the beta ends. In September 2026 MYOB widened the beta to businesses with 1 to 19 employees ([IT Brief](https://itbrief.com.au/story/myob-widens-ai-bas-beta-to-australian-small-employers)).",
+          },
+          {
+            title: "Smart Invoice Reminders",
+            copy:
+              "Up to five reminder emails set before, on and after the due date, each with a Friendly, Neutral, Firm or Urgent tone and text you can edit. The Overdue view suggests a next step for each invoice, such as sending a reminder, contacting the customer or waiting, based on the invoice's age, history and activity, and shows each customer's average days to pay. You can change the schedule for one customer or leave them out ([MYOB help](https://www.myob.com/au/support/myob-business/sales/online-invoicing/send-smart-invoice-reminders)). For AccountRight, set-up and the Overdue view are in the browser version.",
+          },
+          {
+            title: "Smart Reconciliation",
+            copy:
+              "Matches bank transactions to your MYOB records as they come in, applying high-confidence matches and suggesting the rest for you to review. You still finalise each reconciliation yourself. MYOB says the new banking features are still rolling out, so you may not see them yet ([MYOB help](https://www.myob.com/au/support/myob-business/banking/smart-reconciliation)).",
+          },
+          {
+            title: "Ask Iris and AI Business Insights",
+            copy:
+              "MYOB's [AI page](https://www.myob.com/au/ai-accounting) calls its AI engine Iris by MYOB. Ask Iris answers questions about your finances in a conversation inside MYOB and is listed for Lite, Pro and AccountRight. AI Business Insights writes plain-language summaries of trends and is in beta for eligible Pro and AccountRight browser customers.",
+          },
+          {
+            title: "Claude and ChatGPT connector",
+            copy:
+              "Gives Claude or ChatGPT a read-only view of your profit and loss, sales, receivables and payables, listed as in beta on MYOB's AI page. CFOtech reported a phased rollout through the Claude and ChatGPT app directories ([CFOtech, 17 August 2026](https://cfotech.com.au/story/myob-links-small-business-data-to-claude-chatgpt)).",
+          },
+          {
+            title: "ServiceM8 and simPRO to MYOB",
+            copy:
+              "ServiceM8 sends invoices to MYOB when they are approved, sends payments recorded in ServiceM8, and marks an invoice paid once MYOB shows it fully paid. Part-payments made in MYOB do not sync back ([ServiceM8 help](https://support.servicem8.com/hc/en-us/articles/200272274-How-the-sync-with-MYOB-works)). Simpro's MYOB link works with AccountRight Plus, AccountRight Premier, Business Pro and Business Lite ([Simpro help](https://helpguide.simprogroup.com/Content/Service-and-Enterprise/Set-Up-MYOB-AccountRight-Live-with-simPRO.htm)).",
+          },
+        ],
+      },
+      {
+        type: "list",
+        heading: "Where MYOB's AI stops",
+        items: [
+          "It works on data in MYOB. A quote accepted or a job finished in ServiceM8 or simPRO means nothing to it until an invoice exists.",
+          "AI BAS prepares and suggests. It does not lodge, and it covers Simple BAS, cash-based accounts and PAYG withholding only, so check before relying on it if you report differently.",
+          "Smart Invoice Reminders send emails. A text on the due date, a call task for the office or a pause while a job is disputed are not described on MYOB's help page.",
+          "The Claude and ChatGPT connector is read-only. It answers questions and does not create or change anything in MYOB.",
+          "ServiceM8's sync does not bring part-payments made in MYOB back into ServiceM8, so the job can look unpaid when it is partly paid.",
+          "In our November 2026 check we found no official MYOB app on Zapier or Make and no native n8n node. Custom workflows use [MYOB's API](https://developer.myob.com/api/myob-business-api/api-overview/), which covers contacts, sales invoices, quotes, orders and payments.",
+        ],
+      },
+      {
+        type: "workflows",
+        heading: "MYOB invoice automation: three workflows we build",
+        intro: "Each one starts where a built-in feature stops. Builds start at A$3,500 for one workflow, with support from A$490 a month if you want us to look after it.",
+        items: [
+          {
+            title: "Accepted quote to a deposit in MYOB",
+            copy:
+              "When a quote is accepted in ServiceM8 or simPRO, the workflow checks the customer matches one MYOB contact and creates a sale order in MYOB for your bookkeeper to check and turn into the deposit invoice, so nothing is billed until they approve it. The customer is told what happens next, and the job is flagged if the deposit is unpaid after three days.",
+            flow: ["Quote accepted", "Contact matched in MYOB", "Sale order for the deposit", "Bookkeeper approves", "Unpaid deposit flagged"],
+          },
+          {
+            title: "Overdue invoices handled by customer",
+            copy:
+              "MYOB's Smart Invoice Reminders send the emails. The workflow adds what you decide on top: a text on the due date for customers who agreed to receive one, a call task for the office at 14 days for accounts that have paid late before, and a pause when the job is marked disputed in your job software. Replies go to a person.",
+            flow: ["Invoice overdue in MYOB", "Customer type checked", "SMS if agreed", "Call task at 14 days", "Paused if disputed"],
+          },
+          {
+            title: "Monday money summary",
+            copy:
+              "Each Monday morning the workflow reads overdue invoices from MYOB and jobs completed but not yet invoiced from your job software, and sends the owner one short list with totals. Our guide to a [weekly report from your accounts and job software](/blog/automated-weekly-report-system-make-notion) shows the same idea built for Xero.",
+            flow: ["Monday 7am", "Overdue invoices from MYOB", "Uninvoiced jobs", "One list to the owner"],
+          },
+        ],
+      },
+      {
+        type: "table",
+        heading: "MYOB or Xero AI: what each does",
+        intro: "From each vendor's own pages, checked 3 December 2026. Both change often, and some features depend on the plan.",
+        columns: ["Task", "MYOB", "Xero"],
+        rows: [
+          ["Ask questions about your figures", "Ask Iris, inside MYOB", "JAX chat, free for subscribers for now ([Xero](https://www.xero.com/au/ai-in-accounting/jax/))"],
+          ["Create an invoice or quote by asking", "Not listed on MYOB's AI page", "JAX creates invoices and quotes"],
+          ["Overdue invoice reminders", "Smart Invoice Reminders: up to five emails, a tone for each, and a suggested next step per invoice", "Reminders before and after the due date at times you pick, plus a Pay now button"],
+          ["BAS", "AI BAS suggests treatments and flags issues, in beta. You lodge", "Not part of JAX on Xero's page. The Grow plan lists tracking GST and lodging BAS"],
+          ["Bank matching", "Smart Reconciliation, still rolling out", "JAX matches high-confidence transactions on Grow. Auto-reconcile on Comprehensive"],
+          ["Claude or ChatGPT", "Read-only connector, in beta", "Xero's July 2026 product blog lists a Claude integration as available"],
+        ],
+        note: "If you are choosing between the two, the job software you run matters more than the AI. See our [Xero automation page](/integrations/xero) and our guide to [what Xero JAX does](/blog/xero-jax-explained).",
+      },
+      {
+        type: "prose",
+        heading: "When this is not worth building",
+        paragraphs: [
+          "If ServiceM8 or simPRO already sends approved invoices to MYOB, and Smart Invoice Reminders cover your overdue accounts, turn those on and give them a quarter before you pay anyone. If you raise a handful of invoices a week, typing them is cheaper than any workflow.",
+          "Do not pay for a build to get AI BAS, Ask Iris or the Claude connector. They come from MYOB, and AI BAS costs nothing extra while it is in beta. Pay for a build when you can name the gap: a step after the quote is accepted, different handling for different customers, or a report that needs figures from more than one system. If you are not sure, our [AI Operations Audit](/ai-operations-audit) maps your current setup for A$1,000 and may end with the advice to change a few settings.",
+        ],
+      },
+      {
+        type: "links",
+        heading: "Related guides",
+        links: [
+          { href: "/integrations/xero", label: "Xero automation", note: "If you run Xero, or are deciding between the two" },
+          { href: "/blog/xero-jax-explained", label: "What Xero JAX does, and what it cannot see", note: "Xero's AI compared feature by feature" },
+          { href: "/integrations/servicem8", label: "ServiceM8 AI and automation", note: "Phone Agent, Quote Follow Up and what to add" },
+          { href: "/integrations/simpro", label: "simPRO automation and AI", note: "Lightning, JustDo and the gaps around them" },
+          { href: "/pricing", label: "Pricing", note: "Audit, build and support in AUD" },
+        ],
+      },
+    ],
+    faq: [
+      [
+        "Does MYOB AI lodge my BAS?",
+        "No. MYOB's help page says AI BAS does not lodge with the ATO: you or your advisor do. It flags issues and suggests treatments through the quarter for Simple BAS, cash-based accounts and PAYG withholding. It is in beta for MYOB Business Lite and Pro and becomes a paid Premium Feature after the beta.",
+      ],
+      [
+        "Does ServiceM8 connect to MYOB?",
+        "Yes. ServiceM8's integration supports MYOB Business Lite, Pro, AccountRight Plus and AccountRight Premier, plus legacy Essentials and AccountRight. Approved invoices and payments go to MYOB, and an invoice is marked paid in ServiceM8 once MYOB shows it fully paid. Part-payments made in MYOB do not sync back.",
+      ],
+      [
+        "Can I connect ChatGPT or Claude to MYOB?",
+        "Yes, in beta. MYOB's connector gives Claude or ChatGPT a read-only view of profit and loss, sales, receivables and payables. It answers questions and does not change anything in MYOB. Check where each assistant stores your data before you connect it.",
+      ],
+      [
+        "Can MYOB chase overdue invoices automatically?",
+        "Yes. Smart Invoice Reminders email customers on a schedule you set, before, on and after the due date, with a tone for each reminder, and you can change the schedule for one customer. If you want texts, call tasks or a pause on disputed jobs, that is a workflow built around them.",
+      ],
+      [
+        "What does a MYOB workflow cost?",
+        "Our builds start at A$3,500 for one workflow, plus running costs that are often under A$100 a month for one workflow. Support is optional from A$490 a month. MYOB connections can take longer than Xero ones because they usually go through MYOB's API. See [pricing](/pricing) for what each covers.",
+      ],
+    ],
+    sources: [
+      { label: "MYOB help: AI BAS", url: "https://www.myob.com/au/support/myob-business/end-of-period/month-end-procedures/ai-bas?productview=Browser", date: "Viewed 3 December 2026" },
+      { label: "MYOB help: Send Smart Invoice Reminders", url: "https://www.myob.com/au/support/myob-business/sales/online-invoicing/send-smart-invoice-reminders", date: "Viewed 3 December 2026" },
+      { label: "MYOB help: Smart Reconciliation", url: "https://www.myob.com/au/support/myob-business/banking/smart-reconciliation", date: "Viewed 3 December 2026" },
+      { label: "MYOB: AI accounting software", url: "https://www.myob.com/au/ai-accounting", date: "Viewed 3 December 2026" },
+      { label: "MYOB press release: MYOB rolls out suite of AI products", url: "https://www.myob.com/au/press-releases/myob-rolls-out-suite-of-ai-products-to-power-up-sme-productivity", date: "2 March 2026, viewed 3 December 2026" },
+      { label: "IT Brief: MYOB widens AI BAS beta to Australian small employers", url: "https://itbrief.com.au/story/myob-widens-ai-bas-beta-to-australian-small-employers", date: "15 September 2026, viewed 3 December 2026" },
+      { label: "CFOtech: MYOB links small business data to Claude and ChatGPT", url: "https://cfotech.com.au/story/myob-links-small-business-data-to-claude-chatgpt", date: "17 August 2026, viewed 3 December 2026" },
+      { label: "MYOB developers: MYOB Business API overview", url: "https://developer.myob.com/api/myob-business-api/api-overview/", date: "Viewed 3 December 2026" },
+      { label: "ServiceM8 help: How the sync with MYOB works", url: "https://support.servicem8.com/hc/en-us/articles/200272274-How-the-sync-with-MYOB-works", date: "Viewed 3 December 2026" },
+      { label: "ServiceM8 help: How do I integrate ServiceM8 with MYOB?", url: "https://support.servicem8.com/help-center/servicem8-add-ons/myob/how-do-i-integrate-servicem8-with-myob.md", date: "Viewed 3 December 2026" },
+      { label: "Simpro help guide: Set up MYOB AccountRight Live with Simpro", url: "https://helpguide.simprogroup.com/Content/Service-and-Enterprise/Set-Up-MYOB-AccountRight-Live-with-simPRO.htm", date: "Updated 26 November 2026, viewed 3 December 2026" },
+      { label: "Xero: JAX, AI in accounting (Australia)", url: "https://www.xero.com/au/ai-in-accounting/jax/", date: "Viewed 3 December 2026" },
+      { label: "Xero blog: Xerocon London 2026 product updates", url: "https://blog.xero.com/us/product-updates/xerocon-london-2026-agentic-era-small-business-finance/", date: "8 July 2026, viewed 3 December 2026" },
+    ],
+    related: [
+      { href: "/integrations/xero", label: "Xero automation" },
+      { href: "/integrations/servicem8", label: "ServiceM8 AI and automation" },
+      { href: "/integrations/simpro", label: "simPRO automation and AI" },
+      { href: "/ai-operations-audit", label: "AI Operations Audit" },
+      { href: "/pricing", label: "Pricing" },
+    ],
+    checked: "3 December 2026",
   },
 ];

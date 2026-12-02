@@ -2,7 +2,7 @@
 title: "A lead response system in 10 working days: what the build looks like"
 seoTitle: "Lead response build: 10 working days"
 date: "2026-08-20"
-updated: "2026-11-30"
+updated: "2026-12-03"
 description: "What building a lead response system involves for an Australian service business, day by day: mapping enquiries, text-back, AI sorting, booking, testing."
 keywords: "ai lead response, lead response system, how long does an ai automation project take, enquiry response tradies, servicem8 enquiry automation"
 tags: ["Trades", "Getting started"]
@@ -10,7 +10,7 @@ readingTime: "8 min read"
 author: "Shahzaib Bajwa"
 ---
 
-A lead response system for a service business can be built and tested in about 10 working days, on top of the job software, phone and accounting tools you already use. It replies to every missed call, web form and message within a minute, sorts urgent work from routine work, and turns enquiries into booking requests the office confirms. The 10 days assume one business, one job management system and decisions made quickly. More systems or slow sign-offs add time.
+A lead response system for a service business can be built and tested in about 10 working days, on top of the job software, phone and accounting tools you already use. It replies to every missed call, web form and message within a minute, sorts urgent work from routine work, and turns enquiries into booking requests the office confirms. The 10 days assume one business, one job management system and decisions made quickly. More systems or slow sign-offs add time. If you want calls answered live as well, the same build sits underneath an [AI receptionist](/solutions/ai-receptionist).
 
 Each day below lists what we do and what you need to have ready.
 
@@ -48,7 +48,7 @@ We test the sorting against 30 to 50 of your real past enquiries, with names and
 
 ## Day 7: route by urgency
 
-Urgent jobs go to a person straight away: a text or call to whoever is on call, with the customer's message and number. Routine jobs go into the booking step. Out-of-area enquiries get a polite reply saying you do not cover their suburb.
+Urgent jobs go to a person straight away: a text or call to whoever is on call, with the customer's message and number. For an [air conditioning business](/industries/air-conditioning), that usually means no-cooling calls in a heatwave. Routine jobs go into the booking step. Out-of-area enquiries get a polite reply saying you do not cover their suburb.
 
 ## Day 8: booking requests in your job software
 

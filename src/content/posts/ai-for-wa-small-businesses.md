@@ -2,7 +2,7 @@
 title: "AI help for Perth and WA small businesses: late 2026 update"
 seoTitle: "AI help and grants for WA small businesses"
 date: "2026-11-20"
-updated: "2026-11-30"
+updated: "2026-12-03"
 description: "Free and low-cost AI help for WA owners, which WA and federal grants are open in late 2026, a DIY-first path and what to ask before paying a provider."
 keywords: "ai help wa small business, ai grants wa, ai perth small business, sbdc ai workshop, digital solutions program, small business growth grants wa"
 tags: ["Getting started"]
@@ -53,7 +53,7 @@ Many WA teams will stop here, and that is a good result.
 
 Outside help is worth considering when:
 
-- The job crosses several systems, such as an enquiry form, CRM, job tool and Xero, and errors in one break the others.
+- The job crosses several systems, such as an enquiry form, CRM, job tool and Xero, and errors in one break the others. That is what [business process automation](/solutions/business-process-automation) means in practice.
 - Exceptions need clear rules and an owner, such as duplicate customers, part-payments or GST-free items.
 - A mistake would affect customers or your accounts, so the workflow needs proper testing and a way to recover.
 - Nobody on the team has time to build, document and maintain it.
@@ -77,7 +77,7 @@ Be wary of guaranteed savings, pressure to sign before anyone has looked at your
 
 ## How bajwaa.dev works with WA teams
 
-We are a remote-only agency. We do not have a Perth office and do not visit sites. Discovery calls, workflow reviews and handovers happen by video. Appointments are arranged in Perth time (AWST), and we provide written process maps and recorded handovers for staff who cannot attend. The [Perth page](/ai-implementation-perth) explains this in more detail, and [how it works](/how-it-works) sets out each stage.
+We are a remote-only agency. We do not have a Perth office and do not visit sites. Discovery calls, workflow reviews and handovers happen by video. Appointments are arranged in Perth time (AWST), and we provide written process maps and recorded handovers for staff who cannot attend. If you are looking for an [AI consultant in Perth](/ai-implementation-perth), that page explains this in more detail, and [how it works](/how-it-works) sets out each stage.
 
 The path is the same for every client. It starts with a free 20-minute discovery call to check whether there is a workflow worth investigating. The next step is a fixed-scope [AI Operations Audit](/ai-operations-audit) for A$1,000, which gives you a written plan you can use with or without us. Implementation starts from A$3,500, and optional support starts from A$490 per month. You can see examples of the kind of systems we build on our work page.
 

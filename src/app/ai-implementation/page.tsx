@@ -79,6 +79,13 @@ export default function Page() {
               <h2>AI consultant for businesses across Australia</h2>
               <p>All work is delivered remotely. See how we work with businesses in <Link href="/ai-implementation-perth">Perth</Link>, <Link href="/ai-implementation-sydney">Sydney</Link>, <Link href="/ai-implementation-melbourne">Melbourne</Link>, <Link href="/ai-implementation-brisbane">Brisbane</Link> and <Link href="/ai-implementation-adelaide">Adelaide</Link>.</p>
             </section>
+            <section data-reveal>
+              <h2>Software we connect, and what to read first</h2>
+              <div>
+                <p>Many builds sit on top of <Link href="/integrations/xero">Xero automation and integrations</Link> on the accounting side, with an automation platform such as <Link href="/integrations/n8n">n8n</Link> doing the joining in between.</p>
+                <p>Comparing consultants? Our checklist on <Link href="/blog/how-to-choose-ai-automation-agency-australia">how to choose an AI automation agency</Link> lists the questions to ask and the red flags. If the terms are new, read <Link href="/blog/what-is-agentic-ai-operators-explained">what agentic AI is and whether it is safe for a small business</Link>, or see <Link href="/blog/ai-productivity-systems-for-small-teams">three AI uses for a team of 5 to 20</Link>.</p>
+              </div>
+            </section>
           </section>
 
           <section className="agency-wrap agency-section impl-scope" aria-labelledby="impl-scope-heading">

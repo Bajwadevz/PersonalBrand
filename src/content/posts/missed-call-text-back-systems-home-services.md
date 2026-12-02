@@ -2,7 +2,7 @@
 title: "Missed-call text-back for Australian trades: how it works"
 seoTitle: "Missed-call text-back for Australian trades"
 date: "2026-08-19"
-updated: "2026-11-30"
+updated: "2026-12-03"
 description: "How missed-call text-back works for Australian trades: the flow, SMS sender ID rules, why landlines miss out, Spam Act basics and when it pays for itself."
 keywords: "missed call text back, missed call text back australia, missed calls tradies, missed call sms, sms sender id register"
 tags: ["Trades"]
@@ -43,11 +43,15 @@ Plan for this rather than ignoring it:
 - Change your voicemail greeting to say you will text back mobile callers within a minute, and ask everyone else to leave a number.
 - Count these calls separately, so you know how much of the gap text-back cannot close. Commercial customers ringing from office landlines are the usual group missed.
 
-## The Australian SMS rules that apply
+## The SMS Sender ID Register, from 1 July 2026
 
-**Send from a mobile number, not a business name.** A text can show a business name (an alphanumeric sender ID) or a phone number. A name is one-way, so customers cannot reply, which defeats the purpose here. Since 1 July 2026, texts sent under a business name that is not on the ACMA's SMS Sender ID Register display as "Unverified". If you send from an ordinary phone number, you do not need to register anything ([business.gov.au](https://business.gov.au/news/new-rules-for-businesses-sending-text-messages), 8 May 2026). Use an Australian mobile number that customers can reply to and call back.
+A text can show a business name (an alphanumeric sender ID) or a phone number. Since 1 July 2026, businesses that send texts under a business name must register that name on the ACMA's SMS Sender ID Register, and texts from an unregistered sender ID are labelled "Unverified". You register through your telco or SMS provider, once for each sender ID you use. If you have an ABN, the sender ID must match your registered business name, company name, trademark or domain name. If you send only from a phone number, you do not need to do anything ([business.gov.au](https://business.gov.au/news/new-rules-for-businesses-sending-text-messages), 8 May 2026).
 
-**Keep it about their enquiry.** The [Spam Act 2003](https://www.legislation.gov.au/C2004A01214/latest/text) regulates commercial electronic messages, which need consent, must identify the sender and must offer a way to unsubscribe. A reply to the call someone just made is different from a promotional text, but the line is not always obvious. Name your business in every message, keep follow-ups about the job they called about, and do not add the number to marketing lists without consent. [business.gov.au](https://business.gov.au/online/promoting-your-business-by-email-or-text-messages) explains consent and unsubscribe rules in plain English. We are not lawyers, so get advice for your situation.
+For text-back, send from an Australian mobile number. A business name is one-way, so customers cannot reply to it, which defeats the purpose. A mobile number also avoids the register altogether. If a text-back app sends under your business name by default, ask the vendor whether it has registered it, or switch it to a number.
+
+## The Spam Act and your text-back
+
+The [Spam Act 2003](https://www.legislation.gov.au/C2004A01214/latest/text) regulates commercial electronic messages, which need consent, must identify the sender and must offer a way to unsubscribe. A reply to the call someone just made is different from a promotional text, but the line is not always obvious. Name your business in every message, keep follow-ups about the job they called about, and do not add the number to marketing lists without consent. [business.gov.au](https://business.gov.au/online/promoting-your-business-by-email-or-text-messages) explains consent and unsubscribe rules in plain English. We are not lawyers, so get advice for your situation.
 
 ## What the first text should say
 
@@ -57,9 +61,28 @@ Short, from a person-sounding business, with one question:
 
 Avoid survey language and long lists of questions. Two or three exchanges is the limit before a person takes over. If your trade has a standard emergency list, build the sorting around detecting those words.
 
+## What text-back costs in Australia
+
+Prices from the vendors' own pages, checked on 3 December 2026. They change, so check before you sign up.
+
+| Product | Type | Price | What is included |
+| --- | --- | --- | --- |
+| BizEdge | Text-back only | A$39, A$49 or A$69 a month plus GST | 50, 100 or 200 missed calls. Month to month |
+| ServiceM8 Phone, Connect Plus | Phone system with an AI Phone Agent | $49 a month (currency and GST not stated) | 500 call minutes, then 8c a minute. After hours, the Phone Agent can text callers a booking form link or take a message |
+| TalxIQ Basic | AI receptionist | A$49 a month including GST | 200 minutes, then 25c a minute |
+| Custom set-up with bajwaa.dev | Text-back or answering connected to your job software | Build from A$3,500, optional support from A$490 a month, plus SMS and AI usage | Replies sorted by AI and written into ServiceM8, simPRO or your job software |
+
+## When text-back is enough and when you need an AI receptionist
+
+Text-back is enough when most of your callers ring from mobiles, can wait a few minutes for a reply, and describe the job well in a text. Many sole traders and small crews fit that, and an off-the-shelf app is the cheaper fix.
+
+You need an [AI receptionist](/solutions/ai-receptionist) that answers the call when many callers ring from landlines or withhold their number, when urgent jobs need sorting from routine ones while the caller is still on the line, or when callers expect to talk rather than text. Our pages for [plumbing businesses](/industries/plumbing) and [electricians](/industries/electricians) show how that works when the person who answers the phone is also on the tools.
+
+For cover over the Christmas and January break, see our [Christmas and January call cover guide](/blog/christmas-january-call-cover-australia), which compares text-back with an answering service and an AI receptionist.
+
 ## Hand over to a person early
 
-Escalate straight away, not after a delay, when the reply mentions anything on your emergency list, asks about price, or has gone three messages without a clear answer. The AI sorts and routes. It does not quote, promise a time or argue. If you also want calls answered live, an [AI receptionist](/solutions/ai-receptionist) is the next step up, and it reaches landline callers too. Our page for [plumbing businesses](/industries/plumbing) covers how this works for a plumbing business.
+Escalate straight away, not after a delay, when the reply mentions anything on your emergency list, asks about price, or has gone three messages without a clear answer. The AI sorts and routes. It does not quote, promise a time or argue. If you also want calls answered live, an AI receptionist is the next step up, and it reaches landline callers too.
 
 ## Worked example: when it pays for itself
 
@@ -110,6 +133,9 @@ Yes. The workflow can create a booking request or job through their APIs, with t
 - business.gov.au, "New rules for businesses sending text messages", 8 May 2026: https://business.gov.au/news/new-rules-for-businesses-sending-text-messages
 - business.gov.au, Promoting your business by email or text messages, viewed 30 November 2026: https://business.gov.au/online/promoting-your-business-by-email-or-text-messages
 - Spam Act 2003, Federal Register of Legislation: https://www.legislation.gov.au/C2004A01214/latest/text
-- ServiceM8, ServiceM8 Phone (AU), viewed 30 November 2026: https://www.servicem8.com/au/phone
+- ServiceM8, ServiceM8 Phone (AU), viewed 3 December 2026: https://www.servicem8.com/au/phone
+- ServiceM8 help centre, introducing the ServiceM8 Phone Agent, viewed 3 December 2026: https://support.servicem8.com/help-center/servicem8-add-ons/servicem8-phone-agent/introducing-the-servicem8-phone-agent
+- BizEdge, pricing (AUD plus GST), viewed 3 December 2026: https://bizedge.com.au
+- TalxIQ, pricing (AUD including GST), viewed 3 December 2026: https://talxiq.com.au/pricing
 
 To see the same flow working for an air conditioning business, read the [enquiry response case study](/work/hvac-enquiry-response-system).

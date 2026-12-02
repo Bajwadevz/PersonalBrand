@@ -6,7 +6,7 @@ import { calculate, DEFAULT_COSTS, jobs, money, payback, PRESETS, WORKING_WEEKS 
 import "./calculator.css";
 
 const path = "/tools/missed-call-calculator";
-const title = "Missed-Call Cost Calculator for Trades";
+const title = "Missed call cost calculator for trades";
 const description = "Work out what missed calls cost your trade business in AUD. Enter your own call numbers and job value to see revenue, gross profit and payback time.";
 
 export const metadata = pageMetadata(path, title, description);

@@ -37,7 +37,11 @@ export const getAiReceptionistPage = () => solutionsPages.find(page => page.path
 export const getPricingPage = () => pricingPages.find(page => page.path === PRICING_PATH);
 
 /** Every topic page that has a route, for the sitemap. */
-export function routedTopicPaths(): string[] {
+export function routedTopicPages(): TopicPage[] {
   const fixed = [getAiReceptionistPage(), getPricingPage()].filter((page): page is TopicPage => Boolean(page));
-  return [...hubPages("industry"), ...hubPages("integration"), ...fixed].map(page => page.path);
+  return [...hubPages("industry"), ...hubPages("integration"), ...fixed];
+}
+
+export function routedTopicPaths(): string[] {
+  return routedTopicPages().map(page => page.path);
 }

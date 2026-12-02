@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ClipboardCheck, FileText, KeyRound, ShieldCheck, Target, Video, CalendarClock, Ban } from "lucide-react";
 import { agencyMeta, detailJsonLd, PageHero, CallLink, SecondaryLink, Closing, type Detail } from "@/components/Agency";
 import FounderMark from "@/components/pages/about/FounderMark";
+import { FOUNDER_ID, PERSON_SENTENCE, SITE_ORIGIN } from "@/lib/site-identity";
 import "./about.css";
 
 const detail: Detail = {
@@ -9,8 +10,8 @@ const detail: Detail = {
   title: "About Shahzaib Bajwa and bajwaa.dev",
   description: "Meet Shahzaib Bajwa, founder of bajwaa.dev, and how a software sales and computer science background shapes AI implementation for Australian teams.",
   label: "About the founder",
-  heading: "Built by someone who has carried the pipeline.",
-  lead: "I’m Shahzaib Bajwa. My background is in computer science and B2B software sales. I started building workflows after seeing how often a good customer conversation disappeared between an inbox and the CRM.",
+  heading: "Shahzaib Bajwa, founder of bajwaa.dev",
+  lead: `${PERSON_SENTENCE} His background is in computer science and B2B software sales, and he started building workflows after seeing how often a good customer conversation disappeared between an inbox and the CRM.`,
   sections: [],
   links: [],
 };
@@ -41,10 +42,23 @@ const remote = [
 
 const tools = ["HubSpot", "Make", "n8n", "Clay", "Salesforce"];
 
+// The page is about the founder: ProfilePage points at the Person defined once in layout.tsx.
+const profileJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${SITE_ORIGIN}/about#profile`,
+  url: `${SITE_ORIGIN}/about`,
+  name: detail.title,
+  inLanguage: "en-AU",
+  mainEntity: { "@id": FOUNDER_ID },
+  isPartOf: { "@id": `${SITE_ORIGIN}/#website` },
+};
+
 export default function Page() {
   return (
     <article className="agency about-page">
       {detailJsonLd(detail)}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd).replace(/</g, "\\u003c") }} />
       <PageHero
         kicker={detail.label}
         title={detail.heading}
@@ -89,7 +103,7 @@ export default function Page() {
         <div>
           <p className="kicker">Remote, across Australia</p>
           <h2 id="about-remote" data-reveal>How we work with your team without an office.</h2>
-          <p className="section-lead">bajwaa.dev supports Australian businesses remotely. There’s no shopfront to visit; instead, everything we agree is written down and recorded so it holds up after the call ends.</p>
+          <p className="section-lead">bajwaa.dev supports Australian businesses remotely, including <Link className="underline underline-offset-4" href="/ai-implementation-perth">businesses in Perth and WA</Link>. There’s no shopfront to visit. Instead, everything we agree is written down and recorded so it holds up after the call ends.</p>
         </div>
         <ul className="about-remote-list">
           {remote.map(([Icon, title, copy]) => (

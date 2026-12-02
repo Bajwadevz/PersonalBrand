@@ -2,7 +2,7 @@
 title: "How much does an AI receptionist cost in Australia?"
 seoTitle: "AI receptionist cost Australia: 2026 prices"
 date: "2026-11-30"
-updated: "2026-12-01"
+updated: "2026-12-03"
 description: "AI receptionist costs in Australia: A$49 to A$199 a month off the shelf or builds from A$3,500, against a receptionist and an answering service."
 keywords: "ai receptionist cost australia, how much does an ai receptionist cost, ai receptionist pricing australia, ai receptionist vs human receptionist, ai phone answering cost"
 tags: ["Costs"]
@@ -10,7 +10,7 @@ readingTime: "8 min read"
 author: "Shahzaib Bajwa"
 ---
 
-A full-time receptionist on the Clerks Award costs an Australian business about A$5,431 a month in wages and super before payroll tax, workers' compensation and leave cover. An AI receptionist costs roughly US$80 a month in usage for 600 minutes of calls, plus whatever you pay to have it set up and looked after. An answering service starts from A$35 a month plus GST, and a missed-call text-back app costs about A$39 to A$49 a month. Which one is cheapest for you depends less on the price list than on how many calls you get and what has to happen on each one.
+A full-time receptionist on the Clerks Award costs an Australian business about A$5,431 a month in wages and super before payroll tax, workers' compensation and leave cover. An [AI receptionist](/solutions/ai-receptionist) costs roughly US$80 a month in usage for 600 minutes of calls, plus whatever you pay to have it set up and looked after. An answering service starts from A$35 a month plus GST, and a missed-call text-back app costs about A$39 to A$49 a month. Which one is cheapest for you depends less on the price list than on how many calls you get and what has to happen on each one.
 
 ## Quick answer: prices at a glance
 
@@ -36,7 +36,7 @@ A missed-call text-back app sends an SMS to anyone whose call you miss. It does 
 
 An AI receptionist answers the call with a voice agent, asks the questions you set, and passes the details to your job software or a person. You either use one built into software you already have, buy an off-the-shelf product, or have one built for your tools. Off-the-shelf plans in Australia include TalxIQ at A$49, A$99 or A$199 a month including GST for 200, 450 or 1,000 minutes, with extra minutes at 20c to 25c ([TalxIQ](https://talxiq.com.au/pricing)).
 
-If you are choosing between a person, an AI and a text-back rather than pricing one of them, our [virtual receptionist vs AI receptionist comparison](/blog/virtual-receptionist-vs-ai-receptionist-australia) works through the choice on your own call volume.
+If you are choosing between a person, an AI and a text-back rather than pricing one of them, our [virtual receptionist vs AI receptionist comparison](/blog/virtual-receptionist-vs-ai-receptionist-australia) works through the choice on your own call volume. If you only need cover for the Christmas and January break, our [Christmas and January call cover guide](/blog/christmas-january-call-cover-australia) compares options you can set up in a week.
 
 ## What a human receptionist costs
 

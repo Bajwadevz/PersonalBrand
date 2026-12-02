@@ -1,4 +1,5 @@
 import { describeCallRequest, isCallback, type AnyLead, type CallbackLead, type Lead } from "./lead-intake";
+import { heardFromLabel } from "./discovery";
 import { frequencies } from "./scheduling";
 
 // Optional HubSpot hand-off. Server-only: the token is read from the environment
@@ -26,13 +27,14 @@ export function hubspotNoteBody(lead: Lead, receivedAt = new Date()) {
   const campaign = Object.entries(lead.campaign).filter(([, value]) => value).map(([key, value]) => `${key}=${value}`).join(", ");
   const rows: [string, string][] = [
     ["Requested call times", describeCallRequest(lead)],
-    ["Company", lead.company],
-    ["Region", lead.region],
-    ["Team size", lead.teamSize],
+    ["Company", lead.company || "Not stated"],
+    ["Region", lead.region || "Not stated"],
+    ["Team size", lead.teamSize || "Not stated"],
     ["Systems involved", lead.systems.join(", ") || "Not stated"],
     ["How often the task happens", frequency],
     ["Other software", lead.software || "Not stated"],
     ["Website", lead.website || "Not stated"],
+    ["How they heard about us", heardFromLabel(lead.heardFrom) || "Not stated"],
     ["Campaign", campaign || "None"],
     ["Consent", lead.consent],
     ["Received", receivedAt.toISOString()],
@@ -94,7 +96,8 @@ export async function syncLeadToHubspot(lead: AnyLead, token = hubspotToken()) {
   let contactId: string | null;
   if (isCallback(lead)) contactId = await callbackContact(token, lead);
   else {
-    const properties: Record<string, string> = { email: lead.email, ...splitName(lead.name), company: lead.company };
+    const properties: Record<string, string> = { email: lead.email, ...splitName(lead.name) };
+    if (lead.company) properties.company = lead.company;
     if (lead.website) properties.website = lead.website;
     contactId = await upsertByEmail(token, lead.email, properties);
   }

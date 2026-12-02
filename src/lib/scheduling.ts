@@ -41,7 +41,7 @@ export function zoneFromBrowser(zone: string) {
 export const systemOptions = ["HubSpot", "Xero", "MYOB", "Salesforce", "Gmail/Outlook", "Job management", "Spreadsheets", "Other"] as const;
 export const frequencies = [["daily", "Daily"], ["weekly", "Weekly"], ["monthly", "Monthly"]] as const;
 
-export type CallRequest = { times: string[]; timezone: string; timezoneOther: string };
+export type CallRequest = { times: string[]; timezone: string; timezoneOther: string; anyTime?: boolean };
 
 /** Short, non-personal receipt used by the no-JavaScript success page. */
 export function encodeCallReceipt(request: CallRequest) {

@@ -39,9 +39,19 @@ function Legend() {
   );
 }
 
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://bajwaa.dev" },
+    { "@type": "ListItem", position: 2, name: "Work", item: "https://bajwaa.dev/work" },
+  ],
+};
+
 export default function Work() {
   return (
     <article className="agency">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <PageHero
         kicker="Selected work"
         title="AI automation case studies and examples."
@@ -54,7 +64,8 @@ export default function Work() {
         <section className="agency-wrap agency-section ambient-zone work-kind" data-kind="client" id="case-studies" aria-labelledby="cases-heading">
           <p className="kicker">Case studies</p>
           <h2 id="cases-heading" data-reveal>Client work.</h2>
-          <p className="section-lead" data-reveal>Each case study names the problem, what we built and what changed. Where a client has shared figures we show them as reported. Where they have not, we say so and show a worked example you can check.</p>
+          <p className="section-lead" data-reveal>Each case study names the problem, what we built and what changed. Trade, construction and clinic work comes first, then B2B sales teams. Where a client has shared figures we show them as reported. Where they have not, we say so and show a worked example you can check.</p>
+          <p className="section-lead" data-reveal>All of it was delivered remotely. If you are in Western Australia, see <Link className="underline underline-offset-4" href="/ai-implementation-perth">AI implementation for Perth and WA</Link>.</p>
           <FeaturedCases />
         </section>
 
