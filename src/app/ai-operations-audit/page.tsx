@@ -124,8 +124,9 @@ export default function Page() {
     </section>
     <section className="agency-wrap agency-section" aria-labelledby="deliverables-heading">
       <p className="kicker">What you receive</p>
-      <h2 id="deliverables-heading" data-reveal>Ten things you keep, whether or not you build with us.</h2>
-      <ol className="deliverable-grid">
+      <h2 id="deliverables-heading" data-reveal>What the audit includes</h2>
+      <p className="section-lead">The audit includes these ten things, and you keep all of them whether or not you build with us.</p>
+      <ol className="deliverable-grid" aria-labelledby="deliverables-heading">
         {deliverables.map(([title, copy], i) => <li key={title} className="glass" data-reveal style={{["--d" as string]: `${(i % 2) * 80}ms`}}><span className="deliverable-n">{String(i + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{copy}</p></li>)}
       </ol>
     </section>

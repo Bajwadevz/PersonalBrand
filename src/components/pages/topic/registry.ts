@@ -32,13 +32,20 @@ export function hubPages(kind: HubKind): TopicPage[] {
 }
 
 export const AI_RECEPTIONIST_PATH = "/solutions/ai-receptionist";
+export const MISSED_CALL_TEXT_BACK_PATH = "/solutions/missed-call-text-back";
+export const LEAD_FOLLOW_UP_PATH = "/solutions/lead-follow-up";
 export const PRICING_PATH = "/pricing";
-export const getAiReceptionistPage = () => solutionsPages.find(page => page.path === AI_RECEPTIONIST_PATH);
+/** Solution pages rendered by the topic template, each with its own route under src/app/solutions. */
+export const TOPIC_SOLUTION_PATHS = [AI_RECEPTIONIST_PATH, MISSED_CALL_TEXT_BACK_PATH, LEAD_FOLLOW_UP_PATH];
+export const getSolutionPage = (path: string) => solutionsPages.find(page => page.path === path);
+export const getAiReceptionistPage = () => getSolutionPage(AI_RECEPTIONIST_PATH);
+export const getMissedCallTextBackPage = () => getSolutionPage(MISSED_CALL_TEXT_BACK_PATH);
+export const getLeadFollowUpPage = () => getSolutionPage(LEAD_FOLLOW_UP_PATH);
 export const getPricingPage = () => pricingPages.find(page => page.path === PRICING_PATH);
 
-/** Every topic page that has a route, for the sitemap. */
+/** Every topic page that has a route, for the sitemap. A fixed page is left out until its content exists. */
 export function routedTopicPages(): TopicPage[] {
-  const fixed = [getAiReceptionistPage(), getPricingPage()].filter((page): page is TopicPage => Boolean(page));
+  const fixed = [...TOPIC_SOLUTION_PATHS.map(getSolutionPage), getPricingPage()].filter((page): page is TopicPage => Boolean(page));
   return [...hubPages("industry"), ...hubPages("integration"), ...fixed];
 }
 

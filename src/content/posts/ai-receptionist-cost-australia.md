@@ -4,6 +4,8 @@ seoTitle: "AI receptionist cost Australia: 2026 prices"
 date: "2026-11-30"
 updated: "2026-12-03"
 description: "AI receptionist costs in Australia: A$49 to A$199 a month off the shelf or builds from A$3,500, against a receptionist and an answering service."
+prompt: "How much does an AI receptionist cost in Australia compared to a human receptionist?"
+answer: "A full-time receptionist on the Clerks Award costs about A$5,431 a month in wages and super, before payroll tax, workers' compensation and leave cover. An AI receptionist costs roughly US$80 a month in usage for 600 minutes of calls, or A$49 to A$199 a month off the shelf, plus set-up and upkeep. Which is cheaper depends on your call volume and what each call needs."
 keywords: "ai receptionist cost australia, how much does an ai receptionist cost, ai receptionist pricing australia, ai receptionist vs human receptionist, ai phone answering cost"
 tags: ["Costs"]
 readingTime: "8 min read"

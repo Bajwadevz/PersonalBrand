@@ -4,6 +4,8 @@ seoTitle: "How to calculate automation ROI in AUD"
 date: "2026-03-10"
 updated: "2026-11-30"
 description: "Work out whether an automation pays for itself, using the Clerks Award rate plus super as the cost of time, running costs and a payback formula in AUD."
+prompt: "How do I work out the payback on an AI automation for my small business?"
+answer: "An automation pays off when the yearly value of the time saved, plus any extra jobs won, is more than the build and running costs. Value an hour of office time at about A$33 (Clerks Award Level 2 plus 12% super), multiply by hours saved a week and 48 weeks, and subtract running costs. Divide the build cost by what is left each month to get the payback."
 keywords: "automation roi calculator, how to calculate roi on automation, ai automation roi australia, cost of admin time australia, automation payback period"
 tags: ["Costs", "Tools"]
 readingTime: "7 min read"

@@ -4,6 +4,8 @@ seoTitle: "Why ChatGPT alone will not fix your admin"
 date: "2026-03-15"
 updated: "2026-11-30"
 description: "Good prompts help one person work faster. An AI system runs a task without anyone starting it. How to tell which your business needs, with costs in AUD."
+prompt: "We already use ChatGPT. Why is our admin still taking so long?"
+answer: "Someone still has to open ChatGPT, paste in the details, check the answer and copy the result into Xero, the job software or an email, and most admin time goes on that carrying. Better prompts make the writing faster, while an AI system runs on a trigger and removes the carrying. Learn good prompts first because they are free, then build a system only for frequent tasks."
 keywords: "prompt engineering vs ai systems, prompt engineering for small business, ai workflow vs chatgpt, ai automation small business australia"
 tags: ["Getting started"]
 readingTime: "7 min read"

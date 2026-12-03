@@ -4,6 +4,8 @@ seoTitle: "Designing AI workflows that survive real use"
 date: "2026-03-10"
 updated: "2026-11-30"
 description: "How to design an AI workflow for a small business so it keeps working after launch: check it is worth building, design for messy data, and hand it over."
+prompt: "How do I make sure an AI workflow keeps working after it goes live in my business?"
+answer: "Settle three things before anyone builds it: the task is worth automating, the design covers what happens when information is missing or wrong, and someone in the business owns it after launch. Most workflows that fail were tested on tidy examples, then met real enquiries with no phone number, a misspelt suburb or a customer already on file under another email."
 keywords: "designing ai workflows, ai workflow design small business, ai automation that works, how to plan an automation"
 tags: ["Getting started"]
 readingTime: "8 min read"

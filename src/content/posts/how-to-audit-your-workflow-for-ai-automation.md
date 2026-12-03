@@ -4,6 +4,8 @@ seoTitle: "How to audit a workflow for automation"
 date: "2026-03-04"
 updated: "2026-11-30"
 description: "A one-week method for Australian owners to audit one workflow: log it, map it, count exceptions, check built-in features and decide if it is worth it."
+prompt: "How do I check if a task is worth automating before I pay anyone to do it?"
+answer: "Pick one task your team repeats every week, log every time it happens for one normal week, then write down its trigger, inputs, systems, decisions and output. If it happens often, follows the same rules most of the time and your current software cannot do it, it is a candidate. It takes about two hours of your own time over a week."
 keywords: "audit workflow for automation, how to audit a business process, workflow audit small business, what to automate first, ai automation audit australia"
 tags: ["Getting started"]
 readingTime: "7 min read"

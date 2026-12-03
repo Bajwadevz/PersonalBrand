@@ -4,6 +4,8 @@ seoTitle: "Quote follow-up templates and automation"
 date: "2026-12-03"
 updated: "2026-12-03"
 description: "Quote follow-up for Australian tradies: an SMS, email and final message to copy, what ServiceM8, simPRO and Tradify already send, and when a build pays."
+prompt: "How should I follow up quotes as a tradie, and can ServiceM8 do it for me?"
+answer: "Follow up every quote three times: a text two working days after sending, an email a week later, and a final message that closes it off. ServiceM8, Tradify and simPRO can already send some or all of this, so switch it on, write the messages in your own words and make sure it stops when the customer replies."
 keywords: "quote follow up email template, quote follow up template, quote follow up email, quote follow up system, quote follow up automation"
 tags: ["Trades"]
 readingTime: "8 min read"

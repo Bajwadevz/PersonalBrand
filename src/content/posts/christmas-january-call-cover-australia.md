@@ -4,6 +4,8 @@ seoTitle: "Christmas call cover for trades and clinics"
 date: "2026-12-03"
 updated: "2026-12-03"
 description: "Four ways to cover your phones from Christmas to mid-January, with Australian prices checked 3 December 2026, a one-week set-up plan and closure scripts."
+prompt: "How do I cover my business phones over Christmas and January without answering every call myself?"
+answer: "Use an on-call roster, a human answering service from A$35 a month plus GST, an AI receptionist from A$49 a month, or a missed-call text-back app from A$39 a month plus GST. For most trades and clinics with 5 to 20 staff, the right answer is an on-call roster plus one self-serve tool, tested with a few real calls before Friday 18 December."
 keywords: "phone answering service, after hours answering service, answering service australia, christmas closure message to customers, christmas call cover, hvac answering service"
 tags: ["Trades", "Costs"]
 readingTime: "9 min read"

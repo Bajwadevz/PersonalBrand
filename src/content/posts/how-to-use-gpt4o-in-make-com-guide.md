@@ -4,6 +4,8 @@ seoTitle: "How to use GPT-4o and OpenAI models in Make"
 date: "2025-03-22"
 updated: "2026-12-03"
 description: "Connect OpenAI to Make.com step by step: which models replaced GPT-4o, module setup, prompts, AUD running costs and where your data is processed."
+prompt: "How do I use GPT-4o or a newer OpenAI model in Make.com, and what will it cost?"
+answer: "Add the OpenAI app to a Make scenario, connect it with an API key and choose the Generate a response module. GPT-4o is no longer in Make's model list as of November 2026, so pick a current model. Summarising 600 emails a month costs from under A$1 to about A$5.50 a month in OpenAI fees, depending on the model."
 keywords: "how to use gpt-4o in make.com, make.com openai module, connect openai to make, make openai generate a response, openai make cost"
 tags: ["Tools", "Integrations"]
 readingTime: "9 min read"

@@ -4,6 +4,8 @@ seoTitle: "Missed-call text-back for Australian trades"
 date: "2026-08-19"
 updated: "2026-12-03"
 description: "How missed-call text-back works for Australian trades: the flow, SMS sender ID rules, why landlines miss out, Spam Act basics and when it pays for itself."
+prompt: "How do I stop missing calls while I'm on the tools?"
+answer: "Set up missed-call text-back, which sends an SMS to anyone whose call you did not answer, usually within a minute, asking what they need. It is one of the cheapest automations to run, with off-the-shelf apps at about A$39 to A$49 a month, but it only reaches callers on a mobile with their number showing, so it reduces lost calls rather than ending them."
 keywords: "missed call text back, missed call text back australia, missed calls tradies, missed call sms, sms sender id register"
 tags: ["Trades"]
 readingTime: "8 min read"

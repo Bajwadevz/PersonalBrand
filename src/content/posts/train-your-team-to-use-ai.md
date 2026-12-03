@@ -4,6 +4,8 @@ seoTitle: "AI training for small business staff"
 date: "2026-11-21"
 updated: "2026-11-30"
 description: "How to train staff to run AI workflows after launch: owners, documentation, approval rules, a 30-day plan, and free Australian training options."
+prompt: "How do I train my staff to run our AI workflows once the contractor has gone?"
+answer: "Train them on the specific workflows and tools they will run, name an owner for each workflow, write a one-page note for it, and allow about 30 days to move from shadowing to running it alone. Free introductory AI courses through Australian government programs help with safe use, but they will not teach your team to fix your own workflows."
 keywords: "ai training for small business australia, free ai training australia, train staff to use ai, ai training for employees"
 tags: ["Getting started"]
 readingTime: "8 min read"

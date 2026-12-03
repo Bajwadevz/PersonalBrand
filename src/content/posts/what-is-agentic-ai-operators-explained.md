@@ -4,6 +4,8 @@ seoTitle: "What is agentic AI? A plain-English guide"
 date: "2025-02-14"
 updated: "2026-12-03"
 description: "Agentic AI takes steps in your software instead of only answering questions. What it is, where it helps and if it is safe under Australian privacy law."
+prompt: "What is agentic AI, and is it safe to use in my small business?"
+answer: "Agentic AI takes actions in your software instead of only answering questions. A chatbot tells you how to chase an overdue quote, while an agent looks up the quote, drafts the follow-up and either sends it or asks you to approve it. For most small businesses, the useful version today is a narrow agent on one task that checks with a person before anything that matters."
 keywords: "what is agentic ai, ai agents explained, ai agents for small business australia, agentic ai privacy act"
 tags: ["Getting started", "Compliance"]
 readingTime: "8 min read"

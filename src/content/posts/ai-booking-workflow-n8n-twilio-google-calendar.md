@@ -4,6 +4,8 @@ seoTitle: "SMS booking with n8n, Twilio and Calendar"
 date: "2026-08-17"
 updated: "2026-11-30"
 description: "Step by step: an SMS booking workflow with n8n, Twilio and Google Calendar, set up for Australian mobile numbers, Twilio costs and Spam Act consent."
+prompt: "How do I let customers book jobs by SMS using n8n, Twilio and Google Calendar?"
+answer: "Twilio gives you an Australian mobile number that sends and receives SMS, n8n runs the logic and an AI step, and Google Calendar holds the bookable slots. The workflow asks one or two questions, offers open times, confirms the booking and logs it. At about 200 conversations a month, Twilio usage is roughly $54 a month, before n8n and AI model costs."
 keywords: "n8n twilio google calendar, sms booking workflow, ai booking workflow, twilio australia sms, n8n booking automation"
 tags: ["Tools", "Integrations"]
 readingTime: "9 min read"

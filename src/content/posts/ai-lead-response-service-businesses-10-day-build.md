@@ -4,6 +4,8 @@ seoTitle: "Lead response build: 10 working days"
 date: "2026-08-20"
 updated: "2026-12-03"
 description: "What building a lead response system involves for an Australian service business, day by day: mapping enquiries, text-back, AI sorting, booking, testing."
+prompt: "How long does it take to set up AI lead follow-up for a service business in Australia?"
+answer: "About 10 working days to build and test, on top of the job software, phone and accounting tools you already use. The system replies to every missed call, web form and message within a minute, sorts urgent work from routine work and turns enquiries into booking requests. The build costs A$3,500 and runs at roughly A$523 a month with support."
 keywords: "ai lead response, lead response system, how long does an ai automation project take, enquiry response tradies, servicem8 enquiry automation"
 tags: ["Trades", "Getting started"]
 readingTime: "8 min read"

@@ -4,6 +4,8 @@ seoTitle: "How to build an AI workflow without coding"
 date: "2026-03-01"
 updated: "2026-11-30"
 description: "Build a first AI workflow without a developer: sort enquiries and draft replies with Make, Gmail and OpenAI. Steps, AUD costs and checks to add."
+prompt: "Can I build an AI workflow for my office without a developer or any coding?"
+answer: "Yes, in an afternoon. Make watches one Gmail inbox, an OpenAI model sorts each enquiry and drafts a reply, and the draft waits for a person to check and send. The AI part costs cents a month for a few hundred emails, and nothing reaches a customer until someone has read it."
 keywords: "how to build an ai workflow without coding, no-code ai workflow, make.com gmail openai, ai email triage small business, first automation"
 tags: ["Getting started", "Tools"]
 readingTime: "9 min read"

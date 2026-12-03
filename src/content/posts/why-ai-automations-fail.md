@@ -4,6 +4,8 @@ seoTitle: "Why AI automations fail in small businesses"
 date: "2026-03-14"
 updated: "2026-11-30"
 description: "Most small business automations fail on process, ownership and monitoring, not the AI model. The common causes, the fixes, and when not to automate."
+prompt: "Why do AI automations keep breaking in small businesses, and how do I fix them?"
+answer: "Most fail for reasons that have nothing to do with the AI model. The process underneath was never written down, nobody owns the workflow once it is live, or it breaks quietly and nobody notices for weeks. Fix those three things before you spend money on better tools."
 keywords: "why ai automation fails, ai automation mistakes, automation not working small business, fix broken automation"
 tags: ["Getting started"]
 readingTime: "8 min read"

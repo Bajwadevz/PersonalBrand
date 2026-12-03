@@ -4,6 +4,8 @@ seoTitle: "AI help and grants for WA small businesses"
 date: "2026-11-20"
 updated: "2026-12-03"
 description: "Free and low-cost AI help for WA owners, which WA and federal grants are open in late 2026, a DIY-first path and what to ask before paying a provider."
+prompt: "I run a small business in Perth. Where can I get free or low-cost help with AI, and are any grants open?"
+answer: "WA owners can get free AI advice from the Small Business Development Corporation, low-cost one-on-one digital advice through the federal Digital Solutions program, and free online guidance from the National AI Centre. As at 30 November 2026, the main WA grants that could have helped are closed or under review, so plan any project to stand on its own."
 keywords: "ai help wa small business, ai grants wa, ai perth small business, sbdc ai workshop, digital solutions program, small business growth grants wa"
 tags: ["Getting started"]
 readingTime: "8 min read"

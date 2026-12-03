@@ -4,6 +4,8 @@ seoTitle: "Xero JAX explained: what it does and misses"
 date: "2026-12-03"
 updated: "2026-12-03"
 description: "Xero JAX explained for Australian businesses: what it does today, which plan you need, invoice reminders, XeroForce, and what still needs connecting."
+prompt: "What can Xero JAX actually do for my business, and what does it miss?"
+answer: "JAX is Xero's AI companion. It answers questions about your figures, creates invoices and quotes when asked, and on the Grow plan (A$78 a month) and above matches high-confidence bank transactions, with the chat costing nothing extra for now. It only works on what is already in Xero, so a trigger such as a finished ServiceM8 job still needs a connection."
 keywords: "xero jax, jax xero, xero ai agent, xero jax overdue invoices, how to automate invoices in xero, does xero automatically send invoices"
 tags: ["Integrations"]
 readingTime: "7 min read"

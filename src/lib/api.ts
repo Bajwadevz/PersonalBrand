@@ -21,6 +21,10 @@ export type Post = {
     author?: string;
     /** Live but kept out of search until the owner signs it off. */
     noindex?: boolean;
+    /** Short answer shown at the top of the post, from frontmatter `answer`. May hold [label](/path) links. */
+    answer?: string;
+    /** The question a reader or an AI assistant would ask, from frontmatter `prompt`. */
+    prompt?: string;
 };
 
 export function getPostSlugs(): string[] {
@@ -54,6 +58,9 @@ export function getPostBySlug(slug: string): Post | null {
     const date = toIso(data.date);
     const updated = toIso(data.updated) || undefined;
 
+    const text = (value: unknown): string | undefined =>
+        typeof value === "string" && value.trim() ? value.trim() : undefined;
+
     const tagsRaw = data.tags;
     const tags = Array.isArray(tagsRaw)
         ? tagsRaw
@@ -76,6 +83,8 @@ export function getPostBySlug(slug: string): Post | null {
         readingTime: data.readingTime ?? "",
         author: data.author ?? "",
         noindex: data.noindex === true,
+        answer: text(data.answer),
+        prompt: text(data.prompt),
     };
 }
 

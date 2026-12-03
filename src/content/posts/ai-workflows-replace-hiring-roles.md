@@ -4,6 +4,8 @@ seoTitle: "Five admin jobs AI can take off your team"
 date: "2025-03-13"
 updated: "2026-11-30"
 description: "Five admin jobs an Australian service business can hand to AI and automation: enquiry replies, quote follow-up, reminders, invoice chasing, weekly reports."
+prompt: "Our office manager is buried in admin. Which jobs can AI take on before I hire another person?"
+answer: "The five that suit AI and automation best are replying to new enquiries, following up quotes, sending reminders, chasing overdue invoices and pulling together the weekly numbers. Each takes hours a week from an office manager or owner, and each can be set up so a person still checks anything that matters."
 keywords: "ai admin tasks small business, automate admin australia, ai for office admin, quote follow up automation, invoice reminder automation xero"
 tags: ["Getting started", "Trades"]
 readingTime: "8 min read"

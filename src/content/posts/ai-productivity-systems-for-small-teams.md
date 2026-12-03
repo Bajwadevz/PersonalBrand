@@ -4,6 +4,8 @@ seoTitle: "AI productivity for a team of 5 to 20"
 date: "2026-03-05"
 updated: "2026-11-30"
 description: "Three AI uses for a team of 5 to 20 in Australia: a weekly report that builds itself, cleaner job handovers, and quick answers from your own procedures."
+prompt: "I run a team of 12 and everyone asks me where jobs are up to. Which internal AI uses pay back fastest?"
+answer: "For a team of 5 to 20, the fastest paybacks are internal: a weekly report that compiles itself from Xero and your job software, handover notes written up the same way every time, and quick answers for staff from your own procedures. These are lower risk than customer-facing AI because a mistake stays inside the business."
 keywords: "ai productivity small team, ai for small business team australia, automated weekly report, ai internal knowledge base small business"
 tags: ["Getting started", "Tools"]
 readingTime: "8 min read"

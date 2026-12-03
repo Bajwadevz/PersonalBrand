@@ -4,6 +4,8 @@ seoTitle: "n8n vs Make vs Zapier in Australia"
 date: "2026-11-21"
 updated: "2026-11-30"
 description: "n8n, Make and Zapier compared for Australian small businesses: pricing in AUD, where your data is hosted, Xero and MYOB connectors, and which one fits."
+prompt: "Should my Australian small business use n8n, Make or Zapier for automation?"
+answer: "Zapier is the easiest to start with, Make handles more complex logic for less money at volume, and n8n is the only one of the three you can host in Australia. A typical 500-run-a-month workflow costs roughly A$30 to A$75 a month on Zapier and about A$33 a month on n8n's cloud plan, before AI usage."
 keywords: "n8n vs make vs zapier, zapier vs make australia, n8n australia, make.com pricing aud, best automation tool small business"
 tags: ["Tools", "Integrations"]
 readingTime: "9 min read"

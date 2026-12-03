@@ -4,6 +4,8 @@ seoTitle: "How to choose an AI automation agency (AU)"
 date: "2026-12-01"
 updated: "2026-12-03"
 description: "Choosing an AI automation agency in Australia: questions to ask, red flags, what prices and case studies should show, and who owns the accounts."
+prompt: "How do I choose an AI automation agency in Australia, and what should I ask before paying?"
+answer: "Choose one that will put four things in writing before you pay for a build: a price for one defined workflow, a case study with numbers the client reported, a plan for when the automation fails, and confirmation that the software accounts are in your business's name. Published Australian prices run from about A$750 to A$5,000 for an audit and A$2,500 to A$50,000 for a build."
 keywords: "ai automation agency australia, best ai automation agency australia, ai automation agency, how to choose an ai agency, ai consultant australia"
 tags: ["Getting started"]
 readingTime: "9 min read"

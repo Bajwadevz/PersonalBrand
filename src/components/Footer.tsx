@@ -4,7 +4,7 @@ import { WavePath } from "./ui/wave-path";
 import { PHONE, phoneHref } from "@/lib/site-identity";
 
 const groups = [
-  [["AI implementation", "/ai-implementation"], ["Operations audit", "/ai-operations-audit"], ["AI receptionist", "/solutions/ai-receptionist"], ["CRM automation", "/solutions/crm-automation"], ["Business process automation", "/solutions/business-process-automation"], ["Pricing", "/pricing"]],
+  [["AI implementation", "/ai-implementation"], ["Operations audit", "/ai-operations-audit"], ["AI receptionist", "/solutions/ai-receptionist"], ["Missed call text back", "/solutions/missed-call-text-back"], ["Lead follow-up", "/solutions/lead-follow-up"], ["CRM automation", "/solutions/crm-automation"], ["Business process automation", "/solutions/business-process-automation"], ["Pricing", "/pricing"]],
   [["Industries", "/industries"], ["Integrations", "/integrations"], ["Work", "/work"], ["Insights", "/blog"], ["Tools", "/tools"], ["About", "/about"], ["Contact", "/contact"]],
   [["Privacy", "/privacy"], ["Terms", "/terms"], ["Sitemap", "/sitemap.xml"]],
 ];

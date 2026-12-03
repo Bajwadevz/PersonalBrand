@@ -4,6 +4,8 @@ seoTitle: "Automation stack for service businesses"
 date: "2026-08-15"
 updated: "2026-11-30"
 description: "The software an Australian trade or service business needs for automation: job software, Xero or MYOB, phone and SMS, one workflow tool, and where AI fits."
+prompt: "What software does a small trade business in Australia need to automate its admin?"
+answer: "Most trade and service businesses already own the core: job software such as ServiceM8, simPRO, AroFlo, Tradify or Fergus, Xero or MYOB, and a business phone. What is usually missing is a mobile number that sends and receives texts automatically, one workflow tool joining everything up, and a little AI inside it. Our builds start from A$3,500, with optional support at A$490 a month."
 keywords: "automation stack for service businesses, tradie software stack australia, servicem8 automation, simpro automation, ai for tradies"
 tags: ["Trades", "Integrations"]
 readingTime: "8 min read"

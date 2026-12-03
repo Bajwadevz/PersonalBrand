@@ -4,6 +4,8 @@ seoTitle: "Speed to lead for service businesses"
 date: "2026-08-18"
 updated: "2026-12-03"
 description: "45% of Australian construction businesses surveyed lost work through slow replies. What the data shows, how to measure your response time and what to fix."
+prompt: "How fast should my service business reply to new enquiries, and do slow replies really lose jobs?"
+answer: "Aim for a first reply within minutes for calls and web enquiries, a person on anything urgent, and a follow-up for anyone who goes quiet. In an OpenAI-commissioned survey of more than 1,000 Australian small business owners, 45% of construction respondents said they had lost potential work because they responded too slowly."
 keywords: "speed to lead, lead response time, how fast should i respond to a lead, slow response lost work, tradie enquiries"
 tags: ["Trades"]
 readingTime: "7 min read"

@@ -9,7 +9,7 @@ export function pageType(path: string) {
   if (path === "/") return "home";
   if (path.startsWith("/blog/")) return "post";
   if (path.startsWith("/ai-implementation-")) return "city";
-  if (/^\/(industries|integrations)\/./.test(path) || path === "/pricing" || path === "/solutions/ai-receptionist") return "topic";
+  if (/^\/(industries|integrations)\/./.test(path) || path === "/pricing" || /^\/solutions\/(ai-receptionist|missed-call-text-back|lead-follow-up)$/.test(path)) return "topic";
   if (path.startsWith("/solutions/")) return "solution";
   if (path === "/contact") return "contact";
   return "page";

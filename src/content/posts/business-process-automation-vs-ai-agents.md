@@ -4,6 +4,8 @@ seoTitle: "Business process automation vs AI agents"
 date: "2026-11-19"
 updated: "2026-11-30"
 description: "When a fixed rule is enough, when AI should read the input, and when an agent is worth it. A guide for Australian small businesses, with AUD examples."
+prompt: "Do I need AI agents for my admin, or will simple automation rules do the job?"
+answer: "Use a fixed rule whenever the input is structured and the action is always the same. Add AI only where messy free text needs reading, and consider an agent only when the steps change depending on what the system finds, with a person approving anything that leaves the business. For most small businesses, rules cover the majority of admin."
 keywords: "business process automation vs ai agents, rules based automation vs ai, ai agents small business australia, when to use ai automation"
 tags: ["Getting started"]
 readingTime: "8 min read"

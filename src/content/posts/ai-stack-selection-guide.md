@@ -4,6 +4,8 @@ seoTitle: "Choosing AI tools that fit Xero, MYOB and more"
 date: "2026-03-12"
 updated: "2026-12-03"
 description: "How to choose AI tools around what you already run: Xero, MYOB, ServiceM8, simPRO, AroFlo, Tradify or Fergus. Connector checks, costs, a decision table."
+prompt: "We already run Xero and ServiceM8. How do I choose AI tools that work with them?"
+answer: "Start from the systems you already run, not from the AI. Xero or MYOB and your job software hold the records that matter, so any AI tool must read from and write back to them. Try the AI built into those systems first, then add one automation platform with a maintained connector for each."
 keywords: "ai tools for xero, myob ai integration, servicem8 ai, simpro automation, choosing ai tools small business, ai stack small business"
 tags: ["Tools", "Integrations"]
 readingTime: "9 min read"

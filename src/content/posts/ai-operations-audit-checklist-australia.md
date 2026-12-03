@@ -4,6 +4,8 @@ seoTitle: "AI audit checklist for Australian businesses"
 date: "2026-11-19"
 updated: "2026-11-30"
 description: "What to bring to an AI operations audit, the questions it should answer, and exactly what our A$1,000 fixed-price audit hands over at the end."
+prompt: "What does an AI audit for a small business include, and what do I need to bring?"
+answer: "You bring two or three redacted examples of the workflow, a rough count of how often it happens and how long it takes, the software involved, and an hour with the person who does it. You get workflow maps, an honest call on whether automation is worth it, and a costed first step. Ours costs A$1,000 fixed for one team and up to two workflows."
 keywords: "ai audit checklist, ai operations audit australia, what does an ai audit include, ai readiness assessment small business, prepare for ai audit"
 tags: ["Getting started", "Costs"]
 readingTime: "7 min read"

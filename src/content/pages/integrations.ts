@@ -483,7 +483,7 @@ export const integrationsPages: TopicPage[] = [
       {
         type: "table",
         heading: "n8n Cloud or self-hosted",
-        intro: "Prices and features from n8n's own pages, checked 1 December 2026. Vendor prices change, so check the live page before you budget.",
+        intro: "Prices from n8n's pricing page, checked 3 December 2026, and features from its docs, checked 1 December 2026. Vendor prices change, so check the live page before you budget.",
         columns: ["", "n8n Cloud", "Self-hosted Community Edition"],
         rows: [
           ["Price", "Starter €20 a month billed annually for 2,500 workflow runs. Pro €50 a month billed annually for 10,000", "No licence fee. You pay for the server and the time to maintain it"],
@@ -493,7 +493,7 @@ export const integrationsPages: TopicPage[] = [
           ["Features", "Depend on the plan", "Almost the full feature set. Not included: SSO, environments, Git version control, external secrets, log streaming, and sharing workflows and credentials, among others"],
           ["Suits", "Most small businesses starting out", "Businesses with a reason to keep data in Australia and someone to look after a server"],
         ],
-        note: "n8n's Business plan, €667 a month billed annually, is listed as self-hosted. €20 a month is about A$33 at the exchange rate in our [n8n, Make and Zapier comparison](/blog/n8n-vs-make-vs-zapier-australia).",
+        note: "n8n's Business plan, €667 a month billed annually, is listed as self-hosted. €20 a month is about A$33 at the Reserve Bank's rate for 3 December 2026.",
       },
       {
         type: "table",
@@ -533,17 +533,21 @@ export const integrationsPages: TopicPage[] = [
         ],
       },
       {
-        type: "list",
-        heading: "What an n8n build costs with us",
-        intro: "Our prices are the same whichever platform we build on.",
-        items: [
-          "A free 20-minute call to check whether n8n is the right tool for what you want to automate.",
-          "Implementation from A$3,500 for one workflow across one or two systems, with a written scope and a fixed quote. More systems, approval steps and AI decisions raise the price.",
-          "If you self-host, setting up the server is part of the build quote. The server is billed to your business by the cloud provider you choose, and your agreement says who applies n8n and server updates.",
-          "Support from A$490 a month: monitoring, replaying failed runs and fixes when a connected tool changes.",
-          "Running costs billed to you directly: n8n Cloud or your server, plus AI model usage.",
-          "Everything runs in accounts your business owns, so you can take the workflows elsewhere.",
+        type: "table",
+        heading: "What n8n costs in A$: our prices and n8n's plans",
+        intro: "Our prices are fixed and the same whichever platform we build on. n8n publishes its plan prices in euros (€), billed annually. We converted them at the Reserve Bank's rate for 3 December 2026, when A$1 bought €0.6121. n8n bills you directly, at the rate on the day.",
+        columns: ["Item", "Published price", "About in A$", "What it covers"],
+        rows: [
+          ["Discovery call with us", "Free, 20 minutes", "Free", "Whether n8n is the right tool for what you want to automate"],
+          ["AI Operations Audit with us", "A$1,000 fixed, optional", "A$1,000", "Up to two workflows and three systems mapped, with a costed first build"],
+          ["n8n build with us", "From A$3,500", "From A$3,500", "One workflow across one or two systems, with a written scope and a fixed quote. More systems, approval steps and AI decisions raise the price. Self-hosted server set-up is part of the quote"],
+          ["Support with us", "From A$490 a month, optional", "From A$490 a month", "Monitoring, replaying failed runs and fixes when a connected tool changes"],
+          ["n8n Cloud Starter", "€20 a month, billed annually", "About A$33 a month", "2,500 workflow executions a month, hosted by n8n"],
+          ["n8n Cloud Pro", "€50 a month, billed annually", "About A$82 a month", "10,000 workflow executions a month, hosted by n8n"],
+          ["n8n Business", "€667 a month, billed annually", "About A$1,090 a month", "40,000 workflow executions a month, self-hosted only. n8n's Startup plan offers 50% off Business to businesses under 20 employees that qualify"],
+          ["n8n Community Edition", "No licence fee", "Server costs only", "Self-hosted on a server you choose, which your business pays for and someone must maintain"],
         ],
+        note: "n8n's page offers monthly billing too, and says annual billing saves 17%. Running costs such as n8n, your server and AI model usage are billed to your business directly. Everything runs in accounts your business owns, so you can take the workflows elsewhere.",
       },
       {
         type: "prose",
@@ -577,7 +581,7 @@ export const integrationsPages: TopicPage[] = [
       ],
       [
         "How much does n8n cost in Australia?",
-        "n8n Cloud Starter is €20 a month billed annually for 2,500 workflow runs, about A$33, and Pro is €50 a month for 10,000. The self-hosted Community Edition has no licence fee, but you pay for the server. A build with us starts at A$3,500.",
+        "n8n publishes its prices in euros. Cloud Starter is €20 a month billed annually for 2,500 workflow executions, about A$33, and Pro is €50 a month for 10,000, about A$82. The self-hosted Community Edition has no licence fee, but you pay for the server. A build with us starts at A$3,500, with support from A$490 a month.",
       ],
       [
         "Is n8n better than Make or Zapier?",
@@ -589,7 +593,8 @@ export const integrationsPages: TopicPage[] = [
       ],
     ],
     sources: [
-      { label: "n8n: pricing", url: "https://n8n.io/pricing/", date: "Viewed 1 December 2026" },
+      { label: "n8n: pricing (published in euros)", url: "https://n8n.io/pricing/", date: "Viewed 3 December 2026" },
+      { label: "Reserve Bank of Australia: exchange rates", url: "https://www.rba.gov.au/statistics/frequency/exchange-rates.html", date: "Rate for 3 December 2026" },
       { label: "n8n docs: Community Edition features", url: "https://docs.n8n.io/hosting/community-edition-features/", date: "Viewed 1 December 2026" },
       { label: "n8n: ServiceM8 integration", url: "https://n8n.io/integrations/servicem8/", date: "Viewed 1 December 2026" },
       { label: "n8n docs: Xero node", url: "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.xero/", date: "Viewed 1 December 2026" },

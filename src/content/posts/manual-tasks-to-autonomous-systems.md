@@ -4,6 +4,8 @@ seoTitle: "Moving a manual task to automation"
 date: "2026-03-11"
 updated: "2026-11-30"
 description: "A step-by-step way for a small Australian business to move one admin task from manual to automated, with four stages, a worked example and when to stop."
+prompt: "How do I automate one admin task without the project stalling?"
+answer: "Move one task at a time, in stages. First make the manual version faster with templates, then let the system do part of it while a person checks, then let it run on its own with a person watching for problems. Most small business tasks should stop at that third stage."
 keywords: "automate manual tasks small business, workflow automation australia, how to automate admin tasks, automation for small teams"
 tags: ["Getting started"]
 readingTime: "8 min read"

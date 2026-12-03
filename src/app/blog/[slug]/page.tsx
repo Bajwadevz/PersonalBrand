@@ -7,6 +7,8 @@ import { isCostPost, postServiceLink, pricingLink } from "@/lib/post-service-lin
 import { extractFaq, faqJsonLd } from "@/lib/post-faq";
 import ReadingProgress from "@/components/pages/insights/ReadingProgress";
 import { extractToc, headingId, textOf } from "@/components/pages/insights/toc";
+import { renderInline } from "@/components/pages/topic/inline";
+import { PERSON_SENTENCE } from "@/lib/site-identity";
 import "../insights.css";
 import { notFound } from "next/navigation";
 import ReactMarkdown, { type Components } from "react-markdown";
@@ -186,6 +188,15 @@ export default async function BlogPost(props: Props) {
                 </p>
             </header>
 
+            {post.answer && (
+                <section className="ins-answer-wrap" aria-label="Short answer">
+                    <div className="topic-answer glass">
+                        <p className="kicker">Short answer</p>
+                        <p>{renderInline(post.answer)}</p>
+                    </div>
+                </section>
+            )}
+
             <div className={`ins-article-layout${toc.length >= 3 ? " has-toc" : ""}`}>
                 {toc.length >= 3 && (
                     <aside className="ins-toc" aria-label="On this page">
@@ -206,6 +217,14 @@ export default async function BlogPost(props: Props) {
                     {rest && <div className={proseClass}>
                         <ReactMarkdown components={markdownComponents}>{rest}</ReactMarkdown>
                     </div>}
+
+                    {post.author === "Shahzaib Bajwa" && (
+                        <aside className="ins-author glass" aria-label="About the author">
+                            <p className="kicker">Written by Shahzaib Bajwa</p>
+                            <p>{PERSON_SENTENCE}</p>
+                            <Link className="topic-a" href="/about" rel="author">About Shahzaib</Link>
+                        </aside>
+                    )}
 
                     <section className="ins-cta glass" aria-labelledby="ins-article-cta">
                         <div>

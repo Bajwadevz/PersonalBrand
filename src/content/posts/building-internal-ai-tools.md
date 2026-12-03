@@ -4,6 +4,8 @@ seoTitle: "Build or buy an internal AI tool"
 date: "2026-03-13"
 updated: "2026-11-30"
 description: "When a small Australian business should build its own AI tool, when to buy one, how to keep it simple and secure, and a five-year cost comparison in AUD."
+prompt: "Should my small business build its own AI tool or pay for one off the shelf?"
+answer: "Buy first, because an AI feature in your existing software or a mainstream product is almost always cheaper and safer for a small team. Build only when the task is specific to how you work, connects systems no product joins up and happens often enough to repay the build and upkeep. Even then, keep it to a workflow in one automation platform rather than a custom app."
 keywords: "building internal ai tools, build vs buy ai tool, internal ai tools small business, custom ai tool cost australia"
 tags: ["Tools", "Costs"]
 readingTime: "8 min read"

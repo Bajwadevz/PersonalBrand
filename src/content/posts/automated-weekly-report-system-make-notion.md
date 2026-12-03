@@ -4,6 +4,8 @@ seoTitle: "Weekly report from Xero and job software"
 date: "2025-02-23"
 updated: "2026-12-03"
 description: "A weekly business report that pulls jobs from ServiceM8 or simPRO and invoices from Xero, adds the totals and lands every Monday without manual work."
+prompt: "Can I get a weekly report from ServiceM8 and Xero without anyone copying the numbers?"
+answer: "Yes. Make or n8n reads ServiceM8 or simPRO and Xero on a schedule, adds up jobs, quotes, invoices, cash received and the overdue list, and emails the report every Monday at 7am, with an optional AI-written summary. A build like this sits at the simple end of our work, which starts from A$3,500, and costs tens of dollars a month to run."
 keywords: "automated weekly report xero, xero weekly report automation, servicem8 weekly report, make xero report, small business weekly report automation"
 tags: ["Integrations", "Tools"]
 readingTime: "7 min read"

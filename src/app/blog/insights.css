@@ -127,7 +127,20 @@
 .ins-toc a::before { content: counter(toc, decimal-leading-zero); color: var(--accent-text); font-family: var(--font-mono); font-size: .66rem; }
 .agency .ins-toc a:hover { color: var(--ink); background: var(--paper); text-decoration: none; }
 
+/* Short answer and author box. The answer box copies .topic-answer from topic.css, which only topic pages load. */
+.ins-answer-wrap { width: min(760px, 90%); margin: 28px auto 0; }
+.topic-answer { display: grid; gap: 14px; padding: clamp(20px, 3vw, 36px); border-radius: 20px; }
+.topic-answer.glass { border-left: 3px solid var(--accent-text); }
+.topic-answer .kicker { margin-bottom: 0; }
+.topic-answer p:not(.kicker) { max-width: 74ch; color: var(--ink); font-size: clamp(1.04rem, 1.45vw, 1.18rem); }
+.agency .topic-a { color: var(--accent-text); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.ins-author { display: grid; gap: 10px; justify-items: start; margin-top: 48px; padding: clamp(20px, 3vw, 32px); border-radius: 20px; }
+.ins-author .kicker { margin-bottom: 0; }
+.ins-author p:not(.kicker) { max-width: 60ch; color: var(--ink); }
+.ins-author a { display: inline-flex; align-items: center; min-height: 44px; }
+
 .ins-article-body .ins-cta { grid-template-columns: 1fr; margin-top: 48px; }
+.ins-article-body .ins-author + .ins-cta { margin-top: 24px; }
 .ins-related { margin-top: 24px; }
 .ins-related a { display: inline-flex; align-items: center; min-height: 44px; }
 

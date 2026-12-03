@@ -21,6 +21,19 @@ You are rewriting bajwaa.dev blog posts so each one serves an Australian small b
 8. Facts: only use statistics from the research files or from a page you open yourself, with date. Vendor features and prices change, so check the vendor's current page before stating them and link it. If you cannot verify a claim, leave it out. Label US-only data as US data. Never invent a client, a quote, a result or a number.
 9. Length: what the topic needs, usually 900 to 1,600 words.
 
+## Prompt posts (round 4, from 4 December 2026)
+People now ask Google's AI Mode and AI assistants full questions, about 3 times longer than a normal search (Google, 19 May 2026). Every new post, and every post upgraded from 4 December, owns one such question.
+
+1. **Own one prompt.** Pick it from `docs/seo/pipeline/prompt-bank.md`. Write it in a situation-shaped form, the way an owner would ask it ("I run a 12-person plumbing business and miss calls on the tools, what can I automate and what does it cost?"). Check in the bank that no other page already owns it.
+2. **Frontmatter adds two fields:**
+   - `prompt`: the question the post owns, in plain words, under 140 characters.
+   - `answer`: the short answer shown in a box at the top of the post. 2 or 3 sentences, under 70 words, a direct answer with the key figure in A$ where one exists. It must say the same thing as the opening paragraph, not something new.
+3. **Sections that stand alone.** Each H2 answers a likely follow-up question on its own (cost, setup time, tools, risks, when it is not worth it), so an AI answer can quote one section without the rest. Use a question as the H2 where it reads naturally; keep sentence case.
+4. **Tables for comparisons and costs.** Prices, options and on-costs go in a markdown table, with the source under it.
+5. **Prices in the body, in A$.** Small businesses are rarely named in AI pricing answers; a clear price range is one of the few things that changes that. Use our fixed prices from the style guide and vendor prices only from a page opened that day, with the date.
+6. **No word-count target for answers.** Write the clearest specific answer. The "40 to 60 words" rule has no evidence behind it.
+7. **Dates.** `updated` is the day the post really changed. Never bump a date without a real change.
+
 ## Merges
 If your batch includes a merge, fold anything useful from the old post into the surviving post, then delete the old file with `git rm`. A redirect is already set up.
 
