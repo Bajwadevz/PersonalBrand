@@ -125,3 +125,8 @@ Commit be79e26 deployed to production (plan: docs/seo/round-3-plan.md; research:
 - Carry to 5 December: /pricing, /blog/virtual-receptionist-vs-ai-receptionist-australia, /blog/missed-call-text-back-systems-home-services, /blog/ai-implementation-cost-australia, /industries/air-conditioning, /industries/clinics, /industries/builders, /integrations/servicem8, /ai-implementation, /about, /contact. Resubmit the sitemap in Google and Bing.
 - The 2 Dec indexing batch session was still open in Chrome with no activity since 2 Dec 21:31 UTC; its results are not logged here.
 - Scheduled (3 Dec): `bajwaa-gsc-indexing-batch-5` runs once on 5 Dec at 14:30 PKT with the carry list above plus the Google and Bing sitemap resubmit. `bajwaa-seo-round-3-check-dec-20` runs once on 20 Dec at 10:00 PKT and writes `docs/seo/round-3-check-2026-12-20.md`.
+
+## Round 4 launch, 3 December 2026
+- Commit dae79e6 deployed to production. New: /blog/is-ai-worth-it-small-trades-business-australia, /blog/servicem8-ai-receptionist-options, /solutions/missed-call-text-back, /solutions/lead-follow-up. Changed: cost guide, receptionist comparison, /integrations/n8n, /ai-operations-audit, short answer boxes on all indexable posts.
+- All new and changed URLs return 200. Sitemap 83 URLs. IndexNow 200 for 83 URLs.
+- From 7 December, Google indexing requests come from docs/seo/pipeline/index-queue.md through the bajwaa-gsc-indexing-daily task. Pipeline log: docs/seo/pipeline/LOG.md.
