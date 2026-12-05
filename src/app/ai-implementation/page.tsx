@@ -10,7 +10,7 @@ const detail: Detail = {
   "description": "AI consultant and implementation for Australian businesses. Builds from A$3,500. We scope, build and test automations in the software you already use.",
   "label": "AI implementation",
   "heading": "AI consultant and implementation services for Australian businesses.",
-  "lead": "We act as your AI consultant and your build team. We map, build and test the workflow with your team, whether it routes enquiries into a CRM, sends documents for review or prepares a report from several tools.",
+  "lead": "We map, build and test one workflow with your team, whether it routes enquiries into a CRM, sends documents for review or prepares a report from several tools.",
   "sections": [
     [
       "Start with a handoff",
@@ -109,10 +109,10 @@ export default function Page() {
               <div className="impl-price-copy">
                 <p className="kicker">How pricing is set</p>
                 <h2 id="impl-price-heading" data-reveal>A fixed quote, based on four things.</h2>
-                <p className="section-lead">Builds start from A$3,500. After the audit, we quote a fixed price for the agreed scope, so you know the cost before work begins. Applicable tax and third-party software costs are confirmed before you commit.</p>
+                <p className="section-lead">Builds start from A$3,500. Once the scope is agreed, we quote a fixed price, so you know the cost before work begins. Most clients start with the audit. If you can already show us the workflow and name the systems, we quote the build directly. Applicable tax and third-party software costs are confirmed before you commit.</p>
                 <div className="hero-actions">
                   <CallLink variant="light" />
-                  <Link className="hero-secondary" href="/ai-operations-audit">Why we start with an audit <span aria-hidden="true">→</span></Link>
+                  <Link className="hero-secondary" href="/ai-operations-audit">See what the audit includes <span aria-hidden="true">→</span></Link>
                 </div>
               </div>
               <ol className="impl-factors">
@@ -148,7 +148,7 @@ export default function Page() {
       <section className="agency-wrap agency-section impl-build" aria-labelledby="impl-build-heading">
         <p className="kicker">What we build</p>
         <h2 id="impl-build-heading" data-reveal>Workflows that move information between the tools you already pay for.</h2>
-        <p className="section-lead">Three common patterns. Each example is illustrative. Your flow is mapped from a real task during the audit.</p>
+        <p className="section-lead">Three common patterns. Each example is illustrative. Your flow is mapped from a real task before we quote.</p>
         <UseCaseTabs />
       </section>
     </DetailPage>

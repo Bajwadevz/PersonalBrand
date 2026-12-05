@@ -11,6 +11,7 @@
 // 4. Post structure: every src/content/posts/*.md that is not `noindex: true` needs non-empty
 //    `prompt` and `answer` frontmatter, an `answer` of 90 words or fewer, and the headings
 //    "## Questions people ask" and "## Sources".
+// 5. Retired glossary names (docs/journey/GLOSSARY.md), outside legacy pages. See RETIRED below.
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
@@ -38,6 +39,24 @@ const bannedPatterns = BANNED.map(phrase => ({
     "iu",
   ),
 }));
+// 5. Glossary: retired names for our steps, prices and brand (docs/journey/GLOSSARY.md), in any
+//    .ts, .tsx or .md under src except legacy pages that are redirected, noindexed or unused.
+const RETIRED = [
+  ["Book a Free Discovery Call", /book a free discovery call/i],
+  ["discovery call", /discovery call/i],
+  ["fit call", /(?<![\p{L}])fit call/iu],
+  ["A$490/mo", /A\$490\s*\/\s*mo/],
+  ["A$490 per month", /A\$490 per month/i],
+  ["System Care", /System Care/],
+  ["Bajwaa Dev", /\bBajwaa? Dev\b/],
+  ["AI consultant and your build team", /AI consultant and your build team/i],
+];
+const LEGACY = [
+  /^src\/app\/(ai-implementation-os|demos|product|workflows|work-with-me|services)\//,
+  /^src\/lib\/commercialConfig\.ts$/,
+  /^src\/components\/(sections\/WorkWithMe|Hero|About|WaitlistForm|KitFormButton|KitEmbedForm|OfferCard)\.tsx$/,
+  / 2\.[a-z]+$/, // iCloud duplicates, never built
+];
 const SPACED_HYPHEN = /[\p{L}\p{N}_] - [\p{L}\p{N}_]/u;
 const LIST_OR_TABLE = /^\s*(?:[-*+]\s|\d+[.)]\s|\|)/;
 
@@ -125,9 +144,17 @@ function checkFile(file) {
 
   let frontmatter = isPost && lines[0]?.trim() === "---";
   let fenced = false;
+  const glossary = process.env.CHECK_GLOSSARY !== "0" && extname(file) !== ".css" && !LEGACY.some(pattern => pattern.test(name));
   lines.forEach((line, n) => {
     const dash = line.search(DASH);
     if (dash >= 0) report(line[dash] === "—" ? "em dash" : "en dash", n, line, dash);
+
+    if (glossary) {
+      const copy = withoutUrls(line);
+      for (const [label, pattern] of RETIRED) {
+        if (pattern.test(copy)) report(`retired: ${label}`, n, line, Math.max(0, line.search(pattern)));
+      }
+    }
 
     const inFrontmatter = frontmatter;
     if (frontmatter && n > 0 && line.trim() === "---") frontmatter = false;
@@ -175,6 +202,7 @@ function main() {
     console.log(`  banned phrase: ${count("banned")}`);
     console.log(`  spaced hyphen: ${count("spaced hyphen")}`);
     console.log(`  post structure: ${count("structure")}`);
+    console.log(`  retired glossary name: ${count("retired")}`);
     process.exit(1);
   }
 }

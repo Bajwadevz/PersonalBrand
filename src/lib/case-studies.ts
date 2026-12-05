@@ -84,7 +84,7 @@ export const caseStudies: CaseStudy[] = [
       label: "Worked example · not this client's figures",
       headline: { value: 1205, prefix: "A$", suffix: " a month", label: "possible gross profit after running costs, if 10 calls a week go unanswered and the system does as well as a person answering. An estimate, not a result." },
       points: [
-        "In the cautious case it loses about A$300 a month, and we say so",
+        "In the cautious case it falls about A$307 a month short, and we say so",
         "Every input is an assumption you can change in the calculator",
       ],
       intro: "These are not this client's figures. The client has not shared numbers. Every input below is an assumption you can change, set against published Australian price guides.",

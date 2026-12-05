@@ -2,7 +2,7 @@
 title: "Build or buy: when a small team should make its own AI tool"
 seoTitle: "Build or buy an internal AI tool"
 date: "2026-03-13"
-updated: "2026-11-30"
+updated: "2026-12-05"
 description: "When a small Australian business should build its own AI tool, when to buy one, how to keep it simple and secure, and a five-year cost comparison in AUD."
 prompt: "Should my small business build its own AI tool or pay for one off the shelf?"
 answer: "Buy first, because an AI feature in your existing software or a mainstream product is almost always cheaper and safer for a small team. Build only when the task is specific to how you work, connects systems no product joins up and happens often enough to repay the build and upkeep. Even then, keep it to a workflow in one automation platform rather than a custom app."
@@ -79,7 +79,7 @@ A business wants staff questions answered from its procedures. Two options:
 - A$450 × 12 = A$5,400 a year
 - Over 5 years: A$27,000, with vendor updates included
 
-**Build.** A custom assistant over the procedures folder, with an implementation of A$3,500 and AI usage of an assumed A$40 a month, maintained in-house by the operations manager for 1 hour a month at about A$33 an hour (Clerks Award Level 2 for 2026 plus 12 percent super, see sources).
+**Build.** A custom assistant over the procedures folder, with a build cost of A$3,500 and AI usage of an assumed A$40 a month, maintained in-house by the operations manager for 1 hour a month at about A$33 an hour (Clerks Award Level 2 for 2026 plus 12 percent super, see sources).
 
 - Running: A$40 + A$33 = A$73 a month, A$876 a year
 - Over 5 years: A$3,500 + (5 × A$876) = A$3,500 + A$4,380 = A$7,880

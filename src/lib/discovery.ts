@@ -1,5 +1,5 @@
 export const agencyEmail = "shahzo@bajwaa.dev";
-export const teamSizes = ["Just me", "2 to 10", "11 to 50", "51 to 200", "201+"] as const;
+export const teamSizes = ["1 to 4", "5 to 20", "21 to 50", "More than 50"] as const;
 /** One-tap alternative to picking 1 to 3 call windows. Sent as the only `times` value. */
 export const anyTimeValue = "any";
 export const anyTimeLabel = "Any time this week";

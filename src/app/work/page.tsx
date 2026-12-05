@@ -15,9 +15,12 @@ export const metadata = agencyMeta(
   "Client case studies for Australian trades, clinics and service teams, a working demo you can run, and example workflows for the handoffs we automate most.",
 );
 
+// The demo sections below, in page order. The legend and the filter count both read this list.
+const demos = ["an interactive demo", "a product build", "a recorded walkthrough"] as const;
+
 const legend = [
   ["Client work", `${caseStudies.length} case studies`, "Real builds for real clients. Client figures are shown only where the client reported them. Worked examples are labelled."],
-  ["Demo", "3 builds", "Runs on fictional data: an interactive demo, a product build and a recorded walkthrough."],
+  ["Demo", `${demos.length} builds`, `Runs on fictional data: ${demos.slice(0, -1).join(", ")} and ${demos[demos.length - 1]}.`],
   ["Example workflow", `${exampleWorkflows.length} patterns`, "Illustrative handoffs we automate often. Not client results."],
 ] as const;
 
@@ -60,11 +63,11 @@ export default function Work() {
         visual={<Legend />}
       />
 
-      <WorkFilter counts={{ client: caseStudies.length, demo: 3, example: exampleWorkflows.length + exampleBuilds.length }}>
+      <WorkFilter counts={{ client: caseStudies.length, demo: demos.length, example: exampleWorkflows.length + exampleBuilds.length }}>
         <section className="agency-wrap agency-section ambient-zone work-kind" data-kind="client" id="case-studies" aria-labelledby="cases-heading">
           <p className="kicker">Case studies</p>
           <h2 id="cases-heading" data-reveal>Client work.</h2>
-          <p className="section-lead" data-reveal>Each case study names the problem, what we built and what changed. Trade, construction and clinic work comes first, then B2B sales teams. Where a client has shared figures we show them as reported. Where they have not, we say so and show a worked example you can check.</p>
+          <p className="section-lead" data-reveal>Each case study names the problem, what we built and what changed. Trade, construction and clinic work comes first, then B2B sales teams. Where a client has shared figures we show them as reported. Where they have not, we say so and show a worked example you can check. Client names are not published.</p>
           <p className="section-lead" data-reveal>All of it was delivered remotely. If you are in Western Australia, see <Link className="underline underline-offset-4" href="/ai-implementation-perth">AI implementation for Perth and WA</Link>.</p>
           <FeaturedCases />
         </section>

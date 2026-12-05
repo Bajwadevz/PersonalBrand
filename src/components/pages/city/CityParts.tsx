@@ -68,9 +68,9 @@ export function CityTable({ label, columns, rows }: { label: string; columns: st
 }
 
 const prices = [
-  ["Free", "20-minute call", "One process, the systems involved and whether a paid audit makes sense."],
-  ["A$1,000", "AI Operations Audit", "Fixed price. Workflow maps, a feasibility check against your systems, a costed first build and a 30, 60 and 90-day plan. We aim to finish within five business days once payment, intake and access are complete."],
-  ["From A$3,500", "Implementation", "One workflow across one or two systems, tested and running in accounts you own, with documentation and a handover session. Usually about 2 to 6 weeks."],
+  ["Free", "Free 20-minute call", "One process, the systems involved and whether a paid audit makes sense."],
+  ["A$1,000 fixed price", "AI Operations Audit", "Workflow maps, a feasibility check against your systems, a costed first build and a 30, 60 and 90-day plan, in a written plan you keep. About five business days once payment, intake and access are complete."],
+  ["From A$3,500", "Build", "One workflow across one or two systems, tested and running in accounts you own, with documentation and a handover session. Usually 2 to 6 weeks."],
   ["From A$490 a month", "Support (optional)", "Monitoring after handover, fixes when a connected tool changes, replaying failed tasks and small adjustments. New workflows are quoted separately."],
 ] as const;
 

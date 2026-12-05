@@ -2,17 +2,17 @@
 title: "How much does AI automation cost in Australia?"
 seoTitle: "AI automation cost Australia: from A$3,500"
 date: "2026-11-19"
-updated: "2026-12-03"
+updated: "2026-12-05"
 description: "What AI automation costs an Australian small business: audit A$1,000, builds from A$3,500, support from A$490 a month, and tool costs by automation type."
 keywords: "ai automation cost australia, how much does ai automation cost, ai consultant cost, ai consulting cost australia, ai implementation cost australia, ai automation pricing"
 tags: ["Costs", "Getting started"]
 readingTime: "9 min read"
 author: "Shahzaib Bajwa"
 prompt: "How much does AI automation cost for a small business in Australia?"
-answer: "For one workflow, a build with us starts at A$3,500, an automation platform costs about A$30 to A$160 a month plus usage such as SMS, and support is optional from A$490 a month. Before that there is a free 20-minute call and, if you want it, a fixed A$1,000 audit. An AI receptionist costs more to run, because every call minute is billed."
+answer: "For one workflow, a build with us starts at A$3,500, an automation platform costs about A$30 to A$160 a month plus usage such as SMS, and support is optional from A$490 a month. Before that there is a free 20-minute call and, for most clients, the AI Operations Audit at A$1,000 fixed price. An AI receptionist costs more to run, because every call minute is billed."
 ---
 
-For an Australian business with 5 to 50 staff, a first AI automation usually means one workflow. A build with us starts at A$3,500, an automation platform costs about A$30 to A$160 a month plus usage such as SMS (see the tables below), and support is optional from A$490 a month. Before that there is a free 20-minute call and, if you want it, a fixed A$1,000 audit. An AI receptionist costs more to run, because every call minute is billed.
+For an Australian business with 5 to 50 staff, a first AI automation usually means one workflow. A build with us starts at A$3,500, an automation platform costs about A$30 to A$160 a month plus usage such as SMS (see the tables below), and support is optional from A$490 a month. Before that there is a free 20-minute call and, for most clients, the AI Operations Audit at A$1,000 fixed price. An AI receptionist costs more to run, because every call minute is billed.
 
 If you searched for AI consultant cost, the same split applies: advice and planning are priced separately from the build. Our [pricing page](/pricing) lists what each stage includes.
 
@@ -20,12 +20,12 @@ If you searched for AI consultant cost, the same split applies: advice and plann
 
 | Step | Price | What you get |
 | --- | --- | --- |
-| Discovery call | Free, 20 minutes | Whether there is a workflow worth looking at, and an honest no if there is not |
-| [AI Operations Audit](/ai-operations-audit) | A$1,000 fixed | One team, up to two workflows and three systems. Workflow maps, a feasibility check, a costed first build and a 30/60/90-day plan you keep |
+| Free 20-minute call | Free | Whether there is a workflow worth looking at, and an honest no if there is not |
+| [AI Operations Audit](/ai-operations-audit) | A$1,000 fixed price | One team, up to two workflows and three systems. Workflow maps, a feasibility check, a costed first build and a 30, 60 and 90-day plan, in a written plan you keep |
 | Build | From A$3,500 | One scoped workflow, connected to your tools, tested against real examples and handed over with documentation |
-| Support | From A$490 a month | Monitoring, fixes when a vendor changes something, and small changes as your process shifts |
+| Support | Optional, from A$490 a month | Monitoring, fixes when a vendor changes something, and small changes as your process shifts |
 
-Prices are in AUD. We confirm the total payable, including any applicable tax, in writing before any work starts. Delivery is remote across Australia. The audit is optional: if you already know which workflow you want built and the systems involved, we can quote the build directly.
+Prices are in AUD. We confirm the total payable, including any applicable tax, in writing before any work starts. Delivery is remote across Australia. Most clients start with the audit. If you can already show us the workflow and name the systems, we quote the build directly.
 
 ## How much each type of automation costs
 
@@ -119,13 +119,13 @@ Consultants usually charge for the audit or plan separately from the build. Ours
 
 Plan limits and usage charges. Automation platforms charge by task, run or credit, and AI models, SMS and phone calls charge per use. A busy month can move you to a higher tier, so get expected volumes and the plan in writing.
 
-### What does a monthly support retainer cover?
+### What does monthly support cover?
 
-Ours covers monitoring, fixing breakages when a vendor changes an API or a field, and small changes to the workflow. New workflows are quoted separately.
+Support covers monitoring, fixing breakages when a vendor changes an API or a field, and small changes to the workflow. New workflows are quoted separately.
 
 ### Do I need an audit before a build?
 
-No. The audit suits owners who know something is slow but not which workflow to fix first. If you can already show the workflow and name the systems, we can quote the build directly.
+Most clients start with the audit. If you can already show us the workflow and name the systems, we quote the build directly. The audit suits owners who know something is slow but not which workflow to fix first.
 
 ## Sources
 

@@ -12,7 +12,7 @@ const detail: Detail = {
   "description": "Remote AI automation and AI consulting for Perth and WA small businesses, with a consultant on Perth time (AWST). A$1,000 audit, builds from A$3,500.",
   "label": "Perth & Western Australia",
   "heading": "AI automation and consulting for Perth businesses, delivered remotely.",
-  "lead": "We help Perth and Western Australian teams automate handoffs between their inbox, CRM, job management and accounts tools. Discovery, workflow reviews and handover happen remotely, with appointments arranged in Perth time.",
+  "lead": "We help Perth and Western Australian teams automate handoffs between their inbox, CRM, job management and accounts tools. The free call, workflow reviews and handover happen remotely, with appointments arranged in Perth time.",
   "sections": [
     [
       "Follow a job from enquiry to accounts",
@@ -24,7 +24,7 @@ const detail: Detail = {
     ],
     [
       "Start with one workflow",
-      "The free discovery call establishes fit. A paid A$1,000 audit produces a written plan and a separately scoped implementation proposal if the opportunity is worthwhile."
+      "The free 20-minute call tells you whether it is worth fixing. A paid A$1,000 audit produces a written plan and a separately scoped build quote if the opportunity is worthwhile."
     ]
   ],
   "links": [
@@ -66,14 +66,14 @@ const firstJobs = [
 ] as const;
 
 const prices = [
-  ["Free", "20-minute call", "We talk through one process, the systems involved and whether a paid audit makes sense. Booked on Perth time."],
-  ["A$1,000", "AI Operations Audit", "A fixed price for workflow maps, a feasibility check against your systems, a costed first build and a 30, 60 and 90-day plan. We aim to finish within five business days once payment, intake and access are complete, and the plan is yours to use with or without us."],
-  ["From A$3,500", "Implementation", "One workflow across one or two systems, tested and running in accounts you own, with documentation and a handover session. A build usually takes about 2 to 6 weeks, mostly depending on how quickly your team can test with real examples."],
+  ["Free", "Free 20-minute call", "We talk through one process, the systems involved and whether a paid audit makes sense. Booked on Perth time."],
+  ["A$1,000 fixed price", "AI Operations Audit", "Workflow maps, a feasibility check against your systems, a costed first build and a 30, 60 and 90-day plan. It takes about five business days once payment, intake and access are complete, and the plan is yours to use with or without us."],
+  ["From A$3,500", "Build", "One workflow across one or two systems, tested and running in accounts you own, with documentation and a handover session. A build usually takes 2 to 6 weeks, mostly depending on how quickly your team can test with real examples."],
   ["From A$490 a month", "Support (optional)", "Monitoring after handover, fixes when a connected tool changes, replaying failed tasks and small adjustments. New workflows are quoted separately."],
 ] as const;
 
 const faq = [
-  ["Do you work on Perth time?", "Yes. We work remotely on Perth time (AWST), which does not change for daylight saving. There is no Perth office, no local team and no on-site visits. Discovery, workflow reviews, testing and handover happen over video calls and screen shares, and we record handovers and write up process maps for staff who can’t join live."],
+  ["Do you work on Perth time?", "Yes. We work remotely on Perth time (AWST), which does not change for daylight saving. There is no Perth office, no local team and no on-site visits. The free call, workflow reviews, testing and handover happen over video calls and screen shares, and we record handovers and write up process maps for staff who can’t join live."],
   ["Are there WA grants that can pay for this?", "Not open ones when we checked on 3 December 2026. The SBDC plans a second round of its Small Business Growth Grants, with A$1.4 million for the program in the 2026-27 state budget, but has not announced an opening date. The SBDC still offers free business advice. Our guide to AI help for WA small businesses lists what is available and what to check before relying on a grant."],
   ["Can an AI receptionist record calls in WA?", "Recording is covered in WA by the Surveillance Devices Act 1998, and consent rules differ between states, so get advice for your situation before you record. Any system we build tells callers at the start that the call is recorded and that they are speaking with an automated assistant. Our state-by-state guide to AI call recording laws has more general information. We are not lawyers."],
   ["We are in regional WA. Is that a problem?", "No. Everything runs over video calls in AWST, so a business outside the Perth metro area works with us exactly as a Perth one does. Many WA small businesses are regional: 21.9% sit outside the Perth metro area, by the SBDC’s figures."],
@@ -145,9 +145,9 @@ export default function Page() {
       </>}
     >
       <section className="agency-wrap agency-section" aria-labelledby="perth-answer">
-        <p className="kicker">AI automation and consulting in Perth</p>
+        <p className="kicker">AI automation agency for Perth</p>
         <h2 id="perth-answer" data-reveal>What we do for Perth and WA businesses.</h2>
-        <p className="section-lead">bajwaa.dev is an AI automation and consulting practice that works with Perth and WA small businesses remotely, on Perth time (AWST). We find the admin your team repeats every week, such as chasing missed calls, retyping quotes into invoices and updating the CRM by hand, then connect the tools you already use so that work happens on its own, with a person approving anything that matters. A free 20-minute call tells you whether it is worth doing, the A$1,000 audit gives you a written plan, and builds start from A$3,500.</p>
+        <p className="section-lead">bajwaa.dev is an AI automation agency that works with Perth and WA small businesses remotely, on Perth time (AWST). We find the admin your team repeats every week, such as chasing missed calls, retyping quotes into invoices and updating the CRM by hand, then connect the tools you already use so that work happens on its own, with a person approving anything that matters. A free 20-minute call tells you whether it is worth doing, the A$1,000 audit gives you a written plan, and builds start from A$3,500.</p>
         <p className="section-lead">If you are looking for an AI consultant in Perth who will walk your site or sit in your office, we are not that, and a local provider will suit you better. If you want the work done properly over video calls, booked in WA business hours and built in accounts you own, read on.</p>
       </section>
 

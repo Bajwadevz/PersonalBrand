@@ -183,7 +183,7 @@ export function notificationPayload(lead: AnyLead) {
     };
   }
   // Company is optional, so the subject falls back to the person's name.
-  const subject = `Discovery call request: ${lead.company || lead.name}`;
+  const subject = `Free call request: ${lead.company || lead.name}`;
   return {
     ...lead, campaign: undefined, ...lead.campaign,
     preferredTimes: lead.preferredTimes.map(preferredTimeLabel).join("; "), callRequest: describeCallRequest(lead),

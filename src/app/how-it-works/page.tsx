@@ -1,4 +1,5 @@
 import Link from "next/link";
+import NotReady from "@/components/inbound/NotReady";
 import { agencyMeta, CallLink, Closing, PageHero, SecondaryLink } from "@/components/Agency";
 import EngagementGantt from "@/components/pages/process/EngagementGantt";
 import ProcessTimeline from "@/components/pages/process/ProcessTimeline";
@@ -7,14 +8,13 @@ import "./how-it-works.css";
 export const metadata = agencyMeta(
   "/how-it-works",
   "How AI Implementation Works, Step by Step",
-  "From a free 20-minute call to an A$1,000 audit, a scoped build from A$3,500 and optional support from A$490/month. See each step and what you receive.",
+  "From a free 20-minute call to an A$1,000 audit, a scoped build from A$3,500 and optional support from A$490 a month. See each step and what you receive.",
 );
 
 const timeline = [
-  ["Discovery call", "20 minutes", "Usually bookable within a week."],
-  ["AI Operations Audit", "About 1 to 2 weeks", "Target five business days once payment, intake and access are complete."],
-  ["Implementation proposal", "A few business days", "Written scope, acceptance tests and a fixed quote after the readout."],
-  ["Build and connect", "About 2 to 5 weeks", "Depends on the number of systems, API access and exceptions."],
+  ["Free 20-minute call", "20 minutes", "We reply within one business day to confirm a time."],
+  ["AI Operations Audit", "About five business days", "Counted once payment, intake and access are complete."],
+  ["Build", "Usually 2 to 6 weeks", "Written scope, acceptance tests and a fixed quote first. Length depends on systems, access and how quickly your team can test."],
   ["Acceptance testing", "About 1 week", "Overlaps the build. Speed depends on your team’s availability to test."],
   ["Support", "Monthly, optional", "Starts after handover, under the terms in your agreement."],
 ] as const;
@@ -91,10 +91,10 @@ export default function HowItWorks() {
           <div className="hiw-support-head">
             <div>
               <p className="kicker">Optional support</p>
-              <h2 id="hiw-support-heading" data-reveal>Keeping it running, from A$490/month.</h2>
+              <h2 id="hiw-support-heading" data-reveal>Keeping it running, from A$490 a month.</h2>
               <p className="section-lead">Support is maintenance for what we’ve already built together. New work is scoped and quoted separately, so the monthly fee stays predictable.</p>
             </div>
-            <p className="hiw-support-price glass" data-reveal><span>From</span> A$490<small>/month</small></p>
+            <p className="hiw-support-price glass" data-reveal><span>From</span> A$490<small> a month</small></p>
           </div>
           <div className="hiw-support-grid">
             <section className="glass" data-reveal aria-labelledby="hiw-covered">
@@ -109,12 +109,13 @@ export default function HowItWorks() {
           <p className="hiw-support-note">Exact coverage, response times and covered workflows are written into your support agreement.</p>
           <div className="hero-actions">
             <CallLink />
-            <Link className="hero-secondary" href="/ai-operations-audit">Start with the A$1,000 audit <span aria-hidden="true">→</span></Link>
+            <Link className="hero-secondary" href="/ai-operations-audit">See what the audit includes <span aria-hidden="true">→</span></Link>
           </div>
         </div>
       </section>
 
-      <Closing />
+      <div className="agency-wrap"><NotReady placement="how-it-works" /></div>
+      <Closing notReady={false} />
     </article>
   );
 }

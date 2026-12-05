@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import { WavePath } from "./ui/wave-path";
-import { PHONE, phoneHref } from "@/lib/site-identity";
+import { ORGANISATION_SENTENCE, PHONE, phoneHref } from "@/lib/site-identity";
+import { CALL_LABEL } from "./Agency";
 
 const groups = [
-  [["AI implementation", "/ai-implementation"], ["Operations audit", "/ai-operations-audit"], ["AI receptionist", "/solutions/ai-receptionist"], ["Missed call text back", "/solutions/missed-call-text-back"], ["Lead follow-up", "/solutions/lead-follow-up"], ["CRM automation", "/solutions/crm-automation"], ["Business process automation", "/solutions/business-process-automation"], ["Pricing", "/pricing"]],
+  [["AI implementation", "/ai-implementation"], ["AI Operations Audit", "/ai-operations-audit"], ["AI receptionist", "/solutions/ai-receptionist"], ["Missed call text back", "/solutions/missed-call-text-back"], ["Lead follow-up", "/solutions/lead-follow-up"], ["CRM automation", "/solutions/crm-automation"], ["Business process automation", "/solutions/business-process-automation"], ["Pricing", "/pricing"]],
   [["Industries", "/industries"], ["Integrations", "/integrations"], ["Work", "/work"], ["Insights", "/blog"], ["Tools", "/tools"], ["About", "/about"], ["Contact", "/contact"]],
   [["Privacy", "/privacy"], ["Terms", "/terms"], ["Sitemap", "/sitemap.xml"]],
 ];
@@ -18,13 +19,14 @@ const cities = [
   ["Perth", "/ai-implementation-perth"], ["Sydney", "/ai-implementation-sydney"], ["Melbourne", "/ai-implementation-melbourne"],
   ["Brisbane", "/ai-implementation-brisbane"], ["Adelaide", "/ai-implementation-adelaide"],
 ];
+/** The organisation sentence sits here, visible in server HTML on every page, matching the schema description. */
 export default function Footer() {
   const tel = phoneHref();
   return (
     <footer className="agency-footer">
       <div className="footer-wave"><WavePath width={1100} height={105} stroke="currentColor" /></div>
       <div className="agency-wrap footer-inner">
-        <div><Logo /><p>AI implementation for Australian businesses.</p><p>Where we work (remotely): {cities.map(([text, href], i) => <span key={href}>{i > 0 && ", "}<Link href={href}>{text}</Link></span>)}</p>
+        <div><Logo /><p>{ORGANISATION_SENTENCE}</p><p>Where we work (remotely): {cities.map(([text, href], i) => <span key={href}>{i > 0 && ", "}<Link href={href}>{text}</Link></span>)}</p>
           {tel && <p>Phone: <a href={tel}>{PHONE}</a></p>}</div>
         {groups.map((links) => <div key={links[0][0]}>{links.map(([text, href]) => <Link key={href} href={href}>{text}</Link>)}</div>)}
       </div>
@@ -33,7 +35,7 @@ export default function Footer() {
       </nav>
       <div className="agency-wrap footer-signoff">
         <small>© {new Date().getFullYear()} bajwaa.dev</small>
-        <Link href="/contact"><span className="footer-pulse" aria-hidden="true" /> Get in touch</Link>
+        <Link href="/contact#book" data-cta="discovery" data-cta-placement="footer"><span className="footer-pulse" aria-hidden="true" /> {CALL_LABEL}</Link>
       </div>
     </footer>
   );

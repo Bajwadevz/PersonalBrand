@@ -12,7 +12,7 @@ const register = [
 
 export default function SampleReport() {
   return (
-    <figure className="audit-sample" aria-label="Sample report layout with fictional data: a workflow map with one bottleneck highlighted, a bottleneck register ranking four tasks, and a 30/60/90-day roadmap.">
+    <figure className="audit-sample" aria-label="Sample report layout with fictional data: a workflow map with one bottleneck highlighted, a bottleneck register ranking four tasks, and a 30, 60 and 90-day plan.">
       <figcaption className="audit-sample-cap"><span className="audit-tag">Sample layout · fictional data</span></figcaption>
       <div className="audit-pages" aria-hidden="true">
         <div className="audit-page audit-page-map" style={{ ["--p" as string]: 0 }}>
@@ -33,7 +33,7 @@ export default function SampleReport() {
           </ul>
         </div>
         <div className="audit-page audit-page-roadmap" style={{ ["--p" as string]: 2 }}>
-          <p className="audit-page-k">07 · Roadmap</p>
+          <p className="audit-page-k">07 · 90-day plan</p>
           <p className="audit-page-t">Recommended sequence</p>
           <div className="audit-road">
             <div><small>30 days</small><b /><b style={{ width: "70%" }} /></div>

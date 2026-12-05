@@ -13,7 +13,7 @@ export default function BookingOptions({ calendar, embed }: { calendar: string; 
     </a>
     {embed && <details className="booking-embed">
       <summary data-discovery-calendar>Or show the calendar on this page</summary>
-      <iframe src={embed} title="Book a 20-minute discovery call" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />
+      <iframe src={embed} title="Book a free 20-minute call" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />
     </details>}
     <p className="booking-fallback">No time that suits? Request your own times with the form instead.</p>
   </div>;

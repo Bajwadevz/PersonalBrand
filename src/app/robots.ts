@@ -20,10 +20,12 @@ export default function robots(): MetadataRoute.Robots {
   if (process.env.VERCEL_ENV === "preview") {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
+  // /agent-md/ is the internal target of the /blog/<slug>.md rewrite. The public .md URLs stay crawlable.
+  const disallow = ["/api/", "/agent-md/"];
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: "/api/" },
-      ...namedCrawlers.map(userAgent => ({ userAgent, allow: "/", disallow: "/api/" })),
+      { userAgent: "*", allow: "/", disallow },
+      ...namedCrawlers.map(userAgent => ({ userAgent, allow: "/", disallow })),
     ],
     sitemap: "https://bajwaa.dev/sitemap.xml",
   };

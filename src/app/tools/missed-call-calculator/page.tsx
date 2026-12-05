@@ -65,6 +65,10 @@ export default function Page() {
         <h2 id="calculator">Put in your own numbers</h2>
         <p className="section-lead">The second example, about as good as a person answering live, is loaded to start. Treat it as a ceiling, not a forecast. Change any field and the result updates as you type.</p>
         <MissedCallCalculator />
+        <div className="mcc-next">
+          <Link href="/contact#book" className="agency-button" data-cta="tool-result-call" data-cta-placement="missed-call-calculator">Bring this number to a free 20-minute call <span aria-hidden="true">↗</span></Link>
+          <Link className="mcc-a" href="/blog/ai-operations-audit-checklist-australia" data-cta="not-ready-checklist" data-cta-placement="missed-call-calculator">Not ready to talk? Read the AI Operations Audit checklist</Link>
+        </div>
       </section>
 
       <section className="agency-wrap agency-section mcc-split" aria-labelledby="what-it-does">

@@ -83,7 +83,7 @@ export default function Page() {
       <section className="agency-wrap agency-section" aria-labelledby="melbourne-answer">
         <p className="kicker">AI agency for Melbourne</p>
         <h2 id="melbourne-answer" data-reveal>What we do for Melbourne businesses.</h2>
-        <p className="section-lead">bajwaa.dev is a small AI automation agency and consultancy that works with Melbourne businesses remotely. The usual first project is the gap between an enquiry and a decision: calls that go to voicemail, quotes nobody follows up and details typed into three systems. We connect the software you already use, add AI where a repetitive judgement call slows staff down, and keep a person approving anything that matters. A free 20-minute call tells you if it is worth doing.</p>
+        <p className="section-lead">bajwaa.dev is an AI automation agency that works with Melbourne businesses remotely. The usual first project is the gap between an enquiry and a decision: calls that go to voicemail, quotes nobody follows up and details typed into three systems. We connect the software you already use, add AI where a repetitive judgement call slows staff down, and keep a person approving anything that matters. A free 20-minute call tells you if it is worth doing.</p>
         <p className="section-lead">To be plain about it: no Melbourne office, no local staff, no site visits. If you want an agency you can drop in on in Richmond or Collingwood, choose a local one. If video calls suit you, the price and the process are the same as for any Australian client.</p>
       </section>
 

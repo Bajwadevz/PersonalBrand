@@ -2,17 +2,17 @@
 title: "AI operations audit checklist for Australian small businesses"
 seoTitle: "AI audit checklist for Australian businesses"
 date: "2026-11-19"
-updated: "2026-11-30"
+updated: "2026-12-05"
 description: "What to bring to an AI operations audit, the questions it should answer, and exactly what our A$1,000 fixed-price audit hands over at the end."
 prompt: "What does an AI audit for a small business include, and what do I need to bring?"
-answer: "You bring two or three redacted examples of the workflow, a rough count of how often it happens and how long it takes, the software involved, and an hour with the person who does it. You get workflow maps, an honest call on whether automation is worth it, and a costed first step. Ours costs A$1,000 fixed for one team and up to two workflows."
+answer: "You bring two or three redacted examples of the workflow, a rough count of how often it happens and how long it takes, the software involved, and an hour with the person who does it. You get workflow maps, an honest call on whether automation is worth it, and a costed first step. Ours is A$1,000 fixed price for one team and up to two workflows."
 keywords: "ai audit checklist, ai operations audit australia, what does an ai audit include, ai readiness assessment small business, prepare for ai audit"
 tags: ["Getting started", "Costs"]
 readingTime: "7 min read"
 author: "Shahzaib Bajwa"
 ---
 
-A useful AI operations audit needs four things from you: two or three redacted examples of the workflow, a rough count of how often it happens and how long it takes, a list of the software involved and who manages it, and the person who does the work available for an hour. In return it should hand you workflow maps, an honest call on whether automation is worth it, and a costed first step. Our [AI Operations Audit](/ai-operations-audit) costs A$1,000 fixed, covers one team and up to two workflows, and the plan is yours to use with or without us.
+A useful AI operations audit needs four things from you: two or three redacted examples of the workflow, a rough count of how often it happens and how long it takes, a list of the software involved and who manages it, and the person who does the work available for an hour. In return it should hand you workflow maps, an honest call on whether automation is worth it, and a costed first step. Our [AI Operations Audit](/ai-operations-audit) is A$1,000 fixed price, covers one team and up to two workflows, and the plan is yours to use with or without us.
 
 ## Before the audit: pick the workflow
 
@@ -85,7 +85,7 @@ You receive:
 | Integration feasibility | A data-flow diagram, API and tool limits, and where a person must approve |
 | Three options | Native feature, rules-based integration or AI-assisted process, side by side |
 | Value model | The inputs and assumptions behind any time estimate, shown as capacity released, not promised savings |
-| 30/60/90-day roadmap | Prioritised actions for us, your own team or another provider |
+| 30, 60 and 90-day plan | Prioritised actions for us, your own team or another provider |
 | First build scope | A fixed-scope recommendation with indicative ongoing software costs |
 | Risk notes | Privacy, data-handling and operational risks to resolve before building |
 | Report and readout | A written report you keep, plus one review meeting with your team |
@@ -110,11 +110,11 @@ A plausible audit outcome: the invoice copying can be handled by Cliniko's own [
 
 ### What does an AI audit include?
 
-Ours includes current and proposed workflow maps, a bottleneck register, an integration check, three options compared, a value model, a 30/60/90-day roadmap, a first build scope with running costs, risk notes and a readout meeting.
+Ours includes current and proposed workflow maps, a bottleneck register, an integration check, three options compared, a value model, a 30, 60 and 90-day plan, a first build scope with running costs, risk notes and a readout meeting.
 
 ### Do I need an AI audit first?
 
-No. It suits owners who know something is slow but not which task to fix first, or who want a written plan before committing to a build.
+Most clients start with the audit. If you can already show us the workflow and name the systems, we quote the build directly. It suits owners who know something is slow but not which task to fix first, or who want a written plan before committing to a build.
 
 ### How long does an AI audit take?
 

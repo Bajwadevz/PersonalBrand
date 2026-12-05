@@ -2,7 +2,7 @@
 title: "Is AI worth it for a small trades business in Australia?"
 seoTitle: "Is AI worth it for a small trades business?"
 date: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-05"
 description: "Where AI pays in a trades business and where it does not: missed calls, quote follow-up, admin and invoicing, with A$ costs and a worked example."
 keywords: "is ai worth it for small business, ai for tradies, ai for trades business australia, how can ai help my small construction business, ai cost small business australia"
 tags: ["Trades", "Costs"]
@@ -49,10 +49,10 @@ Most of the cost is set-up and your time, not the AI itself. Vendor prices below
 
 | Item | Price | Source |
 | --- | --- | --- |
-| A 20-minute call with us to see if there is anything worth doing | Free | bajwaa.dev |
-| AI Operations Audit: your calls, quotes and admin mapped, with what to switch on and what to build | A$1,000 fixed | bajwaa.dev |
+| Free 20-minute call with us, to see if there is anything worth doing | Free | bajwaa.dev |
+| AI Operations Audit: your calls, quotes and admin mapped, with what to switch on and what to build | A$1,000 fixed price | bajwaa.dev |
 | A custom build, such as calls, forms and emails turned into sorted ServiceM8 jobs | From A$3,500 | bajwaa.dev |
-| Support and changes after the build (optional) | From A$490 a month | bajwaa.dev |
+| Support and changes after the build | Optional, from A$490 a month | bajwaa.dev |
 | ServiceM8 Phone, Connect Plus (includes the AI Phone Agent) | $49 a month, 500 minutes, then 8c a minute | [ServiceM8](https://www.servicem8.com/au/phone) |
 | ServiceM8 Phone, Unlimited (includes the AI Phone Agent) | $199 a month, unlimited call minutes | [ServiceM8](https://www.servicem8.com/au/phone) |
 | Voice AI platform for a custom receptionist (Retell) | $0.07 to $0.31 a minute, pay as you go | [Retell](https://www.retellai.com/pricing) |

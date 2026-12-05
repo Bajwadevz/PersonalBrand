@@ -2,6 +2,7 @@
 title: "10 AI use cases for Australian small business"
 seoTitle: "10 AI use cases for Australian small business"
 date: "2026-11-21"
+updated: "2026-12-05"
 description: "Ten practical, low-risk AI use cases for Australian small businesses, with what each needs, where a person checks the output and the rough effort involved."
 prompt: "What are the most practical, low-risk ways for a small Australian business to start using AI?"
 answer: "Start with jobs that happen every week, follow a pattern and can be checked by a person before anything goes wrong, such as sorting enquiries, drafting quotes, extracting invoice data and tidying the CRM. About 43% of Australian small and medium businesses were using AI between December 2025 and February 2026, according to the National AI Centre."
@@ -158,4 +159,4 @@ The federal Digital Solutions program offers low-cost one-on-one advice for busi
 - OAIC, Guidance on privacy and the use of commercially available AI products: https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products
 - business.gov.au, Digital Solutions program: https://business.gov.au/digitalsolutions
 
-Not sure which of these ten fits your business first? Book a free 20-minute [discovery call](/contact#book) and bring one task your team repeats every week.
+Not sure which of these ten fits your business first? Book a [free 20-minute call](/contact#book) and bring one task your team repeats every week.

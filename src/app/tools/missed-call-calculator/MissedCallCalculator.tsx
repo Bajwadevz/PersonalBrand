@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { funnelEvent } from "@/lib/funnel-events";
 import { BASE_INPUTS, calculate, jobs, money, payback, PRESETS, type Inputs } from "./model";
 
 type Key = keyof Inputs;
@@ -26,6 +27,13 @@ function toNumber(raw: string, field: Field) {
 
 export default function MissedCallCalculator() {
   const [text, setText] = useState<Record<Key, string>>(() => asText(BASE_INPUTS));
+  // One tool_used event per page view, on the first valid change.
+  const used = useRef(false);
+  const markUsed = () => {
+    if (used.current) return;
+    used.current = true;
+    funnelEvent("tool_used", { tool: "missed-call" });
+  };
   const inputs = Object.fromEntries(fields.map(field => [field.key, toNumber(text[field.key], field)])) as Inputs;
   const result = calculate(inputs);
 
@@ -50,7 +58,7 @@ export default function MissedCallCalculator() {
                 key={preset.name}
                 type="button"
                 aria-pressed={activePreset === preset.name}
-                onClick={() => setText(current => ({ ...current, calls: String(preset.calls), share: String(preset.share), booking: String(preset.booking), jobValue: String(preset.jobValue) }))}
+                onClick={() => { markUsed(); setText(current => ({ ...current, calls: String(preset.calls), share: String(preset.share), booking: String(preset.booking), jobValue: String(preset.jobValue) })); }}
               >
                 {preset.name}
               </button>
@@ -72,7 +80,10 @@ export default function MissedCallCalculator() {
                   step="any"
                   value={text[field.key]}
                   aria-describedby={field.hint ? `${id}-hint` : undefined}
-                  onChange={event => setText(current => ({ ...current, [field.key]: event.target.value }))}
+                  onChange={event => {
+                    if (Number.isFinite(Number.parseFloat(event.target.value))) markUsed();
+                    setText(current => ({ ...current, [field.key]: event.target.value }));
+                  }}
                   onBlur={() => setText(current => ({ ...current, [field.key]: String(toNumber(current[field.key], field)) }))}
                 />
                 {field.hint && <span id={`${id}-hint`} className="mcc-hint">{field.hint}</span>}

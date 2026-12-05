@@ -1,6 +1,7 @@
 /**
- * One identity for bajwaa.dev and its founder. The schema in layout.tsx, the home lead,
- * the /about page and the off-site profiles all use these exact sentences.
+ * One identity for bajwaa.dev and its founder. The schema in layout.tsx, the site footer
+ * (visible on every page, including home), the /about page and the off-site profiles all use
+ * these exact sentences. The home hero no longer carries it (docs/journey/PLAN.md, section 3).
  * Rules: docs/seo/round-3-plan.md, decision 7. Never name an employer other than bajwaa.dev.
  */
 

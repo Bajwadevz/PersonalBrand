@@ -7,7 +7,7 @@ const rows = [
   ["Nobody can see where a lead stalled.", "Every step is logged, and a failed step raises an alert."],
 ] as const;
 
-/** Home-only band: what one workflow looks like before and after it is built. */
+/** Not used on the homepage since 5 December 2026 (its content moved into PinnedProblems). Kept for reuse. */
 export default function BeforeAfter() {
   return (
     <section className="blueprint-band home-ba" id="how-engagements-work" aria-labelledby="home-ba-heading">
@@ -28,7 +28,7 @@ export default function BeforeAfter() {
           ))}
         </div>
         <div className="home-ba-foot" data-reveal>
-          <p>Every engagement starts the same way: a free 20-minute call, then a fixed-scope A$1,000 audit before any build is quoted.</p>
+          <p>Most clients start with the audit. If you can already show us the workflow and name the systems, we quote the build directly.</p>
           <div className="hero-actions"><CallLink variant="light" /><SecondaryLink href="/how-it-works">See how it works</SecondaryLink></div>
         </div>
       </div>

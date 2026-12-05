@@ -1,6 +1,6 @@
 # Inbound system: from CTA to a scheduled call
 
-Every primary CTA (`CallLink`, `data-cta="discovery"`) goes to `/contact#book`. The contact page is booking-first: it explains the 20-minute call, then asks the visitor either to pick a time on the calendar (when configured) or to **request** 1–3 weekday windows in their time zone. Operational detail for storage and delivery stays in `docs/discovery-intake.md`.
+Every primary CTA (`CallLink`, `data-cta="discovery"`) goes to `/contact#book`. The contact page is booking-first: it explains the 20-minute call, then asks the visitor either to pick a time on the calendar (when configured) or to **request** 1 to 3 weekday windows (or any time this week) in their time zone. Operational detail for storage and delivery stays in `docs/discovery-intake.md`.
 
 ## Flow
 
@@ -14,7 +14,7 @@ CTA click ([data-cta])  ──► analytics: cta_click {cta, page}
         │                                    + inline embed for Cal.com / Calendly / Google appointment pages
         │
         └── Request form (always available; works without JavaScript)
-              fields: 1–3 call windows, time zone (+ "other" text), name, email, company,
+              fields: 1 to 3 call windows, time zone (+ "other" text), name, email, company,
                       region, team size, task; optional: systems, frequency, other software, website
               analytics: lead_form_start
                 │
@@ -31,12 +31,15 @@ CTA click ([data-cta])  ──► analytics: cta_click {cta, page}
           JS: JSON {state}        No JS: 303 → /contact?status=…#enquiry + 2-min HttpOnly receipt cookies
                 │
                 ▼
-          "Request received": chosen times echoed, next steps, A$750 audit link, email fallback
-          analytics: lead_form_submit_success | lead_form_submit_error {reason}
+          "Request received": chosen times echoed, next steps, prep line, A$1,000 audit link
+          (data-cta="confirmation-audit"), email fallback last
+          analytics: lead_form_submit_success {page, from_cta, from_page} | lead_form_submit_error {reason}
                 │
                 ▼
-          Operator emails within one business day (target) to confirm a time ─► CRM: Discovery booked
+          Operator emails within one business day (target) to confirm a time ─► CRM: Call booked
 ```
+
+**Instant acknowledgement email: owner task, not built.** The visitor gets no email today, only the on-screen confirmation, so no site copy may say a copy was sent. Turning it on is an owner task: Formspree auto-response (Professional plan or above, uses the `email` field) with the factual text in `docs/journey/research/2026-12-05-inbound-and-retention.md` section 3. Call-back requests without an email get no copy. Once it is live, add the "A copy is on its way to your inbox" line to `RequestReceived.tsx`.
 
 States shown to the visitor: `saved` and `duplicate` (success panel; only when the server set the matching receipt), `invalid`, `limited`, `unavailable` (error with email fallback, form kept). A success URL without a receipt cookie shows the form, never a fake confirmation.
 
@@ -65,20 +68,27 @@ Failures log `discovery_crm_unavailable` with the HTTP status only (no personal 
 |---|---|---|
 | New enquiry | Request received (form, email or calendar booking) | Note from the website hand-off, or Formspree/Redis record entered manually |
 | Qualified | Operator confirms it's an Australian business with a recurring task we can help with | Reply sent proposing/confirming one of the requested times |
-| Discovery booked | A time is confirmed by calendar invite or the prospect's reply | Calendar event exists; never mark booked from the form alone |
-| Discovery held | The 20-minute call happened | Short call note: task, systems, frequency, fit |
-| Audit proposed | A$750 fixed-scope AI Operations Audit offered | Scope + invoice sent |
+| Call booked | A time is confirmed by calendar invite or the prospect's reply | Calendar event exists; never mark booked from the form alone |
+| Call held | The free 20-minute call happened | Short call note: task, systems, frequency, fit |
+| Audit proposed | AI Operations Audit (A$1,000 fixed price) offered | Scope + invoice sent |
 | Audit paid / in progress | Invoice paid | Audit start date |
 | Audit delivered | Findings and implementation estimate delivered | Report link |
 | Implementation proposed / won | Build quote (from A$3,500) sent / accepted | Quote, deposit |
-| Support | Optional monthly support (from A$490/month) started | Agreement |
+| Support | Optional support (from A$490 a month) started | Agreement |
+| No response | No reply to our time confirmation or post-call recap after one nudge 2 business days later | Stop following up; reopen only if they reply |
+| Opted in to guides | Said yes, in writing, to the occasional guide email (never added from a form enquiry alone) | Date and wording of their yes; Kit tag |
+| Past client | Build or support finished | Quarterly check-in at most; ask before any case study |
 | Not a fit / Lost | At any stage | Reason recorded; no further sequence |
 
-HubSpot users can map these to deal stages in a "Discovery" pipeline; contact lifecycle can stay at Lead → Sales Qualified Lead → Opportunity → Customer.
+HubSpot users can map these to deal stages in a "Free call" pipeline; contact lifecycle can stay at Lead → Sales Qualified Lead → Opportunity → Customer.
 
 ## Analytics (Vercel Web Analytics)
 
-`cta_click {cta, page}` for any `[data-cta]` click (and other links to `/contact`), `booking_link_open {page}` for calendar links and the embed toggle, `lead_form_start`, `lead_form_submit_success`, `lead_form_submit_error {reason}`. Properties are restricted to short labels/paths by `funnelEvent`; no form content, email or query strings are sent. Custom-event properties need a Vercel plan that supports them.
+`cta_click {cta, page, placement?}` for any `[data-cta]` click (`placement` comes from `data-cta-placement` when set) and other links to `/contact`; `booking_link_open {page}` for calendar links and the embed toggle; `lead_form_start`, `lead_form_submit_success {page, from_cta?, from_page?}` (the last CTA clicked outside `/contact` this session, from sessionStorage), `lead_form_submit_error {reason}`; `callback_form_start {placement}`, `callback_form_submit_success {placement, page}`, `callback_form_submit_error {placement, reason}`; `tool_used {tool}` once per page view on the first valid change (`missed-call`, `roi`); `optin_start {placement}`, `optin_submit_success {placement}`, `optin_submit_error {placement, reason}`. CTA ids added this round: `confirmation-audit`, `not-ready-calculator`, `not-ready-checklist`, `tool-result-call`. Properties are restricted to short labels and paths by `funnelEvent`; no form content, email or query strings are sent. Custom-event properties need a Vercel plan that supports them, and plans cap the number of properties per event: check the cap before relying on the third property.
+
+## Email opt-in (Kit)
+
+`InlineOptIn` posts `{email, placement}` to `/api/subscribe` (Kit v3 form subscribe). Optional `KIT_TAG_IDS` is a JSON object mapping a placement to a Kit tag id, for example `{"roi-calculator": 1234567}`; unmapped or invalid values subscribe without a tag. Never add form enquirers to Kit without a written yes (Spam Act).
 
 ## Manual test checklist
 

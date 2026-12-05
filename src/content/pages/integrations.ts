@@ -538,10 +538,10 @@ export const integrationsPages: TopicPage[] = [
         intro: "Our prices are fixed and the same whichever platform we build on. n8n publishes its plan prices in euros (€), billed annually. We converted them at the Reserve Bank's rate for 3 December 2026, when A$1 bought €0.6121. n8n bills you directly, at the rate on the day.",
         columns: ["Item", "Published price", "About in A$", "What it covers"],
         rows: [
-          ["Discovery call with us", "Free, 20 minutes", "Free", "Whether n8n is the right tool for what you want to automate"],
-          ["AI Operations Audit with us", "A$1,000 fixed, optional", "A$1,000", "Up to two workflows and three systems mapped, with a costed first build"],
+          ["Free 20-minute call with us", "Free", "Free", "Whether n8n is the right tool for what you want to automate"],
+          ["AI Operations Audit with us", "A$1,000 fixed price", "A$1,000", "Up to two workflows and three systems mapped, with a costed first build. Most clients start with the audit. If you can already show us the workflow and name the systems, we quote the build directly."],
           ["n8n build with us", "From A$3,500", "From A$3,500", "One workflow across one or two systems, with a written scope and a fixed quote. More systems, approval steps and AI decisions raise the price. Self-hosted server set-up is part of the quote"],
-          ["Support with us", "From A$490 a month, optional", "From A$490 a month", "Monitoring, replaying failed runs and fixes when a connected tool changes"],
+          ["Support with us", "Optional, from A$490 a month", "From A$490 a month", "Monitoring, replaying failed runs and fixes when a connected tool changes"],
           ["n8n Cloud Starter", "€20 a month, billed annually", "About A$33 a month", "2,500 workflow executions a month, hosted by n8n"],
           ["n8n Cloud Pro", "€50 a month, billed annually", "About A$82 a month", "10,000 workflow executions a month, hosted by n8n"],
           ["n8n Business", "€667 a month, billed annually", "About A$1,090 a month", "40,000 workflow executions a month, self-hosted only. n8n's Startup plan offers 50% off Business to businesses under 20 employees that qualify"],

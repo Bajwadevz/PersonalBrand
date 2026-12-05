@@ -28,9 +28,9 @@ export function CallbackJump({ className = "", wrap = true }: { className?: stri
   return (
     <div className={`${wrap ? "agency-wrap " : ""}${className}`}>
       <p className="flex flex-wrap items-center gap-x-3 text-[color:var(--muted)]">
-        <span>Want us to call you?</span>
+        <span>Rather we call you?</span>
         <a href="#callback" className="hero-secondary" onClick={() => track("callback_jump")}>
-          Request a call back <span aria-hidden="true">↓</span>
+          Ask us to call you <span aria-hidden="true">↓</span>
         </a>
       </p>
     </div>
@@ -38,7 +38,7 @@ export function CallbackJump({ className = "", wrap = true }: { className?: stri
 }
 
 /**
- * Phones only: a small fixed "Call back" button on pages that have the call-back form.
+ * Phones only: a small fixed "Ask us to call you" button on pages that have the call-back form.
  * It appears once the hero has scrolled away and hides while the form itself is on screen.
  * It is fixed in place, so showing or hiding it never moves the page.
  */
@@ -68,7 +68,7 @@ export default function StickyCallback() {
   if (!show) return null;
   return (
     <a href="#callback" className="agency-button fixed bottom-4 right-4 z-40 md:hidden" onClick={() => track("callback_sticky")}>
-      Call back <span aria-hidden="true">↓</span>
+      Ask us to call you <span aria-hidden="true">↓</span>
     </a>
   );
 }

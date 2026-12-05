@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import InlineOptIn from "@/components/InlineOptIn";
+import { funnelEvent } from "@/lib/funnel-events";
 
 const automationTypes = [
     { label: "Lead research & CRM enrichment", efficiency: 0.70 },
@@ -20,6 +21,14 @@ export default function ROICalculatorClient() {
     const [manualHoursPerWeek, setManualHoursPerWeek] = useState<number>(10);
     const [selectedTypeIdx, setSelectedTypeIdx] = useState<number>(0);
     const [monthlyToolCost, setMonthlyToolCost] = useState<number>(200);
+
+    // One tool_used event per page view, on the first valid change.
+    const used = useRef(false);
+    const markUsed = (raw: string) => {
+        if (used.current || raw.trim() === "" || !Number.isFinite(Number(raw))) return;
+        used.current = true;
+        funnelEvent("tool_used", { tool: "roi" });
+    };
 
     // Calculations
     const efficiency = automationTypes[selectedTypeIdx].efficiency;
@@ -66,7 +75,7 @@ export default function ROICalculatorClient() {
                                 type="number"
                                 min="1"
                                 value={teamSize}
-                                onChange={(e) => setTeamSize(Number(e.target.value) || 0)}
+                                onChange={(e) => { markUsed(e.target.value); setTeamSize(Number(e.target.value) || 0); }}
                                 className="border border-gray-200 bg-[#F8FAFC] rounded-lg px-4 py-3 text-[#0F172A] font-medium focus:outline-none focus:border-[#0B2545] focus:ring-1 focus:ring-[#0B2545] transition-colors"
                             />
                         </div>
@@ -82,7 +91,7 @@ export default function ROICalculatorClient() {
                                     type="number"
                                     min="1"
                                     value={hourlyRate}
-                                    onChange={(e) => setHourlyRate(Number(e.target.value) || 0)}
+                                    onChange={(e) => { markUsed(e.target.value); setHourlyRate(Number(e.target.value) || 0); }}
                                     className="border border-gray-200 bg-[#F8FAFC] rounded-lg pl-8 pr-4 py-3 w-full text-[#0F172A] font-medium focus:outline-none focus:border-[#0B2545] focus:ring-1 focus:ring-[#0B2545] transition-colors"
                                 />
                             </div>
@@ -101,7 +110,7 @@ export default function ROICalculatorClient() {
                                 min="1"
                                 max="40"
                                 value={manualHoursPerWeek}
-                                onChange={(e) => setManualHoursPerWeek(Number(e.target.value))}
+                                onChange={(e) => { markUsed(e.target.value); setManualHoursPerWeek(Number(e.target.value)); }}
                                 className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#0B2545]"
                             />
                         </div>
@@ -113,7 +122,7 @@ export default function ROICalculatorClient() {
                             </label>
                             <select
                                 value={selectedTypeIdx}
-                                onChange={(e) => setSelectedTypeIdx(Number(e.target.value))}
+                                onChange={(e) => { markUsed(e.target.value); setSelectedTypeIdx(Number(e.target.value)); }}
                                 className="border border-gray-200 bg-[#F8FAFC] rounded-lg px-4 py-3 text-[#0F172A] font-medium focus:outline-none focus:border-[#0B2545] focus:ring-1 focus:ring-[#0B2545] transition-colors appearance-none"
                             >
                                 {automationTypes.map((type, idx) => (
@@ -136,7 +145,7 @@ export default function ROICalculatorClient() {
                                     type="number"
                                     min="0"
                                     value={monthlyToolCost}
-                                    onChange={(e) => setMonthlyToolCost(Number(e.target.value) || 0)}
+                                    onChange={(e) => { markUsed(e.target.value); setMonthlyToolCost(Number(e.target.value) || 0); }}
                                     className="border border-gray-200 bg-[#F8FAFC] rounded-lg pl-8 pr-4 py-3 w-full text-[#0F172A] font-medium focus:outline-none focus:border-[#0B2545] focus:ring-1 focus:ring-[#0B2545] transition-colors"
                                 />
                             </div>
@@ -199,9 +208,31 @@ export default function ROICalculatorClient() {
                 </div>
             </section>
 
+            {/* Next step after the result */}
+            <section className="pb-8 px-6 max-w-4xl mx-auto w-full relative z-10" aria-label="Next step">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+                    <Link
+                        href="/contact#book"
+                        data-cta="tool-result-call"
+                        data-cta-placement="roi-calculator"
+                        className="inline-flex items-center justify-center min-h-[44px] rounded-md bg-[#0F172A] px-5 py-3 text-white font-semibold hover:bg-[#0F172A]/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2545]"
+                    >
+                        Bring this number to a free 20-minute call
+                    </Link>
+                    <Link
+                        href="/blog/ai-operations-audit-checklist-australia"
+                        data-cta="not-ready-checklist"
+                        data-cta-placement="roi-calculator"
+                        className="inline-flex items-center min-h-[44px] text-[#0B2545] font-medium underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2545]"
+                    >
+                        Not ready to talk? Read the AI Operations Audit checklist
+                    </Link>
+                </div>
+            </section>
+
             {/* Opt-in */}
             <section className="pb-12 px-6 max-w-4xl mx-auto w-full relative z-10">
-                <InlineOptIn />
+                <InlineOptIn placement="roi-calculator" />
             </section>
 
             {/* SEO Content Block */}
@@ -211,7 +242,7 @@ export default function ROICalculatorClient() {
                     AI workflow automation ROI measures the value recovered from replacing manual, repetitive tasks with automated systems. For most owners and small teams, the biggest gains come from processes that involve data movement, decision routing, and repetitive communication: think lead research, CRM updates, report generation, and outbound follow-ups.
                 </p>
                 <p className="mb-6 leading-relaxed text-gray-600">
-                    This calculator uses your team size, hourly rate, and hours spent on manual tasks to estimate the dollar value of time your team would recover. The automation efficiency percentage is based on real-world observations across Make.com, n8n, and OpenAI-powered workflows. Most teams save 55% to 80% of the time they currently spend on automatable tasks.
+                    This calculator uses your team size, hourly rate, and hours spent on manual tasks to estimate the dollar value of time your team would recover. The efficiency percentage for each automation type is an assumption, not a measured result, so treat the output as a rough guide and test it against your own numbers.
                 </p>
                 <p className="leading-relaxed text-gray-600">
                     For a deeper breakdown of what to automate first, see the <Link href="/blog/how-to-audit-your-workflow-for-ai-automation" className="text-[#0B2545] font-medium hover:underline underline-offset-4">Workflow Automation Audit Guide →</Link> or the <Link href="/blog/ai-automation-stack-local-service-businesses-2026" className="text-[#0B2545] font-medium hover:underline underline-offset-4">AI Automation Stack for Business Owners →</Link>.

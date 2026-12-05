@@ -4,12 +4,16 @@ import type { ReactNode } from "react";
 import GlobalGridBackground from "./GlobalGridBackground";
 import { CallbackJump } from "./StickyCallback";
 
+/** The one label for the primary action, sitewide (docs/journey/GLOSSARY.md). */
+export const CALL_LABEL = "Book a free 20-minute call";
+
 /**
  * The one site-wide conversion action. Every primary CTA leads to the
  * booking page so visitors always end up at the same scheduling flow.
+ * `data-cta="discovery"` stays for analytics history; `placement` says which band produced the click.
  */
-export function CallLink({ label = "Book a Free Discovery Call", variant = "primary", className = "" }: { label?: string; variant?: "primary" | "light"; className?: string }) {
-  return <Link href="/contact#book" data-cta="discovery" className={`agency-button${variant === "light" ? " agency-button-light" : ""}${className ? ` ${className}` : ""}`}>{label} <span aria-hidden="true">↗</span></Link>;
+export function CallLink({ label = CALL_LABEL, variant = "primary", className = "", placement }: { label?: string; variant?: "primary" | "light"; className?: string; placement?: string }) {
+  return <Link href="/contact#book" data-cta="discovery" data-cta-placement={placement} className={`agency-button${variant === "light" ? " agency-button-light" : ""}${className ? ` ${className}` : ""}`}>{label} <span aria-hidden="true">↗</span></Link>;
 }
 
 /** Secondary text link that sits beside the primary CTA. */
@@ -17,22 +21,25 @@ export function SecondaryLink({ href, children }: { href: string; children: Reac
   return <Link href={href} className="hero-secondary">{children} <span aria-hidden="true">→</span></Link>;
 }
 
-/** The offer, stated the same way everywhere: free call → paid audit → build → optional support. */
+/** The four steps, named and priced the same way everywhere (docs/journey/GLOSSARY.md). */
+const OFFER_STEPS = [
+  ["Free", "Free 20-minute call", "/contact#book", "One task, the software it touches, and whether it is worth fixing."],
+  ["A$1,000 fixed price", "AI Operations Audit", "/ai-operations-audit", "We map up to two workflows and write a costed plan. You keep it either way."],
+  ["From A$3,500", "Build", "/ai-implementation", "We build and test it in your accounts, then train your team."],
+  ["From A$490 a month", "Support, optional", "/how-it-works#support", "Monitoring and fixes when a connected tool changes."],
+] as const;
+
+/** The offer: free call, audit, build, optional support. The full size adds one line per step. */
 export function OfferPath({ compact = false }: { compact?: boolean }) {
-  const steps = [
-    ["Free", "20-min discovery call", "/contact#book"],
-    ["A$1,000", "Fixed-scope audit", "/ai-operations-audit"],
-    ["From A$3,500", "Build · priced to your systems", "/ai-implementation"],
-    ["Optional", "Support from A$490/mo", "/how-it-works#support"],
-  ] as const;
   return (
-    <ol className={compact ? "offer-path offer-path-compact" : "offer-path"} aria-label="How engagements work">
-      {steps.map(([price, label, href], i) => (
+    <ol className={compact ? "offer-path offer-path-compact" : "offer-path"} aria-label="The four steps">
+      {OFFER_STEPS.map(([price, label, href, detail], i) => (
         <li key={label} data-reveal style={{ ["--d" as string]: `${i * 80}ms` }}>
           <Link href={href}>
             <span className="offer-step">{String(i + 1).padStart(2, "0")}</span>
             <span className="offer-price">{price}</span>
             <span className="offer-label">{label}</span>
+            {!compact && <span className="offer-detail">{detail}</span>}
           </Link>
         </li>
       ))}
@@ -65,18 +72,24 @@ export function PageHero({ kicker, title, lead, actions, visual, children, id }:
   );
 }
 
-export function Closing({ title = "Know a process that’s taking too much time?", copy = "Tell us what’s happening. On a free 20-minute call we’ll work out whether an AI implementation is worthwhile and what the next step should be." }: { title?: string; copy?: string }) {
+/**
+ * The end of every page: the button, plus the call-back alternative for the same step.
+ * Pass `offer={false}` where the page already shows the full OfferPath (the homepage), and
+ * `notReady={false}` where the page already shows the NotReady block.
+ */
+export function Closing({ title = "Bring one task that eats your week.", copy = "Twenty minutes, free, with the person who would build it. You’ll know whether it is worth fixing.", offer = true, placement = "close", notReady = true }: { title?: string; copy?: string; offer?: boolean; placement?: string; notReady?: boolean }) {
   return (
     <section className="agency-close">
       <GlobalGridBackground />
-      <div className="agency-wrap close-inner">
+      <div className={offer ? "agency-wrap close-inner" : "agency-wrap close-inner close-inner-solo"}>
         <div>
           <p className="kicker">Next step</p>
           <h2 data-reveal>{title}</h2>
           <p data-reveal>{copy}</p>
-          <div className="hero-actions"><CallLink /><SecondaryLink href="/ai-operations-audit">See what the A$1,000 audit includes</SecondaryLink></div>
+          <div className="hero-actions"><CallLink placement={placement} /><SecondaryLink href="/contact#callback">Ask us to call you</SecondaryLink></div>
+          {notReady && <p className="close-not-ready" data-reveal>Not ready to talk yet? Read the <Link href="/blog/ai-operations-audit-checklist-australia" data-cta="not-ready-checklist" data-cta-placement={placement}>AI Operations Audit checklist</Link> or work out <Link href="/tools/missed-call-calculator" data-cta="not-ready-calculator" data-cta-placement={placement}>what missed calls cost you</Link>. No email needed.</p>}
         </div>
-        <OfferPath compact />
+        {offer && <OfferPath compact />}
       </div>
     </section>
   );

@@ -39,7 +39,7 @@ export function hubspotNoteBody(lead: Lead, receivedAt = new Date()) {
     ["Consent", lead.consent],
     ["Received", receivedAt.toISOString()],
   ];
-  return `<p><strong>Discovery call request (website)</strong></p>` +
+  return `<p><strong>Free call request (website)</strong></p>` +
     `<p>${escapeHtml(lead.problem).replace(/\n/g, "<br>")}</p>` +
     `<ul>${rows.map(([label, value]) => `<li><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value)}</li>`).join("")}</ul>` +
     `<p>Stage: New enquiry. Move to “Discovery booked” only after a time is confirmed.</p>`;

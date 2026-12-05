@@ -8,12 +8,12 @@ export const pricingPages: TopicPage[] = [
     name: "Pricing",
     summary: "A free 20-minute call, a A$1,000 audit, builds from A$3,500 and support from A$490 a month, with running costs billed to you directly.",
     title: "Pricing for AI and automation in Australia",
-    description: "What bajwaa.dev charges in AUD: a free call, a A$1,000 audit, builds from A$3,500 and support from A$490 a month, plus the running costs you pay directly.",
+    description: "What bajwaa.dev charges in AUD: a free 20-minute call, a A$1,000 audit, builds from A$3,500, support from A$490 a month and running costs you pay directly.",
     kicker: "Pricing",
-    h1: "bajwaa.dev pricing: audit, builds and support",
+    h1: "bajwaa.dev pricing: free call, audit, build and support",
     lead: "Four stages, each priced before it starts. You can stop after any of them, and the software accounts stay in your business's name.",
     answer: [
-      "A first call is free and takes 20 minutes. The AI Operations Audit is a fixed A$1,000. A build starts at A$3,500 for one workflow across one or two systems, and support starts at A$490 a month. All prices are in AUD, and we confirm the total payable in writing before any work starts.",
+      "The free 20-minute call costs nothing. The AI Operations Audit is A$1,000 fixed price. A build starts at A$3,500 for one workflow across one or two systems, and support starts at A$490 a month. All prices are in AUD, and we confirm the total payable in writing before any work starts.",
       "On top of that you pay the software and usage costs directly to each vendor: an automation platform, AI model usage and, for phone work, numbers, SMS and call minutes. For one text-based workflow that is often under A$100 a month. We work remotely across Australia. For what AI automation costs in general, including the prices other Australian agencies publish, read our [AI automation cost guide](/blog/ai-implementation-cost-australia).",
     ],
     sections: [
@@ -22,31 +22,31 @@ export const pricingPages: TopicPage[] = [
         heading: "The four stages",
         columns: ["Stage", "Price", "Typical time", "What you leave with"],
         rows: [
-          ["Discovery call", "Free", "20 minutes", "Whether there is a workflow worth looking at, and an honest no if there is not"],
-          ["[AI Operations Audit](/ai-operations-audit)", "A$1,000 fixed", "Target five business days once payment, intake and access are complete", "Workflow maps, a feasibility check against your systems, a costed first build and a 30, 60 and 90-day plan"],
-          ["Implementation", "From A$3,500", "About 2 to 6 weeks, depending on systems and how quickly your team can test", "A tested workflow running in accounts you own, with documentation and a handover session"],
-          ["Support", "From A$490 a month", "Monthly, after handover", "Monitoring, fixes when a connected tool changes, and small adjustments"],
+          ["Free 20-minute call", "Free", "20 minutes", "Whether there is a workflow worth looking at, and an honest no if there is not"],
+          ["[AI Operations Audit](/ai-operations-audit)", "A$1,000 fixed price", "About five business days once payment, intake and access are complete", "Workflow maps, a feasibility check against your systems, a costed first build and a 30, 60 and 90-day plan"],
+          ["Build", "From A$3,500", "Usually 2 to 6 weeks, depending on systems and how quickly your team can test", "A tested workflow running in accounts you own, with documentation and a handover session"],
+          ["Support", "Optional, from A$490 a month", "Monthly, after handover", "Monitoring, fixes when a connected tool changes, and small adjustments"],
         ],
-        note: "The audit is optional. If you can already show us the workflow and name the systems, we can quote the build directly. See [how it works](/how-it-works) for each step in order.",
+        note: "Most clients start with the audit. If you can already show us the workflow and name the systems, we quote the build directly. See [how it works](/how-it-works) for each step in order.",
       },
       {
         type: "cards",
         heading: "What each stage includes",
         items: [
           {
-            title: "Discovery call, free",
+            title: "Free 20-minute call",
             copy: "Twenty minutes on one recurring task: how it runs now, which software is involved and roughly how often it happens. If a built-in feature or a cheap app would do the job, we say so on the call.",
           },
           {
-            title: "Audit, A$1,000",
+            title: "AI Operations Audit, A$1,000 fixed price",
             copy: "One team, up to two workflows and up to three systems, with two working sessions with your people. We trace the real work, check what your software's API and connectors allow, and write a costed plan. You keep the report whether or not you build with us.",
           },
           {
-            title: "Implementation, from A$3,500",
+            title: "Build, from A$3,500",
             copy: "A written scope, acceptance tests and a fixed quote before we start. We build in your accounts, test against real examples from your business, train the people who will use it and hand over documentation.",
           },
           {
-            title: "Support, from A$490 a month",
+            title: "Support, optional, from A$490 a month",
             copy: "Monitoring of the workflows named in your agreement, responding to failures and replaying failed tasks, fixes when a tool changes its fields or limits, and a short note on what changed. New workflows are quoted separately.",
           },
         ],
@@ -101,20 +101,20 @@ export const pricingPages: TopicPage[] = [
     ],
     faq: [
       [
-        "Do I need an AI audit first?",
-        "No. The audit suits owners who know something is slow but not which workflow to fix first, or who are unsure what their software allows. If you can already show the workflow and name the systems, we can quote the build directly.",
+        "Do I need the audit first?",
+        "Most clients start with the audit. If you can already show us the workflow and name the systems, we quote the build directly. The audit suits owners who know something is slow but not which workflow to fix first, or who are unsure what their software allows.",
       ],
       [
         "Who owns the workflows or IP when the project ends?",
         "We favour client-owned accounts, so the workflows, numbers and data sit in your business's accounts from day one. Your agreement sets out access, ownership and documentation before the build starts.",
       ],
       [
-        "What does a monthly AI support retainer cover?",
-        "Ours covers monitoring of the agreed workflows, fixing breakages when a vendor changes an API or a field, replaying failed tasks and small adjustments. New workflows and out-of-hours cover are quoted separately unless the agreement includes them.",
+        "What does monthly support cover?",
+        "Support covers monitoring of the agreed workflows, fixing breakages when a vendor changes an API or a field, replaying failed tasks and small adjustments. New workflows and out-of-hours cover are quoted separately unless the agreement includes them.",
       ],
       [
         "How long does an AI automation project take?",
-        "The audit targets five business days once payment, intake and access are complete. A build usually takes about 2 to 6 weeks, and the biggest variable is how quickly your team can test with real examples.",
+        "The audit takes about five business days once payment, intake and access are complete. A build usually takes 2 to 6 weeks, and the biggest variable is how quickly your team can test with real examples.",
       ],
     ],
     sources: [

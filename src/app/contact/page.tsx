@@ -4,21 +4,22 @@ import CallbackForm from "@/components/CallbackForm";
 import ContactForm from "@/components/ContactForm";
 import { OfferPath, PageHero } from "@/components/Agency";
 import BookingOptions from "@/components/inbound/BookingOptions";
+import NotReady from "@/components/inbound/NotReady";
 import { agencyEmail } from "@/lib/discovery";
 import { calendarEmbed, calendarLink } from "@/lib/lead-intake";
 import { decodeCallReceipt } from "@/lib/scheduling";
 import { PHONE, phoneHref } from "@/lib/site-identity";
 import "./contact.css";
 
-const title = "Book a Free 20-Minute AI Discovery Call";
-const description = "Request a free 20-minute discovery call about an admin task, CRM workflow or integration for your Australian business. Pick a time; we confirm by email.";
+const title = "Book a free 20-minute call about AI and automation";
+const description = "Book a free 20-minute call about one admin task, enquiry or quote follow-up in your Australian business. We confirm by email within one business day.";
 export const metadata = pageMetadata("/contact", title, description);
 
 const agenda = [
   ["Your process", "Who does the task today, how often, and which systems it touches."],
   ["Where it slows down", "The retyping, chasing and checking that eats the time."],
   ["Is AI worth it here?", "An honest view on whether automation or an AI step would help, or not."],
-  ["The next step", "If it fits, what the A$1,000 fixed-scope audit would cover. No obligation."],
+  ["The next step", "If it is worth fixing, what the A$1,000 AI Operations Audit would cover. You decide after the call."],
 ] as const;
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ status?: string; request?: string }> }) {
@@ -37,11 +38,11 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
 
   return <div className="agency contact-page">
     <PageHero
-      kicker="Free 20-minute discovery call"
+      kicker="Free 20-minute call"
       title={<>Bring us one task that <em>eats your week.</em></>}
       lead="A short video call with the person who would do the work. We look at one recurring task and tell you honestly whether AI or automation is worth it. Remote, Australia-wide."
       actions={<>
-        <a href="#enquiry" className="agency-button">{calendar ? "Book your call" : "Request a call time"} <span aria-hidden="true">↓</span></a>
+        <a href="#enquiry" className="agency-button">Book a free 20-minute call <span aria-hidden="true">↓</span></a>
         <span className="hero-note">Free · 20 minutes · No sales sequence</span>
       </>}
     >
@@ -65,7 +66,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <section aria-labelledby="after-title">
           <h2 id="after-title">After you send a request</h2>
           <p>We aim to reply within one business day (AEST/AWST) to confirm a time with a video-call link. That’s a target, not a guarantee. If we can’t make the times you picked, we’ll suggest others.</p>
-          <p>Prefer email? <a href={`mailto:${agencyEmail}?subject=Discovery%20call%20request`}>{agencyEmail}</a></p>
+          <p>Prefer email? <a href={`mailto:${agencyEmail}?subject=Free%20call%20request`}>{agencyEmail}</a></p>
           {tel && <p>Prefer to call? <a href={tel}>{PHONE}</a></p>}
         </section>
       </div>
@@ -73,6 +74,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         {callbackState !== undefined && <CallbackForm placement="contact" initialState={callbackState} />}
         {calendar && <BookingOptions calendar={calendar} embed={embed} />}
         <ContactForm initialState={callbackState === undefined ? formState : undefined} initialRequest={request} calendar={calendar} />
+        <NotReady variant="checklist" placement="contact" />
       </div>
     </div>
   </div>;

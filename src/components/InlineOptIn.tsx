@@ -1,104 +1,104 @@
 "use client";
 
-import { useState } from "react";
-import localFont from "next/font/local";
+import { useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
+import { agencyEmail } from "@/lib/discovery";
+import { funnelEvent } from "@/lib/funnel-events";
 
-const syne = localFont({
-    src: "../fonts/syne-normal-400-800.woff2",
-    weight: "400 800",
-    preload: false,
-    variable: "--font-syne",
-    display: "swap",
-});
+type Status = "idle" | "loading" | "success" | "error";
 
-const dmSans = localFont({
-    src: "../fonts/dm-sans-normal-100-1000.woff2",
-    weight: "100 1000",
-    preload: false,
-    variable: "--font-dm-sans",
-    display: "swap",
-});
-
-export default function InlineOptIn() {
+/**
+ * Optional email opt-in for new guides and calculators. Posts to /api/subscribe (Kit).
+ * `placement` is a short non-personal label, for example "roi-calculator". It is sent
+ * with the analytics events and to the route, which tags the subscriber in Kit only when
+ * KIT_TAG_IDS maps that label to a tag.
+ */
+export default function InlineOptIn({ placement = "tools" }: { placement?: string }) {
     const [email, setEmail] = useState("");
-    const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+    const [status, setStatus] = useState<Status>("idle");
     const [errorMessage, setErrorMessage] = useState("");
+    const started = useRef(false);
 
-    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        if (status === "loading") return;
         setStatus("loading");
         setErrorMessage("");
 
+        let reason = "network";
         try {
             const res = await fetch("/api/subscribe", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email, tags: ["blog-optin"] }),
+                body: JSON.stringify({ email, placement }),
             });
-
-            if (!res.ok) {
-                const data = await res.json();
-                throw new Error(data.error || "Failed to submit");
+            if (res.ok) {
+                setStatus("success");
+                setEmail("");
+                funnelEvent("optin_submit_success", { placement });
+                return;
             }
+            reason = res.status === 400 ? "invalid" : "unavailable";
+        } catch { /* Network failure: reason stays "network". */ }
 
-            setStatus("success");
-            setEmail("");
-        } catch (error: unknown) {
-            setStatus("error");
-            setErrorMessage(error instanceof Error ? error.message : "Something went wrong");
-        }
+        setStatus("error");
+        setErrorMessage(reason === "invalid"
+            ? "Please check the email address and try again."
+            : `We couldn’t add you just now. Please try again later, or email ${agencyEmail}.`);
+        funnelEvent("optin_submit_error", { placement, reason });
     };
 
-    if (status === "success") {
-        return (
-            <div className={`my-8 bg-[#E8F1F8] border border-[#D1E4F0] rounded-lg px-7 py-6 w-full ${syne.variable} ${dmSans.variable} font-sans flex items-center justify-center min-h-[140px]`}>
-                <div className="flex items-center gap-3 text-[#0D1B2A]">
-                    <svg className="w-6 h-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span className="font-bold font-syne text-lg">On its way. Check your inbox.</span>
-                </div>
-            </div>
-        );
-    }
-
     return (
-        <div className={`my-8 bg-[#E8F1F8] border border-[#D1E4F0] rounded-lg px-7 py-6 w-full ${syne.variable} ${dmSans.variable} font-sans`}>
-            <div className="flex flex-col gap-2 mb-5">
-                <h3 className="text-[16px] font-bold text-[#0D1B2A] font-syne leading-tight m-0">
-                    Get AI Implementation OS Insights
-                </h3>
-                <p className="text-[13px] text-[#0D1B2A]/60 font-sans leading-relaxed m-0">
-                    Practical frameworks, response templates, and system architecture for service businesses. Delivered to your inbox.
-                </p>
-            </div>
+        <div className="my-8 bg-[#E8F1F8] border border-[#D1E4F0] rounded-lg px-7 py-6 w-full text-[#0D1B2A]">
+            <h3 className="text-[16px] font-bold leading-tight m-0">Get new guides and calculators by email</h3>
+            <p className="text-[14px] text-[#3B4A5C] leading-relaxed mt-2 mb-0">
+                About once a month, from Shahzaib. Unsubscribe any time. See our <Link href="/privacy" className="underline underline-offset-4 text-[#1F4E6B]">privacy notice</Link>.
+            </p>
 
-            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
-                <input
-                    type="email"
-                    required
-                    placeholder="your@email.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    disabled={status === "loading"}
-                    className="flex-1 bg-white border border-[#D1E4F0] rounded-md px-4 py-2.5 text-[14px] text-[#0D1B2A] placeholder:text-[#0D1B2A]/40 font-medium focus:outline-none focus:border-[#2D6A8F] focus:ring-1 focus:ring-[#2D6A8F] disabled:opacity-50"
-                />
-                <button
-                    type="submit"
-                    disabled={status === "loading"}
-                    className="bg-[#0D1B2A] text-white px-5 py-2.5 rounded-md font-medium hover:bg-[#0D1B2A]/90 transition-colors whitespace-nowrap disabled:bg-[#0D1B2A]/50 text-[13px] font-sans h-full shrink-0"
+            {status !== "success" && (
+                <form
+                    onSubmit={handleSubmit}
+                    onFocus={() => {
+                        if (!started.current) { started.current = true; funnelEvent("optin_start", { placement }); }
+                    }}
+                    className="flex flex-col sm:flex-row gap-3 mt-5"
                 >
-                    {status === "loading" ? "Sending..." : "Send It →"}
-                </button>
-            </form>
-
-            <div className="mt-3 text-[11px] text-[#0D1B2A]/40 font-sans">
-                No spam. Unsubscribe anytime.
-            </div>
-            
-            {errorMessage && (
-                <p className="text-red-600 text-[12px] mt-2 font-medium m-0">{errorMessage}</p>
+                    <label className="sr-only" htmlFor={`optin-email-${placement}`}>Email address</label>
+                    <input
+                        id={`optin-email-${placement}`}
+                        type="email"
+                        required
+                        autoComplete="email"
+                        placeholder="you@example.com.au"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        disabled={status === "loading"}
+                        aria-invalid={status === "error" || undefined}
+                        aria-describedby={status === "error" ? `optin-error-${placement}` : undefined}
+                        className="flex-1 min-h-[44px] bg-white border border-[#8FAFC4] rounded-md px-4 py-2.5 text-[14px] text-[#0D1B2A] placeholder:text-[#526074] font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D6A8F] disabled:opacity-50"
+                    />
+                    <button
+                        type="submit"
+                        disabled={status === "loading"}
+                        className="min-h-[44px] bg-[#0D1B2A] text-white px-5 py-2.5 rounded-md font-medium hover:bg-[#0D1B2A]/90 transition-colors whitespace-nowrap disabled:bg-[#0D1B2A]/50 text-[14px] shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2D6A8F]"
+                    >
+                        {status === "loading" ? "Sending…" : "Email me new guides"}
+                    </button>
+                </form>
             )}
+
+            <div role="status" aria-live="polite" className="mt-3">
+                {status === "success" && (
+                    <p className="text-[15px] font-semibold m-0">
+                        Thanks, we have your email. If a confirmation email arrives, open it and confirm so the guides can reach you.
+                    </p>
+                )}
+            </div>
+            <div role="alert">
+                {status === "error" && errorMessage && (
+                    <p id={`optin-error-${placement}`} className="text-[#9F1D1D] text-[13px] mt-2 mb-0 font-medium">{errorMessage}</p>
+                )}
+            </div>
         </div>
     );
 }

@@ -4,12 +4,14 @@ import { Menu, Moon, Sun, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
+import { CALL_LABEL } from "./Agency";
 
+// Insights lives in the footer. Pricing is one click from every page.
 const navigation = [
-  ["/ai-implementation", "What We Do"],
-  ["/how-it-works", "How It Works"],
+  ["/ai-implementation", "What we do"],
+  ["/how-it-works", "How it works"],
+  ["/pricing", "Pricing"],
   ["/work", "Work"],
-  ["/blog", "Insights"],
   ["/about", "About"],
 ];
 
@@ -50,7 +52,7 @@ export default function Header() {
             <Moon className="theme-light" size={17} aria-hidden="true" />
             <Sun className="theme-dark" size={17} aria-hidden="true" />
           </button>
-          <Link href="/contact#book" data-cta="header" className="agency-button nav-book" onClick={() => setOpen(false)}>Book a Free Discovery Call <span aria-hidden="true">↗</span></Link>
+          <Link href="/contact#book" data-cta="header" data-cta-placement="header" className="agency-button nav-book" aria-label={CALL_LABEL} onClick={() => setOpen(false)}><span className="nav-book-full" aria-hidden="true">{CALL_LABEL}</span><span className="nav-book-short" aria-hidden="true">Book a free call</span> <span className="nav-book-arrow" aria-hidden="true">↗</span></Link>
           <button type="button" className="nav-toggle" aria-label={open ? "Close menu" : "Menu"} aria-expanded={open} aria-controls="agency-nav" onClick={() => setOpen(!open)}>
             {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>

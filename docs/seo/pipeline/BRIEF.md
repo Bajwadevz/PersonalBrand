@@ -12,6 +12,7 @@ There is no Google algorithm update that rewards long queries as such. The chang
 - `docs/seo/pipeline/LOG.md`: one block per run, newest last.
 - `docs/seo/pipeline/index-queue.md`: URLs waiting for a Google indexing request. The daily indexing task works through it.
 - `docs/seo/writer-brief.md` and `docs/seo/writing-style-guide.md`: how to write. All rules apply.
+- `docs/journey/GLOSSARY.md`: the one name for each step, price format and button label. `check:copy` fails on retired names.
 - `docs/seo/round-3-plan.md`: earlier decisions, the round 4 backlog and its months.
 - Repo: `/Users/shahzaibbajwa/Documents/BajwaDev/Personal Brand/PersonalBrand`, branch `agency-australia`. Pushing `main` deploys production on Vercel.
 

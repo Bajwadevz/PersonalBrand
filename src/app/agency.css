@@ -81,7 +81,8 @@ html.dark { color-scheme: dark; }
   transition: background-color .2s, box-shadow .2s;
 }
 .agency-button:hover { background: #245a7a; box-shadow: 0 5px 20px rgb(45 106 143 / 30%); }
-.nav-book { border-radius: 999px; min-height: 40px; padding: 8px 14px; font-size: .81rem; box-shadow: none; }
+.nav-book { border-radius: 999px; min-height: 40px; padding: 8px 14px; font-size: .81rem; box-shadow: none; white-space: nowrap; }
+.nav-book-short { display: none; }
 .theme-toggle, .nav-toggle {
   display: grid;
   width: 42px;
@@ -227,7 +228,8 @@ html.dark { color-scheme: dark; }
   .header-inner > a img { width: 19px; height: 19px; }
   .header-inner > a span { font-size: .88rem; }
   .nav-book { font-size: .69rem; padding: 7px 9px; min-height: 44px; }
-  .nav-book span { display: none; }
+  .nav-book .nav-book-arrow, .nav-book .nav-book-full { display: none; }
+  .nav-book .nav-book-short { display: inline; }
   .theme-toggle, .nav-toggle { width: 44px; height: 44px; }
   .agency-hero { margin-top: -72px; padding-top: 72px; }
   .agency-hero h1 { font-size: clamp(2.65rem, 11.4vw, 4.4rem); }
@@ -507,3 +509,5 @@ html.dark { color-scheme: dark; }
 @media (prefers-reduced-motion: no-preference) {
   .perspective-grid::after { animation: grid-light 2.4s cubic-bezier(.2,.72,.2,1) both; }
 }
+.agency-close p.close-not-ready { margin: 22px 0 0; font-size: .95rem; }
+.close-not-ready a { color: var(--accent-text); text-decoration: underline; text-underline-offset: .2em; }

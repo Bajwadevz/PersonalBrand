@@ -4,16 +4,16 @@
  * Week positions are illustrative ranges, not a commitment.
  */
 const rows = [
-  { n: "01", label: "Discover", note: "20 min", start: 0, span: 0.6, kind: "dot" },
-  { n: "02", label: "Audit", note: "~1 to 2 wks", start: 0.6, span: 1.6, kind: "bar" },
-  { n: "03", label: "Implement", note: "~2 to 6 wks", start: 2.4, span: 4.4, kind: "bar" },
+  { n: "01", label: "Free call", note: "20 min", start: 0, span: 0.6, kind: "dot" },
+  { n: "02", label: "Audit", note: "~5 days", start: 0.6, span: 1.0, kind: "bar" },
+  { n: "03", label: "Build", note: "~2 to 6 wks", start: 1.8, span: 4.8, kind: "bar" },
   { n: "04", label: "Support", note: "monthly", start: 6.8, span: 1.2, kind: "open" },
 ] as const;
 const WEEKS = 8;
 
 export default function EngagementGantt() {
   return (
-    <figure className="hiw-gantt glass" aria-label="Indicative engagement timeline: a 20-minute discovery call, an audit of about one to two weeks, implementation of about two to six weeks, then optional monthly support.">
+    <figure className="hiw-gantt glass" aria-label="Indicative engagement timeline: a free 20-minute call, an audit of about five business days, a build of usually two to six weeks, then optional monthly support.">
       <figcaption className="hiw-gantt-cap">
         <span>Typical engagement</span>
         <span className="hiw-tag">Indicative</span>

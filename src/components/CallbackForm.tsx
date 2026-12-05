@@ -60,7 +60,7 @@ export default function CallbackForm({ placement, initialState = "" }: { placeme
       // Keep the panel at its current height so the shorter confirmation does not move the page.
       if (status === "saved" || status === "duplicate") setHoldHeight(panel.current?.offsetHeight);
       setState(status);
-      if (status === "saved") funnelEvent("callback_form_submit_success", { placement });
+      if (status === "saved") funnelEvent("callback_form_submit_success", { placement, page: window.location.pathname });
       else if (status !== "duplicate") funnelEvent("callback_form_submit_error", { placement, reason: status });
     } catch { setState("unavailable"); funnelEvent("callback_form_submit_error", { placement, reason: "network" }); }
     finally { sending.current = false; }
@@ -70,11 +70,12 @@ export default function CallbackForm({ placement, initialState = "" }: { placeme
     {complete ? <div className="request-received callback-received">
       <p className="kicker">{state === "duplicate" ? "Already received" : "Request received"}</p>
       <h2 tabIndex={-1} id="callback-received-title">{state === "duplicate" ? "We already have this request" : "We’ll call you back"}</h2>
-      <p>A person reads your note, then rings the number you gave. We aim to call within one business day (AEST/AWST). That’s a target, not a guarantee.</p>
+      <p>Shahzaib reads your note, then rings the number you gave. We aim to call within one business day (AEST/AWST). That’s a target, not a guarantee.</p>
+      <p>If we miss you, we’ll try again. If you left an email address, we’ll also email you to find a better time.</p>
       <p>No call after a business day, or need to change something? Email <a href={mailto}>{agencyEmail}</a>.</p>
     </div> : <div className="callback-inner">
       <div className="callback-intro">
-        <p className="kicker">Call-back request</p>
+        <p className="kicker">Free 20-minute call</p>
         <h2 id="callback-title">Rather we call you?</h2>
         <p>Leave your number and a line about what you need help with. We aim to call back within one business day (AEST/AWST).</p>
       </div>

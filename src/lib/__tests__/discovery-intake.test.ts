@@ -16,7 +16,7 @@ afterEach(() => {
 function submit(visitor: string, fields: Record<string, string> = {}, headers: Record<string, string> = {}, extra: [string, string][] = []) {
   const body = new URLSearchParams({
     name: "Example Contact", email: `${visitor}@example.test`, company: "Example Company", region: "WA",
-    teamSize: "2 to 10", problem: "We copy the same job details twice.", consent: "yes",
+    teamSize: "5 to 20", problem: "We copy the same job details twice.", consent: "yes",
     times: "tue-am", timezone: "Australia/Perth", ...fields,
   });
   for (const [key, value] of extra) body.append(key, value);
@@ -129,7 +129,7 @@ test("the short form needs only name, email, task, consent and one tap for any t
   assert.equal((await response.json()).state, "saved");
   const payload = JSON.parse(delivered);
   assert.equal(payload.preferredTimes, "Any time this week");
-  assert.equal(payload.subject, "Discovery call request: Example Contact");
+  assert.equal(payload.subject, "Free call request: Example Contact");
   assert.match(payload.callRequest, /^Any time this week, in Perth/);
   assert.equal(payload.heardFrom, undefined);
 
@@ -138,7 +138,7 @@ test("the short form needs only name, email, task, consent and one tap for any t
   const both = JSON.parse(delivered);
   assert.equal(both.preferredTimes, "Wednesday afternoon (2 to 5pm)");
   assert.equal(both.heardFrom, "ChatGPT or another AI assistant");
-  assert.equal(both.subject, "Discovery call request: Example Contact");
+  assert.equal(both.subject, "Free call request: Example Contact");
 
   globalThis.fetch = async () => { throw new Error("unexpected network call"); };
   assert.equal((await submit("short-form-bad", { ...minimal, heardFrom: "billboard" })).status, 422);

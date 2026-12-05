@@ -39,6 +39,14 @@ const nextConfig: NextConfig = {
       { source: '/blog/ai-automation-for-sales-professionals-a-practical-guide', destination: '/blog/quote-follow-up-automation-tradies', permanent: true },
     ];
   },
+  async rewrites() {
+    return {
+      // Markdown twins for agents (docs/journey/agent-markdown-test.md). beforeFiles so it wins over /blog/[slug].
+      beforeFiles: [
+        { source: '/blog/:slug([a-z0-9-]+)\\.md', destination: '/agent-md/blog/:slug' },
+      ],
+    };
+  },
   async headers() {
     return [
       {

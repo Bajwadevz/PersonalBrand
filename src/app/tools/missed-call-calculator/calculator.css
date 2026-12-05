@@ -49,6 +49,8 @@
 .mcc-copy { display: grid; gap: 16px; }
 .mcc-copy p, .mcc-method dd { max-width: 68ch; color: var(--ink); font-size: 1.03rem; line-height: 1.7; }
 .agency .mcc-a { color: var(--accent-text); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.mcc-next { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.5rem; }
+.mcc-next .mcc-a { display: inline-flex; align-items: center; min-height: 44px; }
 .mcc-method { display: grid; margin: 0; }
 .mcc-method > div { display: grid; gap: 4px; padding: 14px 0; border-top: 1px solid var(--line); }
 .mcc-method dt { font-weight: 700; }

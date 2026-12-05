@@ -149,7 +149,7 @@ function getResult(score: number): Result {
       nextSteps: [
         "Audit your existing automations for single points of failure. Add error handling and fallback logic to your top 3 workflows.",
         "Read the guide on designing AI workflows that actually ship: most owner-built automations break at deployment, not design.",
-        "Book a discovery call. At your stage, a second set of eyes on your architecture will move you forward faster than more solo building.",
+        "Book a free 20-minute call. At your stage, a second set of eyes on your architecture will move you forward faster than more solo building.",
       ],
       ctaLabel: "Join the Waitlist →",
       ctaHref: "/product",

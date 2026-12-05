@@ -90,9 +90,9 @@ export default function Page() {
       </>}
     >
       <section className="agency-wrap agency-section" aria-labelledby="adelaide-answer">
-        <p className="kicker">AI consulting in Adelaide</p>
+        <p className="kicker">AI automation agency for Adelaide</p>
         <h2 id="adelaide-answer" data-reveal>What an AI consultant does for an Adelaide business.</h2>
-        <p className="section-lead">bajwaa.dev is an AI consultant and automation agency that works with Adelaide and South Australian businesses remotely. We look at one recurring job in your week, such as chasing job notes before invoicing or following up quotes, and connect the software you already use so most of it happens on its own. A person approves anything that sends money or messages a customer. The call is free, the audit is a fixed A$1,000 and builds start at A$3,500.</p>
+        <p className="section-lead">bajwaa.dev is an AI automation agency that works with Adelaide and South Australian businesses remotely. We look at one recurring job in your week, such as chasing job notes before invoicing or following up quotes, and connect the software you already use so most of it happens on its own. A person approves anything that sends money or messages a customer. The 20-minute call is free, the audit is A$1,000 fixed price and builds start from A$3,500.</p>
         <p className="section-lead">We do not have an Adelaide office or anyone on the ground in South Australia, and we do not do site visits. If you would rather work with a local firm, the South Australian Government’s AI Capability Directory lists them.</p>
       </section>
 
@@ -177,9 +177,9 @@ export default function Page() {
             <p>None of that is your problem. You choose up to three weekday slots between 9am and 5pm Adelaide time on the booking form, and we aim to confirm one within a business day.</p>
           </div>
           <ol className="city-steps">
-            <li data-reveal><h3>Free call</h3><p>20 minutes on video about one job in your week and the systems it touches.</p></li>
-            <li data-reveal><h3>Audit</h3><p>Two working sessions on screen share with the people who do the work, then a written plan and quote.</p></li>
-            <li data-reveal><h3>Build and test</h3><p>Built in your simPRO, AroFlo, Xero or other accounts and tested on real jobs.</p></li>
+            <li data-reveal><h3>Free 20-minute call</h3><p>On video, about one job in your week and the systems it touches.</p></li>
+            <li data-reveal><h3>AI Operations Audit</h3><p>Two working sessions on screen share with the people who do the work, then a written plan and quote.</p></li>
+            <li data-reveal><h3>Build</h3><p>Built in your simPRO, AroFlo, Xero or other accounts and tested on real jobs.</p></li>
             <li data-reveal><h3>Handover</h3><p>A recorded walkthrough and written steps, so the office and the field both know what changed.</p></li>
           </ol>
         </div>

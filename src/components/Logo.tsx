@@ -6,11 +6,11 @@ export default function Logo() {
         <Link
             href="/"
             className="flex items-center gap-2 group transition-opacity hover:opacity-70"
-            aria-label="Bajwaa Dev Home"
+            aria-label="bajwaa.dev home"
         >
             <Image
                 src="/wave-icon.svg"
-                alt="Bajwaa Dev wave logo"
+                alt="bajwaa.dev logo"
                 width={24}
                 height={24}
                 className="flex-shrink-0"

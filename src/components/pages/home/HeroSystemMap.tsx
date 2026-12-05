@@ -1,7 +1,7 @@
 /**
- * Hero illustration: AI implementation in a business, shown generically. Inputs
- * (email, documents, calls) flow through AI + rules with human approval into
- * business systems, and the team is trained to own it. Pure SVG + CSS.
+ * Hero illustration: the customer journey the homepage describes. Calls, forms and
+ * quotes flow through AI and your rules, a person confirms what matters, and the job
+ * and invoice come from the same record. Pure SVG + CSS.
  * The static map is always visible; the travelling pulses only run under
  * `.motion-ok` (see home.css), and pause while off screen via data-ambient.
  */
@@ -11,13 +11,13 @@ type Layout = { viewBox: string; nodes: MapNode[]; inbound: string[]; outbound: 
 const desktop: Layout = {
   viewBox: "0 0 960 300",
   nodes: [
-    { id: "email", x: 30, y: 17, w: 180, h: 56, title: "Emails & forms", lines: ["Enquiries, requests"], kind: "source" },
-    { id: "docs", x: 30, y: 97, w: 180, h: 56, title: "Documents", lines: ["Quotes, invoices, PDFs"], kind: "source" },
-    { id: "calls", x: 30, y: 177, w: 180, h: 56, title: "Calls & notes", lines: ["Meetings, voicemail"], kind: "source" },
-    { id: "hub", x: 375, y: 72, w: 210, h: 106, title: "AI + your rules", lines: ["Understand · decide · draft", "People approve what matters", "Every step logged"], kind: "hub" },
-    { id: "crm", x: 750, y: 17, w: 180, h: 56, title: "CRM & sales", lines: ["Records kept current"], kind: "dest" },
-    { id: "ops", x: 750, y: 97, w: 180, h: 56, title: "Finance & ops", lines: ["Jobs, invoices, orders"], kind: "dest" },
-    { id: "reports", x: 750, y: 177, w: 180, h: 56, title: "Reports", lines: ["Answers, not spreadsheets"], kind: "dest" },
+    { id: "calls", x: 30, y: 17, w: 180, h: 56, title: "Calls", lines: ["Missed and after hours"], kind: "source" },
+    { id: "forms", x: 30, y: 97, w: 180, h: 56, title: "Forms and email", lines: ["Website enquiries"], kind: "source" },
+    { id: "quotes", x: 30, y: 177, w: 180, h: 56, title: "Quotes", lines: ["Sent, awaiting reply"], kind: "source" },
+    { id: "hub", x: 375, y: 72, w: 210, h: 106, title: "AI and your rules", lines: ["Reply · sort · follow up", "People approve what matters", "Every step logged"], kind: "hub" },
+    { id: "jobs", x: 750, y: 17, w: 180, h: 56, title: "Job software", lines: ["ServiceM8, simPRO"], kind: "dest" },
+    { id: "invoice", x: 750, y: 97, w: 180, h: 56, title: "Xero or MYOB", lines: ["Invoice from the same job"], kind: "dest" },
+    { id: "office", x: 750, y: 177, w: 180, h: 56, title: "Your office", lines: ["Confirms times and prices"], kind: "dest" },
     { id: "team", x: 375, y: 226, w: 210, h: 56, title: "Your team", lines: ["Trained to run and extend it"], kind: "team" },
   ],
   inbound: ["M210 45 C 292 45 292 125 375 125", "M210 125 H375", "M210 205 C 292 205 292 125 375 125"],
@@ -28,13 +28,13 @@ const desktop: Layout = {
 const mobile: Layout = {
   viewBox: "0 0 340 470",
   nodes: [
-    { id: "email", x: 4, y: 6, w: 104, h: 64, title: "Emails", lines: ["& forms"], kind: "source" },
-    { id: "docs", x: 118, y: 6, w: 104, h: 64, title: "Documents", lines: ["Quotes, PDFs"], kind: "source" },
-    { id: "calls", x: 232, y: 6, w: 104, h: 64, title: "Calls", lines: ["& notes"], kind: "source" },
-    { id: "hub", x: 55, y: 128, w: 230, h: 100, title: "AI + your rules", lines: ["Understand · decide · draft", "People approve what matters"], kind: "hub" },
-    { id: "crm", x: 4, y: 300, w: 104, h: 64, title: "CRM", lines: ["Kept current"], kind: "dest" },
-    { id: "ops", x: 118, y: 300, w: 104, h: 64, title: "Finance/ops", lines: ["Jobs, invoices"], kind: "dest" },
-    { id: "reports", x: 232, y: 300, w: 104, h: 64, title: "Reports", lines: ["Built for you"], kind: "dest" },
+    { id: "calls", x: 4, y: 6, w: 104, h: 64, title: "Calls", lines: ["Missed or late"], kind: "source" },
+    { id: "forms", x: 118, y: 6, w: 104, h: 64, title: "Forms", lines: ["Web and email"], kind: "source" },
+    { id: "quotes", x: 232, y: 6, w: 104, h: 64, title: "Quotes", lines: ["Awaiting reply"], kind: "source" },
+    { id: "hub", x: 55, y: 128, w: 230, h: 100, title: "AI and your rules", lines: ["Reply · sort · follow up", "People approve what matters"], kind: "hub" },
+    { id: "jobs", x: 4, y: 300, w: 104, h: 64, title: "Jobs", lines: ["Job software"], kind: "dest" },
+    { id: "invoice", x: 118, y: 300, w: 104, h: 64, title: "Invoices", lines: ["Xero or MYOB"], kind: "dest" },
+    { id: "office", x: 232, y: 300, w: 104, h: 64, title: "Your office", lines: ["Confirms times"], kind: "dest" },
     { id: "team", x: 55, y: 400, w: 230, h: 56, title: "Your team", lines: ["Trained to run and extend it"], kind: "team" },
   ],
   inbound: ["M56 70 C 56 100 170 98 170 128", "M170 70 V128", "M284 70 C 284 100 170 98 170 128"],
@@ -70,7 +70,7 @@ export default function HeroSystemMap() {
     <figure className="agency-wrap home-map">
       <MapSvg layout={desktop} className="home-map-wide" />
       <MapSvg layout={mobile} className="home-map-narrow" />
-      <figcaption>Illustration: how AI implementation fits a business. Everyday inputs go through AI and your rules, people approve what matters, systems stay updated, and your team is trained to run it.</figcaption>
+      <figcaption>Illustration: calls, forms and quotes go through AI and your rules. A person confirms what matters, and the job and invoice are created from the same record.</figcaption>
     </figure>
   );
 }

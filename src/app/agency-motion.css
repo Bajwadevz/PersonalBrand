@@ -108,13 +108,10 @@ html.dark {
 @keyframes hero-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes line-rise { from { transform: translateY(105%); } to { transform: none; } }
 @keyframes underline-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.motion-ok .hero-seq .h1-kicker { animation: hero-fade .3s var(--ease-out) both; }
-.motion-ok .hero-seq h1 .line > span { animation: line-rise .9s var(--ease-out) both; animation-delay: calc(120ms + var(--line, 0) * 80ms); }
-.motion-ok .hero-seq h1 .line:nth-child(2) > span { --line: 1; }
-.motion-ok .hero-seq h1 em::after { animation: underline-draw .7s var(--ease-inout) 1.05s both; }
-.motion-ok .hero-seq > .lead { animation: hero-rise .8s var(--ease-out) .5s both; }
-.motion-ok .hero-seq > .hero-cta { animation: hero-rise .8s var(--ease-out) .7s both; }
-.motion-ok .hero-seq > .hero-note, .motion-ok .hero-seq > .hero-process-link { animation: hero-fade .8s var(--ease-out) .9s both; }
+/* Home hero: the H1, subline and button render fully at first paint (they are the LCP
+   candidates), so only decoration animates: the kicker dot and the underline. */
+.motion-ok .hero-seq .h1-kicker .signal-dot { animation: hero-fade .6s var(--ease-out) .1s both; }
+.motion-ok .hero-seq h1 em::after { animation: underline-draw .7s var(--ease-inout) .35s both; }
 
 /* Slow ambient drift, paused off screen. */
 @keyframes drift-a { from { transform: translate(0, 0) scale(1); } to { transform: translate(8vw, -4vh) scale(1.15); } }

@@ -2,7 +2,7 @@
 title: "AI help for Perth and WA small businesses: late 2026 update"
 seoTitle: "AI help and grants for WA small businesses"
 date: "2026-11-20"
-updated: "2026-12-03"
+updated: "2026-12-05"
 description: "Free and low-cost AI help for WA owners, which WA and federal grants are open in late 2026, a DIY-first path and what to ask before paying a provider."
 prompt: "I run a small business in Perth. Where can I get free or low-cost help with AI, and are any grants open?"
 answer: "WA owners can get free AI advice from the Small Business Development Corporation, low-cost one-on-one digital advice through the federal Digital Solutions program, and free online guidance from the National AI Centre. As at 30 November 2026, the main WA grants that could have helped are closed or under review, so plan any project to stand on its own."
@@ -79,9 +79,9 @@ Be wary of guaranteed savings, pressure to sign before anyone has looked at your
 
 ## How bajwaa.dev works with WA teams
 
-We are a remote-only agency. We do not have a Perth office and do not visit sites. Discovery calls, workflow reviews and handovers happen by video. Appointments are arranged in Perth time (AWST), and we provide written process maps and recorded handovers for staff who cannot attend. If you are looking for an [AI consultant in Perth](/ai-implementation-perth), that page explains this in more detail, and [how it works](/how-it-works) sets out each stage.
+We are a remote-only agency. We do not have a Perth office and do not visit sites. The free call, workflow reviews and handovers happen by video. Appointments are arranged in Perth time (AWST), and we provide written process maps and recorded handovers for staff who cannot attend. If you are looking for an [AI consultant in Perth](/ai-implementation-perth), that page explains this in more detail, and [how it works](/how-it-works) sets out each stage.
 
-The path is the same for every client. It starts with a free 20-minute discovery call to check whether there is a workflow worth investigating. The next step is a fixed-scope [AI Operations Audit](/ai-operations-audit) for A$1,000, which gives you a written plan you can use with or without us. Implementation starts from A$3,500, and optional support starts from A$490 per month. You can see examples of the kind of systems we build on our work page.
+Every engagement begins with a free 20-minute call to check whether there is a workflow worth investigating. Most clients start with the audit. If you can already show us the workflow and name the systems, we quote the build directly. The [AI Operations Audit](/ai-operations-audit) is A$1,000 fixed price and gives you a written plan you can use with or without us. A build starts from A$3,500, and optional support starts from A$490 a month. You can see examples of the kind of systems we build on our work page.
 
 ## Questions people ask
 

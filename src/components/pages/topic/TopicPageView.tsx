@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CallLink, Closing, PageHero, SecondaryLink } from "@/components/Agency";
 import CallbackForm from "@/components/CallbackForm";
+import NotReady from "@/components/inbound/NotReady";
 import FlowDiagram from "@/components/FlowDiagram";
 import { CallbackJump } from "@/components/StickyCallback";
 import type { TopicPage, TopicSection } from "@/lib/topic-pages";
@@ -128,9 +129,10 @@ export default function TopicPageView({ page }: { page: TopicPage }) {
 
       <div className="agency-wrap callback-wrap">
         <CallbackForm placement="topic" />
+        <NotReady placement="topic" variant={["/industries/air-conditioning", "/industries/plumbing", "/industries/electricians", "/industries/builders", "/solutions/ai-receptionist", "/solutions/missed-call-text-back"].includes(page.path) ? "calculator" : "checklist"} />
       </div>
 
-      <Closing />
+      <Closing notReady={false} />
     </article>
   );
 }

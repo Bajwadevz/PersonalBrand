@@ -80,9 +80,9 @@ export default function Page() {
       </>}
     >
       <section className="agency-wrap agency-section" aria-labelledby="sydney-answer">
-        <p className="kicker">AI consulting and automation in Sydney</p>
+        <p className="kicker">AI automation agency for Sydney</p>
         <h2 id="sydney-answer" data-reveal>The short answer for Sydney businesses.</h2>
-        <p className="section-lead">bajwaa.dev is an AI consultant and automation agency that works with Sydney businesses remotely. We find the admin your staff repeat every week, connect the software you already pay for so that work happens on its own, and keep a person approving anything that sends money or messages a customer. The first call is free, the audit is a fixed A$1,000 and builds start at A$3,500.</p>
+        <p className="section-lead">bajwaa.dev is an AI automation agency that works with Sydney businesses remotely. We find the admin your staff repeat every week, connect the software you already pay for so that work happens on its own, and keep a person approving anything that sends money or messages a customer. The 20-minute call is free, the audit is A$1,000 fixed price and builds start from A$3,500.</p>
         <p className="section-lead">We have no Sydney office and no local team, and we do not visit sites. Sydney has plenty of consultants who will sit in your boardroom. We are the option for a business that is happy to work over video calls and wants the build done properly in its own accounts.</p>
       </section>
 
@@ -163,9 +163,9 @@ export default function Page() {
           <h2 id="sydney-remote" data-reveal>How remote delivery works on Sydney time.</h2>
           <p className="section-lead">Sydney is on AEST (UTC+10), and AEDT (UTC+11) during daylight saving, from 4 October 2026 to 4 April 2027. The booking form offers weekday slots from 9am to 5pm in your time zone, and we aim to reply within one business day to confirm a time.</p>
           <ol className="city-steps">
-            <li data-reveal><h3>Free call</h3><p>20 minutes on video about one task, the software involved and how often it happens.</p></li>
-            <li data-reveal><h3>Audit</h3><p>Two working sessions with your people over screen share, then a written plan and a fixed quote.</p></li>
-            <li data-reveal><h3>Build and test</h3><p>Built in your accounts and tested against real examples from your business, with your team checking results.</p></li>
+            <li data-reveal><h3>Free 20-minute call</h3><p>On video, about one task, the software involved and how often it happens.</p></li>
+            <li data-reveal><h3>AI Operations Audit</h3><p>Two working sessions with your people over screen share, then a written plan and a fixed quote.</p></li>
+            <li data-reveal><h3>Build</h3><p>Built in your accounts and tested against real examples from your business, with your team checking results.</p></li>
             <li data-reveal><h3>Handover</h3><p>A recorded session and written documentation, so staff who could not join still know how it works.</p></li>
           </ol>
         </div>

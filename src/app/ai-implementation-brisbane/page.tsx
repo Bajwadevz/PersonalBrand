@@ -91,7 +91,7 @@ export default function Page() {
       <section className="agency-wrap agency-section" aria-labelledby="brisbane-answer">
         <p className="kicker">AI automation in Brisbane</p>
         <h2 id="brisbane-answer" data-reveal>What a remote AI agency does for a Brisbane business.</h2>
-        <p className="section-lead">bajwaa.dev sets up AI automation for Brisbane and Queensland businesses with 5 to 50 staff. Most first projects are about the phone and the inbox: every missed call and web enquiry gets a reply straight away, urgent work is separated from routine quotes, and the details land in your job software without anyone typing them. A person still approves anything that books a job or sends money. The free call decides whether it is worth doing, the audit is a fixed A$1,000 and builds start at A$3,500.</p>
+        <p className="section-lead">bajwaa.dev sets up AI automation for Brisbane and Queensland businesses with 5 to 50 staff. Most first projects are about the phone and the inbox: every missed call and web enquiry gets a reply straight away, urgent work is separated from routine quotes, and the details land in your job software without anyone typing them. A person still approves anything that books a job or sends money. The free 20-minute call decides whether it is worth doing, the audit is A$1,000 fixed price and builds start from A$3,500.</p>
         <p className="section-lead">We are not a Brisbane company. There is no office in Fortitude Valley or anywhere else in Queensland, and no one will visit your site. If that matters to you, a local agency is the better choice.</p>
       </section>
 
@@ -176,9 +176,9 @@ export default function Page() {
             <p>Brisbane is on AEST (UTC+10) all year. From 4 October 2026 to 4 April 2027, while NSW, Victoria and the ACT are on daylight saving, Brisbane is 1 hour behind Sydney and Melbourne. We book your calls in Brisbane time, so you never have to do that sum. The booking form offers weekday slots from 9am to 5pm, and we aim to confirm one within a business day.</p>
           </div>
           <ol className="city-steps">
-            <li data-reveal><h3>Free call</h3><p>20 minutes on video. Bring the task and, if you can, last month’s missed-call count.</p></li>
-            <li data-reveal><h3>Audit</h3><p>Two working sessions on screen share, a written plan and a fixed quote. A$1,000.</p></li>
-            <li data-reveal><h3>Build and test</h3><p>Built in your accounts and tested with real calls and enquiries before it goes live.</p></li>
+            <li data-reveal><h3>Free 20-minute call</h3><p>On video. Bring the task and, if you can, last month’s missed-call count.</p></li>
+            <li data-reveal><h3>AI Operations Audit</h3><p>Two working sessions on screen share, a written plan and a fixed quote. A$1,000 fixed price.</p></li>
+            <li data-reveal><h3>Build</h3><p>Built in your accounts and tested with real calls and enquiries before it goes live.</p></li>
             <li data-reveal><h3>Handover</h3><p>A recorded walkthrough and written steps for the office and the crew.</p></li>
           </ol>
         </div>

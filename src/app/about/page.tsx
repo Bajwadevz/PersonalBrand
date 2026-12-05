@@ -22,19 +22,19 @@ const story = [
   ["Computer science", "A technical foundation: how systems, data and integrations fit together, and where they break."],
   ["B2B software sales", "Carrying a pipeline meant living in the inbox and the CRM. Good conversations went quiet because a follow-up or an update slipped between the two."],
   ["Building the workflows", "I started connecting the tools myself with HubSpot, Make and n8n, so the next step happened without someone retyping it."],
-  ["bajwaa.dev", "Now I do the same for Australian teams: start with the person doing the work, walk through a recent example, including what went wrong, and fix one process properly."],
+  ["bajwaa.dev", "Now I do the same for Australian businesses with 5 to 50 staff: start with the person doing the work, walk through a recent example, including what went wrong, and fix one process properly."],
 ] as const;
 
 const principles = [
-  [Target, "Start with one process", "One workflow, measured before and after, beats a roadmap of ten. If it works, we pick the next one together."],
+  [Target, "Start with one process", "Fix one workflow properly before starting the next. Once it runs well, we choose the next one together."],
   [KeyRound, "Your accounts, your data", "Workflows are built in accounts your business owns. You keep the logins, the data and the automations after handover."],
   [ShieldCheck, "A human approves what matters", "We agree which actions need sign-off. Anything touching money, customers or records you can’t undo gets a review step."],
-  [FileText, "Document everything", "Every workflow ships with a written map and a recorded walkthrough, so your team can run it without me."],
+  [FileText, "Document everything", "Every workflow ships with documentation and a handover session, so your team can run it without me."],
   [Ban, "Say no when it isn’t worth it", "Some processes are cheaper to leave manual. If automation won’t pay for itself, I’ll tell you on the call."],
 ] as const;
 
 const remote = [
-  [CalendarClock, "Calls at an agreed time", "Discovery calls and reviews are booked around a mutually agreed time in your time zone."],
+  [CalendarClock, "Calls at an agreed time", "The free 20-minute call and later reviews are booked at an agreed time in your time zone."],
   [FileText, "Decisions in writing", "Scope, owners and approvals are documented so your team can review them asynchronously."],
   [Video, "Recorded walkthroughs", "Staff who can’t join live get a recorded handover they can rewatch."],
   [ClipboardCheck, "Clear ownership", "We name a process owner on your side and agree who signs off each change."],
@@ -129,14 +129,14 @@ export default function Page() {
         <div className="about-next-grid">
           <Link href="/work" className="about-next-card glass" data-reveal>
             <span className="kicker">Case studies</span>
-            <h3>Watch the implementation walkthrough</h3>
+            <h3>See client work</h3>
             <p>Client work, published with approval, with the workflow shown end to end.</p>
             <span className="about-next-arrow" aria-hidden="true">→</span>
           </Link>
           <Link href="/how-it-works" className="about-next-card glass" data-reveal style={{ ["--d" as string]: "90ms" }}>
             <span className="kicker">The method</span>
             <h3>How an engagement works</h3>
-            <p>Free call, A$1,000 fixed-scope audit, then implementation from A$3,500 if it’s worthwhile.</p>
+            <p>Free 20-minute call, A$1,000 AI Operations Audit, then a build from A$3,500 if it is worth it.</p>
             <span className="about-next-arrow" aria-hidden="true">→</span>
           </Link>
         </div>

@@ -2,6 +2,7 @@ import { getPostBySlug, getAllPosts } from "@/lib/api";
 import { insightGuides } from "@/lib/insight-guides";
 import { CallLink, SecondaryLink } from "@/components/Agency";
 import CallbackForm from "@/components/CallbackForm";
+import NotReady from "@/components/inbound/NotReady";
 import { CallbackJump } from "@/components/StickyCallback";
 import { isCostPost, postServiceLink, pricingLink } from "@/lib/post-service-links";
 import { extractFaq, faqJsonLd } from "@/lib/post-faq";
@@ -89,6 +90,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
         alternates: {
             canonical: `https://bajwaa.dev/blog/${post.slug}`,
             languages: { "en-AU": `https://bajwaa.dev/blog/${post.slug}`, "x-default": `https://bajwaa.dev/blog/${post.slug}` },
+            ...(post.noindex ? {} : { types: { "text/markdown": `https://bajwaa.dev/blog/${post.slug}.md` } }),
         }
     };
 }
@@ -234,11 +236,12 @@ export default async function BlogPost(props: Props) {
                         </div>
                         <div className="ins-cta-actions">
                             <CallLink />
-                            <SecondaryLink href="/ai-operations-audit">What the A$1,000 audit includes</SecondaryLink>
+                            <SecondaryLink href="/ai-operations-audit">See what the A$1,000 audit includes</SecondaryLink>
                         </div>
                     </section>
 
                     <CallbackForm placement="blog" />
+                    <NotReady variant={post.slug === "ai-operations-audit-checklist-australia" ? "calculator" : "checklist"} placement="blog" />
 
                     <nav className="article-related ins-related" aria-label="Related reading">
                         <h2>Related reading</h2>

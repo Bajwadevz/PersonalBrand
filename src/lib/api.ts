@@ -32,8 +32,9 @@ export function getPostSlugs(): string[] {
     return fs.readdirSync(postsDirectory).filter((name) => name.endsWith(".md"));
 }
 
+/** Takes a bare slug. "<slug>.md" returns null, so /blog/<slug>.md never falls through to the HTML page. */
 export function getPostBySlug(slug: string): Post | null {
-    const realSlug = slug.replace(/\.md$/, "");
+    const realSlug = slug;
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(realSlug)) return null;
     const fullPath = join(postsDirectory, `${realSlug}.md`);
     if (!fs.existsSync(fullPath)) return null;
