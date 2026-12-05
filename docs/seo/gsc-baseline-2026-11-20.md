@@ -130,3 +130,18 @@ Commit be79e26 deployed to production (plan: docs/seo/round-3-plan.md; research:
 - Commit dae79e6 deployed to production. New: /blog/is-ai-worth-it-small-trades-business-australia, /blog/servicem8-ai-receptionist-options, /solutions/missed-call-text-back, /solutions/lead-follow-up. Changed: cost guide, receptionist comparison, /integrations/n8n, /ai-operations-audit, short answer boxes on all indexable posts.
 - All new and changed URLs return 200. Sitemap 83 URLs. IndexNow 200 for 83 URLs.
 - From 7 December, Google indexing requests come from docs/seo/pipeline/index-queue.md through the bajwaa-gsc-indexing-daily task. Pipeline log: docs/seo/pipeline/LOG.md.
+
+## Indexing batch 5, 5 December 2026
+Automated run. The 3 December carry list matched today's list, so nothing extra went to the front. Every URL in today's list and all six inspect-only pages returned HTTP 200 (curl; /integrations/myob timed out once, then returned 200). The Claude in Chrome connection to the signed-in profile dropped repeatedly (about 8 disconnects over two hours) and Search Console showed "Something went wrong" on several requests, so the run stopped after 6 of 11 URLs.
+
+- "Indexing requested" (3): /pricing (last crawl 30 Nov), /blog/missed-call-text-back-systems-home-services (last crawl 20 Nov), /industries/air-conditioning (last crawl 30 Nov).
+- Already indexed, not requested (2): /blog/virtual-receptionist-vs-ai-receptionist-australia (on Google, last crawl 3 Dec 8:04 PM), /industries/clinics (on Google, last crawl 3 Dec 1:38 PM).
+- Failed (1): /blog/ai-implementation-cost-australia (on Google, last crawl 1 Dec). Two attempts both ended in "Oops! Something went wrong. We had a problem submitting your indexing request."
+- Not reached: /industries/builders (inspection returned "Something went wrong"), /integrations/servicem8, /ai-implementation, /about, /contact.
+- Skipped for non-200: none.
+- Quota stop point: none. Google never showed "Quota exceeded"; the run stopped on browser and Search Console errors.
+- Inspect-only pages (/blog/christmas-january-call-cover-australia, /integrations/simpro, /integrations/cliniko, /integrations/myob, /ai-implementation-brisbane, /ai-implementation-adelaide): not inspected.
+- Google sitemap resubmit: not done; discovered count not recorded.
+- Bing sitemap resubmit: not done; URL count not recorded (last known 74).
+- The Search Console tab opened by this run could not be closed because the extension was disconnected at the end.
+- Carry to 6 December: /blog/ai-implementation-cost-australia, /industries/builders, /integrations/servicem8, /ai-implementation, /about, /contact; inspect the six pages above; resubmit https://bajwaa.dev/sitemap.xml in Google and Bing and record the counts.
