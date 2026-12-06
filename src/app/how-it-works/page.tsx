@@ -41,6 +41,7 @@ export default function HowItWorks() {
         lead="Bring us one recurring task. We’ll help you decide if it’s worth automating, what needs to change and who should own the system after handover."
         actions={<><CallLink /><SecondaryLink href="#process">See the four steps</SecondaryLink></>}
         visual={<EngagementGantt />}
+        fit="full"
       />
 
       <section className="agency-wrap agency-section hiw-process" id="process" aria-labelledby="hiw-process-heading">

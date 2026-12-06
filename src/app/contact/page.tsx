@@ -45,6 +45,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <a href="#enquiry" className="agency-button">Book a free 20-minute call <span aria-hidden="true">↓</span></a>
         <span className="hero-note">Free · 20 minutes · No sales sequence</span>
       </>}
+      fit="audience"
     >
       <OfferPath compact />
     </PageHero>

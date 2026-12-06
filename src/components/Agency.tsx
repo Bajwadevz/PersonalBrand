@@ -52,8 +52,17 @@ export function OfferPath({ compact = false }: { compact?: boolean }) {
  * every page (the hero pulls up under it), so all pages share one frame.
  * Pass `visual` for a right-hand illustration that gives the page its own character.
  */
-export function PageHero({ kicker, title, lead, actions, visual, children, id }: {
-  kicker: ReactNode; title: ReactNode; lead?: ReactNode; actions?: ReactNode; visual?: ReactNode; children?: ReactNode; id?: string;
+/** Who it is for and what starting costs, in the glossary's words. Shown under the hero button. */
+export const FIT_AUDIENCE = "For Australian businesses with 5 to 50 staff, delivered remotely.";
+export const FIT_PRICES = "Free 20-minute call. A$1,000 audit. Builds from A$3,500. Stop after any step.";
+
+/**
+ * Shared page hero. `fit` adds the five-second line under the button: "full" names the
+ * audience and the starting prices, "audience" only the audience (for pages that show prices
+ * right below, such as /contact).
+ */
+export function PageHero({ kicker, title, lead, actions, visual, children, id, fit }: {
+  kicker: ReactNode; title: ReactNode; lead?: ReactNode; actions?: ReactNode; visual?: ReactNode; children?: ReactNode; id?: string; fit?: "full" | "audience";
 }) {
   return (
     <section className={visual ? "page-hero page-hero-split" : "page-hero"} id={id}>
@@ -64,6 +73,7 @@ export function PageHero({ kicker, title, lead, actions, visual, children, id }:
           <h1>{title}</h1>
           {lead && <p className="lead">{lead}</p>}
           <div className="hero-actions">{actions ?? <CallLink />}</div>
+          {fit && <p className="hero-note hero-fit">{fit === "full" ? `${FIT_AUDIENCE} ${FIT_PRICES}` : FIT_AUDIENCE}</p>}
           {children}
         </div>
         {visual && <div className="page-hero-visual" data-reveal>{visual}</div>}
@@ -113,7 +123,7 @@ export function detailJsonLd(d: Detail) {
 const isCityPage=(path:string)=>path.endsWith("perth")||path in cityAreas;
 export function DetailPage({detail:d,children,visual,after}:{detail:Detail;children?:ReactNode;visual?:ReactNode;after?:ReactNode}) {
   return <article className="agency">{detailJsonLd(d)}
-    <PageHero kicker={d.label} title={d.heading} lead={d.lead} visual={visual} />
+    <PageHero kicker={d.label} title={d.heading} lead={d.lead} visual={visual} fit="full" />
     {isCityPage(d.path)&&<CallbackJump className="pt-6"/>}
     {children}<div className="agency-wrap detail-list">{d.sections.map(([h,p])=><section key={h} data-reveal><h2>{h}</h2><p>{p}</p></section>)}
       <nav aria-label="Related pages">{d.links.map(([label,href])=><Link key={href} href={href}>{label} →</Link>)}</nav>

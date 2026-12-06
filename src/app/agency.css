@@ -511,3 +511,4 @@ html.dark { color-scheme: dark; }
 }
 .agency-close p.close-not-ready { margin: 22px 0 0; font-size: .95rem; }
 .close-not-ready a { color: var(--accent-text); text-decoration: underline; text-underline-offset: .2em; }
+.hero-fit { margin-top: 14px; color: var(--ink); font-weight: 600; max-width: 52ch; line-height: 1.5; }

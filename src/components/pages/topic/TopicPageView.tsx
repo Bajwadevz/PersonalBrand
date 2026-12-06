@@ -73,6 +73,7 @@ export default function TopicPageView({ page }: { page: TopicPage }) {
             ? <SecondaryLink href={`#${ids[tableAt]}`}>See the numbers</SecondaryLink>
             : hasFaq && <SecondaryLink href="#faq">Questions people ask</SecondaryLink>}
         </>}
+        fit="full"
       />
 
       {page.answer.length > 0 && (

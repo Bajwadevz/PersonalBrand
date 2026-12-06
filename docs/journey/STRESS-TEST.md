@@ -58,7 +58,7 @@ Fixed before release:
 Re-checked on the final local build: every journey page returns 200 and shows a next step plus a not-ready step (the /blog index keeps its own call block); homepage has one H1 and every checklist link; markdown twin 200, noindex twin 404.
 
 Left for the owner (should fix, not blockers):
-- Five-second gaps: /pricing and /contact do not name the audience in the first screen; /how-it-works, city and industry heroes show no price line near the top.
+- Five-second gaps: closed 6 December. Every page hero built on `PageHero` (city, industry, solution, integration, pricing, audit, /ai-implementation, /how-it-works) now shows "For Australian businesses with 5 to 50 staff, delivered remotely." plus the starting prices under the button; /contact shows the audience line (its prices sit just below).
 - `src/app/privacy/page.tsx` still says "discovery form" and "discovery links" (privacy notice is the owner's to review).
 - `robots.ts` gained `Disallow: /agent-md/` (internal path only; the public `.md` URLs stay crawlable).
 - Home FAQ heading "Before you book." does not contain the word "questions".
