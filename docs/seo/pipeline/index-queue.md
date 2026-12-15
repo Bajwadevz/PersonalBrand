@@ -6,16 +6,6 @@ The daily indexing task works through this list from the top. For each URL: curl
 
 | URL | Added | Why |
 | --- | --- | --- |
-| https://bajwaa.dev/blog/is-ai-worth-it-small-trades-business-australia | 2026-12-03 | Round 4 new post (panel prompt 19) |
-| https://bajwaa.dev/blog/servicem8-ai-receptionist-options | 2026-12-03 | Round 4 new post (panel prompt 9) |
-| https://bajwaa.dev/solutions/missed-call-text-back | 2026-12-03 | Round 4 new page (panel prompt 20) |
-| https://bajwaa.dev/solutions/lead-follow-up | 2026-12-03 | Round 4 new page (panel prompt 23) |
-| https://bajwaa.dev/integrations/n8n | 2026-12-03 | Round 4: price section added (panel prompt 17) |
-| https://bajwaa.dev/ai-operations-audit | 2026-12-03 | Round 4: "What the audit includes" list (panel prompt 18) |
-| https://bajwaa.dev/ | 2026-12-05 | Journey round: homepage rebuilt as one story |
-| https://bajwaa.dev/pricing | 2026-12-05 | Journey round: step names and prices aligned |
-| https://bajwaa.dev/how-it-works | 2026-12-05 | Journey round: step names, timings, not-ready step |
-| https://bajwaa.dev/contact | 2026-12-05 | Journey round: one call label, new title and description |
 
 The cost guide and the receptionist comparison (also upgraded in round 4) are in the one-off 5 December batch.
 
@@ -23,3 +13,18 @@ The cost guide and the receptionist comparison (also upgraded in round 4) are in
 
 | URL | Date | Result |
 | --- | --- | --- |
+| https://bajwaa.dev/blog/ai-implementation-cost-australia | 2026-12-15 | Indexing requested (carried from batch 5; last crawl 5 Dec) |
+| https://bajwaa.dev/industries/builders | 2026-12-15 | Indexing requested (carried from batch 5; last crawl 3 Dec) |
+| https://bajwaa.dev/integrations/servicem8 | 2026-12-15 | Indexing requested (carried from batch 5; last crawl 30 Nov) |
+| https://bajwaa.dev/ai-implementation | 2026-12-15 | Indexed, not requested (carried from batch 5; last crawl 10 Dec) |
+| https://bajwaa.dev/about | 2026-12-15 | Indexing requested (carried from batch 5; last crawl 29 Nov) |
+| https://bajwaa.dev/blog/is-ai-worth-it-small-trades-business-australia | 2026-12-15 | Indexed, not requested (last crawl 14 Dec) |
+| https://bajwaa.dev/blog/servicem8-ai-receptionist-options | 2026-12-15 | Indexed, not requested (last crawl 14 Dec) |
+| https://bajwaa.dev/solutions/missed-call-text-back | 2026-12-15 | Indexed, not requested (last crawl 13 Dec) |
+| https://bajwaa.dev/solutions/lead-follow-up | 2026-12-15 | Indexing requested (not on Google: Discovered, currently not indexed) |
+| https://bajwaa.dev/integrations/n8n | 2026-12-15 | Indexing requested (last crawl 3 Dec 4:09 AM) |
+| https://bajwaa.dev/ai-operations-audit | 2026-12-15 | Indexed, not requested (last crawl 10 Dec) |
+| https://bajwaa.dev/ | 2026-12-15 | Indexed, not requested (last crawl 13 Dec) |
+| https://bajwaa.dev/pricing | 2026-12-15 | Indexing requested (last crawl 5 Dec, same day as Added) |
+| https://bajwaa.dev/how-it-works | 2026-12-15 | Indexed, not requested (last crawl 11 Dec) |
+| https://bajwaa.dev/contact | 2026-12-15 | Indexed, not requested (last crawl 11 Dec; also on the batch 5 carry list) |
