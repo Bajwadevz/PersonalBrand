@@ -216,3 +216,20 @@
 .work-worked-notes { display: grid; gap: 8px; margin: 12px 0 18px; padding-left: 18px; list-style: disc; color: var(--muted); max-width: 70ch; font-size: .94rem; }
 .work-worked-sources { margin-top: 14px; color: var(--muted); font-size: .82rem; max-width: 70ch; }
 .work-worked-sources a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Round 2: grouped by business area (spec 5.5) ---------- */
+.work-area > .work-case-featured, .work-area > .work-loom { margin-top: 30px; }
+.work-area .work-cases + .work-examples { margin-top: 16px; }
+.work-loom { display: grid; gap: 10px; padding: clamp(20px, 3vw, 32px); border-radius: 18px; }
+.work-loom p { max-width: 68ch; color: var(--muted); }
+.work-remote { margin-top: 8px; color: var(--muted); font-size: .92rem; }
+/* A filtered group with nothing of that kind hides its heading too. */
+.work-filter[data-filter="client"] .work-area:not(:has([data-kind="client"])),
+.work-filter[data-filter="demo"] .work-area:not(:has([data-kind="demo"])),
+.work-filter[data-filter="example"] .work-area:not(:has([data-kind="example"])) { display: none; }
+/* Chips scroll as one row under 768px. */
+@media (max-width: 767px) {
+  .work-chips { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding-bottom: 4px; }
+  .work-chips::-webkit-scrollbar { display: none; }
+  .work-chip { scroll-snap-align: start; }
+}

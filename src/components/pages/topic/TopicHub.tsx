@@ -43,8 +43,10 @@ const hubGuides: Record<HubKind, { intro: string[]; rows: Record<string, [who: s
 };
 
 /** Index page for one kind of topic page: hero, short intro, a card per page, closing. */
-export default function TopicHub({ kind, h1, lead, heading, intro, note, empty }: {
+export default function TopicHub({ kind, h1, lead, heading, intro, note, empty, extraCard }: {
   kind: HubKind; h1: string; lead: string; heading: string; intro: string; note?: string; empty: ReactNode;
+  /** One more card after the topic pages, such as the "any other business" card on /industries. */
+  extraCard?: { href: string; title: string; copy: string };
 }) {
   const hub = topicHubs[kind];
   const pages = hubPages(kind);
@@ -72,7 +74,7 @@ export default function TopicHub({ kind, h1, lead, heading, intro, note, empty }
           {guide.intro.map((paragraph, i) => <p key={i} className="section-lead" data-reveal>{paragraph}</p>)}
           <div className="topic-table-card glass" data-reveal>
             <div className="topic-table-scroll" role="region" aria-labelledby={guideId} tabIndex={0}>
-              <table style={{ ["--cols" as string]: 3 }}>
+              <table className="stack-table" style={{ ["--cols" as string]: 3 }}>
                 <thead><tr><th scope="col">Who it is for</th><th scope="col">The problem</th><th scope="col">The page</th></tr></thead>
                 <tbody>
                   {pages.map(page => {
@@ -80,8 +82,8 @@ export default function TopicHub({ kind, h1, lead, heading, intro, note, empty }
                     return (
                       <tr key={page.path}>
                         <th scope="row">{who}</th>
-                        <td>{problem}</td>
-                        <td><Link className="topic-a" href={page.path}>{plainText(page.name)}</Link></td>
+                        <td data-label="The problem">{problem}</td>
+                        <td data-label="The page"><Link className="topic-a" href={page.path}>{plainText(page.name)}</Link></td>
                       </tr>
                     );
                   })}
@@ -103,6 +105,13 @@ export default function TopicHub({ kind, h1, lead, heading, intro, note, empty }
                 <span className="topic-arrow" aria-hidden="true">→</span>
               </Link>
             ))}
+            {extraCard && (
+              <Link href={extraCard.href} className="topic-hub-card glass" data-reveal style={{ ["--d" as string]: `${(pages.length % 3) * 70}ms` }}>
+                <h3>{extraCard.title}</h3>
+                <p>{extraCard.copy}</p>
+                <span className="topic-arrow" aria-hidden="true">→</span>
+              </Link>
+            )}
           </div>
         ) : (
           <p className="topic-empty glass">{empty}</p>

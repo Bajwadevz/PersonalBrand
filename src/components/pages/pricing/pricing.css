@@ -1,0 +1,50 @@
+/* /pricing (round 2 spec 5.3). Same tokens as agency.css; breakpoints 768, 1024, 1280. */
+
+.price-ladder { display: grid; gap: 14px; margin: 30px 0 0; padding: 0; list-style: none; }
+.price-step { position: relative; display: grid; align-content: start; gap: 8px; padding: clamp(18px, 2.4vw, 26px); border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.price-step h3 { margin: 0; font-size: clamp(1.15rem, 1.6vw, 1.35rem); }
+.price-step h3 a { color: var(--ink); }
+.price-step h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
+.price-step:has(h3 a:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+.price-step h3 a:focus-visible { outline: none; }
+.price-step-n { color: var(--accent-text); font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; }
+.price-step-price { color: var(--accent-text); font-weight: 750; }
+.price-step dl { display: grid; gap: 8px; margin: 6px 0 0; }
+.price-step dt { color: var(--muted); font-family: var(--font-mono); font-size: .66rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.price-step dd { margin: 2px 0 0; color: var(--ink); font-size: .95rem; line-height: 1.5; }
+.price-step-featured { border-color: color-mix(in srgb, var(--cyan) 55%, var(--line)); }
+@media (min-width: 768px) { .price-ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .price-ladder { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (hover: hover) and (pointer: fine) {
+  .price-step { transition: translate .24s var(--ease-snap), border-color .24s var(--ease-snap); }
+  .price-step:hover { translate: 0 -3px; border-color: var(--accent-text); }
+}
+
+/* Border beam in --cyan: a short highlight travelling round the card edge. Static border under reduced motion. */
+.price-beam { position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; padding: 1px; opacity: 0;
+  background: conic-gradient(from var(--beam-angle, 0deg), transparent 0 78%, var(--cyan) 88%, transparent 96%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+@property --beam-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes price-beam { to { --beam-angle: 360deg; } }
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ok .price-beam { opacity: 1; animation: price-beam 6s linear infinite; }
+}
+
+.price-audit-row { display: grid; gap: 28px; align-items: start; }
+.price-audit { position: relative; display: grid; gap: 10px; padding: clamp(22px, 3vw, 34px); border-radius: 20px; border-color: color-mix(in srgb, var(--cyan) 55%, var(--line)); }
+.price-audit .price-audit-title { margin: 0; font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+.price-audit p:not(.kicker) { max-width: 60ch; color: var(--ink); }
+@media (min-width: 1024px) {
+  .price-audit-row { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; }
+  .price-audit { position: sticky; top: 110px; }
+}
+
+.price-examples { display: grid; gap: 14px; margin: 26px 0 0; padding: 0; list-style: none; }
+.price-examples li { display: grid; align-content: start; gap: 8px; padding: 22px; border-radius: 18px; }
+.price-examples h3 { margin: 0; font-size: 1.12rem; }
+.price-examples p { color: var(--muted); font-size: .95rem; }
+.price-examples .price-step-price { color: var(--accent-text); }
+@media (min-width: 768px) { .price-examples { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.price-compare table { min-width: 0; }
+.price-compare-actions { margin-top: 20px; }

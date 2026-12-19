@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { CallLink, Closing, PageHero, SecondaryLink } from "@/components/Agency";
-import CallbackForm from "@/components/CallbackForm";
-import NotReady from "@/components/inbound/NotReady";
+import type { ReactNode } from "react";
 import FlowDiagram from "@/components/FlowDiagram";
-import { CallbackJump } from "@/components/StickyCallback";
 import type { TopicPage, TopicSection } from "@/lib/topic-pages";
 import { headingIds, isExternalHref, plainText, renderInline, TextLink } from "./inline";
 import { hubFor } from "./registry";
@@ -18,7 +16,28 @@ const delay = (ms: number) => ({ ["--d" as string]: `${ms}ms` });
  * Body copy goes through renderInline so [label](/path) links work. Headings, card titles
  * and labels are shown as plain text.
  */
-export default function TopicPageView({ page }: { page: TopicPage }) {
+// Industry pages name their own audience in the hero (round 2 spec 2d). Other kinds use FIT_AUDIENCE.
+const INDUSTRY_FIT: Record<string, string> = {
+  "air-conditioning": "For Australian air conditioning businesses with 5 to 50 staff, delivered remotely.",
+  plumbing: "For Australian plumbing businesses with 5 to 50 staff, delivered remotely.",
+  electricians: "For Australian electrical contractors with 5 to 50 staff, delivered remotely.",
+  builders: "For Australian builders with 5 to 50 staff, delivered remotely.",
+  clinics: "For Australian clinics with 5 to 50 staff, delivered remotely.",
+};
+// The enquiry pages send visitors who are not ready to talk to the free scorecard (spec 6b placements).
+const SCORECARD_PAGES = ["/solutions/ai-receptionist", "/solutions/missed-call-text-back"];
+const CALCULATOR_PAGES = ["/industries/air-conditioning", "/industries/plumbing", "/industries/electricians", "/industries/builders"];
+const notReadyFor = (page: TopicPage) => page.kind === "pricing" ? false as const
+  : SCORECARD_PAGES.includes(page.path) ? "scorecard" as const
+  : CALCULATOR_PAGES.includes(page.path) ? "calculator" as const
+  : "checklist" as const;
+
+/**
+ * `after` renders straight after the short answer (the pricing page uses it for its ladder, examples and comparison).
+ * `secondary` replaces the hero's second link. With `faqInAfter` the visible FAQ is rendered by `after`
+ * (the FAQPage schema is still built here from page.faq).
+ */
+export default function TopicPageView({ page, after, secondary, faqInAfter = false }: { page: TopicPage; after?: ReactNode; secondary?: ReactNode; faqInAfter?: boolean }) {
   const hub = hubFor(page.kind);
   const url = origin + page.path;
   const ids = headingIds(page.sections.map(section => section.heading), ["faq", "sources", "related", "main-content"]);
@@ -74,11 +93,12 @@ export default function TopicPageView({ page }: { page: TopicPage }) {
         lead={renderInline(page.lead)}
         actions={<>
           <CallLink />
-          {tableAt >= 0
+          {secondary ?? (tableAt >= 0
             ? <SecondaryLink href={`#${ids[tableAt]}`}>See the numbers</SecondaryLink>
-            : hasFaq && <SecondaryLink href="#faq">Questions people ask</SecondaryLink>}
+            : hasFaq && <SecondaryLink href="#faq">Questions people ask</SecondaryLink>)}
         </>}
         fit="full"
+        fitText={page.kind === "industry" ? INDUSTRY_FIT[page.slug] : undefined}
       />
 
       {page.answer.length > 0 && (
@@ -90,12 +110,11 @@ export default function TopicPageView({ page }: { page: TopicPage }) {
         </section>
       )}
 
-      {/* Mid-page route to the call-back form at the end of the page. */}
-      <CallbackJump />
+      {after}
 
       {page.sections.map((section, i) => <SectionView key={ids[i]} section={section} id={ids[i]} />)}
 
-      {hasFaq && (
+      {hasFaq && !faqInAfter && (
         <section className="agency-wrap agency-section topic-section" aria-labelledby="faq">
           <h2 id="faq" data-reveal>Questions people ask</h2>
           <div className="agency-faq topic-faq">
@@ -133,13 +152,9 @@ export default function TopicPageView({ page }: { page: TopicPage }) {
         )}
       </div>
 
-      <div className="agency-wrap callback-wrap">
-        <CallbackForm placement="topic" />
-        <NotReady placement="topic" variant={["/industries/air-conditioning", "/industries/plumbing", "/industries/electricians", "/industries/builders", "/solutions/ai-receptionist", "/solutions/missed-call-text-back"].includes(page.path) ? "calculator" : "checklist"} />
-      </div>
-
-      {/* The pricing page prints the ladder in its table and both paths right below it, so its Closing is the button only. */}
-      <Closing notReady={false} offer={page.kind !== "pricing"} community={page.kind !== "pricing"} />
+      {/* Round 2: one end step per page. The call-back form lives on /contact, city pages and the pricing Closing link. */}
+      {/* The pricing page prints the ladder and both paths above, so its Closing is the button and the call-back link only. */}
+      <Closing notReady={notReadyFor(page)} offer={page.kind !== "pricing"} community={page.kind !== "pricing"} />
     </article>
   );
 }
@@ -202,7 +217,7 @@ function SectionView({ section, id }: { section: TopicSection; id: string }) {
           {heading}{intro}
           <div className="topic-table-card glass" data-reveal>
             <div className="topic-table-scroll" role="region" aria-labelledby={id} tabIndex={0}>
-              <table style={{ ["--cols" as string]: section.columns.length }}>
+              <table className="stack-table" style={{ ["--cols" as string]: section.columns.length }}>
                 <thead>
                   <tr>{section.columns.map((column, i) => <th key={i} scope="col">{plainText(column) || <span className="sr-only">Item</span>}</th>)}</tr>
                 </thead>
@@ -211,7 +226,7 @@ function SectionView({ section, id }: { section: TopicSection; id: string }) {
                     <tr key={r}>
                       {row.map((cell, c) => c === 0
                         ? <th key={c} scope="row">{renderInline(cell)}</th>
-                        : <td key={c}>{renderInline(cell)}</td>)}
+                        : <td key={c} data-label={plainText(section.columns[c] ?? "")}>{renderInline(cell)}</td>)}
                     </tr>
                   ))}
                 </tbody>

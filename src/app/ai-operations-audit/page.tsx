@@ -61,7 +61,7 @@ const steps = ["Free 20-minute call", "Agree the boundary and invoice", "Informa
 
 const compareRows = ["Cost", "Your time", "Looks at your real workflows", "Checks integrations", "What you end up with", "Good when"] as const;
 const compare = [
-  { name: "Free readiness quiz", href: "/tools/readiness-quiz", link: "Take the quiz", cells: ["Free", "About 5 minutes", "No, general questions only", "No", "A general readiness score", "You’re curious where to start"] },
+  { name: "Free Enquiry Leak Scorecard", href: "/tools/scorecard", link: "Take the scorecard", cells: ["Free", "About 3 minutes", "No, general questions only", "No", "A score out of 14 and your top two enquiry leaks", "You’re curious where to start"] },
   { name: "DIY checklist or template", href: "/blog/ai-operations-audit-checklist-australia", link: "Read the checklist", cells: ["Free", "Several hours of your team’s time", "Yes, if you map them yourselves", "Only if someone in-house knows how", "Your own notes and estimates", "You have time and technical skills in-house"] },
   { name: "AI Operations Audit", featured: true, cells: ["A$1,000 fixed price", "Intake plus two stakeholder sessions", "Yes, traced with your process owner", "Yes: APIs, limits and approval points", "Written plan, workflow maps and first-build scope", "You want a decision before paying for a build"] },
 ];

@@ -1,3 +1,4 @@
+import { AUDIT_FIRST } from "@/lib/offers";
 import type { TopicPage } from "@/lib/topic-pages";
 
 export const pricingPages: TopicPage[] = [
@@ -8,41 +9,15 @@ export const pricingPages: TopicPage[] = [
     name: "Pricing",
     summary: "A free 20-minute call, a A$1,000 audit, builds from A$3,500 and optional support from A$490 a month, with running costs billed to you directly.",
     title: "Pricing for AI and automation in Australia",
-    description: "What bajwaa.dev charges in AUD: a free 20-minute call, a A$1,000 audit, builds from A$3,500, support from A$490 a month and running costs you pay directly.",
+    description: "What bajwaa.dev charges in AUD: a free 20-minute call, a A$1,000 audit, builds from A$3,500 for one workflow, optional support from A$490 a month.",
     kicker: "Pricing",
     h1: "Pricing: free call, A$1,000 audit, builds from A$3,500",
     lead: "Every price is agreed in writing before work starts, and every software account stays in your business's name.",
     answer: [
-      "The free 20-minute call costs nothing. The AI Operations Audit is A$1,000 fixed price. A build starts at A$3,500 for one workflow, such as enquiry to booked job, across one or two systems. Support is optional, from A$490 a month. All prices are in AUD.",
+      "The free 20-minute call costs nothing. The AI Operations Audit is A$1,000 fixed price and gives you a written plan in about five business days once payment, intake and access are complete. A build starts at A$3,500 for one workflow in one business area, across one or two systems. Support is optional, from A$490 a month. All prices are in AUD.",
       "You also pay software and usage costs straight to each vendor. For one text-based workflow that is often under A$100 a month. If you would rather learn it and set it up yourself, the [bajwaa.dev Community](/community) is A$29 a month.",
     ],
     sections: [
-      {
-        type: "table",
-        heading: "The four stages and what each costs",
-        columns: ["Stage", "Price", "Typical time", "What you leave with"],
-        rows: [
-          ["Free 20-minute call", "Free", "20 minutes", "Whether there is a workflow worth fixing, and an honest no if there is not"],
-          ["[AI Operations Audit](/ai-operations-audit)", "A$1,000 fixed price", "About five business days once payment, intake and access are complete", "A written plan: workflow maps, a check against your systems and a costed first build. You keep it either way"],
-          ["Build", "From A$3,500", "Usually 2 to 6 weeks", "One tested workflow running in accounts you own, with documentation and a handover session"],
-          ["Support", "Optional, from A$490 a month", "Monthly, after handover", "Monitoring, fixes when a connected tool changes, and small adjustments"],
-        ],
-        note: "Most clients start with the audit. If you can already show us the workflow and name the systems, we quote the build directly. See [how it works](/how-it-works) for each step in order.",
-      },
-      {
-        type: "cards",
-        heading: "Have it built, or learn to do it yourself",
-        items: [
-          {
-            title: "Have it built",
-            copy: "The four stages above, done for you in accounts you own. Start with the [free 20-minute call](/contact#book).",
-          },
-          {
-            title: "Learn to do it yourself",
-            copy: "The bajwaa.dev Community: the 7 Leaks checklist, 10 text scripts that book jobs, a members' chat and answers within two Australian business days. A$29 a month, cancel any time. [See what members get](/community).",
-          },
-        ],
-      },
       {
         type: "list",
         heading: "What changes a build price",
@@ -50,6 +25,7 @@ export const pricingPages: TopicPage[] = [
         items: [
           "Number of systems. A website form into ServiceM8 is one connection. A form into HubSpot, then ServiceM8, then Xero is three, and each needs matching rules and a plan for when it fails.",
           "Exceptions and approvals. Duplicates, attachments and replies from existing customers need their own rules. Anything that writes to Xero or MYOB or messages a customer in your name usually needs a review step.",
+          "Data quality. If your customer list has three versions of the same person, or supplier bills arrive in different layouts, the workflow needs a rule for each before it can be trusted.",
           "Access. Some software only opens its API on higher plans or to approved partners.",
           "Voice. An AI receptionist that answers calls takes longer to set up than a text workflow, because the questions, the disclosure and the handover to a person all need testing on real calls.",
         ],
@@ -78,7 +54,7 @@ export const pricingPages: TopicPage[] = [
     faq: [
       [
         "Do I need the audit first?",
-        "Most clients start with the audit. If you can already show us the workflow and name the systems, we quote the build directly.",
+        AUDIT_FIRST,
       ],
       [
         "Who owns the workflows when the project ends?",

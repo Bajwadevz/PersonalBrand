@@ -1,22 +1,31 @@
 import Link from "next/link";
-import { Closing, COMMUNITY_COMING, CommunityButton, PageHero, SecondaryLink } from "@/components/Agency";
+import { Closing, CommunityButton, PageHero, SecondaryLink } from "@/components/Agency";
 import { pageMetadata } from "@/lib/page-metadata";
-import { communityServiceSchema } from "@/lib/offers";
+import { COMMUNITY_PROMISE, communityServiceSchema } from "@/lib/offers";
+import { FounderRow } from "@/components/brand/Founder";
 import { SITE_ORIGIN } from "@/lib/site-identity";
 
 // The second path: the bajwaa.dev Community on Whop (A$29 a month). List only what members get today,
 // in glossary wording (docs/journey/GLOSSARY.md, "Community"). No member counts, no scarcity, no countdowns.
 export const metadata = pageMetadata(
   "/community",
-  "Community for Australian owners learning AI",
-  "Learn to use AI in your own trade, clinic or building business, starting with enquiries and quotes. Scripts, a checklist and a members' chat. A$29 a month.",
+  "AI community for Australian business owners",
+  "Learn to use AI in your own business, starting with your enquiries: a checklist, text scripts, a members' chat and answers. A$29 a month on Whop.",
 );
 
+// Round 2 spec 5.6: each item carries a status tag. Nothing "From January 2027" is listed as available today.
 const included = [
-  "The 7 Leaks checklist: seven places enquiries slip through, with a check for each.",
-  "10 text scripts that book jobs.",
-  "A members' chat where you can ask how to set it up in your own software.",
-  "Answers to your questions within two Australian business days.",
+  ["Today", "The 7 Leaks checklist: seven places enquiries slip through, with a check for each."],
+  ["Today", "10 text scripts that book jobs."],
+  ["Today", "A members' chat where you can ask about any part of the business and how to set it up in your own software."],
+  ["Today", "Answers to your questions within two Australian business days."],
+  ["From January 2027", "Build-along breakdowns."],
+] as const;
+
+const whyJoin = [
+  "You learn on your own business, not a course example.",
+  "Answers within two Australian business days from the person who builds these systems.",
+  "It costs less than a build, and you decide what is worth paying someone to do.",
 ] as const;
 
 // What a member does in a week. Describes how the items above are used; it sets no new timetable.
@@ -25,6 +34,7 @@ const week = [
   ["Use a script", "Copy the text script that fits, change it to suit your business, and set it up in the software you already use."],
   ["Ask in the chat", "Post what you tried and which software you run. Questions get an answer within two Australian business days."],
   ["Move to the next one", "Once one leak is fixed, go back to the checklist and pick the next."],
+  ["Ask about another part of the business", "Quotes, admin or reporting: post the task and the software you use in the chat."],
 ] as const;
 
 /**
@@ -64,28 +74,34 @@ export default function CommunityPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PageHero
         kicker="bajwaa.dev Community"
-        title="Get confident with AI in your business, starting with your enquiries"
-        lead="The bajwaa.dev Community is where owners and managers of Australian trades, clinics and builders learn to use AI in their own business, with scripts, a checklist and answers from the person who builds these systems. A$29 a month on Whop, cancel any time."
+        title={COMMUNITY_PROMISE}
+        lead="The bajwaa.dev Community is where Australian owners and managers learn to use AI on real work in their own business. The ready-made material starts with enquiries; the members' chat takes questions about any part of the business, answered by Shahzaib, who builds these systems for clients. A$29 a month on Whop, cancel any time."
         actions={<>
           <CommunityButton placement="community-hero" />
           <SecondaryLink href="#included">See what members get</SecondaryLink>
         </>}
-      />
+      >
+        <FounderRow />
+      </PageHero>
       <div className="agency-wrap detail-list">
         <section data-reveal>
+          <h2>Why join</h2>
+          <ul className="check-list">{whyJoin.map(item => <li key={item}>{item}</li>)}</ul>
+        </section>
+        <section data-reveal>
           <h2>Who the community is for</h2>
-          <p>Owners and managers of Australian trades, clinics and builders who get more calls, forms and messages than the team can answer quickly, and want to understand and use AI themselves. It also suits owners with fewer than 5 staff who are not ready to pay for a build.</p>
+          <p>Owners and managers of Australian businesses who want to understand and use AI themselves, including owners with fewer than 5 staff who are not ready to pay for a build. Trades, clinics and builders will find the most ready-made material.</p>
           <p>Who it is not for: owners who want it built and running for them. Book the free call for that instead.</p>
         </section>
         <section data-reveal>
           <h2>Why learn AI on your own business</h2>
-          <p>AI is easier to judge once you have used it on a real problem. Members start with enquiries and quotes, because that is where the checklist starts, and fix one leak at a time in the software they already run. Owners who understand the tools make better calls on what to automate, what to leave alone and what is worth paying someone to build.</p>
+          <p>AI is easier to judge once you have used it on a real problem. Members start with enquiries, because that is where the checklist starts, and fix one leak at a time in the software they already run. Owners who understand the tools make better calls on what to automate, what to leave alone and what is worth paying someone to build.</p>
+          <p>I answer the questions in the chat myself. If something you ask about is worth building properly, I will say so, and if it is not, I will say that too.</p>
         </section>
         <section id="included" data-reveal>
           <h2>What members get today</h2>
-          <ul className="check-list">{included.map(item => <li key={item}>{item}</li>)}</ul>
+          <ul className="check-list">{included.map(([status, item]) => <li key={item}><span className={status === "Today" ? "status-tag" : "status-tag status-tag-soon"}>{status}</span> {item}</li>)}</ul>
           <p>The seven leaks the checklist covers: the missed call, the slow form reply, the closed office, the routing gap, the booking handoff, the forgotten quote and the invisible lead.</p>
-          <p><strong>Coming:</strong> {COMMUNITY_COMING}</p>
         </section>
         <section data-reveal>
           <h2>How a week in the community works</h2>
@@ -93,7 +109,7 @@ export default function CommunityPage() {
         </section>
         <section data-reveal>
           <h2>Free before you join</h2>
-          <p>You do not need to be a member to use the <Link href="/tools/missed-call-calculator">missed-call calculator</Link>, the other <Link href="/tools">free calculators</Link> or the <Link href="/blog">guides</Link>. They are free for everyone.</p>
+          <p>You do not need to be a member to take the <Link href="/tools/scorecard">Enquiry Leak Scorecard</Link>, use the <Link href="/tools/missed-call-calculator">missed-call calculator</Link> and the other <Link href="/tools">free tools</Link>, or read the <Link href="/blog">guides</Link>. They are free for everyone.</p>
         </section>
         <section data-reveal>
           <h2>When you want it built instead</h2>

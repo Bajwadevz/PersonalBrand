@@ -1,3 +1,4 @@
+import type { AreaKey } from "./areas";
 export type Metric = { value: number; prefix?: string; suffix?: string; decimals?: number; label: string };
 export type WorkedExample = {
   /** Section heading on the case study page. */
@@ -17,6 +18,10 @@ export type WorkedExample = {
 };
 export type CaseStudy = {
   slug: string;
+  /** The business area the work fixed (src/lib/areas.ts), shown as a tag and used to group /work. */
+  area: AreaKey;
+  /** Where the client is, only as stated in this study's own data. Omitted when the study does not say. */
+  location?: string;
   title: string;
   shortTitle: string;
   client: string;
@@ -50,6 +55,8 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "hvac-enquiry-response-system",
+    area: "enquiries",
+    location: "Australia",
     published: "2026-11-20",
     modified: "2026-12-03",
     related: [{ href: "/industries/air-conditioning", label: "AI and automation for air conditioning businesses" }],
@@ -119,6 +126,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "construction-crm",
+    area: "quoting",
+    location: "Australia",
     published: "2026-11-20",
     modified: "2026-11-30",
     related: [{ href: "/industries/builders", label: "AI and automation for builders and renovators" }],
@@ -151,6 +160,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "clinic-call-tracking-crm",
+    area: "customer-service",
+    location: "Australia",
     published: "2026-11-20",
     modified: "2026-12-03",
     related: [{ href: "/industries/clinics", label: "AI and automation for clinics" }, { href: "/integrations/cliniko", label: "Cliniko automation and integrations" }],
@@ -183,6 +194,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "ai-lead-research-pipeline",
+    area: "quoting",
+    location: "US mid-market",
     published: "2026-11-20",
     modified: "2026-11-30",
     title: "AI lead research pipeline for a B2B SaaS sales team",
@@ -212,6 +225,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "outbound-automation-crm-sync",
+    area: "quoting",
     published: "2026-11-20",
     modified: "2026-11-30",
     title: "Outbound automation and CRM sync for a three-person sales team",
@@ -241,6 +255,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "salesforce-crm-hygiene-agent",
+    area: "customer-records",
     published: "2026-11-20",
     modified: "2026-11-30",
     title: "AI-assisted Salesforce hygiene for a 15-rep B2B sales team",

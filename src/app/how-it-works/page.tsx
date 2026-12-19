@@ -8,7 +8,7 @@ import "./how-it-works.css";
 export const metadata = agencyMeta(
   "/how-it-works",
   "How it works: free call, plan, then the build",
-  "From a free 20-minute call to an A$1,000 audit, a scoped build from A$3,500 and optional support from A$490 a month. See each step and what you receive.",
+  "A free 20-minute call, an A$1,000 audit with a written plan, a build from A$3,500 for one workflow, optional support from A$490 a month. Stop any time.",
 );
 
 const covered = [
@@ -22,6 +22,13 @@ const notCovered = [
   "Software subscriptions and usage fees",
 ];
 
+const example = [
+  ["01 · Free call", "The task is named", "The office manager types every supplier invoice from email into Xero by hand, a few hours each week. On the call we agree it is worth looking at."],
+  ["02 · Audit", "The plan is written", "We map how invoices arrive, which suppliers send which layout and who approves them, then cost a first build in a written plan."],
+  ["03 · Build", "One workflow is built", "Invoices that arrive by email are read and drafted as bills in Xero. Anything unclear waits for the office manager to check and approve."],
+  ["04 · Support", "It keeps running", "If a supplier changes its invoice layout or Xero changes a field, support catches it, fixes it and replays the invoices that failed."],
+] as const;
+
 const jsonLd = { "@context": "https://schema.org", "@graph": [ladderServiceSchema("/how-it-works")] };
 
 export default function HowItWorks() {
@@ -31,7 +38,7 @@ export default function HowItWorks() {
       <PageHero
         kicker="How it works"
         title="How it works: a free call, a written plan, then the build"
-        lead="You start with a free 20-minute call. If it is worth fixing, we write a plan, build one workflow in accounts you own and hand it over to your team. You can stop after any step."
+        lead="You start with a free 20-minute call. If it is worth fixing, the audit gives you a written plan, then we build one workflow in one business area, in accounts you own, and hand it over to your team. You can stop after any step."
         actions={<><CallLink /><SecondaryLink href="#process">See the four steps</SecondaryLink></>}
         visual={<EngagementGantt />}
         fit="full"
@@ -44,6 +51,16 @@ export default function HowItWorks() {
           <p className="section-lead">You see the scope and the fixed price before each step. Full numbers are on the <Link className="underline underline-offset-4" href="/pricing">pricing page</Link>.</p>
         </div>
         <ProcessTimeline />
+      </section>
+
+      {/* Round 2 spec 5.4: one illustrative example through all four steps. Words only, no client and no figures. */}
+      <section className="agency-wrap agency-section" aria-labelledby="hiw-example-heading">
+        <p className="kicker">Example, illustrative</p>
+        <h2 id="hiw-example-heading" data-reveal>One example, start to finish.</h2>
+        <p className="section-lead">Supplier invoices into Xero, followed through each step. The business and details are made up to show the shape of the work.</p>
+        <ol className="hiw-example">
+          {example.map(([step, title, text], i) => <li key={step} className="glass" data-reveal style={{ ["--d" as string]: `${i * 80}ms` }}><h3><span>{step}</span>{title}</h3><p>{text}</p></li>)}
+        </ol>
       </section>
 
       <section className="agency-wrap agency-section hiw-accept" aria-labelledby="hiw-accept-heading">

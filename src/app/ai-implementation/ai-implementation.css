@@ -87,3 +87,12 @@ html.dark .impl-flow li.is-human .impl-flow-sys { color: #f2b84b; }
   .impl-scope-grid, .impl-next-grid, .impl-factors { grid-template-columns: 1fr; }
   .impl-tablist button { flex: 1 1 100%; justify-content: flex-start; }
 }
+
+/* ---------- Round 2: tabs scroll as one row under 768px ---------- */
+@media (max-width: 767px) {
+  .impl-tablist { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+  .impl-tablist::-webkit-scrollbar { display: none; }
+  .impl-tablist button { flex: none; scroll-snap-align: start; }
+}
+.impl-scope ul { display: grid; gap: 8px; margin: 14px 0 0; padding-left: 18px; list-style: disc; color: var(--muted); }
+.impl-scope ul li { max-width: 68ch; }

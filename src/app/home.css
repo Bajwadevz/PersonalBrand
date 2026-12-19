@@ -132,7 +132,7 @@
 .home-pin-flow { padding-bottom: 14px; }
 
 @keyframes home-ants { to { background-position: 16px 0; } }
-@media (min-width: 821px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .motion-ok .home-pin-count { display: block; }
   .motion-ok .home-pin .pin-statements { min-height: 300px; }
   .motion-ok .home-pin .pin-statements li.is-active .home-pin-dash { animation: home-ants .9s linear infinite reverse; }
@@ -196,7 +196,7 @@
 .home-pin-compare dd { color: var(--muted); font-size: .98rem; line-height: 1.55; }
 .home-pin-compare > div:last-child dd { color: var(--ink); font-weight: 600; }
 .home-pin .pin-progress span { transition: transform .5s var(--ease-out); }
-@media (min-width: 821px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .motion-ok .home-pin.pin-band { height: 260vh; }
   .motion-ok .home-pin-markers { display: grid; }
   .motion-ok .home-pin .pin-statements { min-height: 380px; }

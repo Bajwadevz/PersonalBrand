@@ -11,7 +11,8 @@
     "priority": 0.9,
     "files": [
       "src/app/ai-implementation/page.tsx",
-      "src/components/pages/process/UseCaseTabs.tsx"
+      "src/components/pages/process/UseCaseTabs.tsx",
+      "src/lib/areas.ts"
     ],
     "date": "2026-12-20"
   },
@@ -33,7 +34,9 @@
   "/pricing": {
     "priority": 0.8,
     "files": [
-      "src/content/pages/pricing.ts"
+      "src/content/pages/pricing.ts",
+      "src/app/pricing/page.tsx",
+      "src/components/pages/pricing/PricingParts.tsx"
     ],
     "date": "2026-12-20"
   },
@@ -42,7 +45,7 @@
     "files": [
       "src/app/work/page.tsx"
     ],
-    "date": "2026-12-05"
+    "date": "2026-12-20"
   },
   "/ai-implementation-perth": {
     "priority": 0.8,
@@ -63,21 +66,21 @@
     "files": [
       "src/app/ai-implementation-melbourne/page.tsx"
     ],
-    "date": "2026-12-05"
+    "date": "2026-12-20"
   },
   "/ai-implementation-brisbane": {
     "priority": 0.8,
     "files": [
       "src/app/ai-implementation-brisbane/page.tsx"
     ],
-    "date": "2026-12-05"
+    "date": "2026-12-20"
   },
   "/ai-implementation-adelaide": {
     "priority": 0.8,
     "files": [
       "src/app/ai-implementation-adelaide/page.tsx"
     ],
-    "date": "2026-12-05"
+    "date": "2026-12-20"
   },
   "/solutions/crm-automation": {
     "priority": 0.8,
@@ -127,14 +130,23 @@
       "src/app/blog/page.tsx",
       "src/app/blog/BlogClient.tsx"
     ],
-    "date": "2026-12-03"
+    "date": "2026-12-20"
   },
   "/tools": {
     "priority": 0.4,
     "files": [
       "src/app/tools/page.tsx"
     ],
-    "date": "2026-12-03"
+    "date": "2026-12-20"
+  },
+  "/tools/scorecard": {
+    "priority": 0.6,
+    "files": [
+      "src/app/tools/scorecard/page.tsx",
+      "src/components/pages/scorecard/ScorecardClient.tsx",
+      "src/lib/scorecard.ts"
+    ],
+    "date": "2026-12-20"
   },
   "/tools/missed-call-calculator": {
     "priority": 0.6,
@@ -158,7 +170,7 @@
       "src/app/industries/page.tsx",
       "src/content/pages/industries.ts"
     ],
-    "date": "2026-12-03"
+    "date": "2026-12-20"
   },
   "/integrations": {
     "priority": 0.7,
@@ -166,14 +178,14 @@
       "src/app/integrations/page.tsx",
       "src/content/pages/integrations.ts"
     ],
-    "date": "2026-12-05"
+    "date": "2026-12-20"
   },
   "/privacy": {
     "priority": 0.2,
     "files": [
       "src/app/privacy/page.tsx"
     ],
-    "date": "2026-11-20"
+    "date": "2026-12-20"
   },
   "/terms": {
     "priority": 0.2,

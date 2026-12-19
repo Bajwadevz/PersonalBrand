@@ -1,18 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-// The four handoffs between first contact and the invoice. Headings are situations owners
-// describe, not quotes from anyone. "With us" lines restate built outcomes in src/lib/case-studies.ts.
-// The "Now" lines were cut in the overhaul: the heading already says what goes wrong.
+// Four places the week goes missing (round 2 spec 5.1). Headings are situations owners describe,
+// not quotes from anyone and not statistics. "With us" lines restate outcomes from src/lib/areas.ts.
 const stages = [
-  ["Enquiry", "I’m on a roof and the phone rings out.", "Every call, form and message gets a fast reply and lands in one list."],
-  ["Reply and booking", "Urgent jobs sit behind routine quotes.", "AI sorts urgent from routine. Your office confirms the time."],
-  ["Quote follow-up", "The quote went out. Nobody chased it.", "Follow-ups go out on a schedule and stop when the customer replies."],
-  ["Job and invoice", "We type the same job into three systems.", "Details are entered once and carried to the job and the invoice."],
+  ["Front desk", "I’m on a roof and the phone rings out.", "Every call, form and message gets a fast reply and lands in one list."],
+  ["Quotes and bookings", "The quote went out. Nobody chased it.", "Follow-ups go out on a schedule, and accepted work becomes a booked job."],
+  ["Admin and invoicing", "We type the same job into three systems.", "Details are entered once and carried to the job and the invoice."],
+  ["Reports and staff questions", "Monday starts with an hour of copying numbers.", "The weekly report is assembled for you, and staff find answers in your own procedures."],
 ] as const;
 
-const PINNED = "(min-width: 821px) and (prefers-reduced-motion: no-preference)";
+const PINNED = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 
 /**
  * Pinned on wide screens when motion is allowed: the four stages crossfade as the visitor scrolls.
@@ -57,11 +57,12 @@ export default function PinnedProblems() {
       <div className="pin-sticky">
         <div className="agency-wrap pin-inner">
           <div>
-            <p className="kicker">Where work goes missing</p>
-            <h2 id="handoff-heading">A customer gets in touch. Here is where it slips.</h2>
-            <p className="section-lead">Four handoffs between the first call and the invoice.</p>
+            <p className="kicker">Where AI fits</p>
+            <h2 id="handoff-heading">Four places your week goes missing.</h2>
+            <p className="section-lead">Most owners start with one of these.</p>
             <div className="pin-progress" aria-hidden="true"><span style={{ transform: `scaleX(${(active + 1) / stages.length})` }} /></div>
             <p className="home-pin-count" aria-hidden="true"><span>{String(active + 1).padStart(2, "0")}</span> / {String(stages.length).padStart(2, "0")}</p>
+            <Link className="work-link home-pin-more" href="/ai-implementation" data-cta="all-areas" data-cta-placement="home-pin">See all eight areas <span aria-hidden="true">→</span></Link>
           </div>
           <ol className="pin-statements">
             {stages.map(([label, heading, withUs], i) => (

@@ -1,4 +1,5 @@
 import { CallLink, SecondaryLink } from "@/components/Agency";
+import { AUDIT_FIRST } from "@/lib/offers";
 
 const rows = [
   ["An enquiry sits in a shared inbox until someone notices it.", "The enquiry is captured and checked as soon as it arrives."],
@@ -28,7 +29,7 @@ export default function BeforeAfter() {
           ))}
         </div>
         <div className="home-ba-foot" data-reveal>
-          <p>Most clients start with the audit. If you can already show us the workflow and name the systems, we quote the build directly.</p>
+          <p>{AUDIT_FIRST}</p>
           <div className="hero-actions"><CallLink variant="light" /><SecondaryLink href="/how-it-works">See how it works</SecondaryLink></div>
         </div>
       </div>

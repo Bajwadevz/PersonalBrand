@@ -1,27 +1,29 @@
-import Image from "next/image";
 import Link from "next/link";
-import { agencyMeta, Closing, PageHero, SecondaryLink, CallLink } from "@/components/Agency";
+import type { ReactNode } from "react";
+import { agencyMeta, Closing, KnowBest, PageHero, SecondaryLink, CallLink } from "@/components/Agency";
 import FlowDiagram from "@/components/FlowDiagram";
 import LoomEmbed from "@/components/LoomEmbed";
 import WorkflowDemo from "@/components/WorkflowDemo";
-import FeaturedCases from "@/components/pages/work/FeaturedCases";
+import { CaseCard, FeaturedCase } from "@/components/pages/work/FeaturedCases";
 import WorkFilter from "@/components/pages/work/WorkFilter";
-import { caseStudies, exampleBuilds, exampleWorkflows } from "@/lib/case-studies";
+import { caseStudies, exampleBuilds, exampleWorkflows, getCaseStudy, type CaseStudy } from "@/lib/case-studies";
+import { areaHref, type AreaKey } from "@/lib/areas";
 import "./work.css";
 
 export const metadata = agencyMeta(
   "/work",
-  "AI Implementation Case Studies & Examples",
-  "Client case studies for Australian trades, clinics and service teams, a working demo you can run, and example workflows for the handoffs we automate most.",
+  "AI implementation case studies by business area",
+  "Client case studies grouped by business area: enquiries, sales and CRM, customer calls, admin and reporting. Figures shown only where clients reported them.",
 );
 
-// The demo sections below, in page order. The legend and the filter count both read this list.
-const demos = ["an interactive demo", "a product build", "a recorded walkthrough"] as const;
+// The demo items on this page. The legend and the filter count both read this list.
+// Round 2: the Small Business Sales OS block left /work; /work/small-business-sales-os stays live and in the sitemap.
+const demos = ["an interactive demo", "a recorded walkthrough"] as const;
 
 const legend = [
   ["Client work", `${caseStudies.length} case studies`, "Real builds for real clients. Client figures are shown only where the client reported them. Worked examples are labelled."],
   ["Demo", `${demos.length} builds`, `Runs on fictional data: ${demos.slice(0, -1).join(", ")} and ${demos[demos.length - 1]}.`],
-  ["Example workflow", `${exampleWorkflows.length} patterns`, "Illustrative handoffs we automate often. Not client results."],
+  ["Example workflow", `${exampleWorkflows.length + exampleBuilds.length} patterns`, "Illustrative handoffs we automate often. Not client results."],
 ] as const;
 
 function Legend() {
@@ -51,6 +53,79 @@ const breadcrumbJsonLd = {
   ],
 };
 
+const study = (slug: string) => getCaseStudy(slug) as CaseStudy;
+const workflow = (title: string) => exampleWorkflows.find(w => w.title === title);
+
+function ExampleWorkflow({ title, i }: { title: string; i: number }) {
+  const w = workflow(title);
+  if (!w) return null;
+  return (
+    <section className="work-example glass work-kind" data-kind="example" data-reveal aria-label={w.title}>
+      <div className="work-example-copy">
+        <span className="work-example-num" aria-hidden="true">{String(i).padStart(2, "0")}</span>
+        <span className="work-tag">Example workflow · illustrative</span>
+        <h3>{w.title}</h3>
+        <p className="work-example-aud">{w.audience}</p>
+        <p>{w.copy}</p>
+      </div>
+      <FlowDiagram steps={w.flow} label={`${w.title} example workflow`} />
+    </section>
+  );
+}
+
+// Round 2 spec 5.5: grouped by the part of the business the work fixed.
+const groups: { id: string; area: AreaKey; title: string; lead: string; items: ReactNode }[] = [
+  {
+    id: "enquiries", area: "enquiries", title: "Enquiries and the front desk",
+    lead: "Calls, forms and messages answered quickly and landing in one list.",
+    items: <>
+      <FeaturedCase study={study("hvac-enquiry-response-system")} className="work-kind" />
+      <div className="work-kind work-loom glass" data-kind="demo" data-reveal>
+        <span className="work-tag">Demo · recorded walkthrough</span>
+        <h3>From enquiry to booking.</h3>
+        <p>A recorded walkthrough of a lead-response and booking system built earlier.</p>
+        <LoomEmbed onDemand />
+      </div>
+    </>,
+  },
+  {
+    id: "sales", area: "quoting", title: "Quoting, sales and customer records",
+    lead: "Quotes chased, leads researched and CRM records kept clean.",
+    items: <div className="work-cases">
+      {["construction-crm", "ai-lead-research-pipeline", "outbound-automation-crm-sync", "salesforce-crm-hygiene-agent"].map((slug, i) => <CaseCard key={slug} study={study(slug)} i={i} className="work-kind" />)}
+    </div>,
+  },
+  {
+    id: "calls", area: "customer-service", title: "Customer service and calls",
+    lead: "Calls tracked, follow-ups owned and shared inboxes triaged.",
+    items: <>
+      <div className="work-cases"><CaseCard study={study("clinic-call-tracking-crm")} className="work-kind" /></div>
+      <div className="work-examples"><ExampleWorkflow title="Shared inbox → CRM triage" i={1} /></div>
+    </>,
+  },
+  {
+    id: "admin", area: "invoicing", title: "Admin, invoicing and reporting",
+    lead: "Jobs and invoices entered once, and the weekly report assembled for you.",
+    items: <>
+      <div className="work-examples">
+        <ExampleWorkflow title="Approved quote → job → Xero" i={1} />
+        <ExampleWorkflow title="Weekly report assembly" i={2} />
+      </div>
+      {exampleBuilds.length > 0 && <div className="work-examples-grid">
+        {exampleBuilds.map((b, i) => (
+          <Link key={b.slug} href={`/work/${b.slug}`} className="work-example-card glass work-kind" data-kind="example" data-reveal style={{ ["--d" as string]: `${i * 90}ms` }}>
+            <span className="work-tag">Example build · illustrative</span>
+            <h3>{b.title}</h3>
+            <p>{b.businessType.replace(/^Illustrative: /, "")}</p>
+            <ul className="work-designed">{b.designedTo.slice(0, 3).map(d => <li key={d}>{d}</li>)}</ul>
+            <span className="work-case-go">See the build <span aria-hidden="true">↗</span></span>
+          </Link>
+        ))}
+      </div>}
+    </>,
+  },
+];
+
 export default function Work() {
   return (
     <article className="agency">
@@ -58,36 +133,22 @@ export default function Work() {
       <PageHero
         kicker="Selected work"
         title="AI automation case studies and examples."
-        lead="Client case studies, a working demo you can run, and example workflows for the handoffs we see most often in Australian businesses."
-        actions={<><CallLink /><SecondaryLink href="#case-studies">Read the case studies</SecondaryLink></>}
+        lead="Client case studies grouped by the part of the business they fixed, a working demo you can run on fictional data, and example workflows. Each item is labelled as client work, demo or illustrative, and client figures appear only where the client reported them."
+        actions={<><CallLink /><SecondaryLink href="#enquiries">Read the case studies</SecondaryLink></>}
         visual={<Legend />}
       />
 
-      <WorkFilter counts={{ client: caseStudies.length, demo: demos.length, example: exampleWorkflows.length + exampleBuilds.length }}>
-        <section className="agency-wrap agency-section ambient-zone work-kind" data-kind="client" id="case-studies" aria-labelledby="cases-heading">
-          <p className="kicker">Case studies</p>
-          <h2 id="cases-heading" data-reveal>Client work.</h2>
-          <p className="section-lead" data-reveal>Each case study names the problem, what we built and what changed. Trade, construction and clinic work comes first, then B2B sales teams. Where a client has shared figures we show them as reported. Where they have not, we say so and show a worked example you can check. Client names are not published.</p>
-          <p className="section-lead" data-reveal>All of it was delivered remotely. If you are in Western Australia, see <Link className="underline underline-offset-4" href="/ai-implementation-perth">AI implementation for Perth and WA</Link>.</p>
-          <FeaturedCases />
-        </section>
+      <div className="agency-wrap"><KnowBest /></div>
 
-        {exampleBuilds.length > 0 && <section className="agency-wrap agency-section work-kind" data-kind="example" id="example-builds" aria-labelledby="builds-heading">
-          <p className="kicker">Example builds · Perth &amp; WA businesses</p>
-          <h2 id="builds-heading" data-reveal>Systems we design for common Perth businesses.</h2>
-          <p className="section-lead" data-reveal>Illustrative builds, not client projects: how we would scope a system for two business types we see often in WA. No invented clients or results.</p>
-          <div className="work-examples-grid">
-            {exampleBuilds.map((b, i) => (
-              <Link key={b.slug} href={`/work/${b.slug}`} className="work-example-card glass" data-reveal style={{ ["--d" as string]: `${i * 90}ms` }}>
-                <span className="work-tag">Example build · illustrative</span>
-                <h3>{b.title}</h3>
-                <p>{b.businessType.replace(/^Illustrative: /, "")}</p>
-                <ul className="work-designed">{b.designedTo.slice(0, 3).map(d => <li key={d}>{d}</li>)}</ul>
-                <span className="work-case-go">See the build <span aria-hidden="true">↗</span></span>
-              </Link>
-            ))}
-          </div>
-        </section>}
+      <WorkFilter counts={{ client: caseStudies.length, demo: demos.length, example: exampleWorkflows.length + exampleBuilds.length }}>
+        {groups.map(g => (
+          <section key={g.id} className="agency-wrap agency-section work-area" id={g.id} aria-labelledby={`${g.id}-heading`}>
+            <p className="kicker">Business area</p>
+            <h2 id={`${g.id}-heading`} data-reveal>{g.title}</h2>
+            <p className="section-lead" data-reveal>{g.lead} <Link className="underline underline-offset-4" href={areaHref(g.area)}>How we build this</Link>.</p>
+            {g.items}
+          </section>
+        ))}
 
         <section className="blueprint-band work-kind" data-kind="demo" id="demo" aria-labelledby="demo-heading">
           <div className="agency-wrap agency-section">
@@ -97,50 +158,8 @@ export default function Work() {
             <WorkflowDemo />
           </div>
         </section>
-
-        <section className="agency-wrap agency-section work-kind" data-kind="example" id="examples" aria-labelledby="examples-heading">
-          <p className="kicker">Example workflows</p>
-          <h2 id="examples-heading" data-reveal>Handoffs we automate most often.</h2>
-          <p className="section-lead" data-reveal>Illustrative examples, not client results. Every build is scoped to your systems in the audit.</p>
-          <div className="work-examples">
-            {exampleWorkflows.map((w, i) => (
-              <section key={w.title} className="work-example glass" data-reveal aria-label={w.title}>
-                <div className="work-example-copy">
-                  <span className="work-example-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="work-tag">Example workflow · illustrative</span>
-                  <h3>{w.title}</h3>
-                  <p className="work-example-aud">{w.audience}</p>
-                  <p>{w.copy}</p>
-                </div>
-                <FlowDiagram steps={w.flow} label={`${w.title} example workflow`} />
-              </section>
-            ))}
-          </div>
-        </section>
-
-        <section className="agency-wrap agency-section work-kind work-product" data-kind="demo" aria-labelledby="salesos-heading">
-          <div className="work-product-copy" data-reveal>
-            <span className="work-tag">Demo · product build · fictional records</span>
-            <h2 id="salesos-heading">Small Business Sales OS</h2>
-            <p className="section-lead">A Notion workspace that puts contacts, pipeline, follow-ups and quotes in one place. The case study uses fictional records.</p>
-            <Link className="work-link" href="/work/small-business-sales-os">Explore the build <span aria-hidden="true">↗</span></Link>
-          </div>
-          <Link className="work-product-image glass" href="/work/small-business-sales-os" aria-label="Explore the Small Business Sales OS build" data-reveal>
-            <Image src="/work/sales-os/command-center.jpg" alt="Sales command centre showing follow-ups, contacts and opportunities" width={1512} height={805} sizes="(max-width: 860px) 90vw, 600px" />
-          </Link>
-        </section>
-
-        <section className="blueprint-band work-kind" data-kind="demo" id="workflow" aria-labelledby="loom-heading">
-          <div className="agency-wrap agency-section work-feature">
-            <div>
-              <p className="kicker">Recorded walkthrough</p>
-              <h2 id="loom-heading">From enquiry to booking.</h2>
-              <p className="section-lead">A recorded walkthrough of a lead-response and booking system built earlier.</p>
-            </div>
-            <LoomEmbed onDemand />
-          </div>
-        </section>
       </WorkFilter>
+      <p className="agency-wrap work-remote">All client work was delivered remotely. Client names are not published. In Western Australia? See <Link className="underline underline-offset-4" href="/ai-implementation-perth">AI implementation for Perth and WA</Link>.</p>
       <Closing />
     </article>
   );

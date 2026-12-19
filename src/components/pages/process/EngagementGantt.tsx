@@ -4,10 +4,10 @@
  * Week positions are illustrative ranges, not a commitment.
  */
 const rows = [
-  { n: "01", label: "Free call", note: "20 min", start: 0, span: 0.6, kind: "dot" },
-  { n: "02", label: "Audit", note: "~5 days", start: 0.6, span: 1.0, kind: "bar" },
-  { n: "03", label: "Build", note: "~2 to 6 wks", start: 1.8, span: 4.8, kind: "bar" },
-  { n: "04", label: "Support", note: "monthly", start: 6.8, span: 1.2, kind: "open" },
+  { n: "01", label: "Free call", note: "20 min", long: "20 minutes on video", start: 0, span: 0.6, kind: "dot" },
+  { n: "02", label: "Audit", note: "~5 days", long: "About five business days", start: 0.6, span: 1.0, kind: "bar" },
+  { n: "03", label: "Build", note: "~2 to 6 wks", long: "Usually 2 to 6 weeks", start: 1.8, span: 4.8, kind: "bar" },
+  { n: "04", label: "Support", note: "monthly", long: "Monthly, optional", start: 6.8, span: 1.2, kind: "open" },
 ] as const;
 const WEEKS = 8;
 
@@ -36,6 +36,10 @@ export default function EngagementGantt() {
             </span>
           </li>
         ))}
+      </ol>
+      {/* Under 768px the chart becomes a vertical list (round 2 spec 5.4). */}
+      <ol className="hiw-gantt-list" aria-hidden="true">
+        {rows.map(r => <li key={r.label}><span className="hiw-gantt-n">{r.n}</span><span className="hiw-gantt-label">{r.label}</span><span className="hiw-gantt-long">{r.long}</span></li>)}
       </ol>
       <p className="hiw-gantt-foot">Ranges depend on your systems, access and how quickly your team can test.</p>
     </figure>

@@ -53,13 +53,13 @@ export function CityFactsCard({ title, facts, source }: { title: string; facts: 
 export function CityTable({ label, columns, rows }: { label: string; columns: string[]; rows: ReactNode[][] }) {
   return (
     <div className="city-table glass" role="region" aria-label={label} tabIndex={0}>
-      <table style={{ ["--cols" as string]: columns.length }}>
+      <table className="stack-table" style={{ ["--cols" as string]: columns.length }}>
         <thead>
           <tr>{columns.map(c => <th key={c} scope="col">{c}</th>)}</tr>
         </thead>
         <tbody>
           {rows.map((row, r) => (
-            <tr key={r}>{row.map((cell, c) => c === 0 ? <th key={c} scope="row">{cell}</th> : <td key={c}>{cell}</td>)}</tr>
+            <tr key={r}>{row.map((cell, c) => c === 0 ? <th key={c} scope="row">{cell}</th> : <td key={c} data-label={columns[c]}>{cell}</td>)}</tr>
           ))}
         </tbody>
       </table>
