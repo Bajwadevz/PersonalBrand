@@ -4,18 +4,24 @@ import type { ReactNode } from "react";
 import GlobalGridBackground from "./GlobalGridBackground";
 import { CallbackJump } from "./StickyCallback";
 import { COMMUNITY_URL } from "@/lib/site-identity";
-import { offerSchema } from "@/lib/offers";
+import { KNOW_BEST, offerSchema } from "@/lib/offers";
+import { CALL_LABEL_BOOK, callLabel, callMode } from "@/lib/call-label";
 
-/** The one label for the primary action, sitewide (docs/journey/GLOSSARY.md). */
-export const CALL_LABEL = "Book a free 20-minute call";
+/**
+ * Kept for history only: the book label. Nothing renders it directly; every button uses callLabel(),
+ * which reads "Request a free 20-minute call" until a booking calendar is set (round 2 spec 6c).
+ */
+export const CALL_LABEL = CALL_LABEL_BOOK;
 
 /**
  * The one site-wide conversion action. Every primary CTA leads to the
  * booking page so visitors always end up at the same scheduling flow.
- * `data-cta="discovery"` stays for analytics history; `placement` says which band produced the click.
+ * `data-cta="discovery"` stays for analytics history; `placement` says which band produced the click;
+ * `data-call-mode` says whether the button read "Book" or "Request".
  */
-export function CallLink({ label = CALL_LABEL, variant = "primary", className = "", placement }: { label?: string; variant?: "primary" | "light"; className?: string; placement?: string }) {
-  return <Link href="/contact#book" data-cta="discovery" data-cta-placement={placement} className={`agency-button${variant === "light" ? " agency-button-light" : ""}${className ? ` ${className}` : ""}`}>{label} <span aria-hidden="true">↗</span></Link>;
+export function CallLink({ label, variant = "primary", className = "", placement }: { label?: string; variant?: "primary" | "light"; className?: string; placement?: string }) {
+  const mode = callMode();
+  return <Link href="/contact#book" data-cta="discovery" data-cta-placement={placement} data-call-mode={mode} className={`agency-button${variant === "light" ? " agency-button-light" : ""}${className ? ` ${className}` : ""}`}>{label ?? callLabel(false, mode)} <span aria-hidden="true">↗</span></Link>;
 }
 
 /** Secondary text link that sits beside the primary CTA. */
@@ -26,8 +32,8 @@ export function SecondaryLink({ href, children }: { href: string; children: Reac
 /** The four steps of the "Have it built" path, named and priced the same way everywhere (docs/journey/GLOSSARY.md). */
 const OFFER_STEPS = [
   ["Free 20-minute call", "Free", "/contact#book", "Is it worth fixing? An honest answer."],
-  ["AI Operations Audit", "A$1,000 fixed price", "/ai-operations-audit", "A written plan you keep either way."],
-  ["Build", "From A$3,500", "/pricing", "One workflow in your accounts, usually 2 to 6 weeks."],
+  ["AI Operations Audit", "A$1,000 fixed price", "/ai-operations-audit", "A written plan, about five business days after intake and access."],
+  ["Build", "From A$3,500", "/pricing", "One workflow in one business area. Usually 2 to 6 weeks."],
 ] as const;
 
 /** The members' community items that exist today, in glossary wording. Never list a coming item here. */
@@ -54,9 +60,9 @@ export function TwoPaths({ built = true, learn = true, compact = false, placemen
         <p className="kicker">Have it built</p>
         <H>Done for you, owned by you.</H>
         <ol className="path-steps">
-          {OFFER_STEPS.map(([label, price, href, note], i) => <li key={label}>
+          {OFFER_STEPS.map(([label, price, href, note], i) => <li key={label} className="path-step">
             <span className="path-step-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-            <span className="path-step-label"><Link href={href}>{label}</Link>{!compact && <span className="path-step-note">{note}</span>}</span>
+            <span className="path-step-label"><Link href={href} className="path-step-link">{label}</Link>{!compact && <span className="path-step-note">{note}</span>}</span>
             <span className="path-step-price">{price}</span>
           </li>)}
         </ol>
@@ -73,8 +79,18 @@ export function TwoPaths({ built = true, learn = true, compact = false, placemen
   );
 }
 
-/** Who it is for, in the glossary's words. Shown under the hero button. Prices are printed once per page, in TwoPaths or the page body. */
-export const FIT_AUDIENCE = "For Australian trades, clinics and builders with 5 to 50 staff, delivered remotely.";
+/**
+ * Who it is for. Shown under the hero button. Prices are printed once per page, in TwoPaths or the page body.
+ * Industry pages pass their own line through `fitText` (round 2 spec 2c and 2d).
+ */
+export const FIT_AUDIENCE = "For Australian businesses with 5 to 50 staff, delivered remotely.";
+
+/** The one place outside industry pages where the niche is named (round 2 spec 2c). */
+export function KnowBest({ className = "" }: { className?: string }) {
+  return <p className={`know-best${className ? ` ${className}` : ""}`} data-reveal>
+    <span>{KNOW_BEST}</span> <Link href="/industries" data-cta="know-best">See industries <span aria-hidden="true">→</span></Link>
+  </p>;
+}
 
 /**
  * Shared page hero. The perspective grid runs behind the floating header on
@@ -82,8 +98,8 @@ export const FIT_AUDIENCE = "For Australian trades, clinics and builders with 5 
  * Pass `visual` for a right-hand illustration that gives the page its own character.
  * `fit` adds the five-second audience line under the button ("full" and "audience" print the same line).
  */
-export function PageHero({ kicker, title, lead, actions, visual, children, id, fit }: {
-  kicker: ReactNode; title: ReactNode; lead?: ReactNode; actions?: ReactNode; visual?: ReactNode; children?: ReactNode; id?: string; fit?: "full" | "audience";
+export function PageHero({ kicker, title, lead, actions, visual, children, id, fit, fitText }: {
+  kicker: ReactNode; title: ReactNode; lead?: ReactNode; actions?: ReactNode; visual?: ReactNode; children?: ReactNode; id?: string; fit?: "full" | "audience"; fitText?: string;
 }) {
   return (
     <section className={visual ? "page-hero page-hero-split" : "page-hero"} id={id}>
@@ -94,7 +110,7 @@ export function PageHero({ kicker, title, lead, actions, visual, children, id, f
           <h1>{title}</h1>
           {lead && <p className="lead">{lead}</p>}
           <div className="hero-actions">{actions ?? <CallLink />}</div>
-          {fit && <p className="hero-note hero-fit">{FIT_AUDIENCE}</p>}
+          {fit && <p className="hero-note hero-fit">{fitText ?? FIT_AUDIENCE}</p>}
           {children}
         </div>
         {visual && <div className="page-hero-visual" data-reveal>{visual}</div>}
@@ -110,7 +126,15 @@ export function PageHero({ kicker, title, lead, actions, visual, children, id, f
  * already shown both paths (home) or is the community page; `notReady={false}` where the page already
  * shows the NotReady block.
  */
-export function Closing({ title = "Bring one task that eats your week.", copy = "Twenty minutes, free, with Shahzaib, the person who would build it. You’ll know whether it is worth fixing.", offer = true, community = true, placement = "close", notReady = true }: { title?: string; copy?: string; offer?: boolean; community?: boolean; placement?: string; notReady?: boolean }) {
+/** The "Not ready to talk?" line in the Closing band, matched to the page (round 2 spec 7d). */
+const NOT_READY = {
+  calculator: <>Work out <Link href="/tools/missed-call-calculator" data-cta="not-ready-calculator">what missed calls cost you</Link> with the free calculator. No email needed.</>,
+  scorecard: <>Take the free <Link href="/tools/scorecard" data-cta="not-ready-scorecard">Enquiry Leak Scorecard</Link>. No email needed.</>,
+  checklist: <>Read the <Link href="/blog/ai-operations-audit-checklist-australia" data-cta="not-ready-checklist">AI Operations Audit checklist</Link> to see what to gather first.</>,
+} as const;
+export type NotReadyVariant = keyof typeof NOT_READY;
+
+export function Closing({ title = "Bring one task that eats your week.", copy = "Twenty minutes, free, with Shahzaib, the person who would build it. You’ll know whether it is worth fixing.", offer = true, community = true, placement = "close", notReady = "calculator" }: { title?: string; copy?: string; offer?: boolean; community?: boolean; placement?: string; notReady?: NotReadyVariant | false }) {
   const side = community || offer;
   return (
     <section className="agency-close">
@@ -121,7 +145,7 @@ export function Closing({ title = "Bring one task that eats your week.", copy = 
           <h2 data-reveal>{title}</h2>
           <p data-reveal>{copy}</p>
           <div className="hero-actions"><CallLink placement={placement} /><SecondaryLink href="/contact#callback">Ask us to call you</SecondaryLink></div>
-          {notReady && <p className="close-not-ready" data-reveal>Not ready to talk yet? Work out <Link href="/tools/missed-call-calculator" data-cta="not-ready-calculator" data-cta-placement={placement}>what missed calls cost you</Link> with the free calculator. No email needed.</p>}
+          {notReady && <p className="close-not-ready" data-reveal>Not ready to talk? {NOT_READY[notReady]}</p>}
         </div>
         {side && <TwoPaths built={offer} learn={community} compact placement={placement} />}
       </div>
@@ -137,19 +161,21 @@ function areaServed(path:string){
   const city=cityAreas[path];
   return city?{"@type":"City",name:city,containedInPlace:{"@type":"Country",name:"Australia"}}:{"@type":"Country",name:"Australia"};
 }
-export function detailJsonLd(d: Detail) {
+export function detailJsonLd(d: Detail, extra: Record<string, unknown> = {}, more: object[] = []) {
   const origin="https://bajwaa.dev";
   const graph:object[]=[{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:origin},{"@type":"ListItem",position:2,name:d.label,item:origin+d.path}]}];
-  if(d.path.includes("implementation") || d.path.includes("audit") || d.path.startsWith("/solutions/")) graph.push({"@type":"Service",name:d.title,description:d.description,url:origin+d.path,provider:{"@id":origin+"/#organisation"},areaServed:areaServed(d.path),serviceType:"AI implementation",...(d.path==="/ai-operations-audit"?{offers:{"@type":"Offer",price:"1000",priceCurrency:"AUD",url:origin+d.path,description:"AI Operations Audit, A$1,000 fixed price"}}:{offers:offerSchema.build})});
+  if(d.path.includes("implementation") || d.path.includes("audit") || d.path.startsWith("/solutions/")) graph.push({"@type":"Service",name:d.title,description:d.description,url:origin+d.path,provider:{"@id":origin+"/#organisation"},areaServed:areaServed(d.path),serviceType:"AI implementation",...(d.path==="/ai-operations-audit"?{offers:{"@type":"Offer",price:"1000",priceCurrency:"AUD",url:origin+d.path,description:"AI Operations Audit, A$1,000 fixed price"}}:{offers:offerSchema.build}),...extra});
+  graph.push(...more);
   return <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@graph":graph}).replace(/</g,"\\u003c")}}/>;
 }
-/** City pages end with the call-back form, so they get a jump line straight after the hero. */
+/** City pages end with the call-back form, so they get a jump line straight after the hero and no "not ready" line in the Closing band. */
 const isCityPage=(path:string)=>path.endsWith("perth")||path in cityAreas;
-export function DetailPage({detail:d,children,visual,after}:{detail:Detail;children?:ReactNode;visual?:ReactNode;after?:ReactNode}) {
-  return <article className="agency">{detailJsonLd(d)}
+export function DetailPage({detail:d,children,visual,after,schema,schemaMore,notReady}:{detail:Detail;children?:ReactNode;visual?:ReactNode;after?:ReactNode;schema?:Record<string, unknown>;schemaMore?:object[];notReady?:NotReadyVariant|false}) {
+  const city=isCityPage(d.path);
+  return <article className="agency">{detailJsonLd(d,schema,schemaMore)}
     <PageHero kicker={d.label} title={d.heading} lead={d.lead} visual={visual} fit="full" />
-    {isCityPage(d.path)&&<CallbackJump className="pt-6"/>}
-    {children}<div className="agency-wrap detail-list">{d.sections.map(([h,p])=><section key={h} data-reveal><h2>{h}</h2><p>{p}</p></section>)}
-      <nav aria-label="Related pages">{d.links.map(([label,href])=><Link key={href} href={href}>{label} →</Link>)}</nav>
-    </div>{after}<Closing/></article>;
+    {city&&<CallbackJump className="pt-6"/>}
+    {children}{(d.sections.length>0||d.links.length>0)&&<div className="agency-wrap detail-list">{d.sections.map(([h,p])=><section key={h} data-reveal><h2>{h}</h2><p>{p}</p></section>)}
+      {d.links.length>0&&<nav aria-label="Related pages">{d.links.map(([label,href])=><Link key={href} href={href}>{label} →</Link>)}</nav>}
+    </div>}{after}<Closing notReady={notReady ?? (city ? false : "checklist")}/></article>;
 }

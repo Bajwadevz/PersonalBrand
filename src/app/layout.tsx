@@ -3,8 +3,9 @@ import localFont from "next/font/local";
 import "./globals.css";
 import SiteChrome from "@/components/SiteChrome";
 import ClientAnalytics from "./ClientAnalytics";
+import { callLabel } from "@/lib/call-label";
 import {
-  FOUNDER_ID, ORGANISATION_ALTERNATE_NAMES, ORGANISATION_ID, ORGANISATION_KNOWS_ABOUT, ORGANISATION_SAME_AS, ORGANISATION_SENTENCE,
+  FOUNDER_ID, FOUNDER_PHOTO, ORGANISATION_ALTERNATE_NAMES, ORGANISATION_ID, ORGANISATION_KNOWS_ABOUT, ORGANISATION_SAME_AS, ORGANISATION_SENTENCE,
   PERSON_ALTERNATE_NAMES, PERSON_KNOWS_ABOUT, PERSON_SAME_AS, PERSON_SENTENCE, PHONE, PUBLIC_EMAIL, SITE_ORIGIN,
 } from "@/lib/site-identity";
 
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
     default: "AI Implementation for Australian Businesses | bajwaa.dev",
     template: "%s | bajwaa.dev",
   },
-  description: "AI automation for Australian trades, clinics and builders: every enquiry answered, every quote chased and each job typed in once, in your own software.",
+  description: "We put AI to work in your business one workflow at a time: enquiries, quotes, bookings, invoices, reports and staff questions. Free 20-minute call first.",
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   robots: process.env.VERCEL_ENV === "preview" ? { index: false, follow: false } : undefined,
 };
@@ -81,6 +82,7 @@ const graph = {
       worksFor: { "@id": ORGANISATION_ID },
       knowsAbout: PERSON_KNOWS_ABOUT,
       sameAs: PERSON_SAME_AS,
+      ...(FOUNDER_PHOTO.src ? { image: `${SITE_ORIGIN}${FOUNDER_PHOTO.src}` } : {}),
     },
     {
       "@type": "WebSite",
@@ -109,7 +111,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#0F172A] focus:text-white focus:rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0F172A]">
           Skip to main content
         </a>
-        <SiteChrome>{children}</SiteChrome>
+        <SiteChrome callLabel={callLabel()} callLabelShort={callLabel(true)}>{children}</SiteChrome>
         <ClientAnalytics />
       </body>
     </html>

@@ -1,0 +1,57 @@
+/* The eight business areas (round 2 spec 2a). Breakpoints: base, 768, 1024, 1280. */
+.area-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 34px; }
+.area-card { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 24px; border-radius: 18px; overflow: hidden; isolation: isolate; scroll-margin-top: 96px; }
+.area-card > * { position: relative; z-index: 1; }
+.area-card .kicker.area-kicker { margin: 0; }
+.agency .area-card h2, .agency .area-card h3 { font-family: var(--font-sans); font-size: 1.18rem; font-weight: 750; letter-spacing: -.03em; line-height: 1.3; max-width: none; }
+.area-card p { margin: 0; color: var(--muted); font-size: .95rem; max-width: 68ch; }
+.area-example-label { color: var(--ink); font-weight: 650; }
+.area-proof { align-self: flex-start; }
+.area-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-top: auto; padding-top: 6px; }
+.area-primary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--accent-text); font-weight: 650; }
+.area-primary span { display: inline-block; transition: translate .2s var(--ease-snap); }
+.area-primary:hover span { translate: 4px 0; }
+.area-more { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: .9rem; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.area-demo { margin-top: 4px; }
+.area-demo-wide { display: none; }
+.area-demo-narrow > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--accent-text); font-weight: 650; cursor: pointer; list-style: none; }
+.area-demo-narrow > summary::-webkit-details-marker { display: none; }
+.area-demo-narrow[open] > summary { margin-bottom: 14px; }
+.area-demo .sol-beam, .area-demo .sol-queue, .area-demo .sol-record { max-width: 100%; }
+
+@media (min-width: 768px) {
+  .area-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .area-demo-wide { display: block; }
+  .area-demo-narrow { display: none; }
+}
+@media (min-width: 1024px) {
+  .area-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  .area-grid-demos .area-card:first-child { grid-column: span 2; }
+}
+/* Spotlight and border glow only for a fine pointer that can hover (R11). */
+@media (hover: hover) and (pointer: fine) {
+  .area-card::before, .area-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s var(--ease-snap);
+  }
+  .area-card::before { background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--accent-text) 12%, transparent), transparent 65%); }
+  .area-card::after {
+    padding: 1px;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), var(--cyan), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .area-card:hover::before, .area-card:hover::after { opacity: 1; }
+}
+
+/* Proof label, same look as the /work tags (work.css is not loaded on the hub). */
+.area-proof { display: inline-block; justify-self: start; padding: 4px 10px; border-radius: 99px; background: color-mix(in srgb, var(--accent-text) 12%, transparent); color: var(--accent-text); font-family: var(--font-mono); font-size: .66rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }

@@ -9,8 +9,9 @@ export const SITE_ORIGIN = "https://bajwaa.dev";
 export const ORGANISATION_ID = `${SITE_ORIGIN}/#organisation`;
 export const FOUNDER_ID = `${SITE_ORIGIN}/about#founder`;
 
+/** APPROVAL 9a.1: round 2 spec 1b, recommended wording. */
 export const ORGANISATION_SENTENCE =
-  "bajwaa.dev is an AI automation agency for Australian businesses with 5 to 50 staff, founded by Shahzaib Bajwa. It sets up the system that answers every enquiry, chases every quote and types each job in once, inside the software a business already uses, such as ServiceM8, simPRO, Xero, MYOB, HubSpot and Cliniko, and delivers the work remotely across Australia.";
+  "bajwaa.dev is an AI automation agency for Australian businesses with 5 to 50 staff, founded by Shahzaib Bajwa, who builds the work himself. It puts AI to work one workflow at a time across a business, in enquiries and the front desk, quoting and follow-up, bookings and jobs, invoicing and admin, customer records, reporting, internal knowledge and customer service, inside software such as ServiceM8, simPRO, Cliniko, Xero, MYOB and HubSpot, and delivers the work remotely across Australia. Trades, clinics and builders are the businesses it knows best.";
 
 /** Other names people and engines use for the business and the founder (schema alternateName). */
 export const ORGANISATION_ALTERNATE_NAMES = ["bajwaadev"];
@@ -20,7 +21,14 @@ export const PERSON_ALTERNATE_NAMES = ["Shahzeb Bajwa"];
 export const PUBLIC_EMAIL = "shahzo@bajwaa.dev";
 
 export const PERSON_SENTENCE =
-  "Shahzaib Bajwa is the founder of bajwaa.dev, an AI automation agency for Australian businesses with 5 to 50 staff.";
+  "Shahzaib Bajwa is the founder of bajwaa.dev, an AI automation agency for Australian businesses with 5 to 50 staff, and builds its client work himself.";
+
+/**
+ * The founder photo slot (round 2 spec 5.0). Empty until Shahzaib supplies a portrait: while `src` is
+ * empty, FounderPhoto renders nothing (no box, no reserved space) and the Person schema has no image.
+ * When set, use an AVIF or WebP under 80 KB in /public with its real width and height.
+ */
+export const FOUNDER_PHOTO: { src: string; alt: string; width: number; height: number } = { src: "", alt: "Shahzaib Bajwa", width: 0, height: 0 };
 
 /**
  * Public phone number, for example "0412 345 678". Leave empty until the owner supplies one in writing:
@@ -70,6 +78,7 @@ export const PERSON_SAME_AS: string[] = [
 
 export const ORGANISATION_KNOWS_ABOUT = [
   "AI implementation", "AI receptionists", "Business process automation", "CRM automation", "Workflow automation",
+  "Reporting automation", "Internal knowledge assistants", "Customer service automation",
   "ServiceM8", "simPRO", "AroFlo", "Tradify", "Cliniko", "HubSpot", "Xero", "MYOB", "Salesforce", "n8n", "Make",
 ];
 

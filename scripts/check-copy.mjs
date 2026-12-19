@@ -50,6 +50,9 @@ const RETIRED = [
   ["System Care", /System Care/],
   ["Bajwaa Dev", /\bBajwaa? Dev\b/],
   ["AI consultant and your build team", /AI consultant and your build team/i],
+  // Round 2 (spec 2): the narrow niche promise and fit line. Trades, clinics and builders stay as "who we know best".
+  ["answers every enquiry, chases every quote and types each job in once", /answers every enquiry, chases every quote and types each job in once/i],
+  ["For Australian trades, clinics and builders with 5 to 50 staff", /For Australian trades, clinics and builders with 5 to 50 staff/i],
 ];
 const LEGACY = [
   /^src\/app\/(ai-implementation-os|demos|product|workflows|work-with-me|services)\//,
