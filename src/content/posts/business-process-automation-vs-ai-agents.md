@@ -10,6 +10,8 @@ keywords: "business process automation vs ai agents, rules based automation vs a
 tags: ["Getting started"]
 readingTime: "8 min read"
 author: "Shahzaib Bajwa"
+area: "general"
+nextStep: "/ai-implementation"
 ---
 
 Use a fixed rule whenever the input is structured and the action is always the same. Add AI only when the input is messy free text that needs reading, and keep a rule deciding what happens next. Consider an agent only when the useful steps change depending on what the system finds, and even then, keep a person approving anything that leaves the business. For most Australian small businesses, rules cover the majority of admin, AI helps at one or two steps, and agents are a narrow tool.
@@ -114,7 +116,7 @@ Rules are cheapest, with only automation platform fees. AI steps add usage fees 
 
 ### Do the 10 December 2026 privacy changes affect automated workflows?
 
-If the Privacy Act applies to your business and a computer program makes, or does something substantially and directly related to making, decisions that could significantly affect people, your privacy policy needs to say so from 10 December 2026. Routing an email is unlikely to meet that bar. Our [automated decisions checklist](/blog/privacy-act-automated-decisions-small-business) covers it. Get advice for your situation.
+If the Privacy Act applies to your business and a computer program makes, or does something substantially and directly related to making, decisions that could significantly affect people, your privacy policy needs to say so from 10 December 2026. Routing an email is unlikely to meet that bar. Get advice for your situation.
 
 ## Sources
 

@@ -10,6 +10,8 @@ keywords: "automate manual tasks small business, workflow automation australia, 
 tags: ["Getting started"]
 readingTime: "8 min read"
 author: "Shahzaib Bajwa"
+area: "general"
+nextStep: "/ai-implementation"
 ---
 
 Move one task at a time, and move it in stages. First make the manual version faster with templates, then let the system do part of it while a person checks, then let it run on its own with a person watching for problems. Most small business tasks should stop at the third stage. Trying to automate five tasks at once, or jumping straight to "fully automatic", is how projects stall.

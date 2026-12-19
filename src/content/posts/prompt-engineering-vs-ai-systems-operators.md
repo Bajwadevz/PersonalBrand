@@ -10,6 +10,8 @@ keywords: "prompt engineering vs ai systems, prompt engineering for small busine
 tags: ["Getting started"]
 readingTime: "7 min read"
 author: "Shahzaib Bajwa"
+area: "general"
+nextStep: "/community"
 ---
 
 ChatGPT on its own does not fix admin because someone still has to open it, paste in the details, check the answer and copy the result into Xero, the job software or an email. Most admin time goes on that carrying of information, not the writing. Better prompts make the writing faster. An AI system removes the carrying: it runs on a trigger, such as a new enquiry or an overdue invoice, with AI as one step in the chain. Learn good prompts first because they are free, then build a system only for tasks that happen often enough to pay for it.

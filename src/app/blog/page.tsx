@@ -3,20 +3,28 @@ import { pageMetadata } from "@/lib/page-metadata";
 import { getAllPosts } from "@/lib/api";
 import { insightGuides } from "@/lib/insight-guides";
 import { PageHero, CallLink, SecondaryLink } from "@/components/Agency";
-import { BlogWithFilter } from "./BlogClient";
+import { BlogPostList } from "./BlogClient";
+import { AREAS, areaHref } from "@/lib/areas";
 import "./insights.css";
 
 export const metadata = pageMetadata(
   "/blog",
   "Insights on AI Implementation and Automation",
-  "Guides for Australian teams on AI implementation pricing, CRM automation, workflow audits and choosing between rules and AI agents.",
+  "Guides for Australian businesses on AI in every part of the business: enquiries, quotes, bookings, invoicing, CRM, reporting and staff questions.",
 );
 
 export default function BlogPage() {
+  // Round 2 spec 7e: noindex posts (the two legal posts awaiting sign-off) stay live but leave the listing.
   const all = getAllPosts();
-  const posts = all.map(({ slug, title, date, excerpt, tags, readingTime }) => ({
-    slug, title, date, excerpt, tags, readingTime,
+  const listed = all.filter(post => !post.noindex);
+  const posts = listed.map(({ slug, title, date, excerpt, tags, readingTime, area }) => ({
+    slug, title, date, excerpt, tags, readingTime, area,
   }));
+  // Round 2 spec 7d: grouped under the eight areas, then "Any part of the business".
+  const groups = [
+    ...AREAS.map(area => ({ id: `area-${area.key}`, title: area.name, href: areaHref(area.key), posts: posts.filter(post => post.area === area.key) })),
+    { id: "area-general", title: "Any part of the business", href: "/ai-implementation", posts: posts.filter(post => !AREAS.some(area => area.key === post.area)) },
+  ].filter(group => group.posts.length > 0);
 
   const [featuredGuide, ...guides] = insightGuides;
   const featured = all.find(post => post.slug === featuredGuide.slug);
@@ -76,8 +84,19 @@ export default function BlogPage() {
       </section>
 
       <section className="agency-wrap agency-section ins-all" id="all-insights" aria-labelledby="all-insights-title">
-        <h2 className="insight-subtitle" id="all-insights-title">All {posts.length} articles</h2>
-        <BlogWithFilter posts={posts} />
+        <h2 className="insight-subtitle" id="all-insights-title">All {posts.length} articles, by part of the business</h2>
+        <nav className="ins-area-nav" aria-label="Jump to a business area">
+          {groups.map(group => <a key={group.id} href={`#${group.id}`}>{group.title} <span>{group.posts.length}</span></a>)}
+        </nav>
+        {groups.map(group => (
+          <section key={group.id} className="ins-area-group" id={group.id} aria-labelledby={`${group.id}-title`}>
+            <div className="ins-area-head">
+              <h3 id={`${group.id}-title`}>{group.title}</h3>
+              <Link className="work-link" href={group.href}>{group.id === "area-general" ? "See all eight areas" : "How we build this"} <span aria-hidden="true">→</span></Link>
+            </div>
+            <BlogPostList posts={group.posts} />
+          </section>
+        ))}
       </section>
 
       <section className="agency-wrap ins-index-cta" aria-labelledby="ins-index-cta">

@@ -10,6 +10,8 @@ keywords: "servicem8 pricing, servicem8 vs tradify, simpro vs aroflo, tradify pr
 tags: ["Trades", "Tools"]
 readingTime: "9 min read"
 author: "Shahzaib Bajwa"
+area: "bookings"
+nextStep: "/ai-implementation#bookings"
 ---
 
 ServiceM8 charges by the number of jobs, from A$29 to A$349 a month including GST, with unlimited users on paid plans. Tradify charges per user, from A$48 to A$62 a month plus GST. AroFlo starts at A$80 per user a month with a minimum of three users. simPRO does not show a price we could read, so you need a quote. For most trade businesses with a handful of staff and steady job numbers, ServiceM8 or Tradify will cost the least. AroFlo and simPRO are aimed at teams with several people in the field, and simPRO's Premium product at larger, more complex operations.

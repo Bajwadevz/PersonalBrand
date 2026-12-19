@@ -10,6 +10,8 @@ keywords: "n8n twilio google calendar, sms booking workflow, ai booking workflow
 tags: ["Tools", "Integrations"]
 readingTime: "9 min read"
 author: "Shahzaib Bajwa"
+area: "bookings"
+nextStep: "/ai-implementation#bookings"
 ---
 
 You can build a workflow that books jobs by text message using three tools: Twilio for an Australian mobile number that sends and receives SMS, n8n to run the logic and an AI step, and Google Calendar to hold the bookable slots. A customer texts, the workflow asks one or two questions, offers open times, confirms the booking and logs it. At about 200 conversations a month, Twilio usage comes to roughly $54 a month on its published price list, before n8n and AI model costs.

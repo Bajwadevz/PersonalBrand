@@ -10,6 +10,8 @@ keywords: "n8n vs make vs zapier, zapier vs make australia, n8n australia, make.
 tags: ["Tools", "Integrations"]
 readingTime: "9 min read"
 author: "Shahzaib Bajwa"
+area: "general"
+nextStep: "/integrations/n8n"
 ---
 
 For most Australian small businesses, Zapier is the easiest to start with, Make handles more complex logic for less money at volume, and n8n is the only one of the three you can host in Australia. A typical 500-run-a-month workflow costs roughly A$30 to A$75 a month on Zapier, and about A$33 a month on n8n's cloud plan, before AI usage. None of them offers an Australian cloud region on standard plans.
@@ -76,7 +78,7 @@ For many Australian businesses, where data is processed matters as much as cost,
 - **n8n Cloud.** Hosted plans store data in the EU, on servers in Frankfurt, Germany.
 - **Self-hosted n8n.** Data stays wherever you run it, which can be an Australian cloud region. You become responsible for updates, backups, security and uptime.
 
-Hosting is only one part of privacy. Your CRM, email and AI provider also store and process data. The OAIC's [guidance on privacy and commercially available AI products](https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products) covers sending personal information overseas (APP 8) and is a useful checklist before you connect an AI step to customer data. Our checklist on [automated decisions and the Privacy Act](/blog/privacy-act-automated-decisions-small-business) covers the rules that start on 10 December 2026. If your obligations are contractual or regulated, get advice for your situation.
+Hosting is only one part of privacy. Your CRM, email and AI provider also store and process data. The OAIC's [guidance on privacy and commercially available AI products](https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products) covers sending personal information overseas (APP 8) and is a useful checklist before you connect an AI step to customer data. The Privacy Act rules on automated decisions start on 10 December 2026. If your obligations are contractual or regulated, get advice for your situation.
 
 ## Connectors for Australian software
 

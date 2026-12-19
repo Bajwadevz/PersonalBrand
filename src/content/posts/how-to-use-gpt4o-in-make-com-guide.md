@@ -10,6 +10,8 @@ keywords: "how to use gpt-4o in make.com, make.com openai module, connect openai
 tags: ["Tools", "Integrations"]
 readingTime: "9 min read"
 author: "Shahzaib Bajwa"
+area: "general"
+nextStep: "/community"
 ---
 
 To use OpenAI in Make.com, add the OpenAI app to a scenario, connect it with an API key from your OpenAI account, choose the "Generate a response" module and pick a model. GPT-4o itself is no longer in the model list of Make's OpenAI app as of November 2026, so pick a current model instead. For a typical small business task, such as summarising 600 emails a month, the OpenAI cost ranges from under A$1 to about A$5.50 a month depending on the model.

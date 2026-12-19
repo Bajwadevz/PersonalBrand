@@ -73,7 +73,7 @@ export const solutionsPages: TopicPage[] = [
         type: "prose",
         heading: "Recording calls and telling callers it is AI",
         paragraphs: [
-          "In Western Australia, the Surveillance Devices Act 1998 generally bans recording a private conversation, even by someone taking part in it, unless every principal party consents or a narrow exception applies. Other states have different rules. Our default is to announce recording at the start of every call and to offer a way through to a person or a message if the caller does not agree. Our guide on [whether AI call recording is legal in Australia](/blog/ai-call-recording-laws-australia) covers each state. It is general information, not legal advice, so check your situation with a lawyer.",
+          "In Western Australia, the Surveillance Devices Act 1998 generally bans recording a private conversation, even by someone taking part in it, unless every principal party consents or a narrow exception applies. Other states have different rules. Our default is to announce recording at the start of every call and to offer a way through to a person or a message if the caller does not agree. It is general information, not legal advice, so check your situation with a lawyer.",
           "We could not find an Australian rule that requires a business to tell callers they are speaking to AI. We do it anyway, every time, in the first sentence. Callers who know they are talking to an assistant give shorter, clearer answers, and nobody feels tricked when the office calls back. If you want an assistant that pretends to be a person, we are not the right fit.",
           "Call recordings and transcripts can contain personal information. We set retention to the shortest period that suits you, and we tell you where each provider stores the data, so you can describe it accurately in your privacy policy.",
         ],
@@ -154,7 +154,6 @@ export const solutionsPages: TopicPage[] = [
       { href: "/blog/ai-receptionist-cost-australia", label: "AI receptionist costs in Australia" },
       { href: "/blog/virtual-receptionist-vs-ai-receptionist-australia", label: "Virtual receptionist vs AI receptionist" },
       { href: "/blog/christmas-january-call-cover-australia", label: "Christmas and January call cover" },
-      { href: "/blog/ai-call-recording-laws-australia", label: "Is AI call recording legal in Australia?" },
       { href: "/industries/air-conditioning", label: "AI for air conditioning businesses" },
       { href: "/work/hvac-enquiry-response-system", label: "Air conditioning case study" },
     ],
@@ -376,7 +375,7 @@ export const solutionsPages: TopicPage[] = [
         columns: ["Item", "Price", "Notes"],
         rows: [
           ["Free 20-minute call", "Free", "Whether your job software's own follow-up is enough"],
-          ["AI Operations Audit", "A$1,000 fixed price", "Up to two workflows and three systems, mapped and costed. Most clients start with the audit. If you can already show us the workflow and name the systems, we quote the build directly."],
+          ["AI Operations Audit", "A$1,000 fixed price", "Up to two workflows and three systems, mapped and costed. We usually recommend starting with the audit. If you can already show us the workflow and name the systems, we quote the build directly."],
           ["Build", "From A$3,500", "One workflow across one or two systems. More systems or approval steps are quoted once mapped"],
           ["Support", "Optional, from A$490 a month", "Monitoring, fixes when a connected tool changes, and wording changes"],
           ["SMS", "4 to 8 cents a message, AUD excluding GST", "Mobile Message 4 cents at 500 or more. Kudosity 8 cents a message part pay as you go"],

@@ -10,6 +10,8 @@ keywords: "ai admin tasks small business, automate admin australia, ai for offic
 tags: ["Getting started", "Trades"]
 readingTime: "8 min read"
 author: "Shahzaib Bajwa"
+area: "general"
+nextStep: "/ai-implementation"
 ---
 
 The admin jobs AI and automation handle best in a small Australian business are the repetitive ones that follow a pattern: replying to new enquiries, following up quotes, sending reminders, chasing overdue invoices and pulling together the weekly numbers. Each takes hours a week from an office manager or owner, and each can be set up so a person still checks anything that matters. The aim is to give your team those hours back for work that needs them, not to cut the team.

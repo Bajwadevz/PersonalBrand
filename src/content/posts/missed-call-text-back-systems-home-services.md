@@ -10,6 +10,8 @@ keywords: "missed call text back, missed call text back australia, missed calls 
 tags: ["Trades"]
 readingTime: "8 min read"
 author: "Shahzaib Bajwa"
+area: "enquiries"
+nextStep: "/tools/scorecard"
 ---
 
 Missed-call text-back sends an SMS to anyone whose call you did not answer, usually within a minute, asking what they need. For an Australian trade business it is one of the cheapest automations to run, and it reaches only callers on a mobile with their number showing. Landlines and withheld numbers cannot get a text back, so it reduces lost calls rather than ending them.

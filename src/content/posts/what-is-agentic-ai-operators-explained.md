@@ -11,6 +11,8 @@ tags: ["Getting started", "Compliance"]
 readingTime: "8 min read"
 author: "Shahzaib Bajwa"
 ogImage: /og-what-is-agentic-ai-operators-explained.png
+area: "general"
+nextStep: "/ai-implementation"
 ---
 
 Agentic AI is AI that takes actions in your software instead of only answering questions. A chatbot tells you how to chase an overdue quote. An agent looks up the quote in your job system, drafts the follow-up and either sends it or asks you to approve it. For most Australian small businesses, the useful version today is a narrow agent that works on one task and checks with a person before it does anything that matters.
@@ -62,7 +64,7 @@ We are not lawyers. These are the rules owners should know about. Get advice for
 
 **Data sent overseas.** Most AI models run on servers outside Australia unless you choose a provider and region that keeps data here. If you are covered by the Privacy Act, Australian Privacy Principle 8 deals with disclosing personal information overseas. Ask your provider where data is processed and stored.
 
-**Automated decisions from 10 December 2026.** From that date, businesses covered by the Privacy Act must explain in their privacy policy when a computer program uses personal information to make decisions, or to do something substantially and directly related to making them, where those decisions could reasonably be expected to significantly affect someone's rights or interests. An agent that drafts a reminder for a person to approve is unlikely to be the main concern. An agent that decides who gets offered finance or who is refused a booking could be. Our [automated decisions and Privacy Act checklist](/blog/privacy-act-automated-decisions-small-business) covers this in more detail, and the [OAIC's fact sheet on APP 1.7 to 1.9](https://www.oaic.gov.au/__data/assets/pdf_file/0021/269013/APP-1.7-1.9-Transparency-Obligation-Fact-Sheet.PDF) sets out what the policy must include.
+**Automated decisions from 10 December 2026.** From that date, businesses covered by the Privacy Act must explain in their privacy policy when a computer program uses personal information to make decisions, or to do something substantially and directly related to making them, where those decisions could reasonably be expected to significantly affect someone's rights or interests. An agent that drafts a reminder for a person to approve is unlikely to be the main concern. An agent that decides who gets offered finance or who is refused a booking could be. The [OAIC's fact sheet on APP 1.7 to 1.9](https://www.oaic.gov.au/__data/assets/pdf_file/0021/269013/APP-1.7-1.9-Transparency-Obligation-Fact-Sheet.PDF) sets out what the policy must include.
 
 **The government's practical guidance.** The National AI Centre's [Guidance for AI Adoption](https://www.industry.gov.au/publications/guidance-for-ai-adoption), released in October 2025, sets out six practices, including deciding who is accountable and keeping human control. The Foundations version is written for organisations starting out.
 

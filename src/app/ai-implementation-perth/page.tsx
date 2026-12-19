@@ -134,7 +134,7 @@ export default function Page() {
             {faq.map(([q, a]) => <details key={q} open><summary>{q}</summary><p>{a}</p></details>)}
           </div>
           <p className="perth-note">
-            More detail: <Link href="/blog/ai-for-wa-small-businesses">free AI help and grants for WA small businesses</Link> and <Link href="/blog/ai-call-recording-laws-australia">AI call recording laws in Australia, state by state</Link>.
+            More detail: <Link href="/blog/ai-for-wa-small-businesses">free AI help and grants for WA small businesses</Link>.
           </p>
           <OtherCities current={detail.path} />
         </section>

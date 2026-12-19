@@ -10,6 +10,8 @@ keywords: "audit workflow for automation, how to audit a business process, workf
 tags: ["Getting started"]
 readingTime: "7 min read"
 author: "Shahzaib Bajwa"
+area: "general"
+nextStep: "/ai-operations-audit"
 ---
 
 To audit a workflow for automation, pick one task your team repeats every week, log every time it happens for one normal week, then write down its trigger, inputs, systems, decisions and output. If it happens often, follows the same rules most of the time and the software you already pay for cannot do it, it is a candidate. If not, you have saved yourself the cost of a build. You can do all of this without a consultant, in about two hours of your own time spread over a week.
@@ -89,13 +91,13 @@ At that value, a A$3,500 build with low running costs pays back inside a year, a
 
 ## When an audit by yourself is not enough
 
-Do it yourself first. Bring in help when the workflow crosses three or more systems, when it touches money or health information, or when nobody in the team has time to map it. Our [readiness quiz](/tools/readiness-quiz) is a five-minute check, and the [audit checklist](/blog/ai-operations-audit-checklist-australia) lists what to bring if you do want a paid audit.
+Do it yourself first. Bring in help when the workflow crosses three or more systems, when it touches money or health information, or when nobody in the team has time to map it. Our [Enquiry Leak Scorecard](/tools/scorecard) is a three-minute check, and the [audit checklist](/blog/ai-operations-audit-checklist-australia) lists what to bring if you do want a paid audit.
 
 ## Questions people ask
 
 ### Do I need an AI audit first?
 
-With us, not always. Most clients start with the audit. If you can already show us the workflow and name the systems, we quote the build directly. An audit helps when you know the business is slow but not which task to fix first.
+With us, not always. We usually recommend starting with the audit. If you can already show us the workflow and name the systems, we quote the build directly. An audit helps when you know the business is slow but not which task to fix first.
 
 ### What should I automate first?
 

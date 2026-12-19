@@ -8,6 +8,8 @@ tags: ["Compliance"]
 readingTime: "9 min read"
 author: "Shahzaib Bajwa"
 noindex: true
+area: "general"
+nextStep: "none"
 ---
 
 In Western Australia, recording a private phone conversation you are part of is an offence unless every principal party to the call consents, expressly or impliedly, or a narrow lawful-interests exception applies. That comes from section 5 of the Surveillance Devices Act 1998 (WA). The practical answer for an AI receptionist, in WA and everywhere else, is to tell every caller at the start of the call that it is recorded and that they are speaking with an AI assistant, so they can hang up or ask for a person.

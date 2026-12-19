@@ -12,6 +12,7 @@ type Post = {
     excerpt: string;
     tags?: string[];
     readingTime?: string;
+    area?: string;
 };
 
 function formatDate(date: string) {

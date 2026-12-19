@@ -10,6 +10,8 @@ keywords: "building internal ai tools, build vs buy ai tool, internal ai tools s
 tags: ["Tools", "Costs"]
 readingTime: "8 min read"
 author: "Shahzaib Bajwa"
+area: "internal-knowledge"
+nextStep: "/ai-implementation#internal-knowledge"
 ---
 
 Buy first. If an AI feature in your job software, accounting system or Microsoft 365 or Google Workspace does the job, or a mainstream product covers it for a monthly fee, that is almost always cheaper and safer for a small team than building. Build only when the task is specific to how your business works, connects systems that no product joins up, and happens often enough to repay the build and the upkeep. When you do build, keep it to a workflow in one automation platform rather than a custom app.
@@ -65,7 +67,7 @@ Internal does not mean unregulated. We are not lawyers, so get advice for your s
 - **Least data.** Send the AI only the fields it needs. Do not log full customer records in plain text.
 - **Public AI tools.** The OAIC recommends, as best practice, not entering personal information into publicly available generative AI tools. Use business agreements with terms you have checked.
 - **Where data goes.** Ask where your AI and automation providers process and store data. If the Privacy Act applies to you, Australian Privacy Principle 8 covers sending personal information overseas. Health businesses are generally covered whatever their turnover; see the [OAIC's small business page](https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/small-business).
-- **Automated decisions.** From 10 December 2026, businesses covered by the Privacy Act must describe in their privacy policy any computer program that makes, or does something substantially and directly related to making, decisions that could significantly affect people. Our [automated decisions checklist](/blog/privacy-act-automated-decisions-small-business) explains it.
+- **Automated decisions.** From 10 December 2026, businesses covered by the Privacy Act must describe in their privacy policy any computer program that makes, or does something substantially and directly related to making, decisions that could significantly affect people.
 
 ## Worked example: five-year cost of build versus buy
 

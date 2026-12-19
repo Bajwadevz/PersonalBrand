@@ -182,7 +182,6 @@ export const integrationsPages: TopicPage[] = [
           { href: "/blog/missed-call-text-back-systems-home-services", label: "Missed-call text-back for Australian trades", note: "The cheapest first step" },
           { href: "/blog/christmas-january-call-cover-australia", label: "Christmas and January call cover", note: "Roster, answering service, Phone Agent or AI receptionist over the break" },
           { href: "/blog/quote-follow-up-automation-tradies", label: "Quote follow-up for tradies", note: "Templates, and what ServiceM8's Quote Follow Up already sends" },
-          { href: "/blog/ai-call-recording-laws-australia", label: "Is it legal to record calls with an AI receptionist?", note: "Read this before turning on call recording in WA" },
           { href: "/blog/n8n-vs-make-vs-zapier-australia", label: "n8n, Make or Zapier for an Australian business" },
         ],
       },
@@ -206,7 +205,7 @@ export const integrationsPages: TopicPage[] = [
       ],
       [
         "Is it legal for the Phone Agent to record calls in Western Australia?",
-        "ServiceM8 logs a recording of every Phone Agent call. In WA, recording a private conversation you are part of generally needs the consent of every principal party, so tell callers at the start of the call. Our [call recording guide](/blog/ai-call-recording-laws-australia) covers each state; get advice for your situation.",
+        "ServiceM8 logs a recording of every Phone Agent call. In WA, recording a private conversation you are part of generally needs the consent of every principal party, so tell callers at the start of the call. Recording rules differ between states; get advice for your situation.",
       ],
       [
         "What does an add-on workflow cost?",
@@ -539,7 +538,7 @@ export const integrationsPages: TopicPage[] = [
         columns: ["Item", "Published price", "About in A$", "What it covers"],
         rows: [
           ["Free 20-minute call with us", "Free", "Free", "Whether n8n is the right tool for what you want to automate"],
-          ["AI Operations Audit with us", "A$1,000 fixed price", "A$1,000", "Up to two workflows and three systems mapped, with a costed first build. Most clients start with the audit. If you can already show us the workflow and name the systems, we quote the build directly."],
+          ["AI Operations Audit with us", "A$1,000 fixed price", "A$1,000", "Up to two workflows and three systems mapped, with a costed first build. We usually recommend starting with the audit. If you can already show us the workflow and name the systems, we quote the build directly."],
           ["n8n build with us", "From A$3,500", "From A$3,500", "One workflow across one or two systems, with a written scope and a fixed quote. More systems, approval steps and AI decisions raise the price. Self-hosted server set-up is part of the quote"],
           ["Support with us", "Optional, from A$490 a month", "From A$490 a month", "Monitoring, replaying failed runs and fixes when a connected tool changes"],
           ["n8n Cloud Starter", "€20 a month, billed annually", "About A$33 a month", "2,500 workflow executions a month, hosted by n8n"],

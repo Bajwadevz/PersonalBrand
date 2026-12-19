@@ -11,6 +11,8 @@ tags: ["Integrations", "Tools"]
 readingTime: "7 min read"
 author: "Shahzaib Bajwa"
 ogImage: /og-automated-weekly-report-system-make-notion.png
+area: "reporting"
+nextStep: "/ai-implementation#reporting"
 ---
 
 You can have a weekly report land in your inbox every Monday at 7am with last week's jobs booked and completed, quotes sent and won, invoices raised, cash received and the overdue list, without anyone copying numbers. An automation platform such as Make or n8n reads ServiceM8 (or simPRO) and Xero on a schedule, adds up the figures itself, and sends the result by email, with an optional AI-written summary on top. A build like this sits at the simple end of our work (builds start from A$3,500) and costs tens of dollars a month to run.

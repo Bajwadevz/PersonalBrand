@@ -10,6 +10,8 @@ keywords: "ai productivity small team, ai for small business team australia, aut
 tags: ["Getting started", "Tools"]
 readingTime: "8 min read"
 author: "Shahzaib Bajwa"
+area: "internal-knowledge"
+nextStep: "/ai-implementation#internal-knowledge"
 ---
 
 For a team of 5 to 20, the AI uses that pay back fastest are internal ones: a weekly report that compiles itself from Xero and your job software, handover notes that are written up the same way every time, and a way for staff to get answers from your own procedures without interrupting the owner. These are lower risk than customer-facing AI because a mistake stays inside the business, and they target the coordination work that grows as a team gets bigger.

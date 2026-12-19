@@ -9,6 +9,8 @@ tags: ["Compliance"]
 readingTime: "11 min read"
 author: "Shahzaib Bajwa"
 noindex: true
+area: "general"
+nextStep: "none"
 ---
 
 From 10 December 2026, a business covered by the Privacy Act must say in its privacy policy when it uses a computer program and personal information to make, or substantially help make, decisions that could reasonably be expected to significantly affect people's rights or interests. The rule is in Australian Privacy Principles 1.7 to 1.9. Most businesses with turnover of A$3 million or less are exempt, but some are covered whatever their size, including any business that provides a health service and holds health information.

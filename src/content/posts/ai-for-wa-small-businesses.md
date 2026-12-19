@@ -10,6 +10,8 @@ keywords: "ai help wa small business, ai grants wa, ai perth small business, sbd
 tags: ["Getting started"]
 readingTime: "8 min read"
 author: "Shahzaib Bajwa"
+area: "general"
+nextStep: "/ai-implementation-perth"
 ---
 
 WA owners can get free AI advice from the Small Business Development Corporation (SBDC), low-cost one-on-one digital advice through the federal Digital Solutions program, and free online guidance from the National AI Centre. As at 30 November 2026, the main WA grants that could have helped (the SBDC Small Business Growth Grants and the Local Capability Fund digital round) are closed or under review, so plan any project to stand on its own. If you run a 10-person business in Perth or regional WA, the AI advice you see is probably split between free tool tutorials and agencies offering to "transform" your operations. Most owners need something in between. They want to know which job to start with, whether a free tool will do and when paying someone actually saves money.
@@ -81,7 +83,7 @@ Be wary of guaranteed savings, pressure to sign before anyone has looked at your
 
 We are a remote-only agency. We do not have a Perth office and do not visit sites. The free call, workflow reviews and handovers happen by video. Appointments are arranged in Perth time (AWST), and we provide written process maps and recorded handovers for staff who cannot attend. If you are looking for an [AI consultant in Perth](/ai-implementation-perth), that page explains this in more detail, and [how it works](/how-it-works) sets out each stage.
 
-Every engagement begins with a free 20-minute call to check whether there is a workflow worth investigating. Most clients start with the audit. If you can already show us the workflow and name the systems, we quote the build directly. The [AI Operations Audit](/ai-operations-audit) is A$1,000 fixed price and gives you a written plan you can use with or without us. A build starts from A$3,500, and optional support starts from A$490 a month. You can see examples of the kind of systems we build on our work page.
+Every engagement begins with a free 20-minute call to check whether there is a workflow worth investigating. We usually recommend starting with the audit. If you can already show us the workflow and name the systems, we quote the build directly. The [AI Operations Audit](/ai-operations-audit) is A$1,000 fixed price and gives you a written plan you can use with or without us. A build starts from A$3,500, and optional support starts from A$490 a month. You can see examples of the kind of systems we build on our work page.
 
 ## Questions people ask
 

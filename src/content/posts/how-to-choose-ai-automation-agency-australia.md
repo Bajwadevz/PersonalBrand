@@ -10,6 +10,8 @@ keywords: "ai automation agency australia, best ai automation agency australia, 
 tags: ["Getting started"]
 readingTime: "9 min read"
 author: "Shahzaib Bajwa"
+area: "general"
+nextStep: "/how-it-works"
 ---
 
 Choose an AI automation agency that will put four things in writing before you pay for a build: a price for one defined workflow, a case study with numbers the client reported, a plan for what happens when the automation fails, and a statement that the software accounts are in your business's name. An agency that cannot do those four things is asking you to take the hard parts on trust. The checklist below turns that into questions you can ask on a first call and answers you can compare across two or three quotes.
@@ -62,7 +64,7 @@ Be careful with case studies that give only a percentage ("saved 70% of admin ti
 | Can I stop support and keep it running? | Yes, and here is what you would need to look after | Stopping support means the workflow stops |
 | How do you handle personal information? | Which data goes to which AI provider, where it is stored, and what is left out | No clear answer |
 
-The Australian Government's Guidance for AI Adoption, published by the National AI Centre, sets out six practices to help businesses plan, manage and use AI. You do not need to read it before hiring someone, but an agency should be able to explain how its work fits with it. For privacy questions, our [Privacy Act guide](/blog/privacy-act-automated-decisions-small-business) covers the basics, and you should get advice for your situation.
+The Australian Government's Guidance for AI Adoption, published by the National AI Centre, sets out six practices to help businesses plan, manage and use AI. You do not need to read it before hiring someone, but an agency should be able to explain how its work fits with it. For privacy questions, you should get advice for your situation.
 
 ## Who owns the accounts after handover
 

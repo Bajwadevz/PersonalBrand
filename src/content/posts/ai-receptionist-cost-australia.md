@@ -10,6 +10,8 @@ keywords: "ai receptionist cost australia, how much does an ai receptionist cost
 tags: ["Costs"]
 readingTime: "8 min read"
 author: "Shahzaib Bajwa"
+area: "enquiries"
+nextStep: "/tools/missed-call-calculator"
 ---
 
 A full-time receptionist on the Clerks Award costs an Australian business about A$5,431 a month in wages and super before payroll tax, workers' compensation and leave cover. An [AI receptionist](/solutions/ai-receptionist) costs roughly US$80 a month in usage for 600 minutes of calls, plus whatever you pay to have it set up and looked after. An answering service starts from A$35 a month plus GST, and a missed-call text-back app costs about A$39 to A$49 a month. Which one is cheapest for you depends less on the price list than on how many calls you get and what has to happen on each one.

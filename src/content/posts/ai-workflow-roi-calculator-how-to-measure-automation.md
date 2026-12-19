@@ -10,6 +10,8 @@ keywords: "automation roi calculator, how to calculate roi on automation, ai aut
 tags: ["Costs", "Tools"]
 readingTime: "7 min read"
 author: "Shahzaib Bajwa"
+area: "general"
+nextStep: "/tools/roi-calculator"
 ---
 
 An automation pays for itself when the yearly value of the time it saves, plus any extra jobs it wins, is more than its build cost and running costs. For admin work in Australia, a fair starting value for an hour of office time is about A$33 (the Clerks Award Level 2 rate plus 12% super) or about A$39 once you allow for leave. Multiply the hours saved each week by that rate and by 48 working weeks, subtract the running costs, and divide the build cost by what is left each month to get the payback period.

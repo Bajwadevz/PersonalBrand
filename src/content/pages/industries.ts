@@ -747,7 +747,6 @@ export const industriesPages: TopicPage[] = [
         heading: "Proof and next steps",
         links: [
           { href: "/work/clinic-call-tracking-crm", label: "Case study: clinic call-tracking CRM", note: "Real client build. Results not shared by the client" },
-          { href: "/blog/privacy-act-automated-decisions-small-business", label: "Automated decisions and the Privacy Act", note: "A small business checklist" },
           { href: "/integrations/cliniko", label: "Cliniko AI and automation", note: "What Cliniko does already and where it stops" },
           { href: "/solutions/ai-receptionist", label: "AI receptionist set-up", note: "Call answering and missed-call text-back" },
           { href: "/pricing", label: "Pricing", note: "Audit, build and support in AUD" },
@@ -791,7 +790,6 @@ export const industriesPages: TopicPage[] = [
     related: [
       { href: "/work/clinic-call-tracking-crm", label: "Clinic call-tracking CRM case study" },
       { href: "/integrations/cliniko", label: "Cliniko AI and automation" },
-      { href: "/blog/privacy-act-automated-decisions-small-business", label: "Automated decisions and the Privacy Act" },
       { href: "/solutions/ai-receptionist", label: "AI receptionist set-up" },
       { href: "/ai-operations-audit", label: "AI Operations Audit" },
     ],

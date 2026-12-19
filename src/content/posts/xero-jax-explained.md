@@ -10,6 +10,8 @@ keywords: "xero jax, jax xero, xero ai agent, xero jax overdue invoices, how to 
 tags: ["Integrations"]
 readingTime: "7 min read"
 author: "Shahzaib Bajwa"
+area: "invoicing"
+nextStep: "/integrations/xero"
 ---
 
 JAX is Xero's AI companion. According to [Xero's JAX page](https://www.xero.com/au/ai-in-accounting/jax/), it answers questions about your figures, creates invoices and quotes when you ask, and on the Grow plan and above matches high-confidence bank transactions, and the chat costs Xero subscribers nothing extra for now. It works only on what is already in Xero, so the trigger for an invoice, such as a job finished in ServiceM8 or a deal won in HubSpot, still needs a connection.

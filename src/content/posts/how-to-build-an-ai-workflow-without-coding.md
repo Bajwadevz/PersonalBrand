@@ -10,6 +10,8 @@ keywords: "how to build an ai workflow without coding, no-code ai workflow, make
 tags: ["Getting started", "Tools"]
 readingTime: "9 min read"
 author: "Shahzaib Bajwa"
+area: "general"
+nextStep: "/community"
 ---
 
 You can build a useful AI workflow without coding in an afternoon: watch one inbox, have an AI model sort each enquiry and draft a reply, and leave the draft for a person to check and send. Using Make, Gmail and an OpenAI API key, this costs little or nothing to run at small volumes, and the AI part comes to cents a month for a few hundred emails.

@@ -10,6 +10,8 @@ keywords: "phone answering service, after hours answering service, answering ser
 tags: ["Trades", "Costs"]
 readingTime: "9 min read"
 author: "Shahzaib Bajwa"
+area: "enquiries"
+nextStep: "/tools/scorecard"
 ---
 
 There are four practical ways to cover your phones over Christmas and January: an on-call roster that forwards calls to a mobile, a human answering service (OfficeHQ's MyReceptionist starts from A$35 a month plus GST), an AI receptionist (TalxIQ starts from A$49 a month including GST, and ServiceM8's Phone Agent comes with its Connect Plus plan at $49 a month), or a missed-call text-back app (BizEdge starts from A$39 a month plus GST). For most trades and clinics with 5 to 20 staff, the right answer this year is an on-call roster plus one self-serve tool, set up in the next week and tested with a few real calls before Friday 18 December.

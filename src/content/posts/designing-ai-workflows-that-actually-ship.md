@@ -10,6 +10,8 @@ keywords: "designing ai workflows, ai workflow design small business, ai automat
 tags: ["Getting started"]
 readingTime: "8 min read"
 author: "Shahzaib Bajwa"
+area: "general"
+nextStep: "/how-it-works"
 ---
 
 An AI workflow survives real use when three things are settled before anyone builds it: the task is worth automating, the design covers what happens when information is missing or wrong, and someone in the business owns it after launch. Most workflows that fail in a small business were tested on tidy examples, then met real enquiries with no phone number, a misspelt suburb and a customer who already exists under a different email.

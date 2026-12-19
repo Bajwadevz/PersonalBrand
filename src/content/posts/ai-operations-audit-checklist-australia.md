@@ -10,6 +10,8 @@ keywords: "ai audit checklist, ai operations audit australia, what does an ai au
 tags: ["Getting started", "Costs"]
 readingTime: "7 min read"
 author: "Shahzaib Bajwa"
+area: "general"
+nextStep: "/ai-operations-audit"
 ---
 
 A useful AI operations audit needs four things from you: two or three redacted examples of the workflow, a rough count of how often it happens and how long it takes, a list of the software involved and who manages it, and the person who does the work available for an hour. In return it should hand you workflow maps, an honest call on whether automation is worth it, and a costed first step. Our [AI Operations Audit](/ai-operations-audit) is A$1,000 fixed price, covers one team and up to two workflows, and the plan is yours to use with or without us.
@@ -114,7 +116,7 @@ Ours includes current and proposed workflow maps, a bottleneck register, an inte
 
 ### Do I need an AI audit first?
 
-Most clients start with the audit. If you can already show us the workflow and name the systems, we quote the build directly. It suits owners who know something is slow but not which task to fix first, or who want a written plan before committing to a build.
+We usually recommend starting with the audit. If you can already show us the workflow and name the systems, we quote the build directly. It suits owners who know something is slow but not which task to fix first, or who want a written plan before committing to a build.
 
 ### How long does an AI audit take?
 

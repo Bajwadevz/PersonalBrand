@@ -10,6 +10,8 @@ keywords: "ai training for small business australia, free ai training australia,
 tags: ["Getting started"]
 readingTime: "8 min read"
 author: "Shahzaib Bajwa"
+area: "general"
+nextStep: "/community"
 ---
 
 To train staff to use AI, train them on the specific workflows and tools they will run, name an owner for each workflow, write a one-page note for it, and give the team about 30 days to move from shadowing to running it alone. Generic "intro to AI" courses help with safe use, and several are free through Australian government programs (listed below), but they will not teach your team to fix your own workflows.

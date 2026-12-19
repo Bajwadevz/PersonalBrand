@@ -10,6 +10,8 @@ keywords: "ai tools for xero, myob ai integration, servicem8 ai, simpro automati
 tags: ["Tools", "Integrations"]
 readingTime: "9 min read"
 author: "Shahzaib Bajwa"
+area: "general"
+nextStep: "/ai-implementation"
 ---
 
 Choose AI tools by starting from the systems you already run, not from the AI. Your accounting system (Xero or MYOB) and your job or practice software hold the records that matter, so any AI tool you add must read from and write back to them. In practice that means trying the AI built into those systems first, then adding one automation platform that has a maintained connector for each of them.

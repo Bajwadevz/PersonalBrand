@@ -10,6 +10,8 @@ keywords: "quote follow up email template, quote follow up template, quote follo
 tags: ["Trades"]
 readingTime: "8 min read"
 author: "Shahzaib Bajwa"
+area: "quoting"
+nextStep: "/solutions/lead-follow-up"
 ---
 
 Follow up every quote three times: a short text two working days after you send it, an email a week after that, and a final message that closes the quote off. The three templates are below. If you use ServiceM8, Tradify or simPRO, your job software can already send some or all of this, so the job is to switch it on, write the messages in your own words, and make sure it stops when the customer replies.

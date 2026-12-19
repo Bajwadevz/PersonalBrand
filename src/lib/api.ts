@@ -25,6 +25,10 @@ export type Post = {
     answer?: string;
     /** The question a reader or an AI assistant would ask, from frontmatter `prompt`. */
     prompt?: string;
+    /** Business area (src/lib/areas.ts key) or "general", from frontmatter `area`. Round 2 spec 7d. */
+    area?: string;
+    /** The one secondary next-step link at the end of the post, or "none", from frontmatter `nextStep`. */
+    nextStep?: string;
 };
 
 export function getPostSlugs(): string[] {
@@ -86,6 +90,8 @@ export function getPostBySlug(slug: string): Post | null {
         noindex: data.noindex === true,
         answer: text(data.answer),
         prompt: text(data.prompt),
+        area: text(data.area),
+        nextStep: text(data.nextStep),
     };
 }
 

@@ -10,6 +10,8 @@ keywords: "automation stack for service businesses, tradie software stack austra
 tags: ["Trades", "Integrations"]
 readingTime: "8 min read"
 author: "Shahzaib Bajwa"
+area: "general"
+nextStep: "/ai-implementation"
 ---
 
 Most Australian trade and service businesses already own the core of an automation stack: job management software (ServiceM8, simPRO, AroFlo, Tradify or Fergus), accounting software (Xero or MYOB) and a business phone. What is usually missing is a mobile number that can send and receive texts automatically, one workflow tool joining everything up, and a small amount of AI inside that workflow. You rarely need a new CRM, and you should not buy anything until you know which job it is for.

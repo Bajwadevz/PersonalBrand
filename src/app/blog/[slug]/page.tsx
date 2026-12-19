@@ -1,9 +1,8 @@
 import { getPostBySlug, getAllPosts } from "@/lib/api";
 import { insightGuides } from "@/lib/insight-guides";
 import { CallLink, SecondaryLink } from "@/components/Agency";
-import CallbackForm from "@/components/CallbackForm";
-import NotReady from "@/components/inbound/NotReady";
-import { CallbackJump } from "@/components/StickyCallback";
+import { postNextStep } from "@/lib/post-next-step";
+import { areaHref } from "@/lib/areas";
 import { isCostPost, postServiceLink, pricingLink } from "@/lib/post-service-links";
 import { extractFaq, faqJsonLd } from "@/lib/post-faq";
 import ReadingProgress from "@/components/pages/insights/ReadingProgress";
@@ -20,7 +19,7 @@ import { join } from "node:path";
 
 /**
  * Split the body after its first section (before the second "## " heading, outside code fences),
- * so the call-back jump line can sit between the two parts. Short posts are not split.
+ * so the "We build this" line can sit between the two parts. Short posts are not split.
  */
 function splitAfterFirstSection(content: string): [string, string] {
     const lines = content.split("\n");
@@ -123,6 +122,7 @@ export default async function BlogPost(props: Props) {
     else if (costGuide) addLink(`/blog/${costGuide.slug}`, costGuide.shortTitle);
     addLink(service.href, service.label);
     const [firstSection, rest] = splitAfterFirstSection(post.content);
+    const next = postNextStep(post);
     const breadcrumbJsonLd = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
@@ -215,7 +215,9 @@ export default async function BlogPost(props: Props) {
                     <div className={proseClass}>
                         <ReactMarkdown components={markdownComponents}>{firstSection}</ReactMarkdown>
                     </div>
-                    {rest && <CallbackJump wrap={false} className="my-6" />}
+                    {rest && next.area && (
+                        <p className="ins-build-line">We build this: <Link href={areaHref(next.area.key)} data-cta="post-build-line" data-cta-placement={`blog-${next.area.key}`}>{next.area.name.toLowerCase()} for Australian businesses</Link>.</p>
+                    )}
                     {rest && <div className={proseClass}>
                         <ReactMarkdown components={markdownComponents}>{rest}</ReactMarkdown>
                     </div>}
@@ -231,17 +233,14 @@ export default async function BlogPost(props: Props) {
                     <section className="ins-cta glass" aria-labelledby="ins-article-cta">
                         <div>
                             <p className="kicker">Next step</p>
-                            <h2 id="ins-article-cta">Want this mapped for your business?</h2>
-                            <p>On a free 20-minute call we’ll look at one process and tell you honestly whether it’s worth automating. Prefer to learn it yourself? The bajwaa.dev Community is A$29 a month.</p>
+                            <h2 id="ins-article-cta">{next.heading}</h2>
+                            <p>On a free 20-minute call we’ll look at one task and tell you honestly whether it’s worth automating.</p>
                         </div>
                         <div className="ins-cta-actions">
                             <CallLink placement="blog-cta" />
-                            <SecondaryLink href="/community">See what community members get</SecondaryLink>
+                            {next.link && <SecondaryLink href={next.link.href}>{next.link.label}</SecondaryLink>}
                         </div>
                     </section>
-
-                    <CallbackForm placement="blog" />
-                    <NotReady variant={post.slug === "ai-operations-audit-checklist-australia" ? "calculator" : "checklist"} placement="blog" />
 
                     <nav className="article-related ins-related" aria-label="Related reading">
                         <h2>Related reading</h2>

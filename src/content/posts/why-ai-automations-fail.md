@@ -10,6 +10,8 @@ keywords: "why ai automation fails, ai automation mistakes, automation not worki
 tags: ["Getting started"]
 readingTime: "8 min read"
 author: "Shahzaib Bajwa"
+area: "general"
+nextStep: "/how-it-works"
 ---
 
 Most AI automations in small businesses fail for reasons that have nothing to do with the AI model. They fail because the process underneath was never written down, because nobody owns the workflow once it is live, or because it breaks quietly and nobody notices for weeks. Fix those three things before you spend money on better tools.

@@ -10,6 +10,8 @@ keywords: "best no-code ai tools small business, ai tools for small business aus
 tags: ["Tools", "Getting started"]
 readingTime: "8 min read"
 author: "Shahzaib Bajwa"
+area: "general"
+nextStep: "/community"
 ---
 
 Most Australian businesses with 5 to 50 staff need three kinds of AI tool at most: the AI features already inside the software you pay for, one chat assistant for staff, and one automation platform to connect your systems. For a 10-person business, that usually comes to about A$150 to A$250 a month. Buy them in that order, and only add the next one when the previous one is in daily use.

@@ -10,6 +10,8 @@ readingTime: "9 min read"
 author: "Shahzaib Bajwa"
 prompt: "Is AI worth it for a small trades business in Australia?"
 answer: "Often yes, for a few jobs: answering missed calls, following up quotes, and the admin between a quote and an invoice. Turn on what your job software and Xero already include first, for little or nothing extra. A custom build from A$3,500 is worth it only when lost enquiries or admin hours cost you more each month than the build and its running costs."
+area: "general"
+nextStep: "/tools/missed-call-calculator"
 ---
 
 AI is often worth it for a small trades business, but only for a few jobs: answering calls you would otherwise miss, following up quotes, and the admin between a quote and an invoice. Start with what your job software and Xero already include, which costs little or nothing extra. A custom build, from A$3,500 with us, is worth it only when lost enquiries or admin hours cost you more each month than the build and its running costs, and the worked example below shows how to check that with your own numbers.

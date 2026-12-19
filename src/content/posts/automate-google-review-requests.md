@@ -10,6 +10,8 @@ readingTime: "7 min read"
 author: "Shahzaib Bajwa"
 prompt: "I run a trade business on ServiceM8 or simPRO. How do I automatically ask every customer for a Google review after the job?"
 answer: "On ServiceM8, switch on Customer Feedback automation and paste in your Google review link: it texts or emails each customer after their invoice is paid. simPRO uses marketplace apps such as Shout About Us, which send when a job is marked Completed. Ask every customer, not only happy ones, and offer nothing in return."
+area: "customer-service"
+nextStep: "/ai-implementation#customer-service"
 ---
 
 If you use ServiceM8, switch on its Customer Feedback automation and paste in your Google review link. It then texts or emails each customer after their invoice is paid, and the link goes straight to your Google review page. simPRO does it through marketplace apps such as Shout About Us, which send the request when a job is marked Completed. Whatever tool you use, ask every customer, not only the happy ones, and offer nothing in return, because Google's policy forbids both.

@@ -10,6 +10,8 @@ readingTime: "9 min read"
 author: "Shahzaib Bajwa"
 prompt: "What are my AI receptionist options if I use ServiceM8?"
 answer: "There are three: ServiceM8's own Phone Agent, included on its Connect Plus ($49 a month) and Unlimited ($199) phone plans; a third-party AI receptionist that creates jobs in ServiceM8, such as Optiphone or LANA Software; or a custom build from A$3,500. Try the Phone Agent first. It takes messages and online bookings, but ServiceM8 does not say it creates jobs."
+area: "enquiries"
+nextStep: "/tools/scorecard"
 ---
 
 There are three: ServiceM8's own Phone Agent, which comes with its Connect Plus ($49 a month) and Unlimited ($199 a month) phone plans; a third-party AI receptionist that creates jobs in ServiceM8, such as Optiphone or LANA Software; or a custom build, from A$3,500 with us. Try the Phone Agent first if your calls already run through ServiceM8 Phone. It answers calls, takes messages and submits online bookings, but ServiceM8's help articles do not say it creates jobs or puts them on the schedule.
@@ -101,7 +103,7 @@ It is included on the Connect Plus plan at $49 a month and the Unlimited plan at
 
 ### Can an AI receptionist record calls in Australia?
 
-The Phone Agent logs a recording of every call, and most AI receptionists do the same. Recording rules differ between states, so tell callers at the start of the call. Our [call recording guide](/blog/ai-call-recording-laws-australia) covers each state; get advice for your situation.
+The Phone Agent logs a recording of every call, and most AI receptionists do the same. Recording rules differ between states, so tell callers at the start of the call. Rules differ by state; get advice for your situation.
 
 ## Sources
 

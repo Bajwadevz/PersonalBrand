@@ -10,6 +10,8 @@ readingTime: "9 min read"
 author: "Shahzaib Bajwa"
 prompt: "How much does AI automation cost for a small business in Australia?"
 answer: "For one workflow, a build with us starts at A$3,500, an automation platform costs about A$30 to A$160 a month plus usage such as SMS, and support is optional from A$490 a month. Before that there is a free 20-minute call and, for most clients, the AI Operations Audit at A$1,000 fixed price. An AI receptionist costs more to run, because every call minute is billed."
+area: "general"
+nextStep: "/pricing"
 ---
 
 For an Australian business with 5 to 50 staff, a first AI automation usually means one workflow. A build with us starts at A$3,500, an automation platform costs about A$30 to A$160 a month plus usage such as SMS (see the tables below), and support is optional from A$490 a month. Before that there is a free 20-minute call and, for most clients, the AI Operations Audit at A$1,000 fixed price. An AI receptionist costs more to run, because every call minute is billed.
@@ -25,7 +27,7 @@ If you searched for AI consultant cost, the same split applies: advice and plann
 | Build | From A$3,500 | One scoped workflow, connected to your tools, tested against real examples and handed over with documentation |
 | Support | Optional, from A$490 a month | Monitoring, fixes when a vendor changes something, and small changes as your process shifts |
 
-Prices are in AUD. We confirm the total payable, including any applicable tax, in writing before any work starts. Delivery is remote across Australia. Most clients start with the audit. If you can already show us the workflow and name the systems, we quote the build directly.
+Prices are in AUD. We confirm the total payable, including any applicable tax, in writing before any work starts. Delivery is remote across Australia. We usually recommend starting with the audit. If you can already show us the workflow and name the systems, we quote the build directly.
 
 ## How much each type of automation costs
 
@@ -125,7 +127,7 @@ Support covers monitoring, fixing breakages when a vendor changes an API or a fi
 
 ### Do I need an audit before a build?
 
-Most clients start with the audit. If you can already show us the workflow and name the systems, we quote the build directly. The audit suits owners who know something is slow but not which workflow to fix first.
+We usually recommend starting with the audit. If you can already show us the workflow and name the systems, we quote the build directly. The audit suits owners who know something is slow but not which workflow to fix first.
 
 ## Sources
 

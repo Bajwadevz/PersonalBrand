@@ -10,6 +10,8 @@ keywords: "xero hubspot integration, hubspot xero integration, does hubspot inte
 tags: ["Integrations", "CRM"]
 readingTime: "12 min read"
 author: "Shahzaib Bajwa"
+area: "invoicing"
+nextStep: "/integrations/xero"
 ---
 
 The Xero HubSpot integration is a free app built by HubSpot that syncs contacts, products, invoices and payments, but it does not sync quotes or draft invoices and does not send HubSpot tax rates to Xero. If those gaps matter, we build the workflow around it remotely across Australia, from A$3,500 for one workflow.

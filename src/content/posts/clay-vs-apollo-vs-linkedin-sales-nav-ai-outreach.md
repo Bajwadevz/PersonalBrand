@@ -10,6 +10,8 @@ keywords: "clay vs apollo, apollo vs sales navigator, clay vs apollo vs linkedin
 tags: ["Tools", "Compliance"]
 readingTime: "10 min read"
 author: "Shahzaib Bajwa"
+area: "general"
+nextStep: "/community"
 ---
 
 Sales Navigator is for finding the right people and seeing who is active on LinkedIn. Apollo is a contact database with built-in email sequences. Clay is a workflow tool that pulls data from many providers and runs AI steps on it. For a small Australian team, the usual sensible order is Sales Navigator first (A$154.99 a month per seat for Core), then Apollo or Clay only once you have a defined list and a lawful way to contact it.

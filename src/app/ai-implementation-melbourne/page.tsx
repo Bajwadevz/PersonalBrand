@@ -70,7 +70,6 @@ export default function Page() {
           heading="What Melbourne owners ask first."
           items={faq}
           after={<>
-            <p className="city-note">More detail: <Link href="/blog/ai-call-recording-laws-australia">AI call recording laws in Australia, state by state</Link>.</p>
             <OtherCities current={detail.path} />
           </>}
         />

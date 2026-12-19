@@ -10,6 +10,8 @@ keywords: "ai lead response, lead response system, how long does an ai automatio
 tags: ["Trades", "Getting started"]
 readingTime: "8 min read"
 author: "Shahzaib Bajwa"
+area: "enquiries"
+nextStep: "/tools/scorecard"
 ---
 
 A lead response system for a service business usually takes 2 to 6 weeks to build and test, on top of the job software, phone and accounting tools you already use. It replies to every missed call, web form and message within a minute, sorts urgent work from routine work, and turns enquiries into booking requests the office confirms. The shorter end assumes one business, one job management system and decisions made quickly. More systems or slow sign-offs add time. If you want calls answered live as well, the same build sits underneath an [AI receptionist](/solutions/ai-receptionist).

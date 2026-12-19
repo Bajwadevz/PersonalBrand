@@ -10,6 +10,8 @@ keywords: "ai use cases small business australia, how can small businesses use a
 tags: ["Getting started"]
 readingTime: "8 min read"
 author: "Shahzaib Bajwa"
+area: "general"
+nextStep: "/ai-implementation"
 ---
 
 The AI use cases that suit a 5 to 50 person Australian business are jobs that happen every week, follow a pattern and can be checked by a person before anything goes wrong: sorting enquiries, drafting quotes, extracting invoice data, tidying the CRM and the six others below. Most lists are written for large companies with data teams. This one is not.

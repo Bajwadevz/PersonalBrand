@@ -10,6 +10,8 @@ readingTime: "9 min read"
 author: "Shahzaib Bajwa"
 prompt: "Virtual receptionist, AI receptionist or missed-call text-back: which suits a small trade business?"
 answer: "A full-time receptionist on the Clerks Award minimum costs about A$67,000 a year once super, leave loading and workers' compensation are added. A human answering service starts from A$35 a month plus GST before call charges. An off-the-shelf AI receptionist costs A$49 to A$199 a month including GST, and a connected set-up with us starts at A$3,500 plus support from A$490 a month."
+area: "enquiries"
+nextStep: "/tools/scorecard"
 ---
 
 A full-time receptionist on the Clerks Award minimum costs about A$67,000 a year once super, leave loading and workers' compensation are added. A human answering service, also sold as a virtual receptionist, starts from A$35 a month plus GST before call charges that most providers quote rather than publish. An off-the-shelf AI receptionist costs A$49 to A$199 a month including GST for a set number of minutes, and a connected set-up with us starts at A$3,500 plus support from A$490 a month. They do different jobs, so the cheapest one is not always the right one.
@@ -97,7 +99,7 @@ You can mix them: a person or the owner during the day, AI for overflow and afte
 - Call or minute allowances, the overage rate, and whether unused minutes roll over.
 - After-hours and weekend rates for human services.
 - Where the message goes: SMS, email, or straight into your job software.
-- Whether calls are recorded and where the recordings are stored. Recording rules differ between states. Our [call recording guide](/blog/ai-call-recording-laws-australia) explains the basics, and you should get advice for your situation.
+- Whether calls are recorded and where the recordings are stored. Recording rules differ between states. You should get advice for your situation.
 - Whether AI prices are in US dollars, which move with the exchange rate.
 - Notice periods and any set-up or training fees. OfficeHQ, for example, is month to month with three days' notice before renewal.
 
@@ -125,7 +127,7 @@ OfficeHQ's plans start from A$25 a month plus GST for message-taking and A$35 fo
 
 ### Do I have to tell callers they are talking to AI?
 
-Telling callers is the honest approach and avoids complaints, and state laws on recording calls also need to be considered. Our [call recording guide](/blog/ai-call-recording-laws-australia) covers what applies where. Get advice for your situation.
+Telling callers is the honest approach and avoids complaints, and state laws on recording calls also need to be considered. Get advice for your situation.
 
 ## Sources
 

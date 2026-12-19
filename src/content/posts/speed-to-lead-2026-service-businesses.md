@@ -10,6 +10,8 @@ keywords: "speed to lead, lead response time, how fast should i respond to a lea
 tags: ["Trades"]
 readingTime: "7 min read"
 author: "Shahzaib Bajwa"
+area: "enquiries"
+nextStep: "/tools/scorecard"
 ---
 
 In an OpenAI-commissioned survey of more than 1,000 Australian small business owners, 45% of construction respondents said they had lost potential work because they responded too slowly ([Dynamic Business](https://dynamicbusiness.com/news/commbank-and-openai-are-betting-ai-can-fix-the-tradie-admin-problem), 6 September 2026). For a service business, the practical target is a first reply within minutes for calls and web enquiries, a person on anything urgent, and a follow-up for anyone who goes quiet.
