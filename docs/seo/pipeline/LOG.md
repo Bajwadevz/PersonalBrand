@@ -17,3 +17,10 @@ One block per run, newest last. Format:
 - Gates: check:copy, lint, 19 tests, build all passed; two independent fact checks changed 22 claims in total. Sitemap 79 to 83 URLs; IndexNow 200.
 - Held for Shahzaib: Vercel API says Web Analytics is not enabled for the project although the live site loads the script; check the Analytics tab. Legal posts still noindex.
 - Scheduled: bajwaa-weekly-prompt-content (Mondays 11:00, first run held on the branch), bajwaa-gsc-indexing-daily (weekdays 14:30 from 7 Dec), bajwaa-seo-monthly-check (20th, from January).
+
+## 2026-12-19 (cloud daily run, published by hand 20 Dec)
+- Written by the cloud managed agent on 19 Dec; its git push failed with HTTP 403 (the GitHub token lacks Contents write), so nothing went live from the cloud.
+- Published 20 Dec from the recovered page: /blog/automate-google-review-requests (P034, now owned).
+- Edits before publish: Word of Mouth Pro price shown as A$1,290 (re-checked live 20 Dec: "$1290 /year inc GST", 50 SMS credits a month, ServiceM8 shown as synced); worked example now compares ServiceM8's built-in feature with Word of Mouth Pro in A$ instead of NiceJob in US$; one line added that the rules section is general information, not legal advice. Shipped indexed (tools page with a short rules summary, not a legal topic).
+- Gates: check:copy, lint, build run before push.
+- Held for Shahzaib: regenerate the cloud agents' GitHub token with Contents read and write on Bajwadevz/PersonalBrand, or the cloud runs keep failing at push.

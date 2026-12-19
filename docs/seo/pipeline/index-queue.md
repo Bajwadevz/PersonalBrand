@@ -6,6 +6,7 @@ The daily indexing task works through this list from the top. For each URL: curl
 
 | URL | Added | Why |
 | --- | --- | --- |
+| https://bajwaa.dev/blog/automate-google-review-requests | 2026-12-20 | new post (P034) |
 
 The cost guide and the receptionist comparison (also upgraded in round 4) are in the one-off 5 December batch.
 
