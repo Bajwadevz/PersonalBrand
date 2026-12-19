@@ -180,17 +180,6 @@
 .home-note { max-width: 70ch; margin-top: 22px; color: var(--muted); }
 .home-note a { color: var(--accent-text); font-weight: 650; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
-/* ---------- Trust: spec-sheet grid instead of another card grid ---------- */
-.trust-grid.home-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-@media (max-width: 640px) { .trust-grid.home-trust { grid-template-columns: 1fr; } }
-.home-trust .trust-item { border-radius: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; padding: 28px 26px; transition: background-color .24s var(--ease-snap); }
-.home-trust .trust-item:hover { background: var(--surface); }
-.home-trust .trust-item svg { padding: 8px; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 10px; }
-
-/* ---------- FAQ: full-height tap targets ---------- */
-.home-faq details { padding-block: 8px; }
-.home-faq summary { min-height: 44px; align-items: center; }
-
 /* Generic AI implementation map: team node + support link */
 .home-map-team rect { stroke: var(--accent-text); stroke-dasharray: 4 4; stroke-opacity: .6; fill: color-mix(in srgb, var(--accent-text) 6%, var(--glass-bg)); }
 .home-map-support { stroke-dasharray: 3 5 !important; animation: none !important; }
@@ -220,34 +209,16 @@
   .agency-hero h1.home-h1 { font-size: clamp(2.3rem, 10vw, 3.6rem); }
 }
 
-/* ---------- How it works: full offer path with one line per step ---------- */
+/* ---------- How it works and the price ladder ---------- */
 .home-how .offer-path { margin-top: 34px; }
+.home-steps { list-style: none; padding: 0; }
+.home-steps .trust-item { position: relative; }
+.home-step-index { display: block; margin-bottom: 12px; color: var(--accent-text); font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; }
+.home-steps p a { color: var(--accent-text); font-weight: 650; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .offer-detail { margin-top: 6px; color: var(--muted); font-size: .9rem; line-height: 1.45; }
-.home-promises { margin-top: 30px; }
-.home-promises h3 { margin-bottom: 12px; }
-.home-how-actions { margin-top: 30px; }
 
 /* ---------- Closing without the compact offer path ---------- */
 .close-inner.close-inner-solo { grid-template-columns: minmax(0, 1fr); }
-
-/* ---------- Link rows: trades, places and guides as chips ---------- */
-.home-links { padding-bottom: clamp(40px, 6vw, 80px); }
-.home-links h2 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); }
-.home-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.detail-list .home-chips a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--paper);
-  color: var(--ink);
-  font-weight: 600;
-  text-decoration: none;
-  transition: border-color .2s var(--ease-snap);
-}
-.detail-list .home-chips a:hover { border-color: var(--accent-text); }
 
 /* Keep the background grid from running through the hero map. */
 .home-map { position: relative; isolation: isolate; }

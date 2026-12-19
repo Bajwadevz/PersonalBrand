@@ -6,7 +6,7 @@ import { CALL_LABEL } from "./Agency";
 
 const groups = [
   [["AI implementation", "/ai-implementation"], ["AI Operations Audit", "/ai-operations-audit"], ["AI receptionist", "/solutions/ai-receptionist"], ["Missed call text back", "/solutions/missed-call-text-back"], ["Lead follow-up", "/solutions/lead-follow-up"], ["CRM automation", "/solutions/crm-automation"], ["Business process automation", "/solutions/business-process-automation"], ["Pricing", "/pricing"]],
-  [["Industries", "/industries"], ["Integrations", "/integrations"], ["Work", "/work"], ["Insights", "/blog"], ["Tools", "/tools"], ["About", "/about"], ["Contact", "/contact"]],
+  [["Industries", "/industries"], ["Integrations", "/integrations"], ["Work", "/work"], ["Insights", "/blog"], ["Tools", "/tools"], ["Community", "/community"], ["About", "/about"], ["Contact", "/contact"]],
   [["Privacy", "/privacy"], ["Terms", "/terms"], ["Sitemap", "/sitemap.xml"]],
 ];
 // Second row: the trade and software pages, so every one of them is linked from every page.

@@ -20,13 +20,14 @@ const redirectedPosts = new Set([
 // Noindexed pages (/ai-implementation-os, /services/websites, the legacy sales tools, the readiness quiz)
 // and redirected ones (/workflows) are left out on purpose.
 const pages: [string, number, string?][] = [
-  ["/", 1, round3], ["/ai-implementation", 0.9, round3], ["/ai-operations-audit", 0.9, round3], ["/how-it-works", 0.8, round3],
+  ["/", 1, "2026-12-20"], ["/ai-implementation", 0.9, round3], ["/ai-operations-audit", 0.9, round3], ["/how-it-works", 0.8, round3],
   ["/work", 0.8, round3], ["/ai-implementation-perth", 0.8, round3], ["/ai-implementation-sydney", 0.8, round3],
   ["/ai-implementation-melbourne", 0.8, round3], ["/ai-implementation-brisbane", 0.8, round3],
   ["/ai-implementation-adelaide", 0.8, round3], ["/solutions/crm-automation", 0.8, round3],
   ["/solutions/business-process-automation", 0.8, round3], ["/about", 0.6, round3], ["/contact", 0.7, round3],
   ["/work/small-business-sales-os", 0.5, round3], ["/blog", 0.7, round3], ["/tools", 0.4, round3],
   ["/tools/missed-call-calculator", 0.6, round3], ["/tools/roi-calculator", 0.3],
+  ["/community", 0.5, "2026-12-20"],
   ["/privacy", 0.2], ["/terms", 0.2],
 ];
 

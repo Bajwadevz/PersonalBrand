@@ -28,15 +28,35 @@ export function phoneHref(phone = PHONE): string | null {
   return `tel:${digits.startsWith("0") ? `+61${digits.slice(1)}` : digits}`;
 }
 
+/**
+ * The owner's public profiles, defined once. The floating social bar and the schema sameAs lists
+ * below read from here. Instagram, YouTube and X are bajwaa.dev brand accounts; LinkedIn is
+ * Shahzaib's personal profile. No TikTok and no LinkedIn company page.
+ */
+export const SOCIAL_LINKS = {
+  instagram: "https://www.instagram.com/bajwaadev/",
+  youtube: "https://www.youtube.com/@bajwaadev",
+  x: "https://x.com/bajwaadev",
+  linkedin: "https://www.linkedin.com/in/shahzebbajwa/",
+  linkInBio: "https://beacons.ai/bajwaadev",
+  github: "https://github.com/Bajwadevz",
+} as const;
+
+/** The paid members' community (the owner's Whop store). Swap in the exact product link when it exists. */
+export const COMMUNITY_URL = "https://whop.com/bajwaadev/";
+
 /** Profiles that describe the business itself. Add Crunchbase and Clutch here once the owner creates them. No LinkedIn company page. */
 export const ORGANISATION_SAME_AS: string[] = [
-  "https://github.com/Bajwadevz",
+  SOCIAL_LINKS.instagram,
+  SOCIAL_LINKS.youtube,
+  SOCIAL_LINKS.x,
+  SOCIAL_LINKS.github,
 ];
 
 /** Profiles that describe the founder. */
 export const PERSON_SAME_AS: string[] = [
-  "https://www.linkedin.com/in/shahzebbajwa/",
-  "https://github.com/Bajwadevz",
+  SOCIAL_LINKS.linkedin,
+  SOCIAL_LINKS.github,
 ];
 
 export const ORGANISATION_KNOWS_ABOUT = [
