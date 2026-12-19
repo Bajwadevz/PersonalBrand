@@ -94,7 +94,7 @@
     "files": [
       "src/app/solutions/business-process-automation/page.tsx"
     ],
-    "date": "2026-12-03"
+    "date": "2026-12-20"
   },
   "/about": {
     "priority": 0.6,
@@ -162,7 +162,7 @@
       "src/app/tools/roi-calculator/page.tsx",
       "src/app/tools/roi-calculator/ROICalculatorClient.tsx"
     ],
-    "date": "2026-12-05"
+    "date": "2026-12-20"
   },
   "/industries": {
     "priority": 0.7,

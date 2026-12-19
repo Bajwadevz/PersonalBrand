@@ -134,7 +134,7 @@ const NOT_READY = {
 } as const;
 export type NotReadyVariant = keyof typeof NOT_READY;
 
-export function Closing({ title = "Bring one task that eats your week.", copy = "Twenty minutes, free, with Shahzaib, the person who would build it. You’ll know whether it is worth fixing.", offer = true, community = true, placement = "close", notReady = "calculator" }: { title?: string; copy?: string; offer?: boolean; community?: boolean; placement?: string; notReady?: NotReadyVariant | false }) {
+export function Closing({ title = "Bring one task that eats your week.", copy = "Twenty minutes, free, with Shahzaib, the person who would build it. You’ll know whether it is worth fixing.", offer = true, community = true, placement = "close", notReady = "calculator", callbackHref = "/contact#enquiry" }: { title?: string; copy?: string; offer?: boolean; community?: boolean; placement?: string; notReady?: NotReadyVariant | false; callbackHref?: string }) {
   const side = community || offer;
   return (
     <section className="agency-close">
@@ -144,7 +144,7 @@ export function Closing({ title = "Bring one task that eats your week.", copy = 
           <p className="kicker">Next step</p>
           <h2 data-reveal>{title}</h2>
           <p data-reveal>{copy}</p>
-          <div className="hero-actions"><CallLink placement={placement} /><SecondaryLink href="/contact#callback">Ask us to call you</SecondaryLink></div>
+          <div className="hero-actions"><CallLink placement={placement} /><SecondaryLink href={callbackHref}>Ask us to call you</SecondaryLink></div>
           {notReady && <p className="close-not-ready" data-reveal>Not ready to talk? {NOT_READY[notReady]}</p>}
         </div>
         {side && <TwoPaths built={offer} learn={community} compact placement={placement} />}
@@ -177,5 +177,5 @@ export function DetailPage({detail:d,children,visual,after,schema,schemaMore,not
     {city&&<CallbackJump className="pt-6"/>}
     {children}{(d.sections.length>0||d.links.length>0)&&<div className="agency-wrap detail-list">{d.sections.map(([h,p])=><section key={h} data-reveal><h2>{h}</h2><p>{p}</p></section>)}
       {d.links.length>0&&<nav aria-label="Related pages">{d.links.map(([label,href])=><Link key={href} href={href}>{label} →</Link>)}</nav>}
-    </div>}{after}<Closing notReady={notReady ?? (city ? false : "checklist")}/></article>;
+    </div>}{after}<Closing notReady={notReady ?? (city ? false : "checklist")} callbackHref={city ? "#callback" : undefined}/></article>;
 }

@@ -51,10 +51,10 @@ export default function ROICalculatorClient() {
                     <span className="flex h-2 w-2 rounded-full bg-[#0B2545] mr-2 opacity-80"></span>
                     Free tool · no sign-up required
                 </div>
-                <h1 className="text-5xl sm:text-6xl font-bold tracking-tight text-[#0F172A] leading-[1.1] mb-6">
+                <h1 className="text-5xl sm:text-6xl font-bold tracking-tight text-[#0F172A] dark:text-white leading-[1.1] mb-6">
                     AI Automation ROI Calculator
                 </h1>
-                <p className="text-xl max-w-2xl text-gray-600 font-medium leading-relaxed">
+                <p className="text-xl max-w-2xl text-gray-600 dark:text-gray-300 font-medium leading-relaxed">
                     Estimate the ROI of AI workflow automation before you build a single workflow. Enter your team details below for an instant breakdown.
                 </p>
             </section>
@@ -215,7 +215,7 @@ export default function ROICalculatorClient() {
                         href="/contact#book"
                         data-cta="tool-result-call"
                         data-cta-placement="roi-calculator"
-                        className="inline-flex items-center justify-center min-h-[44px] rounded-md bg-[#0F172A] px-5 py-3 text-white font-semibold hover:bg-[#0F172A]/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2545]"
+                        className="inline-flex items-center justify-center min-h-[44px] rounded-md bg-[#0F172A] dark:bg-[var(--ocean)] px-5 py-3 text-white font-semibold hover:bg-[#0F172A]/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2545]"
                     >
                         Bring this number to a free 20-minute call
                     </Link>
@@ -223,7 +223,7 @@ export default function ROICalculatorClient() {
                         href="/blog/ai-operations-audit-checklist-australia"
                         data-cta="not-ready-checklist"
                         data-cta-placement="roi-calculator"
-                        className="inline-flex items-center min-h-[44px] text-[#0B2545] font-medium underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2545]"
+                        className="inline-flex items-center min-h-[44px] text-[#0B2545] dark:text-[var(--accent-text)] font-medium underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2545]"
                     >
                         Not ready to talk? Read the AI Operations Audit checklist
                     </Link>
@@ -232,20 +232,20 @@ export default function ROICalculatorClient() {
 
             {/* Opt-in */}
             <section className="pb-12 px-6 max-w-4xl mx-auto w-full relative z-10">
-                <InlineOptIn placement="roi-calculator" />
+                <InlineOptIn placement="roi-calculator" headingLevel="h2" />
             </section>
 
             {/* SEO Content Block */}
-            <section className="py-24 px-6 max-w-4xl mx-auto w-full prose prose-lg prose-gray relative z-10">
-                <h2 className="text-2xl font-bold mb-6 text-[#0F172A]">What is AI workflow automation ROI?</h2>
-                <p className="mb-6 leading-relaxed text-gray-600">
+            <section className="py-24 px-6 max-w-4xl mx-auto w-full prose prose-lg prose-gray dark:prose-invert relative z-10">
+                <h2 className="text-2xl font-bold mb-6 text-[#0F172A] dark:text-white">What is AI workflow automation ROI?</h2>
+                <p className="mb-6 leading-relaxed text-gray-600 dark:text-gray-300">
                     AI workflow automation ROI measures the value recovered from replacing manual, repetitive tasks with automated systems. For most owners and small teams, the biggest gains come from processes that involve data movement, decision routing, and repetitive communication: think lead research, CRM updates, report generation, and outbound follow-ups.
                 </p>
-                <p className="mb-6 leading-relaxed text-gray-600">
+                <p className="mb-6 leading-relaxed text-gray-600 dark:text-gray-300">
                     This calculator uses your team size, hourly rate, and hours spent on manual tasks to estimate the dollar value of time your team would recover. The efficiency percentage for each automation type is an assumption, not a measured result, so treat the output as a rough guide and test it against your own numbers.
                 </p>
-                <p className="leading-relaxed text-gray-600">
-                    For a deeper breakdown of what to automate first, see the <Link href="/blog/how-to-audit-your-workflow-for-ai-automation" className="text-[#0B2545] font-medium hover:underline underline-offset-4">Workflow Automation Audit Guide →</Link> or the <Link href="/blog/ai-automation-stack-local-service-businesses-2026" className="text-[#0B2545] font-medium hover:underline underline-offset-4">AI Automation Stack for Business Owners →</Link>.
+                <p className="leading-relaxed text-gray-600 dark:text-gray-300">
+                    For a deeper breakdown of what to automate first, see the <Link href="/blog/how-to-audit-your-workflow-for-ai-automation" className="text-[#0B2545] dark:text-[var(--accent-text)] font-medium hover:underline underline-offset-4">Workflow Automation Audit Guide →</Link> or the <Link href="/blog/ai-automation-stack-local-service-businesses-2026" className="text-[#0B2545] dark:text-[var(--accent-text)] font-medium hover:underline underline-offset-4">AI Automation Stack for Business Owners →</Link>.
                 </p>
             </section>
         </div>

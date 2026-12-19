@@ -13,7 +13,9 @@ type Status = "idle" | "loading" | "success" | "error";
  * with the analytics events and to the route, which tags the subscriber in Kit only when
  * KIT_TAG_IDS maps that label to a tag.
  */
-export default function InlineOptIn({ placement = "tools" }: { placement?: string }) {
+/** `headingLevel` keeps the page outline in order: "h2" where the box sits before the first h2 (the ROI calculator). */
+export default function InlineOptIn({ placement = "tools", headingLevel = "h3" }: { placement?: string; headingLevel?: "h2" | "h3" }) {
+    const Heading = headingLevel;
     const [email, setEmail] = useState("");
     const [status, setStatus] = useState<Status>("idle");
     const [errorMessage, setErrorMessage] = useState("");
@@ -50,7 +52,7 @@ export default function InlineOptIn({ placement = "tools" }: { placement?: strin
 
     return (
         <div className="my-8 bg-[#E8F1F8] border border-[#D1E4F0] rounded-lg px-7 py-6 w-full text-[#0D1B2A]">
-            <h3 className="text-[16px] font-bold leading-tight m-0">Get new guides and calculators by email</h3>
+            <Heading className="text-[16px] font-bold leading-tight m-0">Get new guides and calculators by email</Heading>
             <p className="text-[14px] text-[#3B4A5C] leading-relaxed mt-2 mb-0">
                 About once a month, from Shahzaib. Unsubscribe any time. See our <Link href="/privacy" className="underline underline-offset-4 text-[#1F4E6B]">privacy notice</Link>.
             </p>

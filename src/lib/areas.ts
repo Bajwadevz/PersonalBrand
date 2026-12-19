@@ -85,7 +85,7 @@ export const AREAS: readonly Area[] = [
     short: "Reporting",
     outcome: "The weekly numbers are assembled before you sit down on Monday.",
     example: "Figures from the job, CRM and accounts software are pulled into one weekly report.",
-    links: [["/blog/automated-weekly-report-system-make-notion", "Weekly report guide"], ["/work#examples", "Example: weekly report assembly"]],
+    links: [["/blog/automated-weekly-report-system-make-notion", "Weekly report guide"], ["/work#admin", "Example: weekly report assembly"]],
     proof: "example",
   },
   {
@@ -103,7 +103,7 @@ export const AREAS: readonly Area[] = [
     short: "Customer service",
     outcome: "Routine questions get answered and the rest reach the right person with the history attached.",
     example: "Calls and follow-ups are tracked so nobody is left waiting; review requests go out after the right event.",
-    links: [["/work/clinic-call-tracking-crm", "Case study: clinic call tracking"], ["/blog/automate-google-review-requests", "Review request guide"], ["/work#examples", "Example: shared inbox triage"]],
+    links: [["/work/clinic-call-tracking-crm", "Case study: clinic call tracking"], ["/blog/automate-google-review-requests", "Review request guide"], ["/work#calls", "Example: shared inbox triage"]],
     proof: "case",
   },
 ];

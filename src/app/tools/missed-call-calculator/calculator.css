@@ -74,3 +74,8 @@
 @media (max-width: 480px) {
   .mcc-fields { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* R1: the 500px table minimum widened the .mcc-copy grid track to 522px at 375, so the whole page
+   scrolled sideways. The track may now shrink, and under 768px the three-column table fits the screen. */
+.mcc-copy { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 767px) { .mcc-table table { min-width: 0; } }

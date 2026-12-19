@@ -11,7 +11,8 @@ import { renderInline } from "@/components/pages/topic/inline";
 import { PERSON_SENTENCE } from "@/lib/site-identity";
 import "../insights.css";
 import { notFound } from "next/navigation";
-import ReactMarkdown, { type Components } from "react-markdown";
+import { type Components } from "react-markdown";
+import PostMarkdown from "@/components/pages/insights/PostMarkdown";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { existsSync } from "node:fs";
@@ -213,13 +214,13 @@ export default async function BlogPost(props: Props) {
 
                 <div className="article-body ins-article-body">
                     <div className={proseClass}>
-                        <ReactMarkdown components={markdownComponents}>{firstSection}</ReactMarkdown>
+                        <PostMarkdown components={markdownComponents} content={firstSection} />
                     </div>
                     {rest && next.area && (
                         <p className="ins-build-line">We build this: <Link href={areaHref(next.area.key)} data-cta="post-build-line" data-cta-placement={`blog-${next.area.key}`}>{next.area.name.toLowerCase()} for Australian businesses</Link>.</p>
                     )}
                     {rest && <div className={proseClass}>
-                        <ReactMarkdown components={markdownComponents}>{rest}</ReactMarkdown>
+                        <PostMarkdown components={markdownComponents} content={rest} />
                     </div>}
 
                     {post.author === "Shahzaib Bajwa" && (

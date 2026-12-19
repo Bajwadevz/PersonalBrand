@@ -37,8 +37,9 @@ html.dark .impl-hub > rect { fill: #1d5a7e; }
 }
 .impl-tablist button:hover { border-color: var(--accent-text); }
 .impl-tablist button[aria-selected="true"] { background: var(--ocean); border-color: var(--ocean); color: #fff; }
-.impl-tablist button:focus-visible, .impl-panel:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.impl-tablist button:focus-visible, .impl-panel:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .impl-tab-n { font-family: var(--font-mono); font-size: .7rem; opacity: .75; }
+.impl-tablist button[aria-selected="true"] .impl-tab-n { opacity: 1; }
 .impl-panel { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(20px, 4vw, 48px); padding: clamp(20px, 3vw, 36px); border-radius: 20px; }
 .impl-panel[hidden] { display: none; }
 .impl-panel-copy h3 { margin: 12px 0 10px; font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
@@ -51,7 +52,7 @@ html.dark .impl-hub > rect { fill: #1d5a7e; }
 .impl-flow li.is-human { border-style: dashed; border-color: color-mix(in srgb, #d99a1e 70%, var(--line)); }
 .impl-flow li.is-human::before { border-color: #d99a1e; background: #d99a1e; }
 .impl-flow-sys { font-family: var(--font-mono); font-size: .64rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); }
-.impl-flow li.is-human .impl-flow-sys { color: #a86f00; }
+.impl-flow li.is-human .impl-flow-sys { color: #8f5e00; }
 html.dark .impl-flow li.is-human .impl-flow-sys { color: #f2b84b; }
 .impl-flow-text { font-size: .92rem; line-height: 1.4; }
 .motion-ok .impl-flow::before { animation: impl-draw .9s var(--ease-inout) both; }

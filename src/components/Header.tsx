@@ -73,8 +73,9 @@ export default function Header({ callLabel, callLabelShort }: { callLabel: strin
         <nav aria-label="Main navigation" className="agency-nav">{links()}</nav>
         <div className="header-actions">
           <ThemeToggle />
-          <Link href="/contact#book" data-cta="header" data-cta-placement="header" className="agency-button nav-book" aria-label={callLabel}>
-            <span className="nav-book-full" aria-hidden="true">{callLabel}</span><span className="nav-book-short" aria-hidden="true">{callLabelShort}</span> <span className="nav-book-arrow" aria-hidden="true">↗</span>
+          <Link href="/contact#book" data-cta="header" data-cta-placement="header" className="agency-button nav-book">
+            {/* Only one label is displayed at a time, so the accessible name always matches the visible text (WCAG 2.5.3). */}
+            <span className="nav-book-full">{callLabel}</span><span className="nav-book-short">{callLabelShort}</span> <span className="nav-book-arrow" aria-hidden="true">↗</span>
           </Link>
           <Dialog.Root open={open} onOpenChange={next => { setOpen(next); setOpenedAt(pathname); }}>
             <Dialog.Trigger asChild>

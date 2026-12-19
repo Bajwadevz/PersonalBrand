@@ -57,10 +57,25 @@
 .path-step:hover .path-step-link { color: var(--accent-text); }
 .path-note a, .close-not-ready a, .contact-after a, .topic-note a { display: inline-flex; align-items: center; min-height: 44px; }
 .work-chip { min-height: 44px; }
+/* R2: short link labels ("X", "n8n", "Xero") were 9 to 43 px wide; related-page rows and the city
+   list were 18 px tall. Width grows to 44 px with the text left where it was. */
+.footer-inner > nav a, .footer-lines a, .footer-signoff small a, .footer-socials a, .area-more, .city-others a { min-width: 44px; }
+.topic-related a, .city-others a { display: inline-flex; align-items: center; min-height: 44px; }
+.agency .topic-related { gap: 0; }
+.footer-socials a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* ---------- Line length (R3) ---------- */
 .agency .lead, .agency .section-lead, .agency .answer-box p, .agency .agency-faq p, .agency .detail-list p, .agency .hero-note,
 .agency .topic-answer p, .agency .topic-copy p, .agency .topic-faq p, .agency .topic-note { max-width: 68ch; }
+/* Inter's "0" glyph is wide, so 68ch rendered 90 to 115 characters a line. 48ch measures 72 to 76
+   characters at every font size, which is the R3 target. The id selector outranks the per-page caps;
+   flex rows and card list items are left out so grids keep their tracks. */
+:root { --measure: 48ch; }
+#main-content p:not(.know-best, .founder-row, .flex, .ins-article-meta, .kicker, .hero-note),
+#main-content dd,
+#main-content :is(ul, ol):not(.impl-flow, .deliverable-grid, .about-timeline, .work-built, .ins-cards, .hiw-timeline, .topic-grid, .sol-problems, .about-principles) > li:not(.glass, .topic-card, .hiw-step) { max-width: var(--measure); }
+/* The short-answer card hugs its capped text instead of leaving an empty right half. */
+.agency .topic-answer { width: fit-content; max-width: 100%; }
 
 /* ---------- Founder row, know-best strip ---------- */
 .founder-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 18px; color: var(--muted); font-size: .95rem; }
@@ -71,7 +86,7 @@
 .founder-photo-sm, .founder-photo-md { border-radius: 50%; }
 .founder-photo-lg { width: 100%; max-width: 320px; height: auto; aspect-ratio: 4 / 5; border-radius: 20px; }
 .know-best { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; max-width: 900px; margin: 26px 0 0; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--muted); font-size: .95rem; line-height: 1.5; }
-.know-best span { max-width: 68ch; }
+.know-best span { max-width: var(--measure); }
 .know-best a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--accent-text); font-weight: 650; }
 
 /* ---------- Founder strip on the blueprint band (home) ---------- */
@@ -133,3 +148,10 @@
   .nav-book-short { display: inline; }
 }
 .page-hero .next-steps { margin-inline: 0; padding-inline: 0; max-width: 820px; }
+
+/* R7: at 375 x 667 the /ai-implementation and /community hero button ended at 682 px. 24 px less
+   space above and around the lead puts it fully on the first screen on every hero page. */
+@media (max-width: 639px) {
+  .page-hero { padding-top: calc(72px + 28px); }
+  .agency .page-hero .lead { margin-top: 18px; margin-bottom: 22px; }
+}
