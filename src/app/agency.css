@@ -82,7 +82,7 @@ html.dark { color-scheme: dark; }
 }
 .agency-button:hover { background: #245a7a; box-shadow: 0 5px 20px rgb(45 106 143 / 30%); }
 .nav-book { border-radius: 999px; min-height: 40px; padding: 8px 14px; font-size: .81rem; box-shadow: none; white-space: nowrap; }
-.nav-book-short { display: none; }
+.nav-book .nav-book-short { display: none; }
 .theme-toggle, .nav-toggle {
   display: grid;
   width: 42px;
@@ -404,6 +404,8 @@ html.dark { color-scheme: dark; }
   color: var(--muted);
   font-size: .88rem;
 }
+.footer-socials { display: flex; flex-wrap: wrap; gap: 0 18px; }
+@media (max-width: 640px) { .footer-signoff { flex-wrap: wrap; } }
 .footer-signoff a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; }
 .footer-pulse {
   position: relative;

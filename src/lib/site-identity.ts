@@ -42,8 +42,8 @@ export const SOCIAL_LINKS = {
   github: "https://github.com/Bajwadevz",
 } as const;
 
-/** The paid members' community (the owner's Whop store). Swap in the exact product link when it exists. */
-export const COMMUNITY_URL = "https://whop.com/bajwaadev/";
+/** The paid members' community: the "bajwaa.dev Community" product on the owner's Whop store (A$29 a month). */
+export const COMMUNITY_URL = "https://whop.com/bajwaadev/bajwaadev-community/";
 
 /** Profiles that describe the business itself. Add Crunchbase and Clutch here once the owner creates them. No LinkedIn company page. */
 export const ORGANISATION_SAME_AS: string[] = [

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import { WavePath } from "./ui/wave-path";
-import { ORGANISATION_SENTENCE, PHONE, phoneHref } from "@/lib/site-identity";
+import { ORGANISATION_SENTENCE, PHONE, SOCIAL_LINKS, phoneHref } from "@/lib/site-identity";
 import { CALL_LABEL } from "./Agency";
 
 const groups = [
@@ -15,6 +15,10 @@ const lists = [
   ["Software", [["ServiceM8", "/integrations/servicem8"], ["simPRO", "/integrations/simpro"], ["Xero", "/integrations/xero"], ["MYOB", "/integrations/myob"], ["Cliniko", "/integrations/cliniko"], ["n8n", "/integrations/n8n"]]],
 ] as const;
 // Delivered remotely. These link to city pages, not offices.
+// The public profiles, visible on every page.
+const socials = [
+  ["Instagram", SOCIAL_LINKS.instagram], ["YouTube", SOCIAL_LINKS.youtube], ["X", SOCIAL_LINKS.x], ["LinkedIn", SOCIAL_LINKS.linkedin],
+] as const;
 const cities = [
   ["Perth", "/ai-implementation-perth"], ["Sydney", "/ai-implementation-sydney"], ["Melbourne", "/ai-implementation-melbourne"],
   ["Brisbane", "/ai-implementation-brisbane"], ["Adelaide", "/ai-implementation-adelaide"],
@@ -35,6 +39,7 @@ export default function Footer() {
       </nav>
       <div className="agency-wrap footer-signoff">
         <small>© {new Date().getFullYear()} bajwaa.dev</small>
+        <nav className="footer-socials" aria-label="Social profiles">{socials.map(([text, href]) => <a key={href} href={href} target="_blank" rel="noopener noreferrer me">{text}</a>)}</nav>
         <Link href="/contact#book" data-cta="discovery" data-cta-placement="footer"><span className="footer-pulse" aria-hidden="true" /> {CALL_LABEL}</Link>
       </div>
     </footer>
