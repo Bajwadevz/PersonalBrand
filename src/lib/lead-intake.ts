@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
-import { anyTimeLabel, anyTimeValue, callbackLimits, campaignKeys, campaignValue, cleanPhone, heardFromLabel, heardFromOptions, teamSizes } from "./discovery";
+import { anyTimeLabel, anyTimeValue, callbackLimits, campaignKeys, cleanPhone, heardFromLabel, heardFromOptions, teamSizes } from "./discovery";
+import { firstTouchValue } from "./first-touch";
 import { callTimeLabel, callTimeValues, callTimeZones, frequencies, maxCallTimes, systemOptions, timeZoneLabel } from "./scheduling";
 
 export function intakeConfig() {
@@ -85,7 +86,7 @@ export function validateLead(data: FormData) {
       if (!["http:", "https:"].includes(parsed.protocol) || parsed.username || parsed.password) return null;
     } catch { return null; }
   }
-  const campaign = Object.fromEntries(campaignKeys.map(key => [key, campaignValue(read(key))]));
+  const campaign = Object.fromEntries(campaignKeys.map(key => [key, firstTouchValue(key, read(key))]));
   // Store requested times in week order, whatever order they were ticked in.
   const preferredTimes = anyTime ? times : callTimeValues.filter(time => times.includes(time));
   return {
@@ -113,7 +114,7 @@ export function validateCallback(data: FormData) {
     email.length > callbackLimits.email || (email !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ||
     need.length < needMin || need.length > needMax || read("consent") !== "yes" || read("fax");
   if (invalid) return null;
-  const campaign = Object.fromEntries(campaignKeys.map(key => [key, campaignValue(read(key))]));
+  const campaign = Object.fromEntries(campaignKeys.map(key => [key, firstTouchValue(key, read(key))]));
   return { kind: "callback" as const, name, phone, email, problem: need, campaign, consent: "callback-v1" };
 }
 

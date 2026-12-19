@@ -38,7 +38,8 @@ export function zoneFromBrowser(zone: string) {
   return zone ? "Other" : "";
 }
 
-export const systemOptions = ["HubSpot", "Xero", "MYOB", "Salesforce", "Gmail/Outlook", "Job management", "Spreadsheets", "Other"] as const;
+// Round 2 spec 5.8: the software the audience runs. Validated server-side in validateLead.
+export const systemOptions = ["ServiceM8", "simPRO", "Cliniko", "Xero", "MYOB", "HubSpot", "Salesforce", "Google Workspace", "Microsoft 365", "Spreadsheets", "Other", "Not sure"] as const;
 export const frequencies = [["daily", "Daily"], ["weekly", "Weekly"], ["monthly", "Monthly"]] as const;
 
 export type CallRequest = { times: string[]; timezone: string; timezoneOther: string; anyTime?: boolean };

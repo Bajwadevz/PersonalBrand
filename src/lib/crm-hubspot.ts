@@ -1,6 +1,7 @@
 import { describeCallRequest, isCallback, type AnyLead, type CallbackLead, type Lead } from "./lead-intake";
 import { heardFromLabel } from "./discovery";
 import { frequencies } from "./scheduling";
+import { firstTouchRows } from "./first-touch";
 
 // Optional HubSpot hand-off. Server-only: the token is read from the environment
 // and never reaches the browser. The lead is already stored/delivered by the
@@ -20,11 +21,18 @@ export function splitName(name: string) {
   return { firstname: parts[0] ?? "", lastname: parts.slice(1).join(" ") };
 }
 
+/** "First touch" block (round 2 spec 6a): labels only, or "None" when the visit carried no campaign or referrer. */
+function firstTouchBlock(campaign: Record<string, string>) {
+  const rows = firstTouchRows(campaign);
+  return `<p><strong>First touch</strong></p>` + (rows.length
+    ? `<ul>${rows.map(([label, value]) => `<li><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value)}</li>`).join("")}</ul>`
+    : `<p>None recorded</p>`);
+}
+
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
 
 export function hubspotNoteBody(lead: Lead, receivedAt = new Date()) {
   const frequency = frequencies.find(([key]) => key === lead.frequency)?.[1] ?? "Not stated";
-  const campaign = Object.entries(lead.campaign).filter(([, value]) => value).map(([key, value]) => `${key}=${value}`).join(", ");
   const rows: [string, string][] = [
     ["Requested call times", describeCallRequest(lead)],
     ["Company", lead.company || "Not stated"],
@@ -35,29 +43,28 @@ export function hubspotNoteBody(lead: Lead, receivedAt = new Date()) {
     ["Other software", lead.software || "Not stated"],
     ["Website", lead.website || "Not stated"],
     ["How they heard about us", heardFromLabel(lead.heardFrom) || "Not stated"],
-    ["Campaign", campaign || "None"],
     ["Consent", lead.consent],
     ["Received", receivedAt.toISOString()],
   ];
   return `<p><strong>Free call request (website)</strong></p>` +
     `<p>${escapeHtml(lead.problem).replace(/\n/g, "<br>")}</p>` +
     `<ul>${rows.map(([label, value]) => `<li><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value)}</li>`).join("")}</ul>` +
+    firstTouchBlock(lead.campaign) +
     `<p>Stage: New enquiry. Move to “Discovery booked” only after a time is confirmed.</p>`;
 }
 
 /** Note for a call-back request: the phone number leads, because the next step is to ring it. */
 export function hubspotCallbackNoteBody(lead: CallbackLead, receivedAt = new Date()) {
-  const campaign = Object.entries(lead.campaign).filter(([, value]) => value).map(([key, value]) => `${key}=${value}`).join(", ");
   const rows: [string, string][] = [
     ["Phone", lead.phone],
     ["Email", lead.email || "Not given"],
-    ["Campaign", campaign || "None"],
     ["Consent", lead.consent],
     ["Received", receivedAt.toISOString()],
   ];
   return `<p><strong>Call-back request (website)</strong></p>` +
     `<p>${escapeHtml(lead.problem)}</p>` +
     `<ul>${rows.map(([label, value]) => `<li><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value)}</li>`).join("")}</ul>` +
+    firstTouchBlock(lead.campaign) +
     `<p>Stage: New enquiry. Ring the number above to follow up.</p>`;
 }
 

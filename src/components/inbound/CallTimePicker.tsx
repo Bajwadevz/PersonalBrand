@@ -10,7 +10,8 @@ import { callDays, callPeriods, callTimeZones, maxCallTimes, zoneFromBrowser } f
  * the server enforces the same limits.
  */
 export default function CallTimePicker({ error, onChange }: { error?: string; onChange?: (times: string[]) => void }) {
-  const [times, setTimes] = useState<string[]>([]);
+  // Round 2: "Any time this week" is preselected and the windows sit in a closed <details>.
+  const [times, setTimes] = useState<string[]>([anyTimeValue]);
   const [zone, setZone] = useState("");
 
   useEffect(() => {
@@ -36,6 +37,8 @@ export default function CallTimePicker({ error, onChange }: { error?: string; on
   const anyTime = times.includes(anyTimeValue);
   const full = !anyTime && times.length >= maxCallTimes;
   return <div className="call-request">
+    <details className="call-times-more" open={Boolean(error) || undefined}>
+    <summary>Suggest times (optional) <span className="field-note">{anyTime ? anyTimeLabel : `${times.length} picked`}</span></summary>
     <fieldset className="call-times" aria-describedby={`call-times-hint${error ? " call-times-error" : ""}`} aria-invalid={error ? true : undefined}>
       <legend>When could you talk? <span className="field-note">Any time, or pick 1 to 3 windows</span></legend>
       <p id="call-times-hint" className="field-hint">Weekdays, in your time zone. We’ll confirm a time by email.{full ? " You’ve picked three." : ""}</p>
@@ -63,6 +66,7 @@ export default function CallTimePicker({ error, onChange }: { error?: string; on
         </div>)}
       </div>
     </fieldset>
+    </details>
     <label className="tz-field">Your time zone
       <select required name="timezone" value={zone} onChange={event => setZone(event.currentTarget.value)}>
         <option value="" disabled>Select a time zone</option>

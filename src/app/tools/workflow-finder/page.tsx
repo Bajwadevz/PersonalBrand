@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/page-metadata";
+import CommunityNote from "@/components/inbound/CommunityNote";
 import WorkflowFinderClient from "./WorkflowFinderClient";
 
 export const metadata = {
@@ -12,5 +13,5 @@ export const metadata = {
 };
 
 export default function WorkflowFinderPage() {
-  return <WorkflowFinderClient />;
+  return <><WorkflowFinderClient /><CommunityNote /></>;
 }

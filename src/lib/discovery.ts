@@ -1,4 +1,5 @@
 import { PUBLIC_EMAIL } from "./site-identity";
+import { campaignValue, firstTouchKeys } from "./first-touch";
 
 export const agencyEmail = PUBLIC_EMAIL;
 export const teamSizes = ["1 to 4", "5 to 20", "21 to 50", "More than 50"] as const;
@@ -17,7 +18,9 @@ export const heardFromOptions = [
 ] as const;
 export const heardFromLabel = (key: string) => heardFromOptions.find(([value]) => value === key)?.[1] ?? "";
 
-export const campaignKeys = ["utm_source", "utm_medium", "utm_campaign"] as const;
+/** The first-touch keys the lead forms send and the server accepts (src/lib/first-touch.ts). Nothing else is read. */
+export const campaignKeys = firstTouchKeys;
+export { campaignValue };
 
 /** Limits for the short call-back request, shared by the form and the server. */
 export const callbackLimits = { name: 100, phone: 30, email: 254, need: [10, 300] } as const;
@@ -39,6 +42,4 @@ export function cleanPhone(value: unknown): string {
   return local ? phone : "";
 }
 
-export function campaignValue(value: unknown): string {
-  return typeof value === "string" && /^[a-z0-9 _.-]{1,100}$/i.test(value) ? value : "";
-}
+

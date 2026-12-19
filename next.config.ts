@@ -32,6 +32,13 @@ const nextConfig: NextConfig = {
       // Site overhaul, 20 December 2026: the old learning programme became the community; the retired demo page goes to the work.
       { source: '/ai-implementation-os', destination: '/community', permanent: true },
       { source: '/demo', destination: '/work', permanent: true },
+      // Round 2 (20 December 2026): redirect, never delete, an indexed URL.
+      { source: '/tools/readiness-quiz', destination: '/tools/scorecard', permanent: true },
+      { source: '/services/websites', destination: '/work', permanent: true },
+      { source: '/tools/discovery-question-bank', destination: '/tools', permanent: true },
+      { source: '/tools/email-openers', destination: '/tools', permanent: true },
+      { source: '/tools/lead-enrichment-script', destination: '/tools', permanent: true },
+      { source: '/tools/routing-logic-builder', destination: '/tools', permanent: true },
       // Posts merged into stronger Australian versions.
       { source: '/blog/ai-automation-stack-operators-2025', destination: '/blog/ai-automation-stack-local-service-businesses-2026', permanent: true },
       { source: '/blog/n8n-vs-make-vs-zapier-ai-automation-2025', destination: '/blog/n8n-vs-make-vs-zapier-australia', permanent: true },

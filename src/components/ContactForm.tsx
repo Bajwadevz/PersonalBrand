@@ -15,8 +15,8 @@ const messages: Record<string, string> = {
 };
 const known = new Set(["saved", "duplicate", ...Object.keys(messages)]);
 
-export default function ContactForm({ initialState = "", initialRequest = null, calendar = null }: {
-  initialState?: string; initialRequest?: CallRequest | null; calendar?: string | null;
+export default function ContactForm({ initialState = "", initialRequest = null, calendar = null, title = "Request a free 20-minute call", kicker }: {
+  initialState?: string; initialRequest?: CallRequest | null; calendar?: string | null; title?: string; kicker?: string;
 }) {
   const [state, setState] = useState(known.has(initialState) ? initialState : "");
   const [request, setRequest] = useState<CallRequest | null>(initialRequest);
@@ -68,20 +68,20 @@ export default function ContactForm({ initialState = "", initialRequest = null, 
   return <div className="enquiry-panel" id="enquiry" ref={panel}>
     {complete && <RequestReceived duplicate={state === "duplicate"} request={request} calendar={calendar} />}
     {!complete && <>
-      <p className="kicker">{calendar ? "Or request a time" : "Request a call"}</p>
-      <h2>Request a free 20-minute call</h2>
+      <p className="kicker">{kicker ?? (calendar ? "Or request a time" : "Request a call")}</p>
+      <h2>{title}</h2>
       <p>Tell us when suits you and what’s taking up time. Please leave out passwords, customer records and confidential files.</p>
       <div role="alert">{messages[state] && <p className="enquiry-status enquiry-error" tabIndex={-1}>{messages[state]} <a href={`mailto:${agencyEmail}?subject=Free%20call%20request`}>{agencyEmail}</a></p>}</div>
       <form action="/api/leads" method="post" onSubmit={submit} onFocus={() => {
         if (!started.current) { started.current = true; funnelEvent("lead_form_start"); }
       }}>
-        <CallTimePicker error={timesError} onChange={times => { if (times.length) setTimesError(""); }} />
         <div className="enquiry-fields">
           <label>Your name<input required maxLength={100} autoComplete="name" name="name" /></label>
           <label>Email<input required type="email" maxLength={254} autoComplete="email" name="email" /></label>
         </div>
-        <label>Which manual task takes up time?<textarea required minLength={10} maxLength={2000} name="problem" rows={4}
+        <label>Which task takes up time? It can be from any part of the business.<textarea required minLength={10} maxLength={2000} name="problem" rows={4}
           placeholder="For example, we retype job details from email into Xero every afternoon." /></label>
+        <CallTimePicker error={timesError} onChange={times => { if (times.length) setTimesError(""); }} />
         <label>How did you hear about us? (optional)<select name="heardFrom" defaultValue=""><option value="">Choose one</option>
           {heardFromOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
         <details className="enquiry-more">
@@ -103,12 +103,12 @@ export default function ContactForm({ initialState = "", initialRequest = null, 
             <div className="chips">{frequencies.map(([value, label]) => <label key={value} className="chip">
               <input type="radio" name="frequency" value={value} /><span>{label}</span></label>)}</div>
           </fieldset>
-          <label>Other software (optional)<input maxLength={240} name="software" placeholder="For example, ServiceM8 or Airtable" /></label>
+          <label>Other software (optional)<input maxLength={240} name="software" placeholder="For example, Tradify or Airtable" /></label>
         </details>
         <div hidden aria-hidden="true"><label>Fax<input name="fax" tabIndex={-1} autoComplete="off" /></label></div>
         <label className="enquiry-consent"><input required type="checkbox" value="yes" name="consent" /><span>I agree to be contacted about this request and have read the <Link href="/privacy">privacy notice</Link>.</span></label>
-        <p className="request-note" id="request-note">This sends a <strong>request</strong>, not a confirmed booking. Shahzaib replies by email to confirm a time.</p>
-        <button type="submit" disabled={state === "sending"} aria-describedby="request-note" className="agency-button">{state === "sending" ? "Sending…" : "Send my call request"}</button>
+        {!calendar && <p className="request-note" id="request-note">This sends a <strong>request</strong>, not a confirmed booking. Shahzaib replies by email to confirm a time.</p>}
+        <button type="submit" disabled={state === "sending"} aria-describedby={calendar ? undefined : "request-note"} className="agency-button">{state === "sending" ? "Sending…" : "Send my call request"}</button>
       </form>
     </>}
   </div>;

@@ -1,9 +1,10 @@
 import { track } from "@vercel/analytics";
-import { campaignKeys, campaignValue } from "./discovery";
+import { captureFirstTouch, FIRST_TOUCH_STORAGE_KEY, readStoredFirstTouch, resolveFirstTouch, serialiseFirstTouch, type FirstTouch } from "./first-touch";
 
 export type FunnelEvent = "cta_click" | "booking_link_open" | "lead_form_start" | "lead_form_submit_success" | "lead_form_submit_error"
   | "callback_form_start" | "callback_form_submit_success" | "callback_form_submit_error"
-  | "tool_used" | "optin_start" | "optin_submit_success" | "optin_submit_error";
+  | "tool_used" | "optin_start" | "optin_submit_success" | "optin_submit_error"
+  | "scorecard_start" | "scorecard_complete";
 /**
  * Properties are limited to short non-personal labels (for example a CTA id or a
  * page path). Anything else is dropped so enquiry content can never leak in.
@@ -37,16 +38,24 @@ export function leadSource(): Record<string, string> {
   return { page };
 }
 
-export function firstCampaign() {
-  const params = new URLSearchParams(window.location.search);
-  const current = Object.fromEntries(campaignKeys.map(key => [key, campaignValue(params.get(key))]));
-  try {
-    const stored = sessionStorage.getItem("agency-campaign");
-    if (stored) {
-      const parsed = JSON.parse(stored);
-      return Object.fromEntries(campaignKeys.map(key => [key, campaignValue(parsed[key])]));
-    }
-    if (Object.values(current).some(Boolean)) sessionStorage.setItem("agency-campaign", JSON.stringify(current));
-  } catch { /* Browser storage is optional. */ }
-  return current;
+/**
+ * First touch (round 2 spec 6a): read from localStorage (30 days, first touch wins), with a
+ * sessionStorage copy for browsers that block localStorage. Captures the current visit only when it
+ * carries a UTM label, a click ID or an external referrer. Labels only; see src/lib/first-touch.ts.
+ */
+export function firstCampaign(): FirstTouch {
+  const now = new Date();
+  const current = captureFirstTouch({ search: window.location.search, referrer: document.referrer, pathname: window.location.pathname, now, ownHost: window.location.hostname });
+  let stored: FirstTouch | null = null;
+  try { stored = readStoredFirstTouch(localStorage.getItem(FIRST_TOUCH_STORAGE_KEY), now); } catch { /* Browser storage is optional. */ }
+  if (!stored) {
+    try { stored = readStoredFirstTouch(sessionStorage.getItem(FIRST_TOUCH_STORAGE_KEY), now); } catch { /* Browser storage is optional. */ }
+  }
+  const { touch, save } = resolveFirstTouch(stored, current);
+  if (save) {
+    const json = serialiseFirstTouch(touch, now);
+    try { localStorage.setItem(FIRST_TOUCH_STORAGE_KEY, json); } catch { /* Browser storage is optional. */ }
+    try { sessionStorage.setItem(FIRST_TOUCH_STORAGE_KEY, json); } catch { /* Browser storage is optional. */ }
+  }
+  return touch;
 }

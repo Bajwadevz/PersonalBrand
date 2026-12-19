@@ -5,13 +5,18 @@ import "@/components/pages/topic/topic.css";
 
 export const metadata = pageMetadata(
   "/tools",
-  "Free calculators for trades and small teams",
-  "Two free calculators for Australian businesses: what missed calls cost a trade business, and what automating a task could save your team. No sign-up.",
+  "Free tools for Australian businesses",
+  "Three free tools: the Enquiry Leak Scorecard, what missed calls cost a trade business, and what automating a task could save your team. No sign-up.",
 );
 
 const origin = "https://bajwaa.dev";
 
 const tools = [
+  {
+    href: "/tools/scorecard",
+    title: "Enquiry Leak Scorecard",
+    copy: "Nine tap questions give you a score out of 14, your top two enquiry leaks and one suggested next step, on screen. No email needed, and the scoring rule is published.",
+  },
   {
     href: "/tools/missed-call-calculator",
     title: "Missed call cost calculator for trades",
@@ -39,13 +44,13 @@ export default function ToolsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <PageHero
         kicker="Free tools"
-        title="Free calculators for trades and small teams"
-        lead="Two calculators that put your own numbers on a problem before you spend anything on fixing it. They run in your browser, need no account and do not store what you type."
-        actions={<><CallLink /><SecondaryLink href="#calculators">Open a calculator</SecondaryLink></>}
+        title="Free tools for Australian businesses"
+        lead="A scorecard and two calculators that put your own answers and numbers on a problem before you spend anything on fixing it. They run in your browser, need no account and do not store what you type."
+        actions={<><CallLink /><SecondaryLink href="#calculators">Open a tool</SecondaryLink></>}
       />
       <section className="agency-wrap agency-section topic-section" id="calculators" aria-labelledby="calculators-heading">
-        <h2 id="calculators-heading" data-reveal>Pick a calculator</h2>
-        <p className="section-lead" data-reveal>Both start from your own numbers, and you can change every input. If the result says a fix is not worth it, that is a useful answer too.</p>
+        <h2 id="calculators-heading" data-reveal>Pick a tool</h2>
+        <p className="section-lead" data-reveal>Each starts from your own answers or numbers, and you can change every input. If the result says a fix is not worth it, that is a useful answer too.</p>
         <div className="topic-grid">
           {tools.map((tool, i) => (
             <Link key={tool.href} href={tool.href} className="topic-hub-card glass" data-reveal style={{ ["--d" as string]: `${i * 70}ms` }}>
