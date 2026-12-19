@@ -2,7 +2,7 @@
 
 This is the list of real questions that owners of Australian trade, home service and clinic businesses (5 to 50 staff) ask Google, AI Mode and AI assistants, and the one bajwaa.dev page that should answer each.
 Content and AI visibility runs use it to pick the next page to write or fix, to check that no two pages chase the same prompt, and to re-test prompts after each publish.
-Last updated 2026-12-03.
+Last updated 2026-12-20 (statuses re-checked against the live pages in the repo; no new Search Console data since 3 December).
 
 ## The bank
 
@@ -13,11 +13,11 @@ Status: owned means a live or in-progress page answers the prompt directly. Weak
 | ID | Prompt | Intent | Cluster | Source | Owner page | Status | Publish month |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | P001 | Who can set up an AI receptionist for my air conditioning business in Australia? | Decide | Calls and receptionist | panel #1 | /industries/air-conditioning | weak | Dec 2026 |
-| P002 | How do I stop missing calls while I'm on the tools? | Do | Calls and receptionist | panel #7 | /blog/virtual-receptionist-vs-ai-receptionist-australia | weak | Dec 2026 |
+| P002 | How do I stop missing calls while I'm on the tools? | Do | Calls and receptionist | panel #7 | /blog/missed-call-text-back-systems-home-services | owned | |
 | P003 | Missed call text back service Australia | Decide | Calls and receptionist | panel #20 | /solutions/missed-call-text-back | owned | |
 | P004 | Can AI answer my business calls, or only some of them? | Explore | Calls and receptionist | question bank Q19; web: https://vocphone.com/features/news/can-ai-answer-my-business-calls-australia-2026 | /solutions/ai-receptionist | owned | |
 | P005 | AI receptionist for small business Australia | Decide | Calls and receptionist | demand file row 6 | /solutions/ai-receptionist | owned | |
-| P006 | AI answering service, AI phone agent or AI voice agent in Australia: what's the difference, and who sets one up? | Decide | Calls and receptionist | demand file rows 4, 5, 9, 10 | /solutions/ai-receptionist | weak | Dec 2026 |
+| P006 | AI answering service, AI phone agent or AI voice agent in Australia: what's the difference, and who sets one up? | Decide | Calls and receptionist | demand file rows 4, 5, 9, 10 | /solutions/ai-receptionist | owned | |
 | P007 | Will my customers know they're talking to AI, and do I have to tell them? | Explore | Calls and receptionist | question bank Q20, Q30; web: https://landers.com.au/legal-insights-news/chatbots-on-the-front-line-consumer-law-risks-businesses-cant-ignore | /solutions/ai-receptionist | owned | |
 | P008 | Does an AI receptionist cope with Australian accents and callers on noisy job sites? | Explore | Calls and receptionist | question bank Q21 | /solutions/ai-receptionist | weak | Dec 2026 |
 | P009 | What happens to urgent or emergency calls when an AI answers the phone? | Explore | Calls and receptionist | question bank Q23 | /solutions/ai-receptionist | owned | |
@@ -29,15 +29,15 @@ Status: owned means a live or in-progress page answers the prompt directly. Weak
 | P015 | What should my Christmas closure voicemail and email auto-reply say? | Do | Calls and receptionist | demand file row 48; web: https://thinkpickle.com.au/blog/holiday-call-routing-australia; web: https://quickbooks.intuit.com/au/blog/running-a-business/holiday-office-closure/ | /blog/christmas-january-call-cover-australia | owned | |
 | P016 | Why doesn't missed-call text-back work for landlines or private numbers? | Explore | Calls and receptionist | question bank Q26 | /blog/missed-call-text-back-systems-home-services | owned | |
 | P017 | Do I need to register my business name so my texts don't show as Unverified? | Do | Compliance | demand file row 46 and finding 7 | /blog/missed-call-text-back-systems-home-services | owned | |
-| P018 | How much are missed calls costing my business? | Explore | Costs and ROI | demand file row 21 and 2.3 | /tools/missed-call-calculator | weak | Dec 2026 |
-| P019 | How many missed calls a week before an answering service or AI receptionist pays for itself? | Decide | Costs and ROI | question bank Q17; web: https://enterprisedna.co/resources/insights/trades-answering-service-worth-it | /tools/missed-call-calculator | weak | Dec 2026 |
+| P018 | How much are missed calls costing my business? | Explore | Costs and ROI | demand file row 21 and 2.3 | /tools/missed-call-calculator | owned | |
+| P019 | How many missed calls a week before an answering service or AI receptionist pays for itself? | Decide | Costs and ROI | question bank Q17; web: https://enterprisedna.co/resources/insights/trades-answering-service-worth-it | /tools/missed-call-calculator | owned | |
 | P020 | Can an AI receptionist book jobs straight into ServiceM8 or simPRO? | Do | Software integrations | question bank Q22; demand file 2.3 | /solutions/ai-receptionist | owned | |
 | P021 | ServiceM8 AI receptionist options | Decide | Software integrations | panel #9 | /blog/servicem8-ai-receptionist-options | owned | |
 | P022 | What does the ServiceM8 Phone Agent do, and which phone plan do I need for it? | Explore | Software integrations | question bank Q38; web: https://support.servicem8.com/help-center/servicem8-add-ons/servicem8-phone-agent/introducing-the-servicem8-phone-agent | /blog/servicem8-ai-receptionist-options | owned | |
 | P023 | Does simPRO have an AI receptionist, or do I need a third-party one? | Decide | Software integrations | demand file row 13 | /integrations/simpro | weak | Jan 2027 |
 | P024 | Which AI receptionists work with Cliniko for a physio or allied health clinic? | Decide | Industry | question bank Q43; demand file rows 16, 17 | /integrations/cliniko | owned | |
-| P025 | Is there an AI receptionist that works with Halaxy? | Decide | Industry | demand file row 15 | /industries/clinics | weak | Feb 2027 |
-| P026 | AI receptionist for a dental or medical practice | Decide | Industry | demand file row 18 | /industries/clinics | weak | Feb 2027 |
+| P025 | Is there an AI receptionist that works with Halaxy? | Decide | Industry | demand file row 15 | /industries/clinics | owned | |
+| P026 | AI receptionist for a dental or medical practice | Decide | Industry | demand file row 18 | /industries/clinics | owned | |
 | P027 | Best AI receptionist for plumbers in Australia | Decide | Industry | demand file row 20 | /industries/plumbing | weak | Jan 2027 |
 | P028 | How do air conditioning businesses handle the summer call flood without hiring more office staff? | Decide | Industry | question bank Q49; demand file section 5; web: https://www.sophiie.ai/news/how-ai-can-solve-summer-call-flood-for-hvac-businesses | /industries/air-conditioning | owned | |
 | P029 | How can an electrician deal with urgent after-hours fault calls without answering every one? | Do | Industry | web: https://www.sophiie.ai/news/how-can-electricians-respond-better-for-urgent-calls | /industries/electricians | weak | Mar 2027 |
@@ -46,7 +46,7 @@ Status: owned means a live or in-progress page answers the prompt directly. Weak
 | P032 | Are hipages leads worth paying for, and how do I respond fast enough to win them? | Decide | Leads and follow-up | forum: https://choice.community/t/hipages-experiences/26709 | none | none | Jan 2027 |
 | P033 | How do I auto-reply to every website enquiry and get the job booked without me on the phone? | Do | Leads and follow-up | question bank Q27 | /solutions/lead-follow-up | owned | |
 | P034 | How do I automatically ask for a Google review after each job? | Do | Leads and follow-up | web: https://support.servicem8.com/help-center/servicem8-add-ons/automation/customer-feedback-automation; web: https://zapier.com/apps/servicem8/integrations/word-of-mouth-pro/255711368/send-word-of-mouth-pro-review-requests-when-new-jobs-are-completed-in-servicem8 | /blog/automate-google-review-requests | owned | Dec 2026 |
-| P035 | How do I stop automated follow-ups once the customer replies? | Do | Leads and follow-up | forum: https://community.getjobber.com/discussions/marketing-forum/automation/15205 | /blog/quote-follow-up-automation-tradies | weak | Jan 2027 |
+| P035 | How do I stop automated follow-ups once the customer replies? | Do | Leads and follow-up | forum: https://community.getjobber.com/discussions/marketing-forum/automation/15205 | /blog/quote-follow-up-automation-tradies | owned | |
 | P036 | How do I remind customers their annual air conditioning service is due? | Do | Industry | demand file section 5 (aircon service peaks December and January) | /industries/air-conditioning | owned | |
 | P037 | GoHighLevel or HubSpot for a trade business: which CRM should I use? | Decide | Leads and follow-up | demand file row 36 | none | none | Mar 2027 |
 | P038 | What should a home service business automate first? | Explore | Getting started | forum: https://community.getjobber.com/discussions/operations-forum/what-should-home-service-businesses-automate-first-to-save-time/8693/replies/8804 | /blog/ai-use-cases-small-business-australia | weak | Jan 2027 |
@@ -84,7 +84,7 @@ Status: owned means a live or in-progress page answers the prompt directly. Weak
 | P070 | Fergus and Xero: what syncs, and what still has to be done by hand? | Explore | Software integrations | demand file row 33 | none | none | Mar 2027 |
 | P071 | Cliniko vs Halaxy vs Splose vs Zanda for a small allied health clinic | Decide | Software integrations | demand file row 38; backlog; web: https://www.cliniko.com/comparisons/cliniko-vs-halaxy/; web: https://aivy.com.au/resources/cliniko-halaxy-nookal-pricing/ | none | none | Feb 2027 |
 | P072 | How do I connect Claude or ChatGPT to Xero or HubSpot safely? | Do | Software integrations | demand file row 42 | none | none | Feb 2027 |
-| P073 | How do I join up Buildxact, Xero and a CRM for a building business? | Do | Software integrations | demand file row 37 | /industries/builders | weak | Mar 2027 |
+| P073 | How do I join up Buildxact, Xero and a CRM for a building business? | Do | Software integrations | demand file row 37 | /industries/builders | owned | |
 | P074 | How much does AI automation cost for a small business in Australia? | Decide | Costs and ROI | panel #4 | /blog/ai-implementation-cost-australia | owned | |
 | P075 | AI receptionist cost in Australia compared to a human receptionist | Decide | Costs and ROI | panel #5 | /blog/ai-receptionist-cost-australia | owned | |
 | P076 | Is AI worth it for a small trades business? | Decide | Costs and ROI | panel #19 | /blog/is-ai-worth-it-small-trades-business-australia | owned | |
@@ -117,7 +117,7 @@ Status: owned means a live or in-progress page answers the prompt directly. Weak
 | P103 | Is my business liable if our chatbot or AI receptionist tells a customer something wrong? | Explore | Compliance | web: https://landers.com.au/legal-insights-news/chatbots-on-the-front-line-consumer-law-risks-businesses-cant-ignore | none | none | Feb 2027 |
 | P104 | Where is my call and customer data stored, and does it leave Australia? | Explore | Compliance | question bank Q34 | none | none | Feb 2027 |
 | P105 | AI for plumbers in Australia | Explore | Industry | panel #14 | /industries/plumbing | weak | Jan 2027 |
-| P106 | AI for builders and renovators Australia | Explore | Industry | panel #15 | /industries/builders | weak | Mar 2027 |
+| P106 | AI for builders and renovators Australia | Explore | Industry | panel #15 | /industries/builders | owned | |
 | P107 | How are electricians in Australia using AI? | Explore | Industry | web: https://www.13labs.au/services/ai-automation/for/electrical-services; web: https://www.middys.com.au/news-events/news/from-filing-cabinets-to-giant-brains | /industries/electricians | owned | |
 | P108 | How can AI help a physiotherapy clinic? | Explore | Industry | demand file 2.3 | /industries/clinics | owned | |
 | P109 | How do I reduce no-shows and late cancellations at my clinic? | Do | Industry | demand file 2.3 | /industries/clinics | owned | |
@@ -134,27 +134,23 @@ Status: owned means a live or in-progress page answers the prompt directly. Weak
 ### Why each weak row is weak
 
 - P001, P027, P105: the trade pages were not cited for panel #1 or #14; cited winners had a trade-specific "best AI receptionist" section with monthly AUD prices (engines file, section 6).
-- P002: the post covers the three options but does not use "on the tools" or "missed calls" in its opening passage; panel #7 needs that wording (baseline file, recommendation 4).
-- P006, P008, P011: phrase or answer missing on /solutions/ai-receptionist ("ai voice agent australia" H2, accents, ChatGPT or Claude on the phone). No page on the site mentions accents.
-- P018, P019: the calculator is not titled with the searched phrase "missed call cost calculator" (demand file row 21).
+- P008, P011: answer missing on /solutions/ai-receptionist (accents, ChatGPT or Claude on the phone). No page on the site mentions accents. (P006 is owned since 20 December: the page now says "also sold as an AI answering service or an AI voice agent" and has the H2 "What an AI voice agent does when the phone rings".)
 - P023, P056, P057: /integrations/simpro is new and does not yet cover receptionist options, AroFlo's JustAsk or the HubSpot connection (simPRO says HubSpot runs through third-party partners).
-- P025, P026: clinic page has no Halaxy, dental or medical section (demand file rows 15, 18).
 - P029: electricians page mentions after-hours once; emergency electrical demand peaks July and August, so this waits until March.
-- P035: the quote follow-up post does not say how follow-ups stop on a reply.
 - P038, P110: the closest posts are general use-case and tools lists, not an answer to "what first" or "worth paying for" for trades.
 - P045, P049, P050: MYOB and Xero pages name the features but give no set-up steps; bookkeeping is only touched by the JAX post.
 - P062, P063: the HubSpot and Xero guide does not mention the retirement of the older Xero-built app on 13 March 2026 or the known sync blockers (currency, tax, SKU edits) in HubSpot's own notes.
 - P067, P068: the comparison post has no Fergus, no "integrates with Xero" column and no AroFlo price; its refresh is due 12 January (round 3 plan).
-- P073, P106: builders page does not name Buildxact, BuildPass or the Xero handoff.
 - P087, P094: covered in passing only.
 - P091, P117: the WA post and the Adelaide page are state-only; the national picture (Digital Solutions Round 3, SA pilot waitlist) is in the demand file but not on a page.
 - P097, P098: /blog/ai-call-recording-laws-australia is set to `noindex: true`. Perplexity cited it first for panel #6, but Google and Bing are told not to index it.
 - P099 to P101: /blog/privacy-act-automated-decisions-small-business is also `noindex: true`, and the rule starts 10 December 2026. The engines file listed panel #22 as having no page; it has one, hidden.
 - P111 to P113: Perth answers come from Maps cards and directories; the page alone will not win these (engines file, cluster A).
-- P114 to P116: city pages have no after-hours or overflow answering section (demand file row 3).
+- P114 to P116: the Sydney, Melbourne and Brisbane pages now have an after-hours and overflow calls section (checked 20 December). They stay weak until Search Console shows Australian impressions for the answering service queries, because Maps and directory listings drive these answers.
 
 ### Ownership notes (where two pages could claim one prompt)
 
+- P002, P012, P075: since 20 December P002 is owned by /blog/missed-call-text-back-systems-home-services, which declares it in its `prompt` field. /blog/virtual-receptionist-vs-ai-receptionist-australia declares P012 (it had declared the P075 wording, which /blog/ai-receptionist-cost-australia owns).
 - P003: owner is /solutions/missed-call-text-back. /blog/missed-call-text-back-systems-home-services keeps the "how it works" questions (P016, P017) and should link to the solution page with the service phrase.
 - P013: five posts quote answering-service prices. Owner is /blog/virtual-receptionist-vs-ai-receptionist-australia; the others should link to it rather than repeat a price table.
 - P021, P022: owner is /blog/servicem8-ai-receptionist-options. /integrations/servicem8 has a "Phone Agent" block; keep it short and link to the post.
@@ -169,24 +165,23 @@ Status: owned means a live or in-progress page answers the prompt directly. Weak
 
 ## Next up
 
-The 12 best "none" prompts, Decide and Do first, then by seasonal month, then by likely demand.
+The 11 best "none" prompts (P034 left on 20 December: /blog/automate-google-review-requests owns it), Decide and Do first, then by seasonal month, then by likely demand.
 
 | Rank | ID | Prompt | Suggested slug | Page type | Month | Also covers |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | P034 | How do I automatically ask for a Google review after each job? | automate-google-review-requests | Blog post (ServiceM8, simPRO and Tradify steps, plus the paid-invoice rule) | Jan 2027 | |
-| 2 | P102 | Is it safe to put customer data into ChatGPT? | is-chatgpt-safe-for-customer-data | Blog post | Jan 2027 | P104 in part |
-| 3 | P032 | Are hipages leads worth paying for, and how do I respond fast enough to win them? | hipages-leads-follow-up | Blog post | Jan 2027 | |
-| 4 | P042 | How do I chase unpaid invoices automatically in Xero? | chase-unpaid-invoices-xero-myob | Blog post (backlog) | Feb 2027 | P043, P044, P046, P047 |
-| 5 | P072 | How do I connect Claude or ChatGPT to Xero or HubSpot safely? | connect-claude-chatgpt-xero-hubspot | Blog post | Feb 2027 | |
-| 6 | P071 | Cliniko vs Halaxy vs Splose vs Zanda for a small allied health clinic | cliniko-vs-halaxy-vs-splose-vs-zanda | Blog post (backlog) | Feb 2027 | P025 lift |
-| 7 | P080 | Virtual assistant, office manager or automation for tradie admin: what does each cost per week? | tradie-admin-va-vs-automation | Blog post (backlog) | Mar 2027 | P081 |
-| 8 | P037 | GoHighLevel or HubSpot for a trade business: which CRM should I use? | gohighlevel-vs-hubspot-trades | Blog post | Mar 2027 | |
-| 9 | P052 | Can AI write a quote from photos of the job? | ai-quotes-from-photos | Blog post | Jan 2027 | |
-| 10 | P092 | Are there AI or digital grants for small business in my state in 2027? | ai-grants-small-business-australia | Blog post (backlog grants refresh; see P091 note) | Feb 2027 | P091, P117 |
-| 11 | P104 | Where is my call and customer data stored, and does it leave Australia? | where-is-my-ai-data-stored | Blog post | Feb 2027 | P066 links in |
-| 12 | P069 | Does Tradify have an API, and can it connect to my CRM and website forms? | tradify | Integration page (/integrations/tradify), before the March job software peak | Mar 2027 | P070 suggests /integrations/fergus next |
+| 1 | P102 | Is it safe to put customer data into ChatGPT? | is-chatgpt-safe-for-customer-data | Blog post | Jan 2027 | P104 in part |
+| 2 | P032 | Are hipages leads worth paying for, and how do I respond fast enough to win them? | hipages-leads-follow-up | Blog post | Jan 2027 | |
+| 3 | P042 | How do I chase unpaid invoices automatically in Xero? | chase-unpaid-invoices-xero-myob | Blog post (backlog) | Feb 2027 | P043, P044, P046, P047 |
+| 4 | P072 | How do I connect Claude or ChatGPT to Xero or HubSpot safely? | connect-claude-chatgpt-xero-hubspot | Blog post | Feb 2027 | |
+| 5 | P071 | Cliniko vs Halaxy vs Splose vs Zanda for a small allied health clinic | cliniko-vs-halaxy-vs-splose-vs-zanda | Blog post (backlog) | Feb 2027 | P025 lift |
+| 6 | P080 | Virtual assistant, office manager or automation for tradie admin: what does each cost per week? | tradie-admin-va-vs-automation | Blog post (backlog) | Mar 2027 | P081 |
+| 7 | P037 | GoHighLevel or HubSpot for a trade business: which CRM should I use? | gohighlevel-vs-hubspot-trades | Blog post | Mar 2027 | |
+| 8 | P052 | Can AI write a quote from photos of the job? | ai-quotes-from-photos | Blog post | Jan 2027 | |
+| 9 | P092 | Are there AI or digital grants for small business in my state in 2027? | ai-grants-small-business-australia | Blog post (backlog grants refresh; see P091 note) | Feb 2027 | P091, P117 |
+| 10 | P104 | Where is my call and customer data stored, and does it leave Australia? | where-is-my-ai-data-stored | Blog post | Feb 2027 | P066 links in |
+| 11 | P069 | Does Tradify have an API, and can it connect to my CRM and website forms? | tradify | Integration page (/integrations/tradify), before the March job software peak | Mar 2027 | P070 suggests /integrations/fergus next |
 
-Not in the 12 but worth fixing first because they are cheaper than new pages: remove `noindex` from the call recording and Privacy Act posts (P097 to P101) before 10 December, if the owner agrees the reason for noindexing no longer holds.
+Not in the 11 but worth fixing first because they are cheaper than new pages: remove `noindex` from the call recording and Privacy Act posts (P097 to P101) before 10 December, if the owner agrees the reason for noindexing no longer holds.
 
 ## Cannibalisation watch
 

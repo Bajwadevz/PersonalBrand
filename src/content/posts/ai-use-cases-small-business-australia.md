@@ -115,7 +115,7 @@ Choose the use case that scores well on all four of these:
 - **Low cost of error.** A mistake is easy to catch and fix before it reaches a customer or the ledger.
 - **A clear owner.** Someone already does this task and can judge whether the output is right.
 
-Measure the task for one normal week before building anything. Count how often it happens and how long it takes. Our [AI operations audit checklist](/blog/ai-operations-audit-checklist-australia) and [cost guide](/blog/ai-implementation-cost-australia) help you estimate whether it is worth automating.
+Measure the task for one normal week before building anything. Count how often it happens and how long it takes. Our [AI operations audit checklist](/blog/ai-operations-audit-checklist-australia) and [cost guide](/blog/ai-implementation-cost-australia) help you estimate whether it is worth automating. If you run a trade business, our post on [whether AI is worth it for a small trades business](/blog/is-ai-worth-it-small-trades-business-australia) shows where it pays and where it does not.
 
 If you want help choosing, our fixed-scope [AI Operations Audit](/ai-operations-audit) costs A$1,000. It maps up to two workflows and gives you a written plan you can use with or without us.
 

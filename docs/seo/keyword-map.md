@@ -77,15 +77,15 @@ The character counts include " | bajwaa.dev" (13 characters). If the root layout
 
 ### /ai-operations-audit
 - **Primary:** ai readiness assessment. **Secondary:** ai audit, ai opportunity assessment
-- **Title (51):** `AI Readiness & Operations Audit, A$750 | bajwaa.dev`
-- **Meta:** `A fixed-price A$750 AI operations audit. We map your recurring admin, rank the automation opportunities and deliver a written plan with costed next steps.`
+- **Title (53):** `AI Readiness & Operations Audit, A$1,000 | bajwaa.dev`
+- **Meta:** `A fixed-price A$1,000 AI operations audit. We map your recurring admin, rank the automation opportunities and deliver a written plan with costed next steps.`
 - **H1:** "AI operations audit: a practical AI readiness assessment for small businesses"
 - Note: the SERP shows a free quiz, a A$395 DIY playbook and a ~$2,000 consultant package. A short "how this compares" block covering free quiz, DIY template and this audit would match the intent.
 
 ### /how-it-works
 - **Primary:** ai implementation process. **Secondary:** ai implementation plan
 - **Title (54):** `How AI Implementation Works, Step by Step | bajwaa.dev`
-- **Meta:** `From a free 20-minute call to a A$750 audit, a scoped build from A$3,500 and optional managed support from A$490/month. See each step and what you get.`
+- **Meta:** `From a free 20-minute call to a A$1,000 audit, a scoped build from A$3,500 and optional managed support from A$490 a month. See each step and what you get.`
 - **H1:** "How our AI implementation process works" (the current H1, "A clear path from bottleneck to build.", has no keyword)
 
 ### /work
@@ -166,7 +166,7 @@ Demand is judged from SERP signals, not measured volume. Re-rank once you have A
 ## 5. Perth-specific findings
 
 - **The SERP is crowded with Perth-claiming providers.** Cipher Projects' "Best AI Business Automation Companies in Perth (2026)" lists 11 providers. AI Applied, Azoria, C4Site, Source Digital ("100% Perth-based"), Agentrix, Third Vision and Vertical AI all claim Perth. Spruik and Mindiam are multi-city. IOTAI and Sandlabs deliver remotely, and IOTAI states "no Perth office".
-- **Price anchors are visible.** C4Site lists Core A$750, Workflow Starter A$1,500, Workflow Pro A$3,500 and Custom AI A$5,000+, which mirrors your A$750 / A$3,500 ladder almost exactly. Source Digital quotes A$3k–A$25k fixed price. Mindiam's Perth page quotes A$2,500+GST per automation. Spruik runs a free audit, then A$1,500 and A$3,500 a month. All figures are as reported by the Cipher page and unverified. **Differentiate on scope and deliverables, not price.**
+- **Price anchors are visible.** C4Site lists Core A$750, Workflow Starter A$1,500, Workflow Pro A$3,500 and Custom AI A$5,000+, which mirrored the A$750 / A$3,500 ladder of 20 November (the audit is now A$1,000). Source Digital quotes A$3k to A$25k fixed price. Mindiam's Perth page quotes A$2,500+GST per automation. Spruik runs a free audit, then A$1,500 and A$3,500 a month. All figures are as reported by the Cipher page and unverified. **Differentiate on scope and deliverables, not price.**
 - **Directories and listicles hold many Perth positions:** Cipher Projects, Clutch, DesignRush, Semrush Agencies Perth and the government AI directory (aidirectory.industry.gov.au, which lists wa-i). A free listing on the gov AI directory and Clutch, and an inclusion request to Cipher's Perth guide, are cheaper wins than out-ranking them.
 - **13labs runs programmatic Perth pages** (/perth/automation/builders, /accountants, /recruitment-agencies and so on). Don't copy this with thin pages. One Perth page plus a WA-focused guide (gap #2) and Perth-relevant case studies is the honest approach.
 - **The public sector owns the "AI for small business Perth" informational space** (SBDC Level Up series, ai.gov.au WA SME clinic, AI Adopt). Link out to these; they build trust and match intent.
@@ -177,3 +177,7 @@ Demand is judged from SERP signals, not measured volume. Re-rank once you have A
 1. Add bajwaa.dev as a site in AgentGrown, after verifying it in Search Console. Then run `seo_checkin` and `gsc_query` (90 days: query, page, and country through `gsc_live`).
 2. Re-authorise treg (`treg update`, then `treg mcp install --oauth`, then `/mcp` → Authenticate). Then run one DataForSEO Google Ads search-volume batch with `location_code: 2036` (Australia) for every keyword in section 2. That costs about US$0.09 per batch of up to 1,000 keywords. Optionally run a second batch with a Perth location code.
 3. Fill the volume and CPC columns, then re-rank section 4.
+
+## 20 December 2026 note
+
+The audit price is now A$1,000. The /ai-operations-audit and /how-it-works suggestions above were updated from A$750 to A$1,000; competitor prices were left as reported.

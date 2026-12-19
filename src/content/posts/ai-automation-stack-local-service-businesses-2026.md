@@ -76,7 +76,7 @@ It should not set prices, promise arrival times, handle complaints or decide any
 
 Two small automations pay off once jobs flow through cleanly:
 
-- **Review requests.** A text a day or two after a job is marked complete, with a link to your Google profile. Only send to customers who agreed to hear from you.
+- **Review requests.** A text a day or two after a job is marked complete, with a link to your Google profile. Only send to customers who agreed to hear from you. Our guide to [automating Google review requests](/blog/automate-google-review-requests) has the steps for ServiceM8 and simPRO.
 - **A weekly numbers summary.** Enquiries by source, how fast each got a first reply, jobs booked, quotes outstanding and invoices overdue, sent to the owner on Monday morning. No dashboard tool needed.
 
 ## Worked example: what the add-on layer costs to run

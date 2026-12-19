@@ -68,3 +68,7 @@ These are individual lab runs. The local build avoids the network conditions of 
 - **Social images:** per-case-study Open Graph images.
 - **Search Console:** `sc-domain:bajwaa.dev` is verified under shahzo@bajwaa.dev. See `gsc-baseline-2026-11-20.md` for the baseline and the post-merge indexing steps.
 - **Social profiles:** two unused components disagree. `FloatingSocialBar` links `Bajwadevz` and `shahzeb-bajwa`, and `ui/magnetic-dock` links `shahzo` and `shahzaibahmad`. Neither is rendered. Schema uses the first pair, so confirm those are the founder's current profiles.
+
+## 20 December 2026 note
+
+The audit price is now A$1,000. The audit `Service` Offer carries `price: "1000"`, `priceCurrency: "AUD"` (`src/components/Agency.tsx`). The A$750 in the 20 November update above is the price at that time.

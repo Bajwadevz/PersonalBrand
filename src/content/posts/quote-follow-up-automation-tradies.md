@@ -64,7 +64,7 @@ Check this before you pay anyone. Each line below is from the vendor's own page,
 | Fergus | Its quoting page shows which quotes are pending, viewed or accepted, and customers can approve a quote from the email link. It does not mention automatic follow-ups | [Fergus](https://www.fergus.com/au/features/quoting) |
 | Xero | When a customer accepts a quote in Xero, Create invoice carries the quote's details across. The page does not describe quote follow-ups | [Xero](https://www.xero.com/au/accounting-software/send-invoices/) |
 
-If you are on ServiceM8, turn on Quote Follow Up, paste in the three templates above with the timing you want, and give it a month. Our [ServiceM8 page](/integrations/servicem8) covers the rest of what it does itself, and our [simPRO page](/integrations/simpro) does the same for simPRO. Our [comparison of ServiceM8, Tradify, simPRO and AroFlo](/blog/servicem8-vs-tradify-vs-simpro-vs-aroflo) covers prices.
+If you are on ServiceM8, turn on Quote Follow Up, paste in the three templates above with the timing you want, and give it a month. Our [ServiceM8 page](/integrations/servicem8) covers the rest of what it does itself, and our [simPRO page](/integrations/simpro) does the same for simPRO. Our [comparison of ServiceM8, Tradify, simPRO and AroFlo](/blog/servicem8-vs-tradify-vs-simpro-vs-aroflo) covers prices. Once the job is done, ServiceM8 can also ask for a Google review after the invoice is paid, and our guide to [automating Google review requests](/blog/automate-google-review-requests) shows how to set it up.
 
 ## When a build is worth it
 

@@ -130,3 +130,7 @@ In this order, all in weeks 1–2:
 7. **#24 Startup News WA pitch**, using `/blog/ai-for-wa-small-businesses` as the supporting asset.
 8. **#27 Start building the 30-firm WA bookkeeper/accountant partner list** (by hand, Spam Act compliant). This is the highest-value local link and referral source.
 9. **#14 National AI Centre AI Directory.** Registrations are paused, so check weekly.
+
+## 20 December 2026 note
+
+The audit price is now A$1,000 on every site page. The A$750 figures above are the price on 20 November; use A$1,000 in anything new.

@@ -15,9 +15,9 @@ const lists = [
   ["Software", [["ServiceM8", "/integrations/servicem8"], ["simPRO", "/integrations/simpro"], ["Xero", "/integrations/xero"], ["MYOB", "/integrations/myob"], ["Cliniko", "/integrations/cliniko"], ["n8n", "/integrations/n8n"]]],
 ] as const;
 // Delivered remotely. These link to city pages, not offices.
-// The public profiles, visible on every page.
+// The bajwaa.dev brand profiles, visible on every page. LinkedIn stays out of the footer on purpose.
 const socials = [
-  ["Instagram", SOCIAL_LINKS.instagram], ["YouTube", SOCIAL_LINKS.youtube], ["X", SOCIAL_LINKS.x], ["LinkedIn", SOCIAL_LINKS.linkedin],
+  ["Instagram", SOCIAL_LINKS.instagram], ["YouTube", SOCIAL_LINKS.youtube], ["X", SOCIAL_LINKS.x],
 ] as const;
 const cities = [
   ["Perth", "/ai-implementation-perth"], ["Sydney", "/ai-implementation-sydney"], ["Melbourne", "/ai-implementation-melbourne"],

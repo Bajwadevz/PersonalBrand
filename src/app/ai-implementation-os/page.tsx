@@ -1,8 +1,7 @@
+import Link from "next/link";
 import { pageMetadata } from "@/lib/page-metadata";
 import { Check, BookOpen, ArrowRight, ShieldCheck, HelpCircle } from "lucide-react";
-import KitEmbedForm from "@/components/KitEmbedForm";
 import GlassPanel from "@/components/GlassPanel";
-import { getDisplayedPrice, commercialConfig } from "@/lib/commercialConfig";
 
 export const metadata = {
   ...pageMetadata(
@@ -81,22 +80,19 @@ const faqs = [
     q: "How much time is required each week?",
     a: "Plan for 2 to 3 hours per week over 4 weeks to complete the audit, architecture, build, and operational launch.",
   },
-  {
-    q: "How does founding access pricing work?",
-    a: "Founding access is priced at $100 (50% off the standard $200 list price) for early waitlist members before public release.",
-  },
-  {
-    q: "What happens when Whop checkout is activated?",
-    a: "Once sales open, waitlist members receive instant founding access checkout links via email, which open the full 30-day OS portal.",
-  },
 ];
 
+// The programme is not on sale and has no price. Point visitors to the current offers instead.
+function NotOnSale() {
+  return (
+    <p className="text-sm muted-copy leading-relaxed">
+      The AI Implementation OS is not on sale. For what bajwaa.dev offers now, and what it costs, see{" "}
+      <Link href="/pricing" className="font-bold text-[var(--color-ocean)] inline-flex items-center gap-1">pricing <ArrowRight className="h-4 w-4" /></Link>
+    </p>
+  );
+}
+
 export default function AiImplementationOsPage() {
-  const priceInfo = getDisplayedPrice("aiImplementationOs");
-
-  const salesOpen = commercialConfig.whop.salesOpen;
-  const whopUrl = commercialConfig.whop.productUrl;
-
   return (
     <div className="flex flex-col w-full overflow-hidden">
       {/* Hero */}
@@ -104,7 +100,7 @@ export default function AiImplementationOsPage() {
         <div className="container-shell max-w-4xl text-center">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--color-site-border)] px-4 py-1.5 text-xs font-medium uppercase tracking-widest muted-copy">
             <BookOpen className="h-4 w-4 text-[var(--color-ocean)]" />
-            <span>Founding Access Waitlist</span>
+            <span>Learning programme, not on sale</span>
           </div>
 
           <h1 className="text-[clamp(2.5rem,6vw,4.5rem)] font-bold tracking-tight leading-[1.1] mb-6">
@@ -115,34 +111,8 @@ export default function AiImplementationOsPage() {
             A practical 30-day system for small-business owners to select one valuable workflow, build the first version, test it safely, and put it into daily operation.
           </p>
 
-          {/* Pricing Pill */}
-          <div className="mb-8 inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-[rgba(45,106,143,0.08)] border border-[rgba(45,106,143,0.2)]">
-            <span className="text-xs line-through text-gray-400 font-medium">{priceInfo.formattedStandard}</span>
-            <span className="text-xl font-bold text-[var(--color-site-text)]">{priceInfo.formattedCurrent}</span>
-            <span className="text-xs font-bold uppercase text-[var(--color-ocean)] bg-white dark:bg-slate-900 px-2.5 py-0.5 rounded-full shadow-sm">
-              50% Founding Access
-            </span>
-          </div>
-
-          {/* Call to Action Zone: Whop vs Waitlist Switch */}
-          <div className="w-full max-w-md mx-auto flex flex-col gap-3 relative z-20">
-            {salesOpen && whopUrl ? (
-              <a
-                href={whopUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary pulse-glow min-h-[52px] text-base inline-flex items-center justify-center gap-2 w-full font-bold"
-              >
-                Get Founding Access for $100 <ArrowRight className="h-5 w-5" />
-              </a>
-            ) : (
-              <div>
-                <KitEmbedForm />
-                <p className="mt-3 text-xs muted-copy">
-                  Join the founding waitlist for early access at 50% off ($100). No spam.
-                </p>
-              </div>
-            )}
+          <div className="w-full max-w-md mx-auto relative z-20">
+            <NotOnSale />
           </div>
         </div>
       </section>
@@ -160,9 +130,9 @@ export default function AiImplementationOsPage() {
                 <div className="w-3 h-3 rounded-full bg-amber-400"></div>
                 <div className="w-3 h-3 rounded-full bg-green-400"></div>
               </div>
-              <span className="font-mono text-gray-400">os.bajwaa.dev · 30-Day System</span>
+              <span className="font-mono text-gray-400">30-Day System</span>
               <span className="text-[10px] font-bold uppercase text-[var(--color-ocean)] bg-blue-50 dark:bg-blue-950 px-2 py-0.5 rounded">
-                Founding OS Portal
+                Preview
               </span>
             </div>
 
@@ -290,27 +260,12 @@ export default function AiImplementationOsPage() {
         </div>
       </section>
 
-      {/* Final Waitlist / Whop CTA */}
+      {/* Pointer to the current offers */}
       <section className="container-shell pb-20 text-center">
         <div className="glass-card rounded-3xl p-10 md:p-16 flex flex-col items-center">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Ready to ship your first AI workflow?</h2>
-          <p className="mt-3 mb-8 muted-copy max-w-xl">
-            Join the founding waitlist to lock in 50% off founding access ($100) before public launch.
-          </p>
-
-          <div className="w-full max-w-md mx-auto">
-            {salesOpen && whopUrl ? (
-              <a
-                href={whopUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary pulse-glow min-h-[52px] text-base inline-flex items-center justify-center gap-2 w-full font-bold"
-              >
-                Get Founding Access for $100 <ArrowRight className="h-5 w-5" />
-              </a>
-            ) : (
-              <KitEmbedForm />
-            )}
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Want help with your first AI workflow?</h2>
+          <div className="mt-3 max-w-xl">
+            <NotOnSale />
           </div>
         </div>
       </section>

@@ -10,7 +10,7 @@ The agency release targets the Australian market with one canonical version of e
 | --- | --- | --- |
 | AI implementation agency Australia | / | One offer for Australian teams with a clear discovery path |
 | AI integration services Australia | /ai-implementation | Scope, test cases, existing software, and account ownership |
-| AI operations audit Australia | /ai-operations-audit | A$750 scope, written deliverables and review meeting |
+| AI operations audit Australia | /ai-operations-audit | A$1,000 fixed price, written deliverables and review meeting |
 | AI implementation Perth and AI automation Perth | /ai-implementation-perth | Perth time, WA client workflows and remote delivery |
 | CRM automation Australia | /solutions/crm-automation | Matching records, handling duplicates and assigning ownership |
 | Business process automation Australia | /solutions/business-process-automation | Recurring handoffs, exceptions and human approvals |
@@ -31,3 +31,7 @@ Pushes to `agency-australia` are for review. Vercel's current production deploym
 - The production build and lint passed. All seven automated tests passed, including form receipt validation, retry and deduplication. npm reported zero production dependency advisories.
 - The final crawl checked 58 canonical pages and 66 distinct internal paths. Every page had one H1, a unique title and description, `en-AU` language, a canonical URL and social-preview tags. All 31 articles returned valid Article JSON-LD. The social image returned HTTP 200 as PNG. The crawl surfaced missing social images on the legacy AI Implementation OS page, which now uses the shared metadata.
 - All five permanent redirects resolved to successful destinations. Browser QA checked 13 entry routes across desktop and mobile, including both themes, Insights filtering, reduced motion, Loom loading, and the native enquiry flow with JavaScript disabled. Local submissions used synthetic data and an intercepted response. See the [browser results](../agency-qa/browser-results.json).
+
+## 20 December 2026 note
+
+The AI Operations Audit is now A$1,000 fixed price on every site page and in the audit `Service` Offer. The intent table above now shows A$1,000; it read A$750 when this audit was written.

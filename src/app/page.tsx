@@ -80,7 +80,7 @@ export default function Home() {
     <section className="agency-wrap agency-section" aria-labelledby="community-heading">
       <p className="kicker">Want to learn it first?</p>
       <h2 id="community-heading" data-reveal>Join the community.</h2>
-      <p className="section-lead" data-reveal>Checklists, text scripts and build-along breakdowns for owners who want AI to answer and book their enquiries. A$29 a month, cancel any time.</p>
+      <p className="section-lead" data-reveal>A checklist, text scripts and a members’ chat for owners who want AI to answer and book their enquiries. Build-along breakdowns start in January 2027. A$29 a month, cancel any time.</p>
       <Link className="work-link" href="/community">See what members get <span aria-hidden="true">↗</span></Link>
     </section>
 

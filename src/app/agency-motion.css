@@ -85,6 +85,9 @@ html.dark {
     translate .24s var(--ease-snap), box-shadow .24s var(--ease-snap), border-color .24s var(--ease-snap);
 }
 .motion-ok [data-reveal]:not([data-revealed]) { opacity: 0; transform: translateY(24px); }
+/* The first block under an inner-page hero is usually in the first viewport (and can be the
+   LCP element), so it shows at first paint instead of waiting for the reveal script. */
+.motion-ok .page-hero + * > [data-reveal]:first-child:not([data-revealed]) { opacity: 1; transform: none; }
 
 /* ---------- Hero sequence (load) ---------- */
 .agency-hero h1 .line { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
@@ -440,10 +443,8 @@ html.dark .workflow-demo { --ok: #45d39b; --warn: #f2b84b; --err: #ff7a6e; }
 .hero-secondary:hover span { translate: 4px 0; }
 .agency-button-light { background: #fff; color: #0e2a47; box-shadow: 0 6px 20px rgb(0 0 0 / 18%); }
 .agency-button-light:hover { background: #e8f4fb; }
-.motion-ok .page-hero .hero-seq > .kicker { animation: hero-fade .35s var(--ease-out) both; }
-.motion-ok .page-hero .hero-seq > h1 { animation: hero-rise .9s var(--ease-out) .08s both; }
-.motion-ok .page-hero .hero-seq > .lead { animation: hero-rise .8s var(--ease-out) .3s both; }
-.motion-ok .page-hero .hero-seq > .hero-actions { animation: hero-rise .8s var(--ease-out) .45s both; }
+/* Inner-page hero: like the home hero, the kicker, H1, lead and buttons render fully at
+   first paint (they are the LCP candidates and the main action), so none of them fade in. */
 .motion-ok .page-hero .hero-seq > :nth-child(n+5) { animation: hero-fade .8s var(--ease-out) .6s both; }
 @media (max-width: 860px) {
   .page-hero-split .page-hero-inner { grid-template-columns: 1fr; }

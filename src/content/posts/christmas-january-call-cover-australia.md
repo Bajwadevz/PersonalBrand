@@ -42,7 +42,7 @@ There are many more AI receptionist products than the two above. AI Staff AU's 2
 
 ## Which one to pick
 
-- If you already use ServiceM8 Phone, turn on the Phone Agent's After Hours mode during the free trial and test it. It is the only option above that records the call in your job software without a build.
+- If you already use ServiceM8 Phone, turn on the Phone Agent's After Hours mode during the free trial and test it. It is the only option above that records the call in your job software without a build. Our post on [ServiceM8 AI receptionist options](/blog/servicem8-ai-receptionist-options) explains where the Phone Agent stops.
 - If most of your callers are on mobiles and can wait a day, use a text-back app plus an on-call mobile for anything urgent. Our [missed-call text-back guide](/blog/missed-call-text-back-systems-home-services) covers how it works and why landlines miss out.
 - If your callers expect a person, use a month-to-month answering service, with urgent messages escalated to whoever is on call. Clinics often fit here.
 - If you get a lot of after-hours enquiries and want the details captured the same way every time, try an off-the-shelf AI receptionist, tested on your own calls before you rely on it.

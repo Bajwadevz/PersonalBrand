@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Closing, PageHero, SecondaryLink } from "@/components/Agency";
 import { pageMetadata } from "@/lib/page-metadata";
 import { COMMUNITY_URL, SITE_ORIGIN } from "@/lib/site-identity";
@@ -10,10 +11,10 @@ export const metadata = pageMetadata(
 );
 
 const included = [
-  "The lead-response resource library: the 7 Leaks checklist, 10 text scripts that book jobs, and the missed-call calculator.",
-  "Workflow templates, added as they are released.",
-  "Build-along breakdowns of real systems.",
-  "A members' chat to ask questions.",
+  "The 7 Leaks checklist: seven places enquiries slip through, with a check for each.",
+  "10 text scripts that book jobs.",
+  "A members' chat where you can ask how to set it up in your own software.",
+  "Answers to your questions within two Australian business days.",
 ] as const;
 
 const breadcrumbJsonLd = {
@@ -42,10 +43,13 @@ export default function CommunityPage() {
         <section data-reveal>
           <h2>Who it is for</h2>
           <p>Owners and managers of Australian service businesses: trades, clinics and builders. You get more calls, forms and messages than your team can answer quickly, and you want AI to answer them and book the job.</p>
+          <p>Who it is not for: owners who want it built and running for them. Book the free call for that instead.</p>
         </section>
         <section id="included" data-reveal>
           <h2>What members get</h2>
           <ul className="check-list">{included.map(item => <li key={item}>{item}</li>)}</ul>
+          <p><strong>Coming:</strong> build-along breakdowns, starting January 2027.</p>
+          <p>Free for everyone, no membership needed: the <Link href="/tools/missed-call-calculator">missed-call calculator</Link> and the other tools on this site.</p>
         </section>
         <section data-reveal>
           <h2>A$29 a month</h2>

@@ -38,6 +38,23 @@ Every page, post, meta description, FAQ and form uses these words. `npm run chec
 
 The audit, build and support are never buttons. They are text links such as "See what the audit includes".
 
+## Community (added 20 December 2026)
+
+The low-commitment option for owners who want to learn it first. It is not one of the four steps.
+
+| Item | Wording |
+| --- | --- |
+| Name | bajwaa.dev Community (the name on Whop); "the community" in running text |
+| Price | A$29 a month, cancel any time |
+| Where | Whop, linked from `/community` |
+| Button | Join the community |
+| Text link | See what members get |
+
+- Members get today: the 7 Leaks checklist, 10 text scripts that book jobs, a members' chat, and answers within two Australian business days.
+- Coming, with its date: build-along breakdowns, starting January 2027. Never list a coming item as current.
+- The missed-call calculator and the other tools are free for everyone, never a member benefit.
+- No member counts, no scarcity and no countdowns.
+
 ## Prices
 
 - Always "A$" and a comma: A$1,000, A$3,500, A$490 a month.

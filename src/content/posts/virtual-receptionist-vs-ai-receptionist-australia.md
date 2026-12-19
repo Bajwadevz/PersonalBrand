@@ -8,7 +8,7 @@ keywords: "ai receptionist cost australia, ai receptionist vs human receptionist
 tags: ["Costs", "Trades"]
 readingTime: "9 min read"
 author: "Shahzaib Bajwa"
-prompt: "AI receptionist cost in Australia compared to a human receptionist"
+prompt: "Virtual receptionist, AI receptionist or missed-call text-back: which suits a small trade business?"
 answer: "A full-time receptionist on the Clerks Award minimum costs about A$67,000 a year once super, leave loading and workers' compensation are added. A human answering service starts from A$35 a month plus GST before call charges. An off-the-shelf AI receptionist costs A$49 to A$199 a month including GST, and a connected set-up with us starts at A$3,500 plus support from A$490 a month."
 ---
 
@@ -86,7 +86,7 @@ Two things change the answer more than the price list. First, what a missed call
 - **A human answering service** makes sense when callers expect a person, calls are varied or sensitive, and a message or transfer is enough. Ask for the per-call and after-hours prices in writing.
 - **An AI receptionist** makes sense when calls follow a pattern (new job, booking, quote follow-up), many come after hours or at busy times, and you want the details collected the same way every time. It should always offer a person, or a call back, when it cannot help.
 - **A missed-call text-back** makes sense when you miss a few calls a week, most callers are on mobiles, and you need them not to ring the next business on the list. Our [missed-call text-back page](/solutions/missed-call-text-back) covers what we set up.
-- **A built-in agent** such as ServiceM8's makes sense when you already use that software and it covers your calls. Try it before paying for anything else.
+- **A built-in agent** such as ServiceM8's makes sense when you already use that software and it covers your calls. Try it before paying for anything else. Our post on [ServiceM8 AI receptionist options](/blog/servicem8-ai-receptionist-options) compares the Phone Agent with third-party receptionists that connect to ServiceM8.
 - **A connected set-up** makes sense when answers need to land in your job software sorted and ready to book, or when you want text-back, AI answering and a human fallback working together. That is what our [AI receptionist service](/solutions/ai-receptionist) sets up.
 
 You can mix them: a person or the owner during the day, AI for overflow and after hours, and a text-back for anything that still slips through. For cover over the Christmas and January break, our [Christmas and January call cover guide](/blog/christmas-january-call-cover-australia) lists options you can set up in a week.

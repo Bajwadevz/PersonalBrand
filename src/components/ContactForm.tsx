@@ -69,7 +69,7 @@ export default function ContactForm({ initialState = "", initialRequest = null, 
     {complete && <RequestReceived duplicate={state === "duplicate"} request={request} calendar={calendar} />}
     {!complete && <>
       <p className="kicker">{calendar ? "Or request a time" : "Request a call"}</p>
-      <h2>Book a free 20-minute call</h2>
+      <h2>Request a free 20-minute call</h2>
       <p>Tell us when suits you and what’s taking up time. Please leave out passwords, customer records and confidential files.</p>
       <div role="alert">{messages[state] && <p className="enquiry-status enquiry-error" tabIndex={-1}>{messages[state]} <a href={`mailto:${agencyEmail}?subject=Free%20call%20request`}>{agencyEmail}</a></p>}</div>
       <form action="/api/leads" method="post" onSubmit={submit} onFocus={() => {
@@ -107,7 +107,7 @@ export default function ContactForm({ initialState = "", initialRequest = null, 
         </details>
         <div hidden aria-hidden="true"><label>Fax<input name="fax" tabIndex={-1} autoComplete="off" /></label></div>
         <label className="enquiry-consent"><input required type="checkbox" value="yes" name="consent" /><span>I agree to be contacted about this request and have read the <Link href="/privacy">privacy notice</Link>.</span></label>
-        <p className="request-note" id="request-note">This sends a <strong>request</strong>, not a confirmed booking. We’ll email you to confirm a time.</p>
+        <p className="request-note" id="request-note">This sends a <strong>request</strong>, not a confirmed booking. Shahzaib replies by email to confirm a time.</p>
         <button type="submit" disabled={state === "sending"} aria-describedby="request-note" className="agency-button">{state === "sending" ? "Sending…" : "Send my call request"}</button>
       </form>
     </>}

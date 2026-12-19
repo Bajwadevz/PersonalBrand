@@ -103,7 +103,7 @@ Use what you actually pay. If you do not know, the Clerks Award Level 2, Year 1 
 
 ### How many missed calls make an AI receptionist worth it?
 
-It depends on your job value and margin. A business missing a handful of service calls a week may not recover the running cost, while one missing ten or more enquiries for install work often will. Put your own figures into the missed-call calculator.
+It depends on your job value and margin. A business missing a handful of service calls a week may not recover the running cost, while one missing ten or more enquiries for install work often will. Put your own figures into the missed-call calculator. Our post on [whether AI is worth it for a small trades business](/blog/is-ai-worth-it-small-trades-business-australia) works through a missed-call example for a 10-person electrical business.
 
 ### What is a good payback period?
 
