@@ -19,7 +19,7 @@ export default function FounderMark() {
 
       <dl className="about-mark-facts">
         <div><dt>Background</dt><dd>Computer science + B2B software sales</dd></div>
-        <div><dt>Builds with</dt><dd>HubSpot, Make, n8n, Clay, Salesforce</dd></div>
+        <div><dt>Builds with</dt><dd>HubSpot, Make, n8n</dd></div>
         <div><dt>Works</dt><dd>Remotely, with Australian teams</dd></div>
       </dl>
 

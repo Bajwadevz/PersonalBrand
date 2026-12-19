@@ -65,7 +65,7 @@ export function TwoPaths({ built = true, learn = true, compact = false, placemen
       {learn && <section className="path-card glass" data-reveal style={{ ["--d" as string]: "80ms" }} aria-label="Learn to do it yourself">
         <p className="kicker">Learn to do it yourself</p>
         <H>bajwaa.dev Community</H>
-        <p>{compact ? "Checklists, text scripts and a members’ chat for owners who want to learn it first." : `${COMMUNITY_TODAY} ${COMMUNITY_COMING}`}</p>
+        <p>{compact ? "The 7 Leaks checklist, text scripts and a members’ chat for owners who want to learn it first." : `${COMMUNITY_TODAY} ${COMMUNITY_COMING}`}</p>
         <p className="path-price">A$29 a month, cancel any time.</p>
         <p className="path-note"><Link href="/community" data-cta="community-page" data-cta-placement={placement}>See what members get</Link></p>
       </section>}
