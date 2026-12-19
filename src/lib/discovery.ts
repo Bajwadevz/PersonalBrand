@@ -1,4 +1,6 @@
-export const agencyEmail = "shahzo@bajwaa.dev";
+import { PUBLIC_EMAIL } from "./site-identity";
+
+export const agencyEmail = PUBLIC_EMAIL;
 export const teamSizes = ["1 to 4", "5 to 20", "21 to 50", "More than 50"] as const;
 /** One-tap alternative to picking 1 to 3 call windows. Sent as the only `times` value. */
 export const anyTimeValue = "any";

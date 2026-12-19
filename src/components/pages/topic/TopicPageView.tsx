@@ -7,6 +7,7 @@ import { CallbackJump } from "@/components/StickyCallback";
 import type { TopicPage, TopicSection } from "@/lib/topic-pages";
 import { headingIds, isExternalHref, plainText, renderInline, TextLink } from "./inline";
 import { hubFor } from "./registry";
+import { communityServiceSchema, ladderServiceSchema, offerSchema } from "@/lib/offers";
 import "./topic.css";
 
 const origin = "https://bajwaa.dev";
@@ -33,7 +34,9 @@ export default function TopicPageView({ page }: { page: TopicPage }) {
     "@type": "BreadcrumbList",
     itemListElement: crumbs.map((crumb, i) => ({ "@type": "ListItem", position: i + 1, ...crumb })),
   }];
-  if (page.kind !== "pricing") {
+  if (page.kind === "pricing") {
+    graph.push(ladderServiceSchema(page.path), communityServiceSchema());
+  } else {
     graph.push({
       "@type": "Service",
       name: page.title,
@@ -42,6 +45,8 @@ export default function TopicPageView({ page }: { page: TopicPage }) {
       provider: { "@id": `${origin}/#organisation` },
       areaServed: { "@type": "Country", name: "Australia" },
       serviceType: "AI implementation",
+      // The Closing band on every topic page shows the build price, so the schema carries it too.
+      offers: offerSchema.build,
     });
   }
   if (hasFaq) {
@@ -95,7 +100,7 @@ export default function TopicPageView({ page }: { page: TopicPage }) {
           <h2 id="faq" data-reveal>Questions people ask</h2>
           <div className="agency-faq topic-faq">
             {page.faq.map(([question, answer], i) => (
-              <details key={i}><summary>{plainText(question)}</summary><p>{renderInline(answer)}</p></details>
+              <details key={i} open><summary>{plainText(question)}</summary><p>{renderInline(answer)}</p></details>
             ))}
           </div>
         </section>
@@ -133,7 +138,8 @@ export default function TopicPageView({ page }: { page: TopicPage }) {
         <NotReady placement="topic" variant={["/industries/air-conditioning", "/industries/plumbing", "/industries/electricians", "/industries/builders", "/solutions/ai-receptionist", "/solutions/missed-call-text-back"].includes(page.path) ? "calculator" : "checklist"} />
       </div>
 
-      <Closing notReady={false} />
+      {/* The pricing page prints the ladder in its table and both paths right below it, so its Closing is the button only. */}
+      <Closing notReady={false} offer={page.kind !== "pricing"} community={page.kind !== "pricing"} />
     </article>
   );
 }

@@ -210,6 +210,10 @@ html.dark { color-scheme: dark; }
 .footer-inner { display: grid; grid-template-columns: 2fr 1.3fr 1.3fr .7fr; gap: 25px; }
 .footer-inner > div { display: grid; align-content: start; justify-items: start; gap: 7px; font-size: .88rem; }
 .footer-inner p { color: var(--muted); }
+.footer-inner > nav { display: grid; align-content: start; justify-items: start; gap: 7px; font-size: .88rem; }
+.footer-lines { display: grid; gap: 7px; margin-top: 32px; font-size: .88rem; }
+.footer-lines p { color: var(--muted); }
+.footer-lines a, .footer-signoff small a { color: var(--ink); }
 .agency :focus-visible, .agency-header :focus-visible, .agency-footer :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 [id] { scroll-margin-top: 90px; }
 

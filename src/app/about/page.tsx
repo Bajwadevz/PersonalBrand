@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ClipboardCheck, FileText, KeyRound, ShieldCheck, Target, Video, CalendarClock, Ban } from "lucide-react";
+import { FileText, KeyRound, ShieldCheck, Target, Video, CalendarClock, Ban } from "lucide-react";
 import { agencyMeta, detailJsonLd, PageHero, CallLink, SecondaryLink, Closing, type Detail } from "@/components/Agency";
 import FounderMark from "@/components/pages/about/FounderMark";
 import { FOUNDER_ID, PERSON_SENTENCE, SITE_ORIGIN } from "@/lib/site-identity";
@@ -11,7 +11,7 @@ const detail: Detail = {
   description: "Meet Shahzaib Bajwa, founder of bajwaa.dev, and how a software sales and computer science background shapes AI implementation for Australian teams.",
   label: "About the founder",
   heading: "Shahzaib Bajwa, founder of bajwaa.dev",
-  lead: `${PERSON_SENTENCE} His background is in computer science and B2B software sales, and he started building workflows after seeing how often a good customer conversation disappeared between an inbox and the CRM.`,
+  lead: `${PERSON_SENTENCE} His background is in computer science and B2B software sales. You talk to him on the free call, and he builds what you agree.`,
   sections: [],
   links: [],
 };
@@ -20,9 +20,9 @@ export const metadata = agencyMeta(detail.path, detail.title, detail.description
 
 const story = [
   ["Computer science", "A technical foundation: how systems, data and integrations fit together, and where they break."],
-  ["B2B software sales", "Carrying a pipeline meant living in the inbox and the CRM. Good conversations went quiet because a follow-up or an update slipped between the two."],
-  ["Building the workflows", "I started connecting the tools myself with HubSpot, Make and n8n, so the next step happened without someone retyping it."],
-  ["bajwaa.dev", "Now I do the same for Australian businesses with 5 to 50 staff: start with the person doing the work, walk through a recent example, including what went wrong, and fix one process properly."],
+  ["B2B software sales", "Good customer conversations went quiet because a follow-up slipped between the inbox and the CRM."],
+  ["Building the workflows", "I started connecting the tools myself, so the next step happened without someone retyping it."],
+  ["bajwaa.dev", "Now I do the same for owner-run trades, clinics and builders with 5 to 50 staff, where an enquiry that waits until tonight can be a job lost."],
 ] as const;
 
 const principles = [
@@ -34,13 +34,13 @@ const principles = [
 ] as const;
 
 const remote = [
-  [CalendarClock, "Calls at an agreed time", "The free 20-minute call and later reviews are booked at an agreed time in your time zone."],
-  [FileText, "Decisions in writing", "Scope, owners and approvals are documented so your team can review them asynchronously."],
-  [Video, "Recorded walkthroughs", "Staff who can’t join live get a recorded handover they can rewatch."],
-  [ClipboardCheck, "Clear ownership", "We name a process owner on your side and agree who signs off each change."],
+  [CalendarClock, "Calls at an agreed time", "Booked in your time zone."],
+  [FileText, "Decisions in writing", "Scope, owners and approvals are documented."],
+  [Video, "Recorded handover", "Staff who miss it live can rewatch it."],
 ] as const;
 
-const tools = ["HubSpot", "Make", "n8n", "Clay", "Salesforce"];
+// The software the audience runs and the site connects (footer, ORGANISATION_SENTENCE, integration pages).
+const tools = ["ServiceM8", "simPRO", "Xero", "MYOB", "Cliniko", "HubSpot", "n8n", "Make"];
 
 // The page is about the founder: ProfilePage points at the Person defined once in layout.tsx.
 const profileJsonLd = {
@@ -103,7 +103,7 @@ export default function Page() {
         <div>
           <p className="kicker">Remote, across Australia</p>
           <h2 id="about-remote" data-reveal>How we work with your team without an office.</h2>
-          <p className="section-lead">bajwaa.dev supports Australian businesses remotely, including <Link className="underline underline-offset-4" href="/ai-implementation-perth">businesses in Perth and WA</Link>. There’s no shopfront to visit. Instead, everything we agree is written down and recorded so it holds up after the call ends.</p>
+          <p className="section-lead">bajwaa.dev works remotely across Australia, including <Link className="underline underline-offset-4" href="/ai-implementation-perth">businesses in Perth and WA</Link>. There is no shopfront to visit.</p>
         </div>
         <ul className="about-remote-list">
           {remote.map(([Icon, title, copy]) => (
@@ -116,33 +116,22 @@ export default function Page() {
       </section>
 
       <section className="agency-wrap agency-section about-tools" aria-labelledby="about-tools">
-        <p className="kicker">Tools I work with</p>
+        <p className="kicker">Software we connect</p>
         <h2 id="about-tools" data-reveal>Built on what you already use.</h2>
         <ul className="about-tool-list">
           {tools.map(tool => <li key={tool}>{tool}</li>)}
         </ul>
-        <p className="about-tools-note">Listed because I build with them, not because of any partnership or reseller arrangement. Recommendations depend on your existing stack and plan.</p>
+        <p className="about-tools-note">The job, practice and accounting software our clients run. No partnership or reseller arrangement with any of them.</p>
       </section>
 
-      <section className="agency-wrap agency-section about-next" aria-labelledby="about-next">
-        <h2 id="about-next" className="about-next-title" data-reveal>See the work before you book.</h2>
-        <div className="about-next-grid">
-          <Link href="/work" className="about-next-card glass" data-reveal>
-            <span className="kicker">Case studies</span>
-            <h3>See client work</h3>
-            <p>Client work, published with approval, with the workflow shown end to end.</p>
-            <span className="about-next-arrow" aria-hidden="true">→</span>
-          </Link>
-          <Link href="/how-it-works" className="about-next-card glass" data-reveal style={{ ["--d" as string]: "90ms" }}>
-            <span className="kicker">The method</span>
-            <h3>How an engagement works</h3>
-            <p>Free 20-minute call, A$1,000 AI Operations Audit, then a build from A$3,500 if it is worth it.</p>
-            <span className="about-next-arrow" aria-hidden="true">→</span>
-          </Link>
-        </div>
+      <section className="agency-wrap agency-section about-community" aria-labelledby="about-community">
+        <p className="kicker">Why there is a community</p>
+        <h2 id="about-community" data-reveal>Owners should understand the AI they pay for.</h2>
+        <p className="section-lead" data-reveal>Including mine. The bajwaa.dev Community is where I teach it, with the 7 Leaks checklist, text scripts that book jobs and answers in the members’ chat. A$29 a month. <Link className="underline underline-offset-4" href="/community">See what members get</Link>.</p>
       </section>
 
-      <Closing title="Talk it through with me directly." copy="On a free 20-minute call you’ll speak with me, not a sales team. We’ll look at one process and decide whether automating it is worth it." />
+      {/* The community section above is the second path, so the Closing shows only the ladder card. */}
+      <Closing title="Talk it through with me directly." copy="On a free 20-minute call you’ll speak with me, not a sales team. We’ll look at one process and decide whether automating it is worth it." community={false} placement="about-close" />
     </article>
   );
 }

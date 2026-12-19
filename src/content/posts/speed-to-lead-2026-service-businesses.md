@@ -59,7 +59,7 @@ Most businesses that do this find a cluster of enquiries with no logged reply an
 ## What to fix, in order
 
 - **Missed calls.** A text to every missed mobile caller within a minute. See [missed-call text-back for Australian trades](/blog/missed-call-text-back-systems-home-services).
-- **Web forms and emails.** An instant acknowledgement plus a record in your job software, so nothing waits for someone to check the inbox at night. Our guide to [building a lead response system in 10 working days](/blog/ai-lead-response-service-businesses-10-day-build) shows what that involves.
+- **Web forms and emails.** An instant acknowledgement plus a record in your job software, so nothing waits for someone to check the inbox at night. Our guide to [building a lead response system, step by step](/blog/ai-lead-response-service-businesses-10-day-build) shows what that involves.
 - **Urgent jobs.** A rule that pushes anything urgent to whoever is on call, by text or phone.
 - **Quote follow-up.** Reminders at set intervals that stop on acceptance or decline.
 - **Calls you want answered live.** An [AI receptionist](/solutions/ai-receptionist) or answering service, if missed-call texts are not enough. Our [virtual receptionist vs AI receptionist comparison](/blog/virtual-receptionist-vs-ai-receptionist-australia) prices both on your call volume.

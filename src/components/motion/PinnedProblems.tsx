@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from "react";
 
 // The four handoffs between first contact and the invoice. Headings are situations owners
 // describe, not quotes from anyone. "With us" lines restate built outcomes in src/lib/case-studies.ts.
+// The "Now" lines were cut in the overhaul: the heading already says what goes wrong.
 const stages = [
-  ["Enquiry", "I’m on a roof and the phone rings out.", "Calls go to voicemail. Forms wait in the inbox until tonight.", "Every call, form and message gets a fast reply and lands in one list."],
-  ["Reply and booking", "Urgent jobs sit behind routine quotes.", "Someone has to read every message to find the breakdown.", "AI sorts urgent from routine. Your office confirms the time."],
-  ["Quote follow-up", "The quote went out. Nobody chased it.", "Follow-up depends on who remembers.", "Follow-ups go out on a schedule and stop when the customer replies."],
-  ["Job and invoice", "We type the same job into three systems.", "Details are retyped from email to job software to Xero.", "Details are entered once and carried to the job and the invoice."],
+  ["Enquiry", "I’m on a roof and the phone rings out.", "Every call, form and message gets a fast reply and lands in one list."],
+  ["Reply and booking", "Urgent jobs sit behind routine quotes.", "AI sorts urgent from routine. Your office confirms the time."],
+  ["Quote follow-up", "The quote went out. Nobody chased it.", "Follow-ups go out on a schedule and stop when the customer replies."],
+  ["Job and invoice", "We type the same job into three systems.", "Details are entered once and carried to the job and the invoice."],
 ] as const;
 
 const PINNED = "(min-width: 821px) and (prefers-reduced-motion: no-preference)";
@@ -63,12 +64,11 @@ export default function PinnedProblems() {
             <p className="home-pin-count" aria-hidden="true"><span>{String(active + 1).padStart(2, "0")}</span> / {String(stages.length).padStart(2, "0")}</p>
           </div>
           <ol className="pin-statements">
-            {stages.map(([label, heading, now, withUs], i) => (
+            {stages.map(([label, heading, withUs], i) => (
               <li key={label} className={i === active ? "is-active" : i < active ? "is-past" : undefined}>
                 <span className="pin-label">{String(i + 1).padStart(2, "0")} · {label}</span>
                 <p className="home-pin-quote">{heading}</p>
                 <dl className="home-pin-compare">
-                  <div><dt>Now</dt><dd>{now}</dd></div>
                   <div><dt>With us</dt><dd>{withUs}</dd></div>
                 </dl>
               </li>

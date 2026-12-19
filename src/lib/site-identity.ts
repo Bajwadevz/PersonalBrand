@@ -10,7 +10,14 @@ export const ORGANISATION_ID = `${SITE_ORIGIN}/#organisation`;
 export const FOUNDER_ID = `${SITE_ORIGIN}/about#founder`;
 
 export const ORGANISATION_SENTENCE =
-  "bajwaa.dev is an AI automation agency for Australian businesses with 5 to 50 staff, founded by Shahzaib Bajwa. It sets up AI receptionists, enquiry follow-up and admin automation around the software a business already uses, such as ServiceM8, simPRO, Xero, MYOB, HubSpot and Cliniko, and delivers the work remotely across Australia.";
+  "bajwaa.dev is an AI automation agency for Australian businesses with 5 to 50 staff, founded by Shahzaib Bajwa. It sets up the system that answers every enquiry, chases every quote and types each job in once, inside the software a business already uses, such as ServiceM8, simPRO, Xero, MYOB, HubSpot and Cliniko, and delivers the work remotely across Australia.";
+
+/** Other names people and engines use for the business and the founder (schema alternateName). */
+export const ORGANISATION_ALTERNATE_NAMES = ["bajwaadev"];
+export const PERSON_ALTERNATE_NAMES = ["Shahzeb Bajwa"];
+
+/** The public business email, shown on /contact and in the schema. */
+export const PUBLIC_EMAIL = "shahzo@bajwaa.dev";
 
 export const PERSON_SENTENCE =
   "Shahzaib Bajwa is the founder of bajwaa.dev, an AI automation agency for Australian businesses with 5 to 50 staff.";
@@ -53,9 +60,11 @@ export const ORGANISATION_SAME_AS: string[] = [
   SOCIAL_LINKS.github,
 ];
 
-/** Profiles that describe the founder. */
+/**
+ * Profiles that describe the founder. LinkedIn is left out on purpose: it is Shahzaib's personal,
+ * career-safe profile and no bajwaa.dev surface links to it (brand strategy, decision D2).
+ */
 export const PERSON_SAME_AS: string[] = [
-  SOCIAL_LINKS.linkedin,
   SOCIAL_LINKS.github,
 ];
 

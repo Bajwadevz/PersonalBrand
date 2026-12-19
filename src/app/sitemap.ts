@@ -1,56 +1,41 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/api";
 import { caseStudies, exampleBuilds } from "@/lib/case-studies";
-import { hubPages, routedTopicPages, topicHubs } from "@/components/pages/topic/registry";
+import { routedTopicPages } from "@/components/pages/topic/registry";
+import pageDates from "@/content/page-dates.json";
 
 const origin = "https://bajwaa.dev";
-// Date of the last substantive content change for pages not touched since the launch.
-const updated = "2026-11-21";
-// SEO round 2: city pages and the pages rewritten with them.
-const round2 = "2026-12-01";
-// SEO round 3, wave 1 deploy. Pages whose template or copy changed in this round use it.
-const round3 = "2026-12-03";
 // Merged or retired posts that now redirect (see next.config.ts). Kept out even if the old file is still on disk.
 const redirectedPosts = new Set([
   "ai-automation-stack-operators-2025", "n8n-vs-make-vs-zapier-ai-automation-2025", "why-operators-fail-ai-automation-mindset",
   "automate-sales-outreach-ai-playbook", "ai-lead-research-system-make-openai", "ai-automation-for-sales-professionals-a-practical-guide",
 ]);
 
-// [path, priority, lastModified when it differs from `updated`]
-// Noindexed pages (/ai-implementation-os, /services/websites, the legacy sales tools, the readiness quiz)
-// and redirected ones (/workflows) are left out on purpose.
-const pages: [string, number, string?][] = [
-  ["/", 1, "2026-12-20"], ["/ai-implementation", 0.9, round3], ["/ai-operations-audit", 0.9, round3], ["/how-it-works", 0.8, round3],
-  ["/work", 0.8, round3], ["/ai-implementation-perth", 0.8, round3], ["/ai-implementation-sydney", 0.8, round3],
-  ["/ai-implementation-melbourne", 0.8, round3], ["/ai-implementation-brisbane", 0.8, round3],
-  ["/ai-implementation-adelaide", 0.8, round3], ["/solutions/crm-automation", 0.8, round3],
-  ["/solutions/business-process-automation", 0.8, round3], ["/about", 0.6, round3], ["/contact", 0.7, round3],
-  ["/work/small-business-sales-os", 0.5, round3], ["/blog", 0.7, round3], ["/tools", 0.4, round3],
-  ["/tools/missed-call-calculator", 0.6, round3], ["/tools/roi-calculator", 0.3],
-  ["/community", 0.5, "2026-12-20"],
-  ["/privacy", 0.2], ["/terms", 0.2],
-];
+// lastmod comes from real content dates, never hand-typed constants:
+// - fixed pages: src/content/page-dates.json, written by `npm run page-dates` from the git dates of each page's own files;
+// - topic pages: the date their facts were last checked; case studies: their `modified` date; posts: frontmatter `updated`, else `date`.
+// Noindexed pages (/services/websites, the legacy sales tools, the readiness quiz) and redirected ones
+// (/workflows, /demo, /ai-implementation-os, /services/*) are left out on purpose.
+const fixedPages = pageDates as Record<string, { priority: number; files: string[]; date: string }>;
 
 const months = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
-/** "30 November 2026" to "2026-11-30". Falls back to `fallback` if the text is not a date in that form. */
-function checkedDate(checked: string, fallback: string) {
+/** "30 November 2026" to "2026-11-30". Returns undefined if the text is not a date in that form. */
+function checkedDate(checked: string) {
   const match = /^(\d{1,2}) ([a-z]+) (\d{4})$/i.exec(checked.trim());
   const month = match ? months.indexOf(match[2].toLowerCase()) : -1;
-  if (!match || month < 0) return fallback;
+  if (!match || month < 0) return undefined;
   return `${match[3]}-${String(month + 1).padStart(2, "0")}-${match[1].padStart(2, "0")}`;
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (process.env.VERCEL_ENV === "preview") return [];
   return [
-    ...pages.map(([path, priority, lastModified = updated]) => ({ url: origin + path, lastModified, priority })),
-    // Every case study page gained publication dates in its schema in round 3.
-    ...caseStudies.map(c => ({ url: `${origin}/work/${c.slug}`, lastModified: round3, priority: 0.7 })),
-    ...exampleBuilds.map(e => ({ url: `${origin}/work/${e.slug}`, lastModified: "2026-11-21", priority: 0.6 })),
-    // A hub is listed only once it has pages. Fixed pages are listed only once their content exists.
-    ...(["industry", "integration"] as const).filter(kind => hubPages(kind).length > 0)
-      .map(kind => ({ url: origin + topicHubs[kind].path, lastModified: round3, priority: 0.7 })),
-    ...routedTopicPages().map(page => ({ url: origin + page.path, lastModified: checkedDate(page.checked, round2), priority: 0.8 })),
+    ...Object.entries(fixedPages).map(([path, { priority, date }]) => ({ url: origin + path, lastModified: date, priority })),
+    ...caseStudies.map(c => ({ url: `${origin}/work/${c.slug}`, lastModified: c.modified, priority: 0.7 })),
+    ...exampleBuilds.map(e => ({ url: `${origin}/work/${e.slug}`, priority: 0.6 })),
+    // The pricing page is a topic page but is listed with the fixed pages above.
+    ...routedTopicPages().filter(page => page.path !== "/pricing" && !(page.path in fixedPages))
+      .map(page => ({ url: origin + page.path, lastModified: checkedDate(page.checked), priority: 0.8 })),
     ...getAllPosts().filter(post => !redirectedPosts.has(post.slug) && !post.noindex)
       .map(post => ({ url: `${origin}/blog/${post.slug}`, lastModified: post.updated || post.date || undefined, priority: 0.6 })),
   ];

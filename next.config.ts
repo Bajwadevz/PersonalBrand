@@ -25,10 +25,13 @@ const nextConfig: NextConfig = {
       { source: '/work-with-me', destination: '/ai-implementation', permanent: true },
       { source: '/services/lead-response', destination: '/solutions/crm-automation', permanent: true },
       { source: '/services/automations', destination: '/solutions/business-process-automation', permanent: true },
-      { source: '/services/system-care', destination: '/how-it-works', permanent: true },
+      { source: '/services/system-care', destination: '/how-it-works#support', permanent: true },
       { source: '/product', destination: '/ai-implementation', permanent: true },
       { source: '/workflows', destination: '/work', permanent: true },
       { source: '/work/construction-custom-crm-perth', destination: '/work/construction-crm', permanent: true },
+      // Site overhaul, 20 December 2026: the old learning programme became the community; the retired demo page goes to the work.
+      { source: '/ai-implementation-os', destination: '/community', permanent: true },
+      { source: '/demo', destination: '/work', permanent: true },
       // Posts merged into stronger Australian versions.
       { source: '/blog/ai-automation-stack-operators-2025', destination: '/blog/ai-automation-stack-local-service-businesses-2026', permanent: true },
       { source: '/blog/n8n-vs-make-vs-zapier-ai-automation-2025', destination: '/blog/n8n-vs-make-vs-zapier-australia', permanent: true },

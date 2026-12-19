@@ -131,7 +131,7 @@ export default function Page() {
           <p className="kicker">Perth AI automation FAQs</p>
           <h2 id="perth-faq" data-reveal>Questions Perth owners ask before a call.</h2>
           <div className="agency-faq">
-            {faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+            {faq.map(([q, a]) => <details key={q} open><summary>{q}</summary><p>{a}</p></details>)}
           </div>
           <p className="perth-note">
             More detail: <Link href="/blog/ai-for-wa-small-businesses">free AI help and grants for WA small businesses</Link> and <Link href="/blog/ai-call-recording-laws-australia">AI call recording laws in Australia, state by state</Link>.

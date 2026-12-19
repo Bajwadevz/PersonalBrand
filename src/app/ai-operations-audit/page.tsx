@@ -96,7 +96,7 @@ export default function Page() {
       <p className="kicker">Audit FAQ</p>
       <h2 id="audit-faq-heading" data-reveal>Common questions.</h2>
       <div className="agency-faq">
-        {faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+        {faqs.map(([q, a]) => <details key={q} open><summary>{q}</summary><p>{a}</p></details>)}
       </div>
     </section>
   </>}>

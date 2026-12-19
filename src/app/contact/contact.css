@@ -254,10 +254,15 @@
   .callback-panel .agency-button { justify-self: start; }
 }
 
+.contact-after { margin-top: 1rem; color: var(--muted); line-height: 1.65; }
+.contact-after a { color: var(--accent-text); text-decoration: underline; text-underline-offset: .2em; }
+
 @media (max-width: 800px) {
   .discovery-layout {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* The form comes first on mobile; the agenda follows it. */
+  .discovery-actions { order: -1; }
 }
 
 @media (max-width: 520px) {

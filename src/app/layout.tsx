@@ -4,8 +4,8 @@ import "./globals.css";
 import SiteChrome from "@/components/SiteChrome";
 import ClientAnalytics from "./ClientAnalytics";
 import {
-  FOUNDER_ID, ORGANISATION_ID, ORGANISATION_KNOWS_ABOUT, ORGANISATION_SAME_AS, ORGANISATION_SENTENCE,
-  PERSON_KNOWS_ABOUT, PERSON_SAME_AS, PERSON_SENTENCE, PHONE, SITE_ORIGIN,
+  FOUNDER_ID, ORGANISATION_ALTERNATE_NAMES, ORGANISATION_ID, ORGANISATION_KNOWS_ABOUT, ORGANISATION_SAME_AS, ORGANISATION_SENTENCE,
+  PERSON_ALTERNATE_NAMES, PERSON_KNOWS_ABOUT, PERSON_SAME_AS, PERSON_SENTENCE, PHONE, PUBLIC_EMAIL, SITE_ORIGIN,
 } from "@/lib/site-identity";
 
 const inter = localFont({
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     default: "AI Implementation for Australian Businesses | bajwaa.dev",
     template: "%s | bajwaa.dev",
   },
-  description: "AI implementation for Australian businesses. Reduce repetitive admin, organise CRM workflows and connect the systems your team already uses.",
+  description: "AI automation for Australian trades, clinics and builders: every enquiry answered, every quote chased and each job typed in once, in your own software.",
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   robots: process.env.VERCEL_ENV === "preview" ? { index: false, follow: false } : undefined,
 };
@@ -57,7 +57,9 @@ const graph = {
       "@type": ["Organization", "ProfessionalService"],
       "@id": ORGANISATION_ID,
       name: "bajwaa.dev",
+      alternateName: ORGANISATION_ALTERNATE_NAMES,
       url: `${SITE_ORIGIN}/`,
+      email: PUBLIC_EMAIL,
       logo: `${SITE_ORIGIN}/wave-logo.png`,
       founder: { "@id": FOUNDER_ID },
       description: ORGANISATION_SENTENCE,
@@ -66,12 +68,13 @@ const graph = {
       knowsAbout: ORGANISATION_KNOWS_ABOUT,
       ...telephone,
       ...(ORGANISATION_SAME_AS.length ? { sameAs: ORGANISATION_SAME_AS } : {}),
-      contactPoint: { "@type": "ContactPoint", contactType: "sales", url: `${SITE_ORIGIN}/contact`, areaServed: "AU", availableLanguage: "en-AU", ...telephone },
+      contactPoint: { "@type": "ContactPoint", contactType: "sales", url: `${SITE_ORIGIN}/contact`, email: PUBLIC_EMAIL, areaServed: "AU", availableLanguage: "en-AU", ...telephone },
     },
     {
       "@type": "Person",
       "@id": FOUNDER_ID,
       name: "Shahzaib Bajwa",
+      alternateName: PERSON_ALTERNATE_NAMES,
       url: `${SITE_ORIGIN}/about`,
       description: PERSON_SENTENCE,
       jobTitle: "Founder",

@@ -1,20 +1,20 @@
 ---
-title: "A lead response system in 10 working days: what the build looks like"
-seoTitle: "Lead response build: 10 working days"
+title: "A lead response system for a service business, step by step"
+seoTitle: "Lead response build, step by step"
 date: "2026-08-20"
-updated: "2026-12-03"
-description: "What building a lead response system involves for an Australian service business, day by day: mapping enquiries, text-back, AI sorting, booking, testing."
+updated: "2026-12-20"
+description: "What building a lead response system involves for an Australian service business, step by step: mapping enquiries, text-back, AI sorting, booking, testing."
 prompt: "How long does it take to set up AI lead follow-up for a service business in Australia?"
-answer: "About 10 working days to build and test, on top of the job software, phone and accounting tools you already use. The system replies to every missed call, web form and message within a minute, sorts urgent work from routine work and turns enquiries into booking requests. The build costs A$3,500 and runs at roughly A$523 a month with support."
+answer: "Usually 2 to 6 weeks to build and test, on top of the job software, phone and accounting tools you already use. The system replies to every missed call, web form and message within a minute, sorts urgent work from routine work and turns enquiries into booking requests. The build costs A$3,500 and runs at roughly A$523 a month with support."
 keywords: "ai lead response, lead response system, how long does an ai automation project take, enquiry response tradies, servicem8 enquiry automation"
 tags: ["Trades", "Getting started"]
 readingTime: "8 min read"
 author: "Shahzaib Bajwa"
 ---
 
-A lead response system for a service business can be built and tested in about 10 working days, on top of the job software, phone and accounting tools you already use. It replies to every missed call, web form and message within a minute, sorts urgent work from routine work, and turns enquiries into booking requests the office confirms. The 10 days assume one business, one job management system and decisions made quickly. More systems or slow sign-offs add time. If you want calls answered live as well, the same build sits underneath an [AI receptionist](/solutions/ai-receptionist).
+A lead response system for a service business usually takes 2 to 6 weeks to build and test, on top of the job software, phone and accounting tools you already use. It replies to every missed call, web form and message within a minute, sorts urgent work from routine work, and turns enquiries into booking requests the office confirms. The shorter end assumes one business, one job management system and decisions made quickly. More systems or slow sign-offs add time. If you want calls answered live as well, the same build sits underneath an [AI receptionist](/solutions/ai-receptionist).
 
-Each day below lists what we do and what you need to have ready.
+Each step below lists what we do and what you need to have ready.
 
 ## Start with what you already lose
 
@@ -22,7 +22,7 @@ Before building, look at the enquiries you already get. Pull 30 days of call log
 
 The gaps are nearly always the same in trades. The team is on jobs, the office is busy, and enquiries after 5pm wait until morning. In an OpenAI-commissioned survey of Australian small businesses, 45% of construction respondents said they had lost potential work through slow response ([Dynamic Business](https://dynamicbusiness.com/news/commbank-and-openai-are-betting-ai-can-fix-the-tradie-admin-problem), 6 September 2026). Our post on [speed to lead](/blog/speed-to-lead-2026-service-businesses) covers the data and how to measure your own response time.
 
-## What you need ready before day 1
+## What you need ready before the build starts
 
 - Admin access to your job software (ServiceM8, simPRO, AroFlo, Tradify or Fergus) and to your website forms.
 - Access to your phone system settings, or permission to set up call forwarding on no answer.
@@ -30,37 +30,37 @@ The gaps are nearly always the same in trades. The team is on jobs, the office i
 - Your service area, by suburb or postcode.
 - One person who can answer questions within a day. Most delays in a build like this come from waiting on decisions.
 
-## Days 1 and 2: map every way an enquiry arrives
+## Step 1: map every way an enquiry arrives
 
 List every entry point: phone, website form, Google Business Profile messages, Facebook, email, referrals by text. For each one, write down what happens now, who sees it and how long it usually waits. Most businesses find one or two channels nobody watches properly.
 
 The output is a one-page map and a decision on which channels go into version one. Usually that is missed calls and web forms, because they carry most new work.
 
-## Days 3 and 4: missed-call text-back and form acknowledgement
+## Step 2: missed-call text-back and form acknowledgement
 
 Every missed call from a mobile gets a text within a minute. Every web form gets an instant acknowledgement by text or email that says what happens next. Both create a record in one enquiry queue.
 
 This needs an Australian mobile number that can send and receive texts. Branded sender names are one-way and, since 1 July 2026, must be on the ACMA's SMS Sender ID Register or they show as "Unverified" ([business.gov.au](https://business.gov.au/news/new-rules-for-businesses-sending-text-messages)). Landline and withheld callers cannot get a text, so they go onto a callback list. The details are in [missed-call text-back for Australian trades](/blog/missed-call-text-back-systems-home-services).
 
-## Days 5 and 6: AI sorting and one follow-up question
+## Step 3: AI sorting and one follow-up question
 
 When a customer replies or submits a form, AI reads their words and sorts the enquiry: urgent breakdown, routine job, quote request, existing customer or not a job. It pulls out the suburb and job type. If something important is missing, it asks one short question.
 
 We test the sorting against 30 to 50 of your real past enquiries, with names and numbers removed, before it touches a live customer. Anything the AI is unsure about goes to the office, not a guess.
 
-## Day 7: route by urgency
+## Step 4: route by urgency
 
 Urgent jobs go to a person straight away: a text or call to whoever is on call, with the customer's message and number. For an [air conditioning business](/industries/air-conditioning), that usually means no-cooling calls in a heatwave. Routine jobs go into the booking step. Out-of-area enquiries get a polite reply saying you do not cover their suburb.
 
-## Day 8: booking requests in your job software
+## Step 5: booking requests in your job software
 
 Qualified enquiries become a booking request or job in ServiceM8, simPRO or your job software, with the customer's own words, address and any photos attached. The office confirms the time. If your job software has built-in online booking, such as [ServiceM8's booking forms](https://www.servicem8.com/features-online-booking), the reply can link to it for simple jobs.
 
-## Day 9: logging and a daily summary
+## Step 6: logging and a daily summary
 
 Every enquiry, first reply time and outcome is recorded. The owner gets a short summary each morning: new enquiries by type, anything still unanswered, and quotes waiting on a decision.
 
-## Day 10: go live and tune
+## Step 7: go live and tune
 
 The system goes live on real enquiries while we watch. We fix questions that confuse people, tighten the urgency rules and adjust wording. Expect a few small changes in the first two weeks.
 
@@ -90,7 +90,7 @@ At four extra jobs a month: 4 × A$900 × 30% = A$1,080, less A$523 = A$557 a mo
 
 ### How long does an AI automation project take?
 
-A focused build like this takes about 10 working days. Projects that touch several systems, or wait on decisions and access, take three to six weeks.
+A build like this usually takes 2 to 6 weeks. The biggest variables are how many systems it touches and how quickly decisions and access arrive.
 
 ### Can it book jobs straight into ServiceM8 or simPRO?
 

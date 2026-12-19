@@ -92,7 +92,7 @@ export const solutionsPages: TopicPage[] = [
         heading: "AI receptionist for small business in Australia: trades and the holiday break",
         paragraphs: [
           "Most of the businesses we set this up for are trades with the owner on the tools. Our pages for [plumbing businesses](/industries/plumbing) and [electricians](/industries/electricians) show how urgent calls, quotes and paperwork are handled in each trade.",
-          "If you need cover over Christmas and January, a connected build will not be ready in time. Our [Christmas and January call cover guide](/blog/christmas-january-call-cover-australia) compares the self-serve options you can set up in a week. For what a connected build involves day by day, read [how a lead response system is built in 10 working days](/blog/ai-lead-response-service-businesses-10-day-build).",
+          "If you need cover over Christmas and January, a connected build will not be ready in time. Our [Christmas and January call cover guide](/blog/christmas-january-call-cover-australia) compares the self-serve options you can set up in a week. For what a connected build involves step by step, read [how a lead response system is built](/blog/ai-lead-response-service-businesses-10-day-build).",
         ],
       },
       {

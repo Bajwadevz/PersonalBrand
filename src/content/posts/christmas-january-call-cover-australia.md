@@ -2,7 +2,7 @@
 title: "Christmas and January call cover for trades and clinics"
 seoTitle: "Christmas call cover for trades and clinics"
 date: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-20"
 description: "Four ways to cover your phones from Christmas to mid-January, with Australian prices checked 3 December 2026, a one-week set-up plan and closure scripts."
 prompt: "How do I cover my business phones over Christmas and January without answering every call myself?"
 answer: "Use an on-call roster, a human answering service from A$35 a month plus GST, an AI receptionist from A$49 a month, or a missed-call text-back app from A$39 a month plus GST. For most trades and clinics with 5 to 20 staff, the right answer is an on-call roster plus one self-serve tool, tested with a few real calls before Friday 18 December."
@@ -86,7 +86,7 @@ Replace the brackets with your own details.
 
 ## Where bajwaa.dev fits
 
-We set up AI receptionists and missed-call systems that write into ServiceM8, simPRO and other job software. A connected build takes about 10 working days of work, as our [10-day build guide](/blog/ai-lead-response-service-businesses-10-day-build) shows, and it needs testing on real calls before you rely on it. Anything started from early December goes live in January, not before Christmas. For most businesses, a self-serve option from the table above is the right fix for this break. If after the break you want calls to land in your job software sorted and ready to book, our [AI receptionist service](/solutions/ai-receptionist) explains how that works, and our [ServiceM8 page](/integrations/servicem8) covers what ServiceM8 already does.
+We set up AI receptionists and missed-call systems that write into ServiceM8, simPRO and other job software. A connected build usually takes 2 to 6 weeks, as our [step-by-step build guide](/blog/ai-lead-response-service-businesses-10-day-build) shows, and it needs testing on real calls before you rely on it. Anything started from early December goes live in January, not before Christmas. For most businesses, a self-serve option from the table above is the right fix for this break. If after the break you want calls to land in your job software sorted and ready to book, our [AI receptionist service](/solutions/ai-receptionist) explains how that works, and our [ServiceM8 page](/integrations/servicem8) covers what ServiceM8 already does.
 
 ## When this is not worth it
 

@@ -112,7 +112,7 @@ export function CityFaq({ path, id, kicker, heading, items, after }: { path: str
       <p className="kicker">{kicker}</p>
       <h2 id={id} data-reveal>{heading}</h2>
       <div className="agency-faq">
-        {items.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+        {items.map(([q, a]) => <details key={q} open><summary>{q}</summary><p>{a}</p></details>)}
       </div>
       {after}
     </section>

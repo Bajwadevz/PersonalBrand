@@ -6,12 +6,13 @@ import { useEffect, useState } from "react";
 import Logo from "./Logo";
 import { CALL_LABEL } from "./Agency";
 
-// Insights lives in the footer. Pricing is one click from every page.
+// Five items plus the button (site overhaul, 20 December 2026). /ai-implementation is in the footer.
+// Community is the second path, so it has its own front door. Guides live in the footer.
 const navigation = [
-  ["/ai-implementation", "What we do"],
   ["/how-it-works", "How it works"],
   ["/pricing", "Pricing"],
   ["/work", "Work"],
+  ["/community", "Community"],
   ["/about", "About"],
 ];
 

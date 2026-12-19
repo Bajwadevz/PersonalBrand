@@ -8,21 +8,6 @@ type UseCase = { id: string; tab: string; title: string; summary: string; steps:
 
 const cases: UseCase[] = [
   {
-    id: "admin",
-    tab: "Admin & operations",
-    title: "Supplier invoices from inbox to accounting",
-    summary: "Bills arrive by email in different formats. The workflow reads them, checks them and prepares a draft. A person still approves payment.",
-    steps: [
-      { system: "Shared inbox", text: "Invoice email arrives with a PDF attached" },
-      { system: "AI extraction", text: "Supplier, amount, due date and line items are read" },
-      { system: "Rules", text: "Checked against the purchase order and known suppliers" },
-      { system: "Review", text: "Mismatches or unknown suppliers go to a named reviewer", human: true },
-      { system: "Accounting", text: "A draft bill is created with the original attached" },
-    ],
-    href: "/solutions/business-process-automation",
-    linkLabel: "Admin & operations workflows",
-  },
-  {
     id: "crm",
     tab: "CRM & enquiries",
     title: "Website enquiry to qualified CRM record",
@@ -51,6 +36,21 @@ const cases: UseCase[] = [
     ],
     href: "/work",
     linkLabel: "See a build walkthrough",
+  },
+  {
+    id: "admin",
+    tab: "Admin & operations",
+    title: "Supplier invoices from inbox to accounting",
+    summary: "Bills arrive by email in different formats. The workflow reads them, checks them and prepares a draft. A person still approves payment.",
+    steps: [
+      { system: "Shared inbox", text: "Invoice email arrives with a PDF attached" },
+      { system: "AI extraction", text: "Supplier, amount, due date and line items are read" },
+      { system: "Rules", text: "Checked against the purchase order and known suppliers" },
+      { system: "Review", text: "Mismatches or unknown suppliers go to a named reviewer", human: true },
+      { system: "Accounting", text: "A draft bill is created with the original attached" },
+    ],
+    href: "/solutions/business-process-automation",
+    linkLabel: "Admin & operations workflows",
   },
 ];
 

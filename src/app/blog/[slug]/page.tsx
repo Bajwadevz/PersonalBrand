@@ -232,11 +232,11 @@ export default async function BlogPost(props: Props) {
                         <div>
                             <p className="kicker">Next step</p>
                             <h2 id="ins-article-cta">Want this mapped for your business?</h2>
-                            <p>On a free 20-minute call we’ll look at one process and tell you honestly whether it’s worth automating.</p>
+                            <p>On a free 20-minute call we’ll look at one process and tell you honestly whether it’s worth automating. Prefer to learn it yourself? The bajwaa.dev Community is A$29 a month.</p>
                         </div>
                         <div className="ins-cta-actions">
-                            <CallLink />
-                            <SecondaryLink href="/ai-operations-audit">See what the A$1,000 audit includes</SecondaryLink>
+                            <CallLink placement="blog-cta" />
+                            <SecondaryLink href="/community">See what community members get</SecondaryLink>
                         </div>
                     </section>
 
