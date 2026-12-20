@@ -8,7 +8,7 @@ import "./how-it-works.css";
 export const metadata = agencyMeta(
   "/how-it-works",
   "How it works: free call, plan, then the build",
-  "A free 20-minute call, an A$1,000 audit with a written plan, a build from A$3,500 for one workflow, optional support from A$490 a month. Stop any time.",
+  "A free 20-minute call, an A$1,000 audit with a written plan, a build from A$3,500 for one workflow, support from A$490 a month. Stop after any step.",
 );
 
 const covered = [

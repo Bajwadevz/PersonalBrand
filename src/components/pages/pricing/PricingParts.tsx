@@ -56,7 +56,7 @@ export function AuditAndFaq({ faq }: { faq: [string, string][] }) {
     <section className="agency-wrap agency-section price-audit-row" aria-labelledby="faq">
       <div className="price-audit glass" data-reveal>
         <span className="price-beam" data-ambient aria-hidden="true" />
-        <p className="kicker">Where most owners start</p>
+        <p className="kicker">Where we recommend starting</p>
         <h2 className="price-audit-title">AI Operations Audit</h2>
         <p className="price-step-price">A$1,000 fixed price</p>
         <p>Up to two workflows and three systems, mapped and costed. You get a written plan in about five business days once payment, intake and access are complete, and you keep it whether or not you build with us.</p>

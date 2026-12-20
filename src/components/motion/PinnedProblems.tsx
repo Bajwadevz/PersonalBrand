@@ -59,7 +59,7 @@ export default function PinnedProblems() {
           <div>
             <p className="kicker">Where AI fits</p>
             <h2 id="handoff-heading">Four places your week goes missing.</h2>
-            <p className="section-lead">Most owners start with one of these.</p>
+            <p className="section-lead">Pick the one that costs you the most time.</p>
             <div className="pin-progress" aria-hidden="true"><span style={{ transform: `scaleX(${(active + 1) / stages.length})` }} /></div>
             <p className="home-pin-count" aria-hidden="true"><span>{String(active + 1).padStart(2, "0")}</span> / {String(stages.length).padStart(2, "0")}</p>
             <Link className="work-link home-pin-more" href="/ai-implementation" data-cta="all-areas" data-cta-placement="home-pin">See all eight areas <span aria-hidden="true">→</span></Link>
