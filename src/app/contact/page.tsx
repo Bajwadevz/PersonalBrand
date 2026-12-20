@@ -14,7 +14,7 @@ import { PHONE, phoneHref } from "@/lib/site-identity";
 import "./contact.css";
 
 const title = "Free 20-minute call about AI in your business";
-const description = "A free 20-minute video call with Shahzaib about one task in your Australian business, and an honest answer on whether AI is worth it. Reply in one business day.";
+const description = "A free 20-minute video call with Shahzaib about one task in your Australian business, and an honest answer on whether AI is worth it.";
 export const metadata = pageMetadata("/contact", title, description);
 
 const agenda = [

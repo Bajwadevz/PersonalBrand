@@ -13,7 +13,7 @@ import "./work.css";
 export const metadata = agencyMeta(
   "/work",
   "AI implementation case studies by business area",
-  "Client case studies grouped by business area: enquiries, sales and CRM, customer calls, admin and reporting. Figures shown only where clients reported them.",
+  "Client case studies grouped by business area: enquiries, sales and CRM, customer calls, admin and reporting. Figures only where clients reported them.",
 );
 
 // The demo items on this page. The legend and the filter count both read this list.
