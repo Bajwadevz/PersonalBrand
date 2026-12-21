@@ -38,7 +38,7 @@ export default function Home() {
         <h1 className="home-h1">{HOME_H1.lines.map(line => <span key={line}><span className="line"><span>{line}</span></span>{" "}</span>)}<span className="line"><span><em>{HOME_H1.em}</em>{HOME_H1.tail}</span></span></h1>
         <p className="lead">We find the task that eats your week, whether that is enquiries, quotes, bookings, invoices, reports or staff questions. Then we build AI into the software you already use and hand it over tested, in accounts you own.</p>
         <div className="hero-cta hero-actions"><CallLink placement="hero" /><SecondaryLink href="/ai-implementation">See what we implement</SecondaryLink></div>
-        <p className="hero-note home-price-line">Free 20-minute call first. Every price is fixed in writing before you start.</p>
+        <p className="hero-note home-price-line">Free 20-minute call first. Audit A$1,000 fixed, builds from A$3,500. Every price is fixed in writing.</p>
         <FounderRow />
       </div>
       <HeroSystemMap />

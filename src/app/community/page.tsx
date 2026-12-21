@@ -17,7 +17,7 @@ export const metadata = pageMetadata(
 const included = [
   ["Today", "The 7 Leaks checklist: seven places enquiries slip through, with a check for each."],
   ["Today", "10 text scripts that book jobs."],
-  ["Today", "A members' chat where you can ask about any part of the business and how to set it up in your own software."],
+  ["Today", "A members' chat where you can ask about using AI and automation in any part of your business and how to set it up in your own software."],
   ["Today", "Answers to your questions within two Australian business days."],
   ["From January 2027", "Build-along breakdowns."],
 ] as const;
@@ -38,12 +38,11 @@ const week = [
 ] as const;
 
 /**
- * FAQ. The cancel and refund answers are Shahzaib's to write, so they are not invented here:
- * an empty answer is not rendered.
- * TODO(Shahzaib): write the exact cancel steps on Whop and the refund rule, then fill in CANCEL_ANSWER and REFUND_ANSWER.
+ * FAQ. Cancel and refund answers approved by Shahzaib on 22 Dec 2026. Never write "no refunds" (ACL).
+ * An empty answer is not rendered.
  */
-const CANCEL_ANSWER = "";
-const REFUND_ANSWER = "";
+const CANCEL_ANSWER = "Cancel in your Whop account at any time. You stop being charged and keep access until the end of the month you have paid for.";
+const REFUND_ANSWER = "Your rights under the Australian Consumer Law always apply. If something is not working, message us and we will sort it out.";
 const faq = ([
   ["Is it done for you?", "No. The community is for owners who want to learn it and set it up themselves. If you want it built and running for you, book the free 20-minute call instead."],
   ["How much time does it take each week?", "There is no set amount and nothing is due each week. You choose which item to work on and when."],
@@ -75,7 +74,7 @@ export default function CommunityPage() {
       <PageHero
         kicker="bajwaa.dev Community"
         title={COMMUNITY_PROMISE}
-        lead="The bajwaa.dev Community is where Australian owners and managers learn to use AI on real work in their own business. The ready-made material starts with enquiries; the members' chat takes questions about any part of the business, answered by Shahzaib, who builds these systems for clients. A$29 a month on Whop, cancel any time."
+        lead="The bajwaa.dev Community is where Australian owners and managers learn to use AI on real work in their own business. The ready-made material starts with enquiries; the members' chat takes questions about using AI and automation in any part of your business, answered by Shahzaib, who builds these systems for clients. A$29 a month on Whop, cancel any time."
         actions={<>
           <CommunityButton placement="community-hero" />
           <SecondaryLink href="#included">See what members get</SecondaryLink>

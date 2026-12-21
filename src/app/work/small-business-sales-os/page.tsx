@@ -12,6 +12,8 @@ export const metadata: Metadata = {
   title: "Small Business Sales OS: US$59 Notion CRM template",
   description: "A Notion CRM for small service businesses. Track every lead, quote and follow-up, and spot deals with no next step. Works on Notion Free. US$59 on Gumroad.",
   alternates: { canonical: "https://bajwaa.dev/work/small-business-sales-os" },
+  // Orphaned in round 2 and hidden from search on 22 Dec 2026 (Shahzaib); still reachable by link.
+  robots: { index: false, follow: true },
   openGraph: {
     title: "Small Business Sales OS | bajwaa.dev",
     description: "A next step for every open deal. Explore a Notion CRM built around the places small businesses lose track of sales.",

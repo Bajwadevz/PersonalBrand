@@ -23,7 +23,7 @@ Every page, post, meta description, FAQ and form uses these words. `npm run chec
 
 - The audit's deliverable is a **written plan**. You keep it either way.
 - "AI implementation" is the service category and URL, not a step name. "AI readiness audit" may describe the audit on its own page (search phrase).
-- Is the audit required? **"Most clients start with the audit. If you can already show us the workflow and name the systems, we quote the build directly."**
+- Is the audit required? **"We usually recommend starting with the audit. If you can already show us the workflow and name the systems, we quote the build directly."**
 - Timings: free call, "we reply within one business day to confirm a time"; audit, "about five business days once payment, intake and access are complete"; build, "usually 2 to 6 weeks".
 
 ## Buttons and links

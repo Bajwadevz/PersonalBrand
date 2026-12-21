@@ -14,7 +14,7 @@ const redirectedPosts = new Set([
 // lastmod comes from real content dates, never hand-typed constants:
 // - fixed pages: src/content/page-dates.json, written by `npm run page-dates` from the git dates of each page's own files;
 // - topic pages: the date their facts were last checked; case studies: their `modified` date; posts: frontmatter `updated`, else `date`.
-// Noindexed pages (/services/websites, the legacy sales tools, the readiness quiz) and redirected ones
+// Noindexed pages (/services/websites, the legacy sales tools, the readiness quiz, /work/small-business-sales-os) and redirected ones
 // (/workflows, /demo, /ai-implementation-os, /services/*) are left out on purpose.
 const fixedPages = pageDates as Record<string, { priority: number; files: string[]; date: string }>;
 

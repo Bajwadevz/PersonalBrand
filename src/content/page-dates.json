@@ -5,7 +5,7 @@
       "src/app/page.tsx",
       "src/components/motion/PinnedProblems.tsx"
     ],
-    "date": "2026-12-20"
+    "date": "2026-12-22"
   },
   "/ai-implementation": {
     "priority": 0.9,
@@ -38,7 +38,7 @@
       "src/app/pricing/page.tsx",
       "src/components/pages/pricing/PricingParts.tsx"
     ],
-    "date": "2026-12-20"
+    "date": "2026-12-22"
   },
   "/work": {
     "priority": 0.8,
@@ -101,7 +101,7 @@
     "files": [
       "src/app/about/page.tsx"
     ],
-    "date": "2026-12-20"
+    "date": "2026-12-22"
   },
   "/contact": {
     "priority": 0.7,
@@ -115,14 +115,7 @@
     "files": [
       "src/app/community/page.tsx"
     ],
-    "date": "2026-12-20"
-  },
-  "/work/small-business-sales-os": {
-    "priority": 0.5,
-    "files": [
-      "src/app/work/small-business-sales-os/page.tsx"
-    ],
-    "date": "2026-12-03"
+    "date": "2026-12-22"
   },
   "/blog": {
     "priority": 0.7,

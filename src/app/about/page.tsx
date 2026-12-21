@@ -48,7 +48,7 @@ const remote = [
 ] as const;
 
 // The software the audience runs and the site connects (footer, ORGANISATION_SENTENCE, integration pages).
-const tools = ["ServiceM8", "simPRO", "Xero", "MYOB", "Cliniko", "HubSpot", "n8n", "Make"];
+const tools = ["ServiceM8", "simPRO", "Xero", "MYOB", "Cliniko", "HubSpot", "Google Workspace", "Microsoft 365", "n8n", "Make"];
 
 // The page is about the founder: ProfilePage points at the Person defined once in layout.tsx.
 const profileJsonLd = {
@@ -137,13 +137,13 @@ export default function Page() {
         <ul className="about-tool-list">
           {tools.map(tool => <li key={tool}>{tool}</li>)}
         </ul>
-        <p className="about-tools-note">The job, practice and accounting software our clients run. No partnership or reseller arrangement with any of them.</p>
+        <p className="about-tools-note">Software we build on and connect. No partnership or reseller arrangement with any of them.</p>
       </section>
 
       <section className="agency-wrap agency-section about-community" aria-labelledby="about-community">
         <p className="kicker">Why there is a community</p>
         <h2 id="about-community" data-reveal>Owners should understand the AI they pay for.</h2>
-        <p className="section-lead" data-reveal>Including mine. The bajwaa.dev Community is where Australian owners and managers learn to use AI in their own business. The ready-made material starts with enquiries, and the members’ chat takes questions about any part of the business, answered by me. A$29 a month. <Link className="underline underline-offset-4" href="/community">See what members get</Link>.</p>
+        <p className="section-lead" data-reveal>Including mine. The bajwaa.dev Community is where Australian owners and managers learn to use AI in their own business. The ready-made material starts with enquiries, and the members’ chat takes questions about using AI and automation in any part of your business, answered by me. A$29 a month. <Link className="underline underline-offset-4" href="/community">See what members get</Link>.</p>
       </section>
 
       {/* The community section above is the second path, so the Closing shows only the ladder card. */}

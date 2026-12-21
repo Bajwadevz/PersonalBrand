@@ -9,12 +9,12 @@ tags: ["Costs", "Getting started"]
 readingTime: "9 min read"
 author: "Shahzaib Bajwa"
 prompt: "How much does AI automation cost for a small business in Australia?"
-answer: "For one workflow, a build with us starts at A$3,500, an automation platform costs about A$30 to A$160 a month plus usage such as SMS, and support is optional from A$490 a month. Before that there is a free 20-minute call and, for most clients, the AI Operations Audit at A$1,000 fixed price. An AI receptionist costs more to run, because every call minute is billed."
+answer: "For one workflow, a build with us starts at A$3,500, an automation platform costs about A$30 to A$160 a month plus usage such as SMS, and support is optional from A$490 a month. Before that there is a free 20-minute call and, usually, the AI Operations Audit at A$1,000 fixed price. An AI receptionist costs more to run, because every call minute is billed."
 area: "general"
 nextStep: "/pricing"
 ---
 
-For an Australian business with 5 to 50 staff, a first AI automation usually means one workflow. A build with us starts at A$3,500, an automation platform costs about A$30 to A$160 a month plus usage such as SMS (see the tables below), and support is optional from A$490 a month. Before that there is a free 20-minute call and, for most clients, the AI Operations Audit at A$1,000 fixed price. An AI receptionist costs more to run, because every call minute is billed.
+For an Australian business with 5 to 50 staff, a first AI automation usually means one workflow. A build with us starts at A$3,500, an automation platform costs about A$30 to A$160 a month plus usage such as SMS (see the tables below), and support is optional from A$490 a month. Before that there is a free 20-minute call and, usually, the AI Operations Audit at A$1,000 fixed price. An AI receptionist costs more to run, because every call minute is billed.
 
 If you searched for AI consultant cost, the same split applies: advice and planning are priced separately from the build. Our [pricing page](/pricing) lists what each stage includes.
 

@@ -7,7 +7,7 @@ import { COMMUNITY_URL, ORGANISATION_ID, SITE_ORIGIN } from "./site-identity";
  * Copy awaiting Shahzaib's approval (round 2 spec, section 9a) is kept in single constants marked
  * APPROVAL, so swapping in an alternate is a one-line change.
  */
-/** APPROVAL 9a.1: round 2 spec 1a, recommended wording. */
+/** APPROVED 22 Dec 2026 (9a.1): round 2 spec 1a, recommended wording. */
 export const CORE_OFFER =
   "We put AI to work in your business one workflow at a time, from enquiries and quotes to bookings, invoices, reports and staff questions, built inside the software you already use and handed over in your name.";
 
@@ -16,14 +16,14 @@ export const BUILD_UNIT = "one workflow in one business area, such as enquiry to
 /** Short form, allowed anywhere. */
 export const BUILD_UNIT_SHORT = "one workflow";
 
-/** APPROVAL 9a.1: the home H1, as its three line-rise lines. The last line's first part is underlined. */
+/** APPROVED 22 Dec 2026 (9a.1): the home H1, as its three line-rise lines. The last line's first part is underlined. */
 export const HOME_H1 = { lines: ["Put AI to work", "in your business,"], em: "one workflow", tail: " at a time." } as const;
 
-/** APPROVAL 9a.3: replaces "Most clients start with the audit" (a recommendation, not a claim about clients). */
+/** APPROVED 22 Dec 2026 (9a.3): replaces "Most clients start with the audit" (a recommendation, not a claim about clients). */
 export const AUDIT_FIRST =
   "We usually recommend starting with the audit. If you can already show us the workflow and name the systems, we quote the build directly.";
 
-/** APPROVAL 9a.10: the community promise (H1 on /community and the Whop headline). */
+/** APPROVED 22 Dec 2026 (9a.10): the community promise (H1 on /community and the Whop headline). */
 export const COMMUNITY_PROMISE = "Learn to use AI in your own business, starting with your enquiries";
 
 /** The niche, named softly in one place (round 2 spec 2c). Rendered by the KnowBest strip. */

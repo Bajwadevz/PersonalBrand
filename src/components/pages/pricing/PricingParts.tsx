@@ -21,7 +21,7 @@ const buildExamples = [
 const compare: [string, string, string][] = [
   ["Who does the work", "We build it in your accounts", "You build it, with guides and answers"],
   ["Price", "From A$3,500 for one workflow", "A$29 a month on Whop"],
-  ["Scope", "One workflow in one business area, across one or two systems", "Ready-made material starts with enquiries; the chat takes any part of the business"],
+  ["Scope", "One workflow in one business area, across one or two systems", "Ready-made material starts with enquiries; the chat takes AI and automation questions from any part of your business"],
   ["Time from you", "A walkthrough, access and testing", "Your own time to set it up"],
   ["Best for", "A task worth paying someone to fix properly", "Owners who want to learn it first, or are not ready for a build"],
 ];
@@ -46,6 +46,7 @@ export function PriceLadder() {
           </li>
         ))}
       </ol>
+      <p className="topic-note">All prices are in Australian dollars. No GST is charged while we are not GST registered.</p>
     </section>
   );
 }
