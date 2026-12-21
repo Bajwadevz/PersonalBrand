@@ -6,6 +6,7 @@ import type { TopicPage, TopicSection } from "@/lib/topic-pages";
 import { headingIds, isExternalHref, plainText, renderInline, TextLink } from "./inline";
 import { hubFor } from "./registry";
 import { communityServiceSchema, ladderServiceSchema, offerSchema } from "@/lib/offers";
+import { isoFromDisplayDate } from "@/lib/display-date";
 import "./topic.css";
 
 const origin = "https://bajwaa.dev";
@@ -45,7 +46,7 @@ export default function TopicPageView({ page, after, secondary, faqInAfter = fal
   const hasFaq = page.faq.length > 0;
 
   const crumbs = [
-    { name: "Home", item: origin },
+    { name: "Home", item: `${origin}/` },
     ...(hub ? [{ name: hub.name, item: origin + hub.path }] : []),
     { name: plainText(page.name), item: url },
   ];
@@ -53,6 +54,19 @@ export default function TopicPageView({ page, after, secondary, faqInAfter = fal
     "@type": "BreadcrumbList",
     itemListElement: crumbs.map((crumb, i) => ({ "@type": "ListItem", position: i + 1, ...crumb })),
   }];
+  // dateModified is the "Facts checked" date printed at the foot of the page, the same date the sitemap uses.
+  const checked = isoFromDisplayDate(page.checked);
+  graph.push({
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: page.title,
+    description: page.description,
+    inLanguage: "en-AU",
+    isPartOf: { "@id": `${origin}/#website` },
+    publisher: { "@id": `${origin}/#organisation` },
+    ...(checked ? { dateModified: checked } : {}),
+  });
   if (page.kind === "pricing") {
     graph.push(ladderServiceSchema(page.path), communityServiceSchema());
   } else {

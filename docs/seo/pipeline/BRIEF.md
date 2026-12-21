@@ -1,9 +1,15 @@
-# Weekly prompt content pipeline: brief
+# Prompt content pipeline: brief
 
 Every scheduled run reads this file first. Change it here to change every future run.
 
+## How the pipeline runs (as of 22 December 2026)
+- **Cloud writer** (Claude Managed Agents, deployment in `~/Documents/BajwaDev/managed-agents`): runs Monday to Thursday at 13:20 PKT. It reads this brief, picks the work, researches, writes, fact checks and runs the gates in its own container. It cannot push to GitHub, so it leaves a git bundle (`run.bundle`) and `PUBLISH.json` (gates result, URLs, summary) in its session outputs.
+- **Mac relay** (`managed-agents/deploy/relay.sh`): runs Monday to Thursday at 14:15 PKT. It downloads the newest run's bundle, rebases it onto `origin/agency-australia` and pushes `agency-australia`. Only when `PUBLISH.json` says the gates passed does it also push `main` (which deploys production) and run IndexNow for the new and changed URLs. It never force-pushes, and a run it has already handled is skipped.
+- **Monday task** (on the Mac): measures first, then feeds the prompt bank. It reads Search Console (including the Generative AI report), Bing Webmaster Tools and the AEO tracker, adds new prompts with demand data, and marks pages weak when they lose citations or sit at positions 8 to 30.
+- **Daily indexing task**: works through `index-queue.md`.
+
 ## What the pipeline is for
-bajwaa.dev is Shahzaib Bajwa's remote AI implementation and automation service for Australian small businesses (trades, home services, clinics, builders; 5 to 50 staff). People now ask Google's AI Mode and AI assistants full questions, about 3 times longer than a normal search (Google, 19 May 2026). Each week the pipeline finds the real questions owners ask, makes sure each one has exactly one page on the site that answers it well, and gets that page indexed.
+bajwaa.dev is Shahzaib Bajwa's remote AI implementation and automation service for Australian small businesses (trades, home services, clinics, builders; 5 to 50 staff). People now ask Google's AI Mode and AI assistants full questions, about 3 times longer than a normal search (Google, 19 May 2026). Each run the pipeline finds the real questions owners ask, makes sure each one has exactly one page on the site that answers it well, and gets that page indexed.
 
 There is no Google algorithm update that rewards long queries as such. The change is in how people search. Write for the question, not for a keyword.
 
@@ -28,7 +34,18 @@ There is no Google algorithm update that rewards long queries as such. The chang
 9. Never change an existing slug. Never bump `updated` without a real change.
 10. At most 2 new pages and 2 upgrades per run.
 
-## Steps for each weekly run
+## What Google says not to do (Google Search Central, checked 22 December 2026)
+AI Overviews and AI Mode use normal Search ranking. There is no separate "AEO" trick. Source: `~/Documents/BajwaDev/research/aeo-2026-12/01-google-sources.md`.
+- No llms.txt and no AI-only markup. Google Search does not use them.
+- Do not split pages into small chunks for AI. Google says there is no ideal page length.
+- Do not write just for generative AI search, and do not chase long-tail variants of the same question.
+- Do not bump a date unless the content really changed.
+- Do not mass-produce templated pages, city pages included. That is scaled content abuse. Deepen or merge the existing city and industry pages before adding any new one.
+- Do not try to manipulate AI answers. Google's spam policy covers it.
+- Do not mark up content readers cannot see, and add no self-serving review markup. Structured data must match the visible page.
+- Do not use `nosnippet`, a restrictive `max-snippet` or `noindex` on pages we want cited (rule 8 legal pages excepted).
+
+## Steps for each run
 1. **Read** this brief, the writer brief, the style guide, the last 4 blocks of LOG.md and the prompt bank.
 2. **Refresh the prompt bank** (researcher subagent):
    - Search Console through Claude in Chrome (profile shahzebahmed1000@gmail.com; select_browser in the same message as every browser action; read only): last 28 days, queries with 6 or more words (regex `^(\S+\s+){5,}\S+$`), all countries and Australia.
@@ -47,7 +64,7 @@ There is no Google algorithm update that rewards long queries as such. The chang
    - `grep -rnP "\x{2014}|\x{2013}" src/content docs/seo/pipeline` prints nothing (em and en dashes, written as code points so this file passes its own check).
    - The fact checker found no unsupported claim left in.
    - Each new prompt is owned by exactly one page in the bank.
-8. **Publish:** commit on `agency-australia` (message ending with the line "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"), push it, then merge into `main` and push. Wait for the deploy (Vercel connector or curl), confirm each new and changed URL returns 200 on https://bajwaa.dev, run `npm run indexnow`, add the URLs to `index-queue.md`. If any gate failed: push `agency-australia` only and explain in the report.
+8. **Publish:** commit on `agency-australia` (message ending with the line "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"). In the cloud writer, write the bundle and `PUBLISH.json` and stop; the Mac relay pushes `agency-australia`, and `main` only when the gates passed. A run on the Mac pushes `agency-australia`, then merges into `main` and pushes, then waits for the deploy (Vercel connector or curl), confirms each new and changed URL returns 200 on https://bajwaa.dev, runs `npm run indexnow` and adds the URLs to `index-queue.md`. If any gate failed: push `agency-australia` only and explain in the report.
 9. **Log** a block in LOG.md: date, prompts added to the bank, pages published or upgraded (URL and prompt), gates, anything held for Shahzaib.
 10. **Report** in under 150 words.
 

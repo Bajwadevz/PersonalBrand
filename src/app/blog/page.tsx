@@ -48,7 +48,7 @@ export default function BlogPage() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://bajwaa.dev" },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://bajwaa.dev/" },
       { "@type": "ListItem", position: 2, name: "Insights", item: "https://bajwaa.dev/blog" },
     ],
   };

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { agencyEmail, callbackLimits, cleanPhone } from "@/lib/discovery";
-import { firstCampaign, funnelEvent } from "@/lib/funnel-events";
+import { firstCampaign, leadSource, funnelEvent } from "@/lib/funnel-events";
 import "@/app/contact/contact.css";
 
 const messages: Record<string, string> = {
@@ -51,6 +51,9 @@ export default function CallbackForm({ placement, initialState = "" }: { placeme
     const fields = new URLSearchParams();
     for (const [key, value] of data) fields.append(key, String(value));
     for (const [key, value] of Object.entries(firstCampaign())) fields.set(key, value);
+    const source = leadSource();
+    if (source.from_cta) fields.set("from_cta", source.from_cta);
+    if (source.from_page) fields.set("from_page", source.from_page);
     try {
       const response = await fetch("/api/leads?kind=callback", { method: "POST", headers: { Accept: "application/json" }, body: fields });
       const result = await response.json();

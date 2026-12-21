@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
 import { anyTimeLabel, anyTimeValue, callbackLimits, campaignKeys, cleanPhone, heardFromLabel, heardFromOptions, teamSizes } from "./discovery";
-import { firstTouchValue } from "./first-touch";
+import { firstTouchValue, pathValue } from "./first-touch";
 import { callTimeLabel, callTimeValues, callTimeZones, frequencies, maxCallTimes, systemOptions, timeZoneLabel } from "./scheduling";
 
 export function intakeConfig() {
@@ -47,6 +47,15 @@ export const preferredTimeLabel = (value: string) => value === anyTimeValue ? an
  * Discovery-call request. Required: name, email, the task, consent and either 1 to 3 call windows
  * or "any time this week". Company, region, team size and the rest are optional.
  */
+/**
+ * The CTA and page that brought the visitor to the form in this session (labels only, never form content),
+ * so each saved enquiry records which page and button led to it without needing paid analytics.
+ */
+function leadPath(read: (name: string) => string) {
+  const cta = read("from_cta");
+  return { from_cta: /^[a-z0-9_-]{1,60}$/i.test(cta) ? cta : "", from_page: pathValue(read("from_page")) };
+}
+
 export function validateLead(data: FormData) {
   const read = (name: string) => String(data.get(name) ?? "").trim();
   const name = read("name");
@@ -86,7 +95,7 @@ export function validateLead(data: FormData) {
       if (!["http:", "https:"].includes(parsed.protocol) || parsed.username || parsed.password) return null;
     } catch { return null; }
   }
-  const campaign = Object.fromEntries(campaignKeys.map(key => [key, firstTouchValue(key, read(key))]));
+  const campaign: Record<string, string> = { ...Object.fromEntries(campaignKeys.map(key => [key, firstTouchValue(key, read(key))])), ...leadPath(read) };
   // Store requested times in week order, whatever order they were ticked in.
   const preferredTimes = anyTime ? times : callTimeValues.filter(time => times.includes(time));
   return {
@@ -114,7 +123,7 @@ export function validateCallback(data: FormData) {
     email.length > callbackLimits.email || (email !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ||
     need.length < needMin || need.length > needMax || read("consent") !== "yes" || read("fax");
   if (invalid) return null;
-  const campaign = Object.fromEntries(campaignKeys.map(key => [key, firstTouchValue(key, read(key))]));
+  const campaign: Record<string, string> = { ...Object.fromEntries(campaignKeys.map(key => [key, firstTouchValue(key, read(key))])), ...leadPath(read) };
   return { kind: "callback" as const, name, phone, email, problem: need, campaign, consent: "callback-v1" };
 }
 

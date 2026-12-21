@@ -10,7 +10,7 @@ import BookingOptions from "@/components/inbound/BookingOptions";
 import { agencyEmail } from "@/lib/discovery";
 import { calendarEmbed, calendarLink } from "@/lib/lead-intake";
 import { decodeCallReceipt } from "@/lib/scheduling";
-import { PHONE, phoneHref } from "@/lib/site-identity";
+import { ORGANISATION_ID, PHONE, phoneHref, SITE_ORIGIN } from "@/lib/site-identity";
 import "./contact.css";
 
 const title = "Free 20-minute call about AI in your business";
@@ -23,6 +23,30 @@ const agenda = [
   ["Is AI worth it here?", "An honest yes or no."],
   ["The next step", "If it is worth fixing, what the A$1,000 audit would cover."],
 ] as const;
+
+// ContactPage and its breadcrumb. No dateModified: the page shows no date.
+const contactJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
+        { "@type": "ListItem", position: 2, name: "Free 20-minute call", item: `${SITE_ORIGIN}/contact` },
+      ],
+    },
+    {
+      "@type": "ContactPage",
+      "@id": `${SITE_ORIGIN}/contact#webpage`,
+      url: `${SITE_ORIGIN}/contact`,
+      name: title,
+      description,
+      inLanguage: "en-AU",
+      isPartOf: { "@id": `${SITE_ORIGIN}/#website` },
+      about: { "@id": ORGANISATION_ID },
+    },
+  ],
+};
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ status?: string; request?: string }> }) {
   const { status, request: kind } = await searchParams;
@@ -44,6 +68,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
     : ["Send your request.", "Shahzaib replies within one business day to confirm a time.", "Twenty minutes on video."];
 
   return <div className="agency contact-page">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd).replace(/</g, "\\u003c") }} />
     <PageHero
       kicker="Free 20-minute call"
       title={<>Bring us one task that <em>eats your week.</em></>}

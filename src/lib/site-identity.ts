@@ -69,10 +69,13 @@ export const ORGANISATION_SAME_AS: string[] = [
 ];
 
 /**
- * Profiles that describe the founder. LinkedIn is left out on purpose: it is Shahzaib's personal,
- * career-safe profile and no bajwaa.dev surface links to it (brand strategy, decision D2).
+ * Profiles that describe the founder: his @bajwaadev accounts and GitHub. LinkedIn is left out on purpose:
+ * it is Shahzaib's personal, career-safe profile and no bajwaa.dev surface links to it (brand strategy, decision D2).
  */
 export const PERSON_SAME_AS: string[] = [
+  SOCIAL_LINKS.instagram,
+  SOCIAL_LINKS.youtube,
+  SOCIAL_LINKS.x,
   SOCIAL_LINKS.github,
 ];
 
