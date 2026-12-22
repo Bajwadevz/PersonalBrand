@@ -29,7 +29,7 @@
       "src/app/how-it-works/page.tsx",
       "src/components/pages/process/ProcessTimeline.tsx"
     ],
-    "date": "2026-12-20"
+    "date": "2026-12-22"
   },
   "/pricing": {
     "priority": 0.8,
@@ -45,7 +45,7 @@
     "files": [
       "src/app/work/page.tsx"
     ],
-    "date": "2026-12-20"
+    "date": "2026-12-22"
   },
   "/ai-implementation-perth": {
     "priority": 0.8,
@@ -108,7 +108,7 @@
     "files": [
       "src/app/contact/page.tsx"
     ],
-    "date": "2026-12-20"
+    "date": "2026-12-22"
   },
   "/community": {
     "priority": 0.7,
@@ -123,14 +123,14 @@
       "src/app/blog/page.tsx",
       "src/app/blog/BlogClient.tsx"
     ],
-    "date": "2026-12-20"
+    "date": "2026-12-22"
   },
   "/tools": {
     "priority": 0.4,
     "files": [
       "src/app/tools/page.tsx"
     ],
-    "date": "2026-12-20"
+    "date": "2026-12-22"
   },
   "/tools/scorecard": {
     "priority": 0.6,
@@ -139,7 +139,7 @@
       "src/components/pages/scorecard/ScorecardClient.tsx",
       "src/lib/scorecard.ts"
     ],
-    "date": "2026-12-20"
+    "date": "2026-12-22"
   },
   "/tools/missed-call-calculator": {
     "priority": 0.6,
@@ -147,7 +147,7 @@
       "src/app/tools/missed-call-calculator/page.tsx",
       "src/app/tools/missed-call-calculator/MissedCallCalculator.tsx"
     ],
-    "date": "2026-12-05"
+    "date": "2026-12-22"
   },
   "/tools/roi-calculator": {
     "priority": 0.3,
@@ -155,7 +155,7 @@
       "src/app/tools/roi-calculator/page.tsx",
       "src/app/tools/roi-calculator/ROICalculatorClient.tsx"
     ],
-    "date": "2026-12-20"
+    "date": "2026-12-22"
   },
   "/industries": {
     "priority": 0.7,
