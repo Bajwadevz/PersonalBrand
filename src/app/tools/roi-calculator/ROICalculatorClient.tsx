@@ -76,7 +76,7 @@ export default function ROICalculatorClient() {
                                 min="1"
                                 value={teamSize}
                                 onChange={(e) => { markUsed(e.target.value); setTeamSize(Number(e.target.value) || 0); }}
-                                className="border border-gray-200 bg-[#F8FAFC] rounded-lg px-4 py-3 text-[#0F172A] font-medium focus:outline-none focus:border-[#0B2545] focus:ring-1 focus:ring-[#0B2545] transition-colors"
+                                className="border border-gray-200 bg-[#F8FAFC] rounded-lg px-4 py-3 text-[#0F172A] font-medium focus:outline-none focus:border-[#0B2545] focus-visible:ring-2 focus-visible:ring-[#0B2545] focus-visible:ring-offset-2 transition-colors"
                             />
                         </div>
 
@@ -86,13 +86,13 @@ export default function ROICalculatorClient() {
                                 Average hourly rate
                             </label>
                             <div className="relative">
-                                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-medium">$</span>
+                                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-medium">A$</span>
                                 <input
                                     type="number"
                                     min="1"
                                     value={hourlyRate}
                                     onChange={(e) => { markUsed(e.target.value); setHourlyRate(Number(e.target.value) || 0); }}
-                                    className="border border-gray-200 bg-[#F8FAFC] rounded-lg pl-8 pr-4 py-3 w-full text-[#0F172A] font-medium focus:outline-none focus:border-[#0B2545] focus:ring-1 focus:ring-[#0B2545] transition-colors"
+                                    className="border border-gray-200 bg-[#F8FAFC] rounded-lg pl-11 pr-4 py-3 w-full text-[#0F172A] font-medium focus:outline-none focus:border-[#0B2545] focus-visible:ring-2 focus-visible:ring-[#0B2545] focus-visible:ring-offset-2 transition-colors"
                                 />
                             </div>
                         </div>
@@ -111,7 +111,7 @@ export default function ROICalculatorClient() {
                                 max="40"
                                 value={manualHoursPerWeek}
                                 onChange={(e) => { markUsed(e.target.value); setManualHoursPerWeek(Number(e.target.value)); }}
-                                className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#0B2545]"
+                                className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#0B2545] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2545] focus-visible:ring-offset-4"
                             />
                         </div>
 
@@ -123,7 +123,7 @@ export default function ROICalculatorClient() {
                             <select
                                 value={selectedTypeIdx}
                                 onChange={(e) => { markUsed(e.target.value); setSelectedTypeIdx(Number(e.target.value)); }}
-                                className="border border-gray-200 bg-[#F8FAFC] rounded-lg px-4 py-3 text-[#0F172A] font-medium focus:outline-none focus:border-[#0B2545] focus:ring-1 focus:ring-[#0B2545] transition-colors appearance-none"
+                                className="border border-gray-200 bg-[#F8FAFC] rounded-lg px-4 py-3 text-[#0F172A] font-medium focus:outline-none focus:border-[#0B2545] focus-visible:ring-2 focus-visible:ring-[#0B2545] focus-visible:ring-offset-2 transition-colors appearance-none"
                             >
                                 {automationTypes.map((type, idx) => (
                                     <option key={idx} value={idx}>
@@ -140,13 +140,13 @@ export default function ROICalculatorClient() {
                                 <span className="text-gray-400 text-xs normal-case tracking-normal self-end">Tools + setup</span>
                             </label>
                             <div className="relative">
-                                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-medium">$</span>
+                                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-medium">A$</span>
                                 <input
                                     type="number"
                                     min="0"
                                     value={monthlyToolCost}
                                     onChange={(e) => { markUsed(e.target.value); setMonthlyToolCost(Number(e.target.value) || 0); }}
-                                    className="border border-gray-200 bg-[#F8FAFC] rounded-lg pl-8 pr-4 py-3 w-full text-[#0F172A] font-medium focus:outline-none focus:border-[#0B2545] focus:ring-1 focus:ring-[#0B2545] transition-colors"
+                                    className="border border-gray-200 bg-[#F8FAFC] rounded-lg pl-11 pr-4 py-3 w-full text-[#0F172A] font-medium focus:outline-none focus:border-[#0B2545] focus-visible:ring-2 focus-visible:ring-[#0B2545] focus-visible:ring-offset-2 transition-colors"
                                 />
                             </div>
                         </div>
@@ -180,7 +180,7 @@ export default function ROICalculatorClient() {
                                     Monthly Value
                                 </span>
                                 <span className="text-2xl font-bold text-emerald-400">
-                                    ${Math.round(monthlyValueRecovered).toLocaleString()}
+                                    A${Math.round(monthlyValueRecovered).toLocaleString()}
                                 </span>
                             </div>
                         </div>
@@ -190,7 +190,7 @@ export default function ROICalculatorClient() {
                                 Annual ROI (Net after tools)
                             </span>
                             <span className="text-4xl font-bold text-white">
-                                ${Math.round(annualROI).toLocaleString()}
+                                A${Math.round(annualROI).toLocaleString()}
                             </span>
                         </div>
 
@@ -199,8 +199,8 @@ export default function ROICalculatorClient() {
                             <div className="inline-flex items-center rounded-xl bg-emerald-500/10 border border-emerald-500/20 p-4 w-full">
                                 <div className="h-2 w-2 rounded-full bg-emerald-500 mr-3 shrink-0"></div>
                                 <p className="text-emerald-100 text-sm font-medium leading-tight">
-                                    Payback in {formattedPayback} {paybackMonths === 1 ? 'month' : 'months'}.
-                                    Every $1 of tool cost returns ${formattedReturn} in recovered time.
+                                    {paybackMonths < 1 ? 'Payback in under a month. ' : `Payback in ${formattedPayback} ${formattedPayback === '1.0' ? 'month' : 'months'}. `}
+                                    Every A$1 of tool cost returns A${formattedReturn} in recovered time.
                                 </p>
                             </div>
                         </div>

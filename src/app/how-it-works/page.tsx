@@ -3,12 +3,13 @@ import { agencyMeta, CallLink, Closing, PageHero, SecondaryLink } from "@/compon
 import EngagementGantt from "@/components/pages/process/EngagementGantt";
 import ProcessTimeline from "@/components/pages/process/ProcessTimeline";
 import { ladderServiceSchema } from "@/lib/offers";
+import { SITE_ORIGIN } from "@/lib/site-identity";
 import "./how-it-works.css";
 
 export const metadata = agencyMeta(
   "/how-it-works",
   "How it works: free call, plan, then the build",
-  "A free 20-minute call, an A$1,000 audit with a written plan, a build from A$3,500 for one workflow, support from A$490 a month. Stop after any step.",
+  "A free 20-minute call, a A$1,000 audit with a written plan, a build from A$3,500 for one workflow, support from A$490 a month. Stop after any step.",
 );
 
 const covered = [
@@ -29,7 +30,19 @@ const example = [
   ["04 · Support", "It keeps running", "If a supplier changes its invoice layout or Xero changes a field, support catches it, fixes it and replays the invoices that failed."],
 ] as const;
 
-const jsonLd = { "@context": "https://schema.org", "@graph": [ladderServiceSchema("/how-it-works")] };
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
+        { "@type": "ListItem", position: 2, name: "How it works", item: `${SITE_ORIGIN}/how-it-works` },
+      ],
+    },
+    ladderServiceSchema("/how-it-works"),
+  ],
+};
 
 export default function HowItWorks() {
   return (
