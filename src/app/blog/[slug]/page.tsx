@@ -43,6 +43,11 @@ const markdownComponents: Components = {
     h3: ({ node, ...props }) => (void node, <h3 className="text-xl font-semibold mt-8 mb-3 tracking-tight" {...props} />),
 };
 
+/** The post's own image under /public when its frontmatter names one that exists, else the site Open Graph image. */
+function postImage(ogImage?: string) {
+    return ogImage?.startsWith("/") && existsSync(join(process.cwd(), "public", ogImage)) ? ogImage : "https://bajwaa.dev/opengraph-image";
+}
+
 type Props = {
     params: Promise<{
         slug: string;
@@ -57,9 +62,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
         return notFound();
     }
 
-    const socialImage = post.og_image?.startsWith("/") && existsSync(join(process.cwd(), "public", post.og_image))
-        ? post.og_image
-        : "https://bajwaa.dev/opengraph-image";
+    const socialImage = postImage(post.og_image);
 
     return {
         title: post.seoTitle || post.title,
@@ -128,7 +131,7 @@ export default async function BlogPost(props: Props) {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://bajwaa.dev" },
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://bajwaa.dev/" },
             { "@type": "ListItem", position: 2, name: "Insights", item: "https://bajwaa.dev/blog" },
             { "@type": "ListItem", position: 3, name: post.title, item: url },
         ],
@@ -148,7 +151,8 @@ export default async function BlogPost(props: Props) {
         },
         datePublished: post.date,
         dateModified: post.updated || post.date,
-        image: "https://bajwaa.dev/opengraph-image",
+        // The post's own image when it has one, else the site image (the same one its Open Graph tags use).
+        image: new URL(postImage(post.og_image), "https://bajwaa.dev").href,
         description: post.excerpt
     };
 

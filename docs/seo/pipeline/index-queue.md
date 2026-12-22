@@ -6,6 +6,7 @@ The daily indexing task works through this list from the top. For each URL: curl
 
 | URL | Added | Why |
 | --- | --- | --- |
+| https://bajwaa.dev/blog/hipages-leads-follow-up | 2026-12-22 | cloud SEO run |
 | https://bajwaa.dev/blog/automate-google-review-requests | 2026-12-20 | new post (P034) |
 | https://bajwaa.dev/blog/christmas-january-call-cover-australia | 2026-12-20 | round 3 new page; no result recorded since 3 Dec (seasonal, do first) |
 | https://bajwaa.dev/integrations/myob | 2026-12-20 | round 3 new page; no result recorded since 3 Dec |

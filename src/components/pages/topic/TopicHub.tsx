@@ -55,7 +55,7 @@ export default function TopicHub({ kind, h1, lead, heading, intro, note, empty, 
     "@graph": [{
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: origin },
+        { "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
         { "@type": "ListItem", position: 2, name: hub.name, item: origin + hub.path },
       ],
     }],

@@ -26,7 +26,7 @@ export default function ExampleBuildPage({ build }: { build: ExampleBuild }) {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: origin },
+          { "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
           { "@type": "ListItem", position: 2, name: "Work", item: `${origin}/work` },
           { "@type": "ListItem", position: 3, name: build.shortTitle, item: url },
         ],

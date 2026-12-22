@@ -51,7 +51,7 @@ export default async function CaseStudyPage({ params }: Params) {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: origin },
+          { "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
           { "@type": "ListItem", position: 2, name: "Work", item: `${origin}/work` },
           { "@type": "ListItem", position: 3, name: study.shortTitle, item: url },
         ],

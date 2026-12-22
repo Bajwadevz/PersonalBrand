@@ -59,7 +59,7 @@ const jsonLd = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
         { "@type": "ListItem", position: 2, name: "Community", item: `${SITE_ORIGIN}/community` },
       ],
     },

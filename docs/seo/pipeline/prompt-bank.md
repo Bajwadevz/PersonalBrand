@@ -2,7 +2,7 @@
 
 This is the list of real questions that owners of Australian trade, home service and clinic businesses (5 to 50 staff) ask Google, AI Mode and AI assistants, and the one bajwaa.dev page that should answer each.
 Content and AI visibility runs use it to pick the next page to write or fix, to check that no two pages chase the same prompt, and to re-test prompts after each publish.
-Last updated 2026-12-20 (statuses re-checked against the live pages in the repo; no new Search Console data since 3 December).
+Last updated 2026-12-22 (P032 now owned by /blog/hipages-leads-follow-up; P102 held because a ChatGPT and customer data page is a privacy topic that needs Shahzaib's sign-off; no new Search Console data since 3 December).
 
 ## The bank
 
@@ -43,7 +43,7 @@ Status: owned means a live or in-progress page answers the prompt directly. Weak
 | P029 | How can an electrician deal with urgent after-hours fault calls without answering every one? | Do | Industry | web: https://www.sophiie.ai/news/how-can-electricians-respond-better-for-urgent-calls | /industries/electricians | weak | Mar 2027 |
 | P030 | AI lead follow up for service businesses Australia | Decide | Leads and follow-up | panel #23 | /solutions/lead-follow-up | owned | |
 | P031 | How fast should I reply to a new enquiry or a hipages lead before it goes cold? | Explore | Leads and follow-up | question bank Q28; web: https://www.mitre10.com.au/insite/5-ways-to-drum-up-new-business/; web: https://www.checkatrade.com/blog/trade/how-quickly-respond-leads-before-they-go-cold | /blog/speed-to-lead-2026-service-businesses | owned | |
-| P032 | Are hipages leads worth paying for, and how do I respond fast enough to win them? | Decide | Leads and follow-up | forum: https://choice.community/t/hipages-experiences/26709 | none | none | Jan 2027 |
+| P032 | Are hipages leads worth paying for, and how do I respond fast enough to win them? | Decide | Leads and follow-up | forum: https://choice.community/t/hipages-experiences/26709 | /blog/hipages-leads-follow-up | owned | Dec 2026 |
 | P033 | How do I auto-reply to every website enquiry and get the job booked without me on the phone? | Do | Leads and follow-up | question bank Q27 | /solutions/lead-follow-up | owned | |
 | P034 | How do I automatically ask for a Google review after each job? | Do | Leads and follow-up | web: https://support.servicem8.com/help-center/servicem8-add-ons/automation/customer-feedback-automation; web: https://zapier.com/apps/servicem8/integrations/word-of-mouth-pro/255711368/send-word-of-mouth-pro-review-requests-when-new-jobs-are-completed-in-servicem8 | /blog/automate-google-review-requests | owned | Dec 2026 |
 | P035 | How do I stop automated follow-ups once the customer replies? | Do | Leads and follow-up | forum: https://community.getjobber.com/discussions/marketing-forum/automation/15205 | /blog/quote-follow-up-automation-tradies | owned | |
@@ -165,23 +165,22 @@ Status: owned means a live or in-progress page answers the prompt directly. Weak
 
 ## Next up
 
-The 11 best "none" prompts (P034 left on 20 December: /blog/automate-google-review-requests owns it), Decide and Do first, then by seasonal month, then by likely demand.
+The 10 best "none" prompts (P034 left on 20 December: /blog/automate-google-review-requests owns it; P032 left on 22 December: /blog/hipages-leads-follow-up owns it), Decide and Do first, then by seasonal month, then by likely demand.
 
 | Rank | ID | Prompt | Suggested slug | Page type | Month | Also covers |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | P102 | Is it safe to put customer data into ChatGPT? | is-chatgpt-safe-for-customer-data | Blog post | Jan 2027 | P104 in part |
-| 2 | P032 | Are hipages leads worth paying for, and how do I respond fast enough to win them? | hipages-leads-follow-up | Blog post | Jan 2027 | |
-| 3 | P042 | How do I chase unpaid invoices automatically in Xero? | chase-unpaid-invoices-xero-myob | Blog post (backlog) | Feb 2027 | P043, P044, P046, P047 |
-| 4 | P072 | How do I connect Claude or ChatGPT to Xero or HubSpot safely? | connect-claude-chatgpt-xero-hubspot | Blog post | Feb 2027 | |
-| 5 | P071 | Cliniko vs Halaxy vs Splose vs Zanda for a small allied health clinic | cliniko-vs-halaxy-vs-splose-vs-zanda | Blog post (backlog) | Feb 2027 | P025 lift |
-| 6 | P080 | Virtual assistant, office manager or automation for tradie admin: what does each cost per week? | tradie-admin-va-vs-automation | Blog post (backlog) | Mar 2027 | P081 |
-| 7 | P037 | GoHighLevel or HubSpot for a trade business: which CRM should I use? | gohighlevel-vs-hubspot-trades | Blog post | Mar 2027 | |
-| 8 | P052 | Can AI write a quote from photos of the job? | ai-quotes-from-photos | Blog post | Jan 2027 | |
-| 9 | P092 | Are there AI or digital grants for small business in my state in 2027? | ai-grants-small-business-australia | Blog post (backlog grants refresh; see P091 note) | Feb 2027 | P091, P117 |
-| 10 | P104 | Where is my call and customer data stored, and does it leave Australia? | where-is-my-ai-data-stored | Blog post | Feb 2027 | P066 links in |
-| 11 | P069 | Does Tradify have an API, and can it connect to my CRM and website forms? | tradify | Integration page (/integrations/tradify), before the March job software peak | Mar 2027 | P070 suggests /integrations/fergus next |
+| 2 | P042 | How do I chase unpaid invoices automatically in Xero? | chase-unpaid-invoices-xero-myob | Blog post (backlog) | Feb 2027 | P043, P044, P046, P047 |
+| 3 | P072 | How do I connect Claude or ChatGPT to Xero or HubSpot safely? | connect-claude-chatgpt-xero-hubspot | Blog post | Feb 2027 | |
+| 4 | P071 | Cliniko vs Halaxy vs Splose vs Zanda for a small allied health clinic | cliniko-vs-halaxy-vs-splose-vs-zanda | Blog post (backlog) | Feb 2027 | P025 lift |
+| 5 | P080 | Virtual assistant, office manager or automation for tradie admin: what does each cost per week? | tradie-admin-va-vs-automation | Blog post (backlog) | Mar 2027 | P081 |
+| 6 | P037 | GoHighLevel or HubSpot for a trade business: which CRM should I use? | gohighlevel-vs-hubspot-trades | Blog post | Mar 2027 | |
+| 7 | P052 | Can AI write a quote from photos of the job? | ai-quotes-from-photos | Blog post | Jan 2027 | |
+| 8 | P092 | Are there AI or digital grants for small business in my state in 2027? | ai-grants-small-business-australia | Blog post (backlog grants refresh; see P091 note) | Feb 2027 | P091, P117 |
+| 9 | P104 | Where is my call and customer data stored, and does it leave Australia? | where-is-my-ai-data-stored | Blog post | Feb 2027 | P066 links in |
+| 10 | P069 | Does Tradify have an API, and can it connect to my CRM and website forms? | tradify | Integration page (/integrations/tradify), before the March job software peak | Mar 2027 | P070 suggests /integrations/fergus next |
 
-Not in the 11 but worth fixing first because they are cheaper than new pages: remove `noindex` from the call recording and Privacy Act posts (P097 to P101) before 10 December, if the owner agrees the reason for noindexing no longer holds.
+Not in the 10 but worth fixing first because they are cheaper than new pages: remove `noindex` from the call recording and Privacy Act posts (P097 to P101) before 10 December, if the owner agrees the reason for noindexing no longer holds.
 
 ## Cannibalisation watch
 
