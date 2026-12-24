@@ -6,12 +6,12 @@ import { FounderPhoto } from "./brand/Founder";
 import { AREAS, areaHref } from "@/lib/areas";
 import { COMMUNITY_URL, ORGANISATION_SENTENCE, PHONE, SOCIAL_LINKS, phoneHref } from "@/lib/site-identity";
 
-// Round 2 (20 December 2026): four groups by intent (spec 4b). "What we do" lists the eight areas from
+// Offer reset (25 December 2026): the core offer first, then learning. "Other work" lists the eight areas from
 // src/lib/areas.ts, so the solution pages keep their footer presence through the hub anchors.
 const groups: [string, [string, string][]][] = [
-  ["What we do", [["All areas", "/ai-implementation"], ...AREAS.map(area => [area.short, areaHref(area.key)] as [string, string])]],
-  ["Have it built", [["How it works", "/how-it-works"], ["Pricing", "/pricing"], ["AI Operations Audit", "/ai-operations-audit"], ["Work", "/work"], ["Contact", "/contact"]]],
-  ["Learn it yourself", [["Community", "/community"], ["Guides", "/blog"], ["Free tools", "/tools"], ["Enquiry Leak Scorecard", "/tools/scorecard"]]],
+  ["Enquiry and quote follow-up", [["How it works", "/how-it-works"], ["Pricing", "/pricing"], ["Work", "/work"], ["Contact", "/contact"]]],
+  ["Learn it yourself", [["Learn", "/community"], ["Guides", "/blog"], ["Free tools", "/tools"], ["Enquiry Leak Scorecard", "/tools/scorecard"]]],
+  ["Other work", [["All areas", "/ai-implementation"], ...AREAS.map(area => [area.short, areaHref(area.key)] as [string, string]), ["AI Operations Audit", "/ai-operations-audit"]]],
   ["bajwaa.dev", [["About", "/about"], ["Privacy", "/privacy"], ["Terms", "/terms"]]],
 ];
 // One line each. Delivered remotely: the city links go to city pages, not offices. The line labels link to the hubs.

@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { SecondaryLink } from "@/components/Agency";
 import TopicPageView from "@/components/pages/topic/TopicPageView";
 import { getPricingPage } from "@/components/pages/topic/registry";
-import { AuditAndFaq, BuildExamples, BuildVsCommunity, PriceLadder } from "@/components/pages/pricing/PricingParts";
+import { IncludedAndFaq, PricePath, RunningAndOther } from "@/components/pages/pricing/PricingParts";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export function generateMetadata() {
@@ -11,8 +11,8 @@ export function generateMetadata() {
   return pageMetadata(page.path, page.title, page.description);
 }
 
-// Round 2 spec 5.3: short answer, ladder, audit card with the FAQ beside it, build examples, build vs community,
-// then the price drivers, running costs and payment terms from src/content/pages/pricing.ts.
+// Offer reset (25 December 2026): short answer, the four-step path, what setup includes with the FAQ beside it,
+// the monthly choice, then other work, running costs and payment terms from src/content/pages/pricing.ts.
 export default function PricingPage() {
   const page = getPricingPage();
   if (!page) notFound();
@@ -22,10 +22,9 @@ export default function PricingPage() {
       faqInAfter
       secondary={<SecondaryLink href="/how-it-works">What happens after you pay</SecondaryLink>}
       after={<>
-        <PriceLadder />
-        <AuditAndFaq faq={page.faq} />
-        <BuildExamples />
-        <BuildVsCommunity />
+        <PricePath />
+        <IncludedAndFaq faq={page.faq} />
+        <RunningAndOther />
       </>}
     />
   );

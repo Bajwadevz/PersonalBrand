@@ -8,14 +8,14 @@ import "./how-it-works.css";
 
 export const metadata = agencyMeta(
   "/how-it-works",
-  "How it works: free call, plan, then the build",
-  "A free 20-minute call, a A$1,000 audit with a written plan, a build from A$3,500 for one workflow, support from A$490 a month. Stop after any step.",
+  "How it works: free call, setup, then we run it",
+  "A free 20-minute call, setup for A$3,500 fixed, planned over three weeks, the first 30 days included, then A$490 a month if we keep running it.",
 );
 
 const covered = [
-  "Monitoring of the workflows named in your agreement",
-  "Responding to failures and replaying failed tasks",
+  "A weekly check that enquiries were acknowledged and follow-ups went out",
   "Fixes when a connected tool changes its fields, limits or API",
+  "Your weekly open-quote list, and one small improvement a month",
 ];
 const notCovered = [
   "New workflows or integrations (quoted as a change)",
@@ -24,10 +24,10 @@ const notCovered = [
 ];
 
 const example = [
-  ["01 · Free call", "The task is named", "The office manager types every supplier invoice from email into Xero by hand, a few hours each week. On the call we agree it is worth looking at."],
-  ["02 · Audit", "The plan is written", "We map how invoices arrive, which suppliers send which layout and who approves them, then cost a first build in a written plan."],
-  ["03 · Build", "One workflow is built", "Invoices that arrive by email are read and drafted as bills in Xero. Anything unclear waits for the office manager to check and approve."],
-  ["04 · Support", "It keeps running", "If a supplier changes its invoice layout or Xero changes a field, support catches it, fixes it and replays the invoices that failed."],
+  ["01 · Free call", "The gap is named", "An air conditioning installer sends quotes most days. The owner chases them at night when he remembers. On the call we agree it is worth fixing."],
+  ["02 · Setup", "The follow-up is built", "The website form and the office inbox are connected to the job software. Each quote gets three follow-ups in the owner’s wording, and they stop when the customer replies."],
+  ["03 · First 30 days", "It runs on real quotes", "Open quotes from the last 90 days are swept first. Each week the owner gets a list of what is open and which ones need a call."],
+  ["04 · We run it", "It keeps running", "When the job software changes a field, we catch it in the weekly check, fix it and flag anything missed."],
 ] as const;
 
 const jsonLd = {
@@ -50,8 +50,8 @@ export default function HowItWorks() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PageHero
         kicker="How it works"
-        title="How it works: a free call, a written plan, then the build"
-        lead="You start with a free 20-minute call. If it is worth fixing, the audit gives you a written plan, then we build one workflow in one business area, in accounts you own, and hand it over to your team. You can stop after any step."
+        title="How it works: a free call, setup, then we run it"
+        lead="You start with a free 20-minute call. If it fits, we set up enquiry and quote follow-up in the software you already use, run it for the first 30 days, then keep running it or hand it to your team. You can stop after any step."
         actions={<><CallLink /><SecondaryLink href="#process">See the four steps</SecondaryLink></>}
         visual={<EngagementGantt />}
         fit="full"
@@ -60,7 +60,7 @@ export default function HowItWorks() {
       <section className="agency-wrap agency-section hiw-process" id="process" aria-labelledby="hiw-process-heading">
         <div className="hiw-intro">
           <p className="kicker">Four steps</p>
-          <h2 id="hiw-process-heading" data-reveal>The four steps, from first call to a system your team owns.</h2>
+          <h2 id="hiw-process-heading" data-reveal>The four steps, from first call to every quote followed up.</h2>
           <p className="section-lead">You see the scope and the fixed price before each step. Full numbers are on the <Link className="underline underline-offset-4" href="/pricing">pricing page</Link>.</p>
         </div>
         <ProcessTimeline />
@@ -70,7 +70,7 @@ export default function HowItWorks() {
       <section className="agency-wrap agency-section" aria-labelledby="hiw-example-heading">
         <p className="kicker">Example, illustrative</p>
         <h2 id="hiw-example-heading" data-reveal>One example, start to finish.</h2>
-        <p className="section-lead">Supplier invoices into Xero, followed through each step. The business and details are made up to show the shape of the work.</p>
+        <p className="section-lead">Quote follow-up for an installer, followed through each step. The business and details are made up to show the shape of the work.</p>
         <ol className="hiw-example">
           {example.map(([step, title, text], i) => <li key={step} className="glass" data-reveal style={{ ["--d" as string]: `${i * 80}ms` }}><h3><span>{step}</span>{title}</h3><p>{text}</p></li>)}
         </ol>
@@ -80,10 +80,10 @@ export default function HowItWorks() {
         <div>
           <p className="kicker">Acceptance &amp; handover</p>
           <h2 id="hiw-accept-heading" data-reveal>What “done” means, agreed before we start.</h2>
-          <p className="section-lead">A build starts only after you approve a written scope with acceptance tests.</p>
+          <p className="section-lead">Setup starts only after you approve a written scope with acceptance tests. The second half of the price is due when it passes them.</p>
         </div>
         <ol className="hiw-accept-grid">
-          <li className="glass" data-reveal><span>A</span><h3>Acceptance tests agreed upfront</h3><p>The normal and unusual cases the workflow must handle. That list defines finished.</p></li>
+          <li className="glass" data-reveal><span>A</span><h3>Acceptance tests agreed upfront</h3><p>A repeat enquiry makes no duplicate. Follow-ups stop on a reply. Nothing is sent in wording you have not approved.</p></li>
           <li className="glass" data-reveal style={{ ["--d" as string]: "80ms" }}><span>B</span><h3>Your team tests real examples</h3><p>We fix defects found against the tests before launch.</p></li>
           <li className="glass" data-reveal style={{ ["--d" as string]: "160ms" }}><span>C</span><h3>Accounts stay in your name</h3><p>Everything runs in accounts your business owns.</p></li>
           <li className="glass" data-reveal style={{ ["--d" as string]: "240ms" }}><span>D</span><h3>Handover your team can use</h3><p>Documentation and a session on monitoring and fixing a failed task.</p></li>
@@ -94,23 +94,23 @@ export default function HowItWorks() {
         <div className="agency-wrap agency-section">
           <div className="hiw-support-head">
             <div>
-              <p className="kicker">Optional support</p>
-              <h2 id="hiw-support-heading" data-reveal>Keeping it running, from A$490 a month.</h2>
-              <p className="section-lead">Support is maintenance for what we have built together. New work is quoted separately.</p>
+              <p className="kicker">The monthly service</p>
+              <h2 id="hiw-support-heading" data-reveal>We keep running it for A$490 a month.</h2>
+              <p className="section-lead">Optional, after the first 30 days. Cancel any month. New work is quoted separately.</p>
             </div>
-            <p className="hiw-support-price glass" data-reveal><span>From</span> A$490<small> a month</small></p>
+            <p className="hiw-support-price glass" data-reveal>A$490<small> a month</small></p>
           </div>
           <div className="hiw-support-grid">
             <section className="glass" data-reveal aria-labelledby="hiw-covered">
-              <h3 id="hiw-covered">Monitoring &amp; maintenance: covered</h3>
+              <h3 id="hiw-covered">Covered each month</h3>
               <ul className="check-list">{covered.map(c => <li key={c}>{c}</li>)}</ul>
             </section>
             <section className="glass" data-reveal style={{ ["--d" as string]: "80ms" }} aria-labelledby="hiw-not-covered">
-              <h3 id="hiw-not-covered">New features: scoped separately</h3>
+              <h3 id="hiw-not-covered">Quoted separately</h3>
               <ul className="cross-list">{notCovered.map(c => <li key={c}>{c}</li>)}</ul>
             </section>
           </div>
-          <p className="hiw-support-note">Exact coverage and response times are written into your support agreement.</p>
+          <p className="hiw-support-note">The system sends the messages. We check it weekly and fix faults on business days. Exact coverage is written into your agreement.</p>
         </div>
       </section>
 

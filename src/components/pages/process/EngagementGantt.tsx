@@ -5,17 +5,17 @@
  */
 const rows = [
   { n: "01", label: "Free call", note: "20 min", long: "20 minutes on video", start: 0, span: 0.6, kind: "dot" },
-  { n: "02", label: "Audit", note: "~5 days", long: "About five business days", start: 0.6, span: 1.0, kind: "bar" },
-  { n: "03", label: "Build", note: "~2 to 6 wks", long: "Usually 2 to 6 weeks", start: 1.8, span: 4.8, kind: "bar" },
-  { n: "04", label: "Support", note: "monthly", long: "Monthly, optional", start: 6.8, span: 1.2, kind: "open" },
+  { n: "02", label: "Setup", note: "3-week plan", long: "A three-week plan", start: 0.6, span: 3.0, kind: "bar" },
+  { n: "03", label: "First 30 days", note: "included", long: "Run by us, included", start: 3.6, span: 4.0, kind: "bar" },
+  { n: "04", label: "We run it", note: "monthly", long: "Monthly, optional", start: 7.6, span: 1.4, kind: "open" },
 ] as const;
-const WEEKS = 8;
+const WEEKS = 9;
 
 export default function EngagementGantt() {
   return (
-    <figure className="hiw-gantt glass" aria-label="Indicative engagement timeline: a free 20-minute call, an audit of about five business days, a build of usually two to six weeks, then optional monthly support.">
+    <figure className="hiw-gantt glass" aria-label="Indicative timeline: a free 20-minute call, setup on a three-week plan, the first 30 days run by us, then an optional monthly service.">
       <figcaption className="hiw-gantt-cap">
-        <span>Typical engagement</span>
+        <span>Typical timeline</span>
         <span className="hiw-tag">Indicative</span>
       </figcaption>
       <div className="hiw-gantt-axis" aria-hidden="true">

@@ -44,6 +44,8 @@ test("no bajwaa.dev schema links to the founder's LinkedIn", () => {
 
 test("schema offers match the glossary prices", () => {
   assert.equal(offerSchema.call.price, "0");
+  assert.equal(offerSchema.setup.price, "3500");
+  assert.equal(offerSchema.run.priceSpecification.price, "490");
   assert.equal(offerSchema.audit.price, "1000");
   assert.equal(offerSchema.build.priceSpecification.minPrice, "3500");
   assert.equal(offerSchema.support.priceSpecification.minPrice, "490");
@@ -52,4 +54,13 @@ test("schema offers match the glossary prices", () => {
     const currency = "priceCurrency" in offer ? offer.priceCurrency : offer.priceSpecification.priceCurrency;
     assert.equal(currency, "AUD");
   }
+});
+
+test("the core offer keeps its limits and its four steps", async () => {
+  const offers = await import("../offers");
+  assert.match(offers.OFFER_LIMITS, /do not promise customer replies, jobs won or revenue/);
+  assert.match(offers.CLAUDE_NOTE, /not affiliated with or endorsed by Anthropic/);
+  assert.equal(/claude/i.test(offers.OFFER_NAME), false, "no vendor in the offer name");
+  const agency = readFileSync(join(root, "src/components/Agency.tsx"), "utf8");
+  for (const price of ['price: "Free"', 'price: "A$3,500"', 'price: "Included"', 'price: "A$490 a month"']) assert.ok(agency.includes(price), price);
 });

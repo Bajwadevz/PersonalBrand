@@ -12,19 +12,34 @@ Every page, post, meta description, FAQ and form uses these words. `npm run chec
 - Audience: **Australian businesses with 5 to 50 staff**. "Small businesses" is fine in running text and search phrases.
 - **Delivered remotely across Australia.** No office, local team, address or phone claims.
 
-## The four steps
+## The core offer (offer reset, 25 December 2026, awaiting approval)
 
-| Step | Name | Short name | Price |
-| --- | --- | --- | --- |
-| 1 | Free 20-minute call | the free call | Free |
-| 2 | AI Operations Audit | the audit | A$1,000 fixed price |
-| 3 | Build | the build | from A$3,500 |
-| 4 | Support | support | optional, from A$490 a month |
+**Enquiry and Quote Follow-Up.** The promise: "Every enquiry gets a reply. Every quote gets followed up."
+Always with its limits nearby: it covers the form and inbox we connect, and we never promise customer replies, jobs won or revenue. The system sends the messages; we check it weekly and fix faults on business days.
 
-- The audit's deliverable is a **written plan**. You keep it either way.
-- "AI implementation" is the service category and URL, not a step name. "AI readiness audit" may describe the audit on its own page (search phrase).
-- Is the audit required? **"We usually recommend starting with the audit. If you can already show us the workflow and name the systems, we quote the build directly."**
-- Timings: free call, "we reply within one business day to confirm a time"; audit, "about five business days once payment, intake and access are complete"; build, "usually 2 to 6 weeks".
+| Step | Name | Price |
+| --- | --- | --- |
+| 1 | Free 20-minute call | Free |
+| 2 | Setup | A$3,500 fixed price, half to start and half when it passes the agreed tests |
+| 3 | First 30 days, run by us | Included |
+| 4 | We keep running it | optional, A$490 a month, cancel any month |
+
+- Timings: free call, "we reply within one business day to confirm a time"; setup, "planned over three weeks from payment and access. Timing depends on your access and testing".
+- Audience line: "For Australian businesses with 5 to 50 staff that quote for work."
+- Claude: named only as the usual tool, with "bajwaa.dev is independent and is not affiliated with or endorsed by Anthropic". Never in an offer name. Never say data stays in Australia.
+
+## Other work
+
+| Name | Short name | Price |
+| --- | --- | --- |
+| AI Operations Audit | the audit | A$1,000 fixed price |
+| Build | the build | from A$3,500 for one workflow |
+| Support for other builds | support | optional, from A$490 a month |
+
+- Off the main path and the menu. Both keep their own pages.
+- The audit's deliverable is a **written plan**. You keep it either way. Timing: "about five business days once payment, intake and access are complete". A build is "usually 2 to 6 weeks".
+- Is the audit required? **"No. Setup includes its own scoping. The AI Operations Audit, A$1,000 fixed price, is for work outside the core offer when you are not sure where to start."**
+- "AI implementation" is the service category and URL, not a step name.
 
 ## Buttons and links
 
@@ -36,11 +51,11 @@ Every page, post, meta description, FAQ and form uses these words. `npm run chec
 | Call-back form submit | Call me back | form |
 | Not ready yet | Page-matched: a calculator, or the audit checklist | tool or post |
 
-The audit, build and support are never buttons. They are text links such as "See what the audit includes".
+Setup, the monthly service, the audit and other builds are never buttons. They are text links.
 
 ## Community (added 20 December 2026)
 
-The low-commitment option for owners who want to learn it first. It is not one of the four steps.
+The learning path. `/community` is labelled "Learn" in the menu and leads with free guides and tools for owners and for people learning it themselves. The paid members' room sits lower on the page. It is not one of the four steps.
 
 | Item | Wording |
 | --- | --- |

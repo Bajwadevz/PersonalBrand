@@ -29,12 +29,35 @@ export function SecondaryLink({ href, children }: { href: string; children: Reac
   return <Link href={href} className="hero-secondary">{children} <span aria-hidden="true">→</span></Link>;
 }
 
-/** The four steps of the "Have it built" path, named and priced the same way everywhere (docs/journey/GLOSSARY.md). */
-const OFFER_STEPS = [
-  ["Free 20-minute call", "Free", "/contact#book", "Is it worth fixing? An honest answer."],
-  ["AI Operations Audit", "A$1,000 fixed price", "/ai-operations-audit", "A written plan, about five business days after intake and access."],
-  ["Build", "From A$3,500", "/pricing", "One workflow in one business area. Usually 2 to 6 weeks."],
+/** The four steps of the core offer, named and priced the same way everywhere (docs/journey/GLOSSARY.md). */
+export const OFFER_STEPS = [
+  { price: "Free", label: "20-minute call", href: "/contact#book", detail: "We look at your enquiries, quotes and software. You get an honest yes or no." },
+  { price: "A$3,500", label: "Setup, fixed price", href: "/pricing#included", detail: "Built in your software, planned over three weeks. Half to start, half when it passes the tests we agree." },
+  { price: "Included", label: "First 30 days, run by us", href: "/how-it-works#first-30-days", detail: "We check it each week, fix faults and send your open-quote list." },
+  { price: "A$490 a month", label: "We keep running it", href: "/pricing#running", detail: "Optional. Cancel any month, or run it yourself with the guide." },
 ] as const;
+
+/**
+ * The offer path: four linked cards that rise in one after another, joined by a short accent line.
+ * This is the pricing animation from the earlier build, restored on 25 December 2026 with the new offer.
+ * Words and prices are in the HTML at first paint; only the entrance is animated, under .motion-ok.
+ */
+export function OfferPath({ compact = false }: { compact?: boolean }) {
+  return (
+    <ol className={compact ? "offer-path offer-path-compact" : "offer-path"} aria-label="The four steps">
+      {OFFER_STEPS.map((step, i) => (
+        <li key={step.label} data-reveal style={{ ["--d" as string]: `${i * 80}ms` }}>
+          <Link href={step.href}>
+            <span className="offer-step">{String(i + 1).padStart(2, "0")}</span>
+            <span className="offer-price">{step.price}</span>
+            <span className="offer-label">{step.label}</span>
+            {!compact && <span className="offer-detail">{step.detail}</span>}
+          </Link>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 /** The members' community items that exist today, in glossary wording. Never list a coming item here. */
 export const COMMUNITY_TODAY = "The 7 Leaks checklist, 10 text scripts that book jobs, a members’ chat and answers within two Australian business days.";
@@ -56,24 +79,24 @@ export function TwoPaths({ built = true, learn = true, compact = false, placemen
   const H = headingLevel === 2 ? "h2" : "h3";
   return (
     <div className={`two-paths${compact ? " two-paths-compact" : ""}${built && learn ? "" : " two-paths-single"}`}>
-      {built && <section className="path-card glass" data-reveal aria-label="Have it built">
-        <p className="kicker">Have it built</p>
-        <H>Done for you, owned by you.</H>
+      {built && <section className="path-card glass" data-reveal aria-label="Have it done">
+        <p className="kicker">Have it done</p>
+        <H>Enquiry and Quote Follow-Up</H>
         <ol className="path-steps">
-          {OFFER_STEPS.map(([label, price, href, note], i) => <li key={label} className="path-step">
+          {OFFER_STEPS.map(({ label, price, href, detail: note }, i) => <li key={label} className="path-step">
             <span className="path-step-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
             <span className="path-step-label"><Link href={href} className="path-step-link">{label}</Link>{!compact && <span className="path-step-note">{note}</span>}</span>
             <span className="path-step-price">{price}</span>
           </li>)}
         </ol>
-        <p className="path-note">Support is optional, from A$490 a month. <Link href="/pricing" data-cta="pricing" data-cta-placement={placement}>Full pricing</Link></p>
+        <p className="path-note">Prices in AUD, fixed in writing first. <Link href="/pricing" data-cta="pricing" data-cta-placement={placement}>Full pricing</Link></p>
       </section>}
-      {learn && <section className="path-card glass" data-reveal style={{ ["--d" as string]: "80ms" }} aria-label="Learn to do it yourself">
-        <p className="kicker">Learn to do it yourself</p>
-        <H>bajwaa.dev Community</H>
-        <p>{compact ? "The 7 Leaks checklist, text scripts and a members’ chat for owners who want to learn it first." : `${COMMUNITY_TODAY} ${COMMUNITY_COMING}`}</p>
-        <p className="path-price">A$29 a month, cancel any time.</p>
-        <p className="path-note"><Link href="/community" data-cta="community-page" data-cta-placement={placement}>See what members get</Link></p>
+      {learn && <section className="path-card glass" data-reveal style={{ ["--d" as string]: "80ms" }} aria-label="Learn it yourself">
+        <p className="kicker">Learn it yourself</p>
+        <H>Free guides and tools</H>
+        <p>{compact ? "For owners and for people who want the skill themselves. Free to start." : "Guides, calculators and the Enquiry Leak Scorecard, for owners and for people who want the skill themselves. No email needed."}</p>
+        <p className="path-price">Free. The members’ room is A$29 a month.</p>
+        <p className="path-note"><Link href="/community" data-cta="community-page" data-cta-placement={placement}>Start learning</Link></p>
       </section>}
     </div>
   );
@@ -83,7 +106,7 @@ export function TwoPaths({ built = true, learn = true, compact = false, placemen
  * Who it is for. Shown under the hero button. Prices are printed once per page, in TwoPaths or the page body.
  * Industry pages pass their own line through `fitText` (round 2 spec 2c and 2d).
  */
-export const FIT_AUDIENCE = "For Australian businesses with 5 to 50 staff, delivered remotely.";
+export const FIT_AUDIENCE = "For Australian businesses with 5 to 50 staff that quote for work. Delivered remotely.";
 
 /** The one place outside industry pages where the niche is named (round 2 spec 2c). */
 export function KnowBest({ className = "" }: { className?: string }) {
@@ -134,7 +157,7 @@ const NOT_READY = {
 } as const;
 export type NotReadyVariant = keyof typeof NOT_READY;
 
-export function Closing({ title = "Bring one task that eats your week.", copy = "Twenty minutes, free, with Shahzaib, the person who would build it. You’ll know whether it is worth fixing.", offer = true, community = true, placement = "close", notReady = "calculator", callbackHref = "/contact#enquiry" }: { title?: string; copy?: string; offer?: boolean; community?: boolean; placement?: string; notReady?: NotReadyVariant | false; callbackHref?: string }) {
+export function Closing({ title = "Find out where your quotes go quiet.", copy = "Twenty minutes, free, with Shahzaib, the person who would build it. You’ll know whether it is worth fixing.", offer = true, community = true, placement = "close", notReady = "calculator", callbackHref = "/contact#enquiry" }: { title?: string; copy?: string; offer?: boolean; community?: boolean; placement?: string; notReady?: NotReadyVariant | false; callbackHref?: string }) {
   const side = community || offer;
   return (
     <section className="agency-close">

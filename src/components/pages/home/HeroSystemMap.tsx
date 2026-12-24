@@ -1,7 +1,6 @@
 /**
- * Hero illustration: the customer journey the homepage describes. Calls, forms and
- * quotes flow through AI and your rules, a person confirms what matters, and the job
- * and invoice come from the same record. Pure SVG + CSS.
+ * Hero illustration: the customer journey the homepage describes. Form and inbox enquiries
+ * and sent quotes flow through AI and your rules into the job software and a weekly list. Pure SVG + CSS.
  * The static map is always visible; the travelling pulses only run under
  * `.motion-ok` (see home.css), and pause while off screen via data-ambient.
  */
@@ -11,14 +10,14 @@ type Layout = { viewBox: string; nodes: MapNode[]; inbound: string[]; outbound: 
 const desktop: Layout = {
   viewBox: "0 0 960 300",
   nodes: [
-    { id: "calls", x: 30, y: 17, w: 180, h: 56, title: "Calls", lines: ["Missed and after hours"], kind: "source" },
-    { id: "forms", x: 30, y: 97, w: 180, h: 56, title: "Forms and email", lines: ["Website enquiries"], kind: "source" },
+    { id: "calls", x: 30, y: 17, w: 180, h: 56, title: "Web form", lines: ["Enquiries, any hour"], kind: "source" },
+    { id: "forms", x: 30, y: 97, w: 180, h: 56, title: "Office inbox", lines: ["Emailed enquiries"], kind: "source" },
     { id: "quotes", x: 30, y: 177, w: 180, h: 56, title: "Quotes", lines: ["Sent, awaiting reply"], kind: "source" },
     { id: "hub", x: 375, y: 72, w: 210, h: 106, title: "AI and your rules", lines: ["Reply · sort · follow up", "People approve what matters", "Every step logged"], kind: "hub" },
     { id: "jobs", x: 750, y: 17, w: 180, h: 56, title: "Job software", lines: ["ServiceM8, simPRO"], kind: "dest" },
-    { id: "invoice", x: 750, y: 97, w: 180, h: 56, title: "Xero or MYOB", lines: ["Invoice from the same job"], kind: "dest" },
-    { id: "office", x: 750, y: 177, w: 180, h: 56, title: "Your office", lines: ["Confirms times and prices"], kind: "dest" },
-    { id: "team", x: 375, y: 226, w: 210, h: 56, title: "Your team", lines: ["Trained to run and extend it"], kind: "team" },
+    { id: "invoice", x: 750, y: 97, w: 180, h: 56, title: "Weekly list", lines: ["Open quotes, who to call"], kind: "dest" },
+    { id: "office", x: 750, y: 177, w: 180, h: 56, title: "Your office", lines: ["Approves the wording"], kind: "dest" },
+    { id: "team", x: 375, y: 226, w: 210, h: 56, title: "bajwaa.dev", lines: ["Checks it every week"], kind: "team" },
   ],
   inbound: ["M210 45 C 292 45 292 125 375 125", "M210 125 H375", "M210 205 C 292 205 292 125 375 125"],
   outbound: ["M585 125 C 668 125 668 45 750 45", "M585 125 H750", "M585 125 C 668 125 668 205 750 205"],
@@ -28,14 +27,14 @@ const desktop: Layout = {
 const mobile: Layout = {
   viewBox: "0 0 340 470",
   nodes: [
-    { id: "calls", x: 4, y: 6, w: 104, h: 64, title: "Calls", lines: ["Missed or late"], kind: "source" },
-    { id: "forms", x: 118, y: 6, w: 104, h: 64, title: "Forms", lines: ["Web and email"], kind: "source" },
+    { id: "calls", x: 4, y: 6, w: 104, h: 64, title: "Web form", lines: ["Any hour"], kind: "source" },
+    { id: "forms", x: 118, y: 6, w: 104, h: 64, title: "Inbox", lines: ["Emailed"], kind: "source" },
     { id: "quotes", x: 232, y: 6, w: 104, h: 64, title: "Quotes", lines: ["Awaiting reply"], kind: "source" },
     { id: "hub", x: 55, y: 128, w: 230, h: 100, title: "AI and your rules", lines: ["Reply · sort · follow up", "People approve what matters"], kind: "hub" },
     { id: "jobs", x: 4, y: 300, w: 104, h: 64, title: "Jobs", lines: ["Job software"], kind: "dest" },
-    { id: "invoice", x: 118, y: 300, w: 104, h: 64, title: "Invoices", lines: ["Xero or MYOB"], kind: "dest" },
-    { id: "office", x: 232, y: 300, w: 104, h: 64, title: "Your office", lines: ["Confirms times"], kind: "dest" },
-    { id: "team", x: 55, y: 400, w: 230, h: 56, title: "Your team", lines: ["Trained to run and extend it"], kind: "team" },
+    { id: "invoice", x: 118, y: 300, w: 104, h: 64, title: "Weekly list", lines: ["Open quotes"], kind: "dest" },
+    { id: "office", x: 232, y: 300, w: 104, h: 64, title: "Your office", lines: ["Approves wording"], kind: "dest" },
+    { id: "team", x: 55, y: 400, w: 230, h: 56, title: "bajwaa.dev", lines: ["Checks it every week"], kind: "team" },
   ],
   inbound: ["M56 70 C 56 100 170 98 170 128", "M170 70 V128", "M284 70 C 284 100 170 98 170 128"],
   outbound: ["M170 228 C 170 264 56 262 56 300", "M170 228 V300", "M170 228 C 170 264 284 262 284 300"],
@@ -70,7 +69,7 @@ export default function HeroSystemMap() {
     <figure className="agency-wrap home-map">
       <MapSvg layout={desktop} className="home-map-wide" />
       <MapSvg layout={mobile} className="home-map-narrow" />
-      <figcaption>Illustration: calls, forms and quotes go through AI and your rules. A person confirms what matters, and the job and invoice are created from the same record.</figcaption>
+      <figcaption>Illustration: form and inbox enquiries and sent quotes go through AI and your rules into your job software and a weekly list.</figcaption>
     </figure>
   );
 }

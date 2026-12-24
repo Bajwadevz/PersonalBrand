@@ -13,15 +13,15 @@ import { decodeCallReceipt } from "@/lib/scheduling";
 import { ORGANISATION_ID, PHONE, phoneHref, SITE_ORIGIN } from "@/lib/site-identity";
 import "./contact.css";
 
-const title = "Free 20-minute call about AI in your business";
-const description = "A free 20-minute video call with Shahzaib about one task in your Australian business, and an honest answer on whether AI is worth it.";
+const title = "Free 20-minute call about your enquiries and quotes";
+const description = "A free 20-minute video call with Shahzaib about how your Australian business handles enquiries and quotes, and an honest answer on whether to fix it.";
 export const metadata = pageMetadata("/contact", title, description);
 
 const agenda = [
-  ["Your process", "Who does the task, how often, and in which software."],
-  ["Where it slows down", "The retyping, chasing and checking."],
-  ["Is AI worth it here?", "An honest yes or no."],
-  ["The next step", "If it is worth fixing, what the A$1,000 audit would cover."],
+  ["Your enquiries", "Where they arrive and who answers them."],
+  ["Your quotes", "How many go out, and who chases them."],
+  ["Your software", "We confirm we can connect to it before you pay anything."],
+  ["The next step", "If it fits, a written scope and the fixed price. If not, an honest no."],
 ] as const;
 
 // ContactPage and its breadcrumb. No dateModified: the page shows no date.
@@ -71,11 +71,11 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd).replace(/</g, "\\u003c") }} />
     <PageHero
       kicker="Free 20-minute call"
-      title={<>Bring us one task that <em>eats your week.</em></>}
-      lead="A free 20-minute video call with Shahzaib Bajwa, the founder, who would build it. Bring one recurring task from any part of the business. You get an honest answer on whether AI or automation is worth it."
+      title={<>Find out where your quotes <em>go quiet.</em></>}
+      lead="A free 20-minute video call with Shahzaib Bajwa, the founder, who would build it. We look at how enquiries and quotes are handled today. You get an honest answer on whether it is worth fixing."
       actions={<>
         <a href={mode === "book" ? "#book" : "#enquiry"} className="agency-button" data-cta="contact-hero" data-call-mode={mode}>{callLabel(false, mode)} <span aria-hidden="true">↓</span></a>
-        <span className="hero-note">Free · 20 minutes · No sales sequence</span>
+        <span className="hero-note">Free · 20 minutes · No follow-up emails unless you ask</span>
       </>}
       fit="audience"
     >
@@ -92,9 +92,9 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <section aria-labelledby="bring-title">
           <h2 id="bring-title">What to bring</h2>
           <ul className="bring">
-            <li>One task you’d like to stop doing by hand</li>
-            <li>Roughly how long it takes each week</li>
-            <li>The names of the tools involved (no logins needed)</li>
+            <li>Roughly how many quotes you send a month</li>
+            <li>Who follows them up today, if anyone</li>
+            <li>The names of the software involved (no logins needed)</li>
           </ul>
         </section>
       </div>
@@ -104,7 +104,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <ContactForm initialState={callbackState === undefined ? formState : undefined} initialRequest={request} calendar={calendar}
           {...(calendar ? { title: "No time that suits? Ask for your own times", kicker: "Or request a time" } : {})} />
         <p className="contact-after">We reply within one business day to confirm a time. Prefer email? <a href={`mailto:${agencyEmail}?subject=Free%20call%20request`}>{agencyEmail}</a>{tel && <> Prefer to call? <a href={tel}>{PHONE}</a></>}</p>
-        <p className="contact-after">Not ready for a call? <Link href="/community" data-cta="community-page" data-cta-placement="contact">Learn it yourself in the community</Link>, A$29 a month.</p>
+        <p className="contact-after">Not ready for a call? <Link href="/community" data-cta="community-page" data-cta-placement="contact">Learn it yourself</Link>, free to start.</p>
       </div>
     </div>
   </div>;

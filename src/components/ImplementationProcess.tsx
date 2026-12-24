@@ -3,38 +3,39 @@ import { ClipboardList, Headphones, MessagesSquare, Workflow } from "lucide-reac
 import { CallLink } from "./Agency";
 import ScrollProgress from "./motion/ScrollProgress";
 
+// The four steps of the core offer (docs/journey/GLOSSARY.md), in the same words as OFFER_STEPS.
 const phases = [
   {
     title: "Free 20-minute call",
     price: "Free",
     scope: "20 minutes",
     Icon: MessagesSquare,
-    summary: "Walk us through one recurring task, the people involved and the tools it touches.",
-    outcomes: ["Identify the bottleneck and its owner", "Agree whether an audit makes sense"],
+    summary: "Walk us through how enquiries and quotes are handled today, and the software involved.",
+    outcomes: ["We confirm we can connect to your software", "An honest yes or no"],
   },
   {
-    title: "AI Operations Audit",
-    price: "A$1,000 fixed price",
-    scope: "About five business days",
-    Icon: ClipboardList,
-    summary: "We map up to two workflows across three systems and check where automation is feasible.",
-    outcomes: ["Current and proposed workflow maps", "Written plan and review meeting"],
-  },
-  {
-    title: "Build",
-    price: "From A$3,500",
-    scope: "Fixed quote before work starts",
+    title: "Setup",
+    price: "A$3,500 fixed price",
+    scope: "Planned over three weeks",
     Icon: Workflow,
-    summary: "Approve a fixed scope. We build and test the workflow with your team, including what happens when an integration fails.",
-    outcomes: ["Tested integrations and approval rules", "Documentation and team handover"],
+    summary: "We connect one form and one inbox, then set up the replies and three quote follow-ups in wording you approve.",
+    outcomes: ["Tested against a list we agree first", "A guide and a staff session"],
   },
   {
-    title: "Support",
-    price: "Optional, from A$490 a month",
-    scope: "After handover",
+    title: "First 30 days, run by us",
+    price: "Included",
+    scope: "After it goes live",
+    Icon: ClipboardList,
+    summary: "We check it each week on real enquiries and quotes and fix what needs fixing.",
+    outcomes: ["A weekly list of open quotes", "Faults fixed on business days"],
+  },
+  {
+    title: "We keep running it",
+    price: "Optional, A$490 a month",
+    scope: "Cancel any month",
     Icon: Headphones,
-    summary: "Choose ongoing support for the workflows covered by your agreement.",
-    outcomes: ["Health checks and incident response", "Agreed scope for corrective maintenance"],
+    summary: "The same weekly check and list for as long as you want it, or run it yourself with the guide.",
+    outcomes: ["Fixes when a connected tool changes", "One small improvement a month"],
   },
 ];
 

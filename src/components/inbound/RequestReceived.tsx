@@ -19,10 +19,10 @@ export default function RequestReceived({ duplicate = false, request, calendar }
     <ol className="next-steps">
       <li>Shahzaib reads your note himself.</li>
       <li>We aim to reply within one business day (AEST/AWST) to confirm a time with a video-call link, or suggest another time if yours do not work.</li>
-      <li>On the 20-minute call we look at the task together. If a paid audit makes sense, we’ll say so; if not, we’ll tell you that too.</li>
+      <li>On the 20-minute call we look at your enquiries and quotes together. If it fits, you get a written scope and the fixed price; if not, we’ll tell you that too.</li>
     </ol>
     <p>To get the most from the call, note how often the task happens, roughly how long it takes and which tools it touches.</p>
-    <p>Curious what comes after the call? <Link href="/ai-operations-audit" data-cta="confirmation-audit">See what the A$1,000 AI Operations Audit includes</Link>.</p>
+    <p>Curious what comes after the call? <Link href="/pricing#included" data-cta="confirmation-pricing">See what the A$3,500 setup includes</Link>.</p>
     {calendar && <p>Prefer to lock in a time now? <a href={calendar} data-discovery-calendar target="_blank" rel="noopener noreferrer">Pick a time on the calendar</a>.</p>}
     <p>No reply after a business day, or need to change something? Email <a href={`mailto:${agencyEmail}?subject=Free%20call%20request`}>{agencyEmail}</a>.</p>
   </div>;

@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-// Four places the week goes missing (round 2 spec 5.1). Headings are situations owners describe,
-// not quotes from anyone and not statistics. "With us" lines restate outcomes from src/lib/areas.ts.
+// Four moments between the enquiry and the answer (offer reset, 25 December 2026). Headings are
+// situations owners describe, not quotes from anyone and not statistics. "With us" lines restate the offer.
 const stages = [
-  ["Front desk", "I’m on a roof and the phone rings out.", "Every call, form and message gets a fast reply and lands in one list."],
-  ["Quotes and bookings", "The quote went out. Nobody chased it.", "Follow-ups go out on a schedule, and accepted work becomes a booked job."],
-  ["Admin and invoicing", "We type the same job into three systems.", "Details are entered once and carried to the job and the invoice."],
-  ["Reports and staff questions", "Monday starts with an hour of copying numbers.", "The weekly report is assembled for you, and staff find answers in your own procedures."],
+  ["The enquiry", "It came in at 7pm. Nobody saw it until Thursday.", "The enquiry gets an automated acknowledgement, usually within minutes, and lands in one list."],
+  ["The quote", "The quote went out. Nobody chased it.", "Three follow-ups go out on schedule, in wording you approved."],
+  ["The answer", "They replied to the second email and it sat there.", "Follow-ups stop once a reply is detected, and it is flagged for you."],
+  ["The week", "I couldn’t tell you how many quotes are open.", "A weekly list shows every open quote and which ones need a call."],
 ] as const;
 
 const PINNED = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
@@ -57,12 +57,12 @@ export default function PinnedProblems() {
       <div className="pin-sticky">
         <div className="agency-wrap pin-inner">
           <div>
-            <p className="kicker">Where AI fits</p>
-            <h2 id="handoff-heading">Four places your week goes missing.</h2>
-            <p className="section-lead">Pick the one that costs you the most time.</p>
+            <p className="kicker">Where jobs go missing</p>
+            <h2 id="handoff-heading">Four moments a job slips away.</h2>
+            <p className="section-lead">Each one is fixed by the same setup.</p>
             <div className="pin-progress" aria-hidden="true"><span style={{ transform: `scaleX(${(active + 1) / stages.length})` }} /></div>
             <p className="home-pin-count" aria-hidden="true"><span>{String(active + 1).padStart(2, "0")}</span> / {String(stages.length).padStart(2, "0")}</p>
-            <Link className="work-link home-pin-more" href="/ai-implementation" data-cta="all-areas" data-cta-placement="home-pin">See all eight areas <span aria-hidden="true">→</span></Link>
+            <Link className="work-link home-pin-more" href="/how-it-works" data-cta="how-it-works" data-cta-placement="home-pin">See how it works <span aria-hidden="true">→</span></Link>
           </div>
           <ol className="pin-statements">
             {stages.map(([label, heading, withUs], i) => (

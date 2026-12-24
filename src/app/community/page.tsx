@@ -1,16 +1,17 @@
 import Link from "next/link";
 import { Closing, CommunityButton, PageHero, SecondaryLink } from "@/components/Agency";
 import { pageMetadata } from "@/lib/page-metadata";
-import { COMMUNITY_PROMISE, communityServiceSchema } from "@/lib/offers";
+import { CLAUDE_NOTE, COMMUNITY_PROMISE, communityServiceSchema, LEARN_PROMISE } from "@/lib/offers";
 import { FounderRow } from "@/components/brand/Founder";
 import { SITE_ORIGIN } from "@/lib/site-identity";
 
-// The second path: the bajwaa.dev Community on Whop (A$29 a month). List only what members get today,
-// in glossary wording (docs/journey/GLOSSARY.md, "Community"). No member counts, no scarcity, no countdowns.
+// The learning path (offer reset, 25 December 2026): free material first, for owners and for people who want
+// the skill themselves, then the members' room on Whop (A$29 a month). List only what exists today, in glossary
+// wording (docs/journey/GLOSSARY.md, "Community"). No member counts, no scarcity, no countdowns.
 export const metadata = pageMetadata(
   "/community",
-  "AI community for Australian business owners",
-  "Learn to use AI in your own business, starting with your enquiries: a checklist, text scripts, a members' chat and answers. A$29 a month on Whop.",
+  "Learn to use AI at work: free guides and a members' room",
+  "Free guides, calculators and a scorecard on using AI in real work, for owners and for people learning it themselves. The members' room is A$29 a month.",
 );
 
 // Round 2 spec 5.6: each item carries a status tag. Nothing "From January 2027" is listed as available today.
@@ -72,24 +73,54 @@ export default function CommunityPage() {
     <article className="agency">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PageHero
-        kicker="bajwaa.dev Community"
-        title={COMMUNITY_PROMISE}
-        lead="The bajwaa.dev Community is where Australian owners and managers learn to use AI on real work in their own business. The ready-made material starts with enquiries; the members' chat takes questions about using AI and automation in any part of your business, answered by Shahzaib, who builds these systems for clients. A$29 a month on Whop, cancel any time."
+        kicker="Learn"
+        title={LEARN_PROMISE}
+        lead="Plain-English guides and tools on using AI, including Claude, in real business work. Written by Shahzaib, who builds these systems for clients. Start free. Join the members’ room when you want answers to your own questions."
         actions={<>
-          <CommunityButton placement="community-hero" />
-          <SecondaryLink href="#included">See what members get</SecondaryLink>
+          <Link href="#start" className="agency-button" data-cta="learn-start" data-cta-placement="community-hero">Start free <span aria-hidden="true">↓</span></Link>
+          <SecondaryLink href="#included">See the members’ room</SecondaryLink>
         </>}
       >
         <FounderRow />
       </PageHero>
+      <section className="agency-wrap agency-section" id="start" aria-labelledby="start-heading">
+        <p className="kicker">Free, no email needed</p>
+        <h2 id="start-heading" data-reveal>Pick where you are starting from.</h2>
+        <div className="learn-doors">
+          <section className="glass" data-reveal>
+            <h3>I run a business</h3>
+            <p>See where enquiries and quotes slip, and what it costs.</p>
+            <ul>
+              <li><Link href="/tools/scorecard" data-cta="learn-owner" data-cta-placement="community-doors">Take the Enquiry Leak Scorecard <span aria-hidden="true">→</span></Link></li>
+              <li><Link href="/tools/missed-call-calculator">Work out what missed calls cost <span aria-hidden="true">→</span></Link></li>
+              <li><Link href="/how-it-works">Or have it done for you <span aria-hidden="true">→</span></Link></li>
+            </ul>
+          </section>
+          <section className="glass" data-reveal style={{ ["--d" as string]: "80ms" }}>
+            <h3>I want to learn it myself</h3>
+            <p>For people who want to learn it and set it up themselves, whether or not you own the business.</p>
+            <ul>
+              <li><Link href="/blog" data-cta="learn-self" data-cta-placement="community-doors">Read the guides <span aria-hidden="true">→</span></Link></li>
+              <li><Link href="/tools">Use the free tools <span aria-hidden="true">→</span></Link></li>
+              <li><Link href="#included">Ask your own questions in the members’ room <span aria-hidden="true">→</span></Link></li>
+            </ul>
+          </section>
+        </div>
+        <p className="offer-fine">{CLAUDE_NOTE}</p>
+      </section>
       <div className="agency-wrap detail-list">
+        <section id="included" data-reveal>
+          <h2>The members’ room: {COMMUNITY_PROMISE.charAt(0).toLowerCase()}{COMMUNITY_PROMISE.slice(1)}</h2>
+          <p>The bajwaa.dev Community on Whop is A$29 a month, cancel any time. The ready-made material is written for owners and starts with enquiries. The chat takes questions about using AI in any part of your work.</p>
+          <p><CommunityButton placement="community-room" /></p>
+        </section>
         <section data-reveal>
           <h2>Why join</h2>
           <ul className="check-list">{whyJoin.map(item => <li key={item}>{item}</li>)}</ul>
         </section>
         <section data-reveal>
           <h2>Who the community is for</h2>
-          <p>Owners and managers of Australian businesses who want to understand and use AI themselves, including owners with fewer than 5 staff who are not ready to pay for a build. Trades, clinics and builders will find the most ready-made material.</p>
+          <p>Owners, managers and staff of Australian businesses who want to understand and use AI themselves, including owners with fewer than 5 staff who are not ready to pay for a setup. Trades, clinics and builders will find the most ready-made material.</p>
           <p>Who it is not for: owners who want it built and running for them. Book the free call for that instead.</p>
         </section>
         <section data-reveal>
@@ -97,7 +128,7 @@ export default function CommunityPage() {
           <p>AI is easier to judge once you have used it on a real problem. Members start with enquiries, because that is where the checklist starts, and fix one leak at a time in the software they already run. Owners who understand the tools make better calls on what to automate, what to leave alone and what is worth paying someone to build.</p>
           <p>I answer the questions in the chat myself. If something you ask about is worth building properly, I will say so, and if it is not, I will say that too.</p>
         </section>
-        <section id="included" data-reveal>
+        <section data-reveal>
           <h2>What members get today</h2>
           <ul className="check-list">{included.map(([status, item]) => <li key={item}><span className={status === "Today" ? "status-tag" : "status-tag status-tag-soon"}>{status}</span> {item}</li>)}</ul>
           <p>The seven leaks the checklist covers: the missed call, the slow form reply, the closed office, the routing gap, the booking handoff, the forgotten quote and the invisible lead.</p>
@@ -111,8 +142,8 @@ export default function CommunityPage() {
           <p>You do not need to be a member to take the <Link href="/tools/scorecard">Enquiry Leak Scorecard</Link>, use the <Link href="/tools/missed-call-calculator">missed-call calculator</Link> and the other <Link href="/tools">free tools</Link>, or read the <Link href="/blog">guides</Link>. They are free for everyone.</p>
         </section>
         <section data-reveal>
-          <h2>When you want it built instead</h2>
-          <p>If you decide you would rather have it done, that path starts with the free 20-minute call, then the AI Operations Audit at A$1,000 fixed price, then a build from A$3,500. Membership is not required for a build. <Link href="/pricing">See pricing</Link>.</p>
+          <h2>When you want it done instead</h2>
+          <p>If you decide you would rather have it done, that path starts with the free 20-minute call, then setup for A$3,500 fixed, then A$490 a month if we keep running it. Membership is not required. <Link href="/pricing">See pricing</Link>.</p>
         </section>
         <section data-reveal>
           <h2>Questions people ask about the community</h2>

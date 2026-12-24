@@ -8,14 +8,14 @@ import { Dialog, VisuallyHidden } from "radix-ui";
 import Logo from "./Logo";
 
 /**
- * APPROVAL 9a.7: five items plus the button (round 2 spec 4a). "What we do" is the hub; How it works
- * moved to the footer, the /pricing hero and the hub. Alternative: keep How it works and move About out.
+ * Offer reset, 25 December 2026: five items plus the button. "How it works" leads because there is one
+ * offer; the eight-area hub (/ai-implementation) moved to the footer under "Other work". Awaiting approval.
  */
 export const NAVIGATION = [
-  ["/ai-implementation", "What we do"],
+  ["/how-it-works", "How it works"],
   ["/pricing", "Pricing"],
   ["/work", "Work"],
-  ["/community", "Community"],
+  ["/community", "Learn"],
   ["/about", "About"],
 ] as const;
 

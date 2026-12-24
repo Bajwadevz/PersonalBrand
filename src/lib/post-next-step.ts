@@ -21,7 +21,7 @@ const NEXT_STEP_LABELS: Record<string, string> = {
   "/tools/roi-calculator": "Try the automation ROI calculator",
   "/integrations/n8n": "n8n automation builds",
   "/ai-implementation-perth": "AI implementation in Perth and WA",
-  "/community": "See what community members get",
+  "/community": "Learn it yourself, free to start",
   "/ai-implementation": "See the eight areas we build in",
 };
 export const nextStepTargets = Object.keys(NEXT_STEP_LABELS);

@@ -13,6 +13,13 @@ bajwaa.dev is Shahzaib Bajwa's remote AI implementation and automation service f
 
 There is no Google algorithm update that rewards long queries as such. The change is in how people search. Write for the question, not for a keyword.
 
+## Offer reset (25 December 2026)
+The site now leads with one offer: Enquiry and Quote Follow-Up, for Australian businesses that quote for work (`docs/journey/GLOSSARY.md`, `offer-reset/DECISION.md`).
+- When choosing work, prefer prompts about enquiries, missed leads, quoting and quote follow-up, then unpaid invoice follow-up. Other areas stay eligible but rank lower.
+- A post in those areas links once to `/solutions/lead-follow-up` or `/how-it-works`, and never invents a result.
+- Claude may be named in teaching content as a tool. Never imply a partnership, and never say data stays in Australia.
+- Do not add city or industry pages (scaled-content risk, AEO plan of 22 December).
+
 ## Files
 - `docs/seo/pipeline/prompt-bank.md`: every tracked prompt, its intent, source, owner page and status. The run updates it.
 - `docs/seo/pipeline/LOG.md`: one block per run, newest last.
@@ -24,7 +31,7 @@ There is no Google algorithm update that rewards long queries as such. The chang
 
 ## Hard rules (never break)
 1. Never invent a client, result, quote, number or story. Every statistic, price and vendor feature comes from a page opened in this run and is listed under `## Sources` with publisher and date. If it cannot be verified, leave it out.
-2. Our prices only as fixed: free 20-minute call, AI Operations Audit A$1,000, builds from A$3,500 depending on systems, support from A$490 a month. No other prices of ours.
+2. Our prices only as fixed. Core offer (Enquiry and Quote Follow-Up): free 20-minute call, setup A$3,500 fixed with the first 30 days included, then A$490 a month if we keep running it. Other work: AI Operations Audit A$1,000, builds from A$3,500 depending on systems, support from A$490 a month. No other prices of ours. Never promise customer replies, jobs won or revenue.
 3. Remote delivery only. Never claim an office, a local team, an address, a phone number or an ABN.
 4. Never mention Bayzat or Shahzaib's employer. No LinkedIn items of any kind. No Google Business Profile.
 5. No fake reviews, no Reddit or forum posting, no paid placements, no llms.txt.

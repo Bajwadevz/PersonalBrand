@@ -9,9 +9,9 @@ export const SITE_ORIGIN = "https://bajwaa.dev";
 export const ORGANISATION_ID = `${SITE_ORIGIN}/#organisation`;
 export const FOUNDER_ID = `${SITE_ORIGIN}/about#founder`;
 
-/** APPROVAL 9a.1: round 2 spec 1b, recommended wording. */
+/** Offer reset, 25 December 2026: leads with the core service. Awaiting approval. */
 export const ORGANISATION_SENTENCE =
-  "bajwaa.dev is an AI automation agency for Australian businesses with 5 to 50 staff, founded by Shahzaib Bajwa, who builds the work himself. It puts AI to work one workflow at a time across a business, in enquiries and the front desk, quoting and follow-up, bookings and jobs, invoicing and admin, customer records, reporting, internal knowledge and customer service, inside software such as ServiceM8, simPRO, Cliniko, Xero, MYOB and HubSpot, and delivers the work remotely across Australia. Trades, clinics and builders are the businesses it knows best.";
+  "bajwaa.dev is an AI automation agency for Australian businesses with 5 to 50 staff, founded by Shahzaib Bajwa, who builds the work himself. Its core service is enquiry and quote follow-up, set up inside the software a business already uses and run for it, so every enquiry gets a reply and every quote gets followed up. It also builds single workflows in bookings and jobs, invoicing and admin, customer records, reporting, internal knowledge and customer service, in software such as ServiceM8, simPRO, Cliniko, Xero, MYOB and HubSpot, and delivers the work remotely across Australia. Trades, builders and clinics are the businesses it knows best.";
 
 /** Other names people and engines use for the business and the founder (schema alternateName). */
 export const ORGANISATION_ALTERNATE_NAMES = ["bajwaadev"];
