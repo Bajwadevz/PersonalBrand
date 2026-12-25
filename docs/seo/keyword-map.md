@@ -182,18 +182,15 @@ Demand is judged from SERP signals, not measured volume. Re-rank once you have A
 
 The audit price is now A$1,000. The /ai-operations-audit and /how-it-works suggestions above were updated from A$750 to A$1,000; competitor prices were left as reported.
 
-## Offer reset, 25 December 2026
-The site leads with one offer, Enquiry and Quote Follow-Up. Slugs did not change. Earlier suggestions above for `/`, `/pricing`, `/how-it-works` and `/community` are replaced by these.
+## Zero-based rethink, 25 December 2026
+The site leads with one offer, Team AI Setup. Slugs did not change. Earlier suggestions above for `/`, `/pricing`, `/how-it-works` and `/community` are replaced by these. Volumes are Google Ads figures for Australia to November 2026 (`offer-reset/research2/A-demand.md`).
 
-| Page | Primary | Secondary | Title | H1 |
-| --- | --- | --- | --- | --- |
-| `/` | quote follow up service | enquiry follow up, AI lead follow up Australia | Enquiry and quote follow-up, done for you | Every enquiry gets a reply. Every quote gets followed up. |
-| `/pricing` | quote follow up pricing | AI automation cost Australia | Pricing: enquiry and quote follow-up in Australia | Pricing: A$3,500 to set up, A$490 a month to run |
-| `/how-it-works` | how quote follow up automation works | AI implementation process | How it works: free call, setup, then we run it | same |
-| `/community` | learn AI for work | AI for small business Australia, learn Claude for work | Learn to use AI at work: free guides and a members' room | Learn to use AI at work. Free to start. |
-| `/solutions/lead-follow-up` | AI lead follow up | quote follow up automation | unchanged | unchanged. Now names the core offer and links to `/how-it-works` and `/pricing` |
-| `/ai-implementation` | AI consultant Australia | AI implementation services | unchanged | unchanged. Holds the eight areas as "other work" |
+| Page | Primary (AU searches a month) | Secondary | Title |
+| --- | --- | --- | --- |
+| `/` | ai for small business (260), ai for business (720) | claude for business (390), ai consultant (880) | AI set up for your team, fixed price |
+| `/pricing` | ai consultant cost, ai setup pricing | ai automation cost Australia | Pricing: AI setup for small businesses in Australia |
+| `/how-it-works` | ai implementation process | ai training for staff | How it works: free call, three-week setup, 30 days of check-ins |
+| `/community` | learn ai for work, ai courses (3,600) | claude course (1,000), claude training (590) | Learn to use AI at work: free guides, tools and a members' room |
+| `/ai-implementation` | ai consultant australia | ai implementation services | unchanged. Holds the eight areas as custom builds |
 
-Internal links added: home to `/solutions/lead-follow-up` and `/blog/quote-follow-up-automation-tradies`; `/solutions/lead-follow-up` to `/how-it-works` and `/pricing`; `/ai-implementation` to `/how-it-works` and `/pricing`.
-
-Next content, in order: (1) "ServiceM8 quote follow-up: what it does and where it stops", (2) "How many quotes should a trade business win?" only with sourced figures, (3) unpaid invoice follow-up (prompt bank P042, P044, P047).
+Next content, in order, each needing a source pack first: (1) "Claude for small business in Australia: what to set up first", (2) "Claude vs ChatGPT vs Copilot for a small team", (3) "A one-page AI policy for a small business", (4) "AI training for staff: what a first session should cover".

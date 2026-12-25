@@ -58,7 +58,7 @@ test("schema offers match the glossary prices", () => {
 
 test("the core offer keeps its limits and its four steps", async () => {
   const offers = await import("../offers");
-  assert.match(offers.OFFER_LIMITS, /do not promise customer replies, jobs won or revenue/);
+  assert.match(offers.OFFER_LIMITS, /do not promise hours saved or revenue/);
   assert.match(offers.CLAUDE_NOTE, /not affiliated with or endorsed by Anthropic/);
   assert.equal(/claude/i.test(offers.OFFER_NAME), false, "no vendor in the offer name");
   const agency = readFileSync(join(root, "src/components/Agency.tsx"), "utf8");

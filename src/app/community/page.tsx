@@ -1,41 +1,32 @@
 import Link from "next/link";
 import { Closing, CommunityButton, PageHero, SecondaryLink } from "@/components/Agency";
 import { pageMetadata } from "@/lib/page-metadata";
-import { CLAUDE_NOTE, COMMUNITY_PROMISE, communityServiceSchema, LEARN_PROMISE } from "@/lib/offers";
+import { CLAUDE_NOTE, communityServiceSchema, LEARN_PROMISE } from "@/lib/offers";
 import { FounderRow } from "@/components/brand/Founder";
 import { SITE_ORIGIN } from "@/lib/site-identity";
 
-// The learning path (offer reset, 25 December 2026): free material first, for owners and for people who want
-// the skill themselves, then the members' room on Whop (A$29 a month). List only what exists today, in glossary
-// wording (docs/journey/GLOSSARY.md, "Community"). No member counts, no scarcity, no countdowns.
+// The learning path (zero-based rethink, 25 December 2026): the second door. Free material first, for anyone who
+// wants the skill themselves, then the members' room on Whop (A$29 a month). List only what exists today, in
+// glossary wording (docs/journey/GLOSSARY.md, "Community"). No member counts, no scarcity, no countdowns.
+// Text budget: under 550 words in the page body.
 export const metadata = pageMetadata(
   "/community",
-  "Learn to use AI at work: free guides and a members' room",
-  "Free guides, calculators and a scorecard on using AI in real work, for owners and for people learning it themselves. The members' room is A$29 a month.",
+  "Learn to use AI at work: free guides, tools and a members' room",
+  "Free plain-English guides, a prompt library and tools on using AI in real work, written by Shahzaib Bajwa. The members' room is A$29 a month.",
 );
 
 // Round 2 spec 5.6: each item carries a status tag. Nothing "From January 2027" is listed as available today.
 const included = [
-  ["Today", "The 7 Leaks checklist: seven places enquiries slip through, with a check for each."],
-  ["Today", "10 text scripts that book jobs."],
-  ["Today", "A members' chat where you can ask about using AI and automation in any part of your business and how to set it up in your own software."],
+  ["Today", "A members' chat where you can ask about using AI in any part of your work."],
   ["Today", "Answers to your questions within two Australian business days."],
+  ["Today", "The 7 Leaks checklist and 10 text scripts that book jobs, written for owners."],
   ["From January 2027", "Build-along breakdowns."],
 ] as const;
 
-const whyJoin = [
-  "You learn on your own business, not a course example.",
-  "Answers within two Australian business days from the person who builds these systems.",
-  "It costs less than a build, and you decide what is worth paying someone to do.",
-] as const;
-
-// What a member does in a week. Describes how the items above are used; it sets no new timetable.
-const week = [
-  ["Pick one leak", "Start with one item from the 7 Leaks checklist, such as the missed call, the closed office or the forgotten quote."],
-  ["Use a script", "Copy the text script that fits, change it to suit your business, and set it up in the software you already use."],
-  ["Ask in the chat", "Post what you tried and which software you run. Questions get an answer within two Australian business days."],
-  ["Move to the next one", "Once one leak is fixed, go back to the checklist and pick the next."],
-  ["Ask about another part of the business", "Quotes, admin or reporting: post the task and the software you use in the chat."],
+const freePath = [
+  ["01", "Start with the basics", "What AI is good at in a small business, and what to leave alone.", "/blog/ai-use-cases-small-business-australia", "Read the guide"],
+  ["02", "Copy a prompt", "Prompts for real office jobs, ready to paste and change.", "/tools/prompt-library", "Open the prompt library"],
+  ["03", "Find your first workflow", "Answer a few questions and see which job to set up first.", "/tools/workflow-finder", "Try the workflow finder"],
 ] as const;
 
 /**
@@ -45,11 +36,9 @@ const week = [
 const CANCEL_ANSWER = "Cancel in your Whop account at any time. You stop being charged and keep access until the end of the month you have paid for.";
 const REFUND_ANSWER = "Your rights under the Australian Consumer Law always apply. If something is not working, message us and we will sort it out.";
 const faq = ([
-  ["Is it done for you?", "No. The community is for owners who want to learn it and set it up themselves. If you want it built and running for you, book the free 20-minute call instead."],
-  ["How much time does it take each week?", "There is no set amount and nothing is due each week. You choose which item to work on and when."],
-  ["Do I need to be technical?", "No. The scripts and the checklist are written for owners and office managers, and you can ask in the chat when you get stuck."],
-  ["Who answers the questions?", "Shahzaib Bajwa, the founder of bajwaa.dev, who builds these systems for clients."],
-  ["Which software does it cover?", "The checklist and scripts do not depend on one product. Say which phone, form and job software you use, and the answer is written for that setup."],
+  ["Is it done for you?", "No. This page is for people who want to learn it themselves. If you want it set up for your team, request the free 20-minute call instead."],
+  ["Do I need to be technical?", "No. The guides are written in plain English, and you can ask in the chat when you get stuck."],
+  ["Who answers the questions?", "I do. Shahzaib Bajwa, the founder of bajwaa.dev."],
   ["How do I cancel?", CANCEL_ANSWER],
   ["Can I get a refund?", REFUND_ANSWER],
 ] as [string, string][]).filter(([, answer]) => answer.trim() !== "");
@@ -75,7 +64,7 @@ export default function CommunityPage() {
       <PageHero
         kicker="Learn"
         title={LEARN_PROMISE}
-        lead="Plain-English guides and tools on using AI, including Claude, in real business work. Written by Shahzaib, who builds these systems for clients. Start free. Join the members’ room when you want answers to your own questions."
+        lead="Plain-English guides and tools on using AI, including Claude, in real work. I write them from what I build and test. No email needed."
         actions={<>
           <Link href="#start" className="agency-button" data-cta="learn-start" data-cta-placement="community-hero">Start free <span aria-hidden="true">↓</span></Link>
           <SecondaryLink href="#included">See the members’ room</SecondaryLink>
@@ -85,73 +74,42 @@ export default function CommunityPage() {
       </PageHero>
       <section className="agency-wrap agency-section" id="start" aria-labelledby="start-heading">
         <p className="kicker">Free, no email needed</p>
-        <h2 id="start-heading" data-reveal>Pick where you are starting from.</h2>
-        <div className="learn-doors">
-          <section className="glass" data-reveal>
-            <h3>I run a business</h3>
-            <p>See where enquiries and quotes slip, and what it costs.</p>
-            <ul>
-              <li><Link href="/tools/scorecard" data-cta="learn-owner" data-cta-placement="community-doors">Take the Enquiry Leak Scorecard <span aria-hidden="true">→</span></Link></li>
-              <li><Link href="/tools/missed-call-calculator">Work out what missed calls cost <span aria-hidden="true">→</span></Link></li>
-              <li><Link href="/how-it-works">Or have it done for you <span aria-hidden="true">→</span></Link></li>
-            </ul>
+        <h2 id="start-heading" data-reveal>Three steps to start.</h2>
+        <ol className="offer-path offer-path-three" aria-label="The free learning path">
+          {freePath.map(([n, title, text, href, label], i) => <li key={n} data-reveal style={{ ["--d" as string]: `${i * 80}ms` }}>
+            <Link href={href} data-cta="learn-path" data-cta-placement={`community-path-${n}`}>
+              <span className="offer-step">{n}</span>
+              <span className="offer-label">{title}</span>
+              <span className="offer-detail">{text}</span>
+              <span className="offer-more">{label} <span aria-hidden="true">→</span></span>
+            </Link>
+          </li>)}
+        </ol>
+        <p className="offer-fine">More in the <Link className="underline underline-offset-4" href="/blog">guides</Link> and the <Link className="underline underline-offset-4" href="/tools">free tools</Link>. {CLAUDE_NOTE}</p>
+      </section>
+      <section className="agency-wrap agency-section" id="included" aria-labelledby="room-heading">
+        <p className="kicker">The members’ room</p>
+        <h2 id="room-heading" data-reveal>Ask your own questions. A$29 a month.</h2>
+        <div className="own-grid">
+          <section className="glass" data-reveal aria-labelledby="room-get">
+            <h3 id="room-get">What members get</h3>
+            <ul className="check-list">{included.map(([status, item]) => <li key={item}><span className={status === "Today" ? "status-tag" : "status-tag status-tag-soon"}>{status}</span> {item}</li>)}</ul>
           </section>
-          <section className="glass" data-reveal style={{ ["--d" as string]: "80ms" }}>
-            <h3>I want to learn it myself</h3>
-            <p>For people who want to learn it and set it up themselves, whether or not you own the business.</p>
-            <ul>
-              <li><Link href="/blog" data-cta="learn-self" data-cta-placement="community-doors">Read the guides <span aria-hidden="true">→</span></Link></li>
-              <li><Link href="/tools">Use the free tools <span aria-hidden="true">→</span></Link></li>
-              <li><Link href="#included">Ask your own questions in the members’ room <span aria-hidden="true">→</span></Link></li>
-            </ul>
+          <section className="glass" data-reveal style={{ ["--d" as string]: "80ms" }} aria-labelledby="room-who">
+            <h3 id="room-who">Who it is for</h3>
+            <p>Owners, managers and staff who want to use AI themselves. The ready-made material is written for owners.</p>
+            <p>Hosted on Whop. Cancel any time.</p>
+            <p><CommunityButton placement="community-room" /></p>
           </section>
         </div>
-        <p className="offer-fine">{CLAUDE_NOTE}</p>
       </section>
-      <div className="agency-wrap detail-list">
-        <section id="included" data-reveal>
-          <h2>The members’ room: {COMMUNITY_PROMISE.charAt(0).toLowerCase()}{COMMUNITY_PROMISE.slice(1)}</h2>
-          <p>The bajwaa.dev Community on Whop is A$29 a month, cancel any time. The ready-made material is written for owners and starts with enquiries. The chat takes questions about using AI in any part of your work.</p>
-          <p><CommunityButton placement="community-room" /></p>
-        </section>
-        <section data-reveal>
-          <h2>Why join</h2>
-          <ul className="check-list">{whyJoin.map(item => <li key={item}>{item}</li>)}</ul>
-        </section>
-        <section data-reveal>
-          <h2>Who the community is for</h2>
-          <p>Owners, managers and staff of Australian businesses who want to understand and use AI themselves, including owners with fewer than 5 staff who are not ready to pay for a setup. Trades, clinics and builders will find the most ready-made material.</p>
-          <p>Who it is not for: owners who want it built and running for them. Book the free call for that instead.</p>
-        </section>
-        <section data-reveal>
-          <h2>Why learn AI on your own business</h2>
-          <p>AI is easier to judge once you have used it on a real problem. Members start with enquiries, because that is where the checklist starts, and fix one leak at a time in the software they already run. Owners who understand the tools make better calls on what to automate, what to leave alone and what is worth paying someone to build.</p>
-          <p>I answer the questions in the chat myself. If something you ask about is worth building properly, I will say so, and if it is not, I will say that too.</p>
-        </section>
-        <section data-reveal>
-          <h2>What members get today</h2>
-          <ul className="check-list">{included.map(([status, item]) => <li key={item}><span className={status === "Today" ? "status-tag" : "status-tag status-tag-soon"}>{status}</span> {item}</li>)}</ul>
-          <p>The seven leaks the checklist covers: the missed call, the slow form reply, the closed office, the routing gap, the booking handoff, the forgotten quote and the invisible lead.</p>
-        </section>
-        <section data-reveal>
-          <h2>How a week in the community works</h2>
-          <ol className="check-list">{week.map(([title, copy]) => <li key={title}><strong>{title}.</strong> {copy}</li>)}</ol>
-        </section>
-        <section data-reveal>
-          <h2>Free before you join</h2>
-          <p>You do not need to be a member to take the <Link href="/tools/scorecard">Enquiry Leak Scorecard</Link>, use the <Link href="/tools/missed-call-calculator">missed-call calculator</Link> and the other <Link href="/tools">free tools</Link>, or read the <Link href="/blog">guides</Link>. They are free for everyone.</p>
-        </section>
-        <section data-reveal>
-          <h2>When you want it done instead</h2>
-          <p>If you decide you would rather have it done, that path starts with the free 20-minute call, then setup for A$3,500 fixed, then A$490 a month if we keep running it. Membership is not required. <Link href="/pricing">See pricing</Link>.</p>
-        </section>
-        <section data-reveal>
-          <h2>Questions people ask about the community</h2>
-          <div className="agency-faq">
-            {faq.map(([q, a]) => <details key={q} open><summary>{q}</summary><p>{a}</p></details>)}
-          </div>
-        </section>
-      </div>
+      <section className="agency-wrap agency-section" aria-labelledby="learn-faq-heading">
+        <h2 id="learn-faq-heading" data-reveal>Questions people ask</h2>
+        <div className="agency-faq">
+          {faq.map(([q, a], i) => <details key={q} open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}
+        </div>
+        <p className="offer-fine">Want it set up for your team instead? That starts with a free 20-minute call, then A$3,500 fixed. <Link className="underline underline-offset-4" href="/pricing">See pricing</Link></p>
+      </section>
       {/* This page is the community path, so the Closing shows only the "Have it built" action. */}
       <Closing offer={false} community={false} notReady={false} placement="community-close" />
     </article>

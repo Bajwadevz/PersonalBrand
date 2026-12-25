@@ -5,28 +5,30 @@ Every page, post, meta description, FAQ and form uses these words. `npm run chec
 ## Who we are
 
 - **bajwaa.dev**, lower case with the dot. Never Bajwaa Dev, Bajwa Dev, BajwaDev.
-- **AI automation agency** is the one self-description in body copy. Not consultancy, practice, studio or "your build team".
+- **AI implementation practice** is the one self-description in body copy on the core pages (older topic pages still say "AI automation agency"). Not consultancy, studio or "your build team".
 - "AI consultant" only as a search phrase in titles and H1s of `/ai-implementation` and the city pages, and as the anchor text of the homepage link to `/ai-implementation`.
-- **we** for the business. "I" only on /about, in Shahzaib's own story.
+- **I** on the core pages (see the core offer). **we** remains on older topic pages until they are next edited.
 - **Shahzaib** (founder). Never Shahzeb in site copy.
 - Audience: **Australian businesses with 5 to 50 staff**. "Small businesses" is fine in running text and search phrases.
 - **Delivered remotely across Australia.** No office, local team, address or phone claims.
 
-## The core offer (offer reset, 25 December 2026, awaiting approval)
+## The core offer (zero-based rethink, 25 December 2026, awaiting approval)
 
-**Enquiry and Quote Follow-Up.** The promise: "Every enquiry gets a reply. Every quote gets followed up."
-Always with its limits nearby: it covers the form and inbox we connect, and we never promise customer replies, jobs won or revenue. The system sends the messages; we check it weekly and fix faults on business days.
+**Team AI Setup.** The promise: "Get your team using AI on real work."
+I set up Claude for the team, connect up to two tools they already use, build three workflows on their real work, run one recorded 90-minute staff session and write a one-page AI use policy.
+Always with its limits nearby: AI makes mistakes, so staff check what it writes. Never promise hours saved or revenue. The Claude subscription is billed to the client by Anthropic.
 
 | Step | Name | Price |
 | --- | --- | --- |
 | 1 | Free 20-minute call | Free |
-| 2 | Setup | A$3,500 fixed price, half to start and half when it passes the agreed tests |
-| 3 | First 30 days, run by us | Included |
-| 4 | We keep running it | optional, A$490 a month, cancel any month |
+| 2 | Team AI Setup | A$3,500 fixed price, half to start and half when the workflows pass the agreed checks |
+| 3 | First 30 days | Included: a weekly check-in and fixes |
+| 4 | I keep improving it (monthly improvement) | optional, A$490 a month, cancel any month |
 
-- Timings: free call, "we reply within one business day to confirm a time"; setup, "planned over three weeks from payment and access. Timing depends on your access and testing".
-- Audience line: "For Australian businesses with 5 to 50 staff that quote for work."
-- Claude: named only as the usual tool, with "bajwaa.dev is independent and is not affiliated with or endorsed by Anthropic". Never in an offer name. Never say data stays in Australia.
+- Timings: free call, "I reply within one business day to confirm a time"; setup, "planned over three weeks from payment and access".
+- Audience line: "For Australian businesses with 5 to 50 staff."
+- Voice: **I** on the home, pricing, how it works, contact and learn pages. bajwaa.dev is Shahzaib's practice. Older topic pages still say "we" until they are next edited.
+- Claude: named as the tool in running text, with "bajwaa.dev is independent and is not affiliated with or endorsed by Anthropic". Never in an offer name or a headline. Never "partner" or "certified". Never say data stays in Australia.
 
 ## Other work
 
@@ -46,7 +48,7 @@ Always with its limits nearby: it covers the form and inbox we connect, and we n
 | Purpose | Label | Target |
 | --- | --- | --- |
 | Primary, every page | Book a free 20-minute call | `/contact#book` |
-| Alternative for the same step | Ask us to call you | `#callback` or `/contact#callback` |
+| Alternative for the same step | Ask for a call back (city pages), Send a message instead (closing band) | `#callback` or `/contact#callback` |
 | Contact form submit | Send my call request | form |
 | Call-back form submit | Call me back | form |
 | Not ready yet | Page-matched: a calculator, or the audit checklist | tool or post |
@@ -75,7 +77,7 @@ The learning path. `/community` is labelled "Learn" in the menu and leads with f
 - Always "A$" and a comma: A$1,000, A$3,500, A$490 a month.
 - "a month", never "/mo", "/month" or "per month".
 - Ranges use "to", never a dash.
-- GST: not stated until the owner decides.
+- GST: "No GST is charged while I am not GST registered" (approved 22 December 2026 in its "we" form). Revisit when he registers.
 
 ## Retired (fails `check:copy` in site copy)
 

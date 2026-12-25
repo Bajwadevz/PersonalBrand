@@ -65,7 +65,7 @@ const graph = {
       founder: { "@id": FOUNDER_ID },
       description: ORGANISATION_SENTENCE,
       areaServed: { "@type": "Country", name: "Australia" },
-      priceRange: "A$3,500 setup, A$490 a month",
+      priceRange: "A$3,500 setup, optional A$490 a month",
       knowsAbout: ORGANISATION_KNOWS_ABOUT,
       ...telephone,
       ...(ORGANISATION_SAME_AS.length ? { sameAs: ORGANISATION_SAME_AS } : {}),

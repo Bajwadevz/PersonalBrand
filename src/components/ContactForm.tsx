@@ -10,8 +10,8 @@ import RequestReceived from "./inbound/RequestReceived";
 
 const messages: Record<string, string> = {
   invalid: "Please check the form: your name, a valid email, a line about the task, a call time (any time, or 1 to 3 windows), your time zone and (if given) a full website address.",
-  limited: "Too many requests in a short period. Please try again in ten minutes or email us directly.",
-  unavailable: "We couldn’t confirm your request was received. Please try again, or email us directly so it isn’t lost.",
+  limited: "Too many requests in a short period. Please try again in ten minutes or email me directly.",
+  unavailable: "I couldn’t confirm your request was received. Please try again, or email me directly so it isn’t lost.",
 };
 const known = new Set(["saved", "duplicate", ...Object.keys(messages)]);
 
@@ -73,7 +73,7 @@ export default function ContactForm({ initialState = "", initialRequest = null, 
     {!complete && <>
       <p className="kicker">{kicker ?? (calendar ? "Or request a time" : "Request a call")}</p>
       <h2>{title}</h2>
-      <p>Tell us when suits you and how quotes are handled today. Please leave out passwords, customer records and confidential files.</p>
+      <p>Tell me when suits you and what your team spends time on. Please leave out passwords, customer records and confidential files.</p>
       <div role="alert">{messages[state] && <p className="enquiry-status enquiry-error" tabIndex={-1}>{messages[state]} <a href={`mailto:${agencyEmail}?subject=Free%20call%20request`}>{agencyEmail}</a></p>}</div>
       <form action="/api/leads" method="post" onSubmit={submit} onFocus={() => {
         if (!started.current) { started.current = true; funnelEvent("lead_form_start"); }
@@ -82,10 +82,10 @@ export default function ContactForm({ initialState = "", initialRequest = null, 
           <label>Your name<input required maxLength={100} autoComplete="name" name="name" /></label>
           <label>Email<input required type="email" maxLength={254} autoComplete="email" name="email" /></label>
         </div>
-        <label>What happens now after an enquiry comes in or a quote goes out?<textarea required minLength={10} maxLength={2000} name="problem" rows={4}
-          placeholder="For example, quotes go out from ServiceM8 and nobody chases them unless I remember." /></label>
+        <label>What does your team spend the most time on each week?<textarea required minLength={10} maxLength={2000} name="problem" rows={4}
+          placeholder="For example, writing quotes and replying to the same customer questions by email." /></label>
         <CallTimePicker error={timesError} onChange={times => { if (times.length) setTimesError(""); }} />
-        <label>How did you hear about us? (optional)<select name="heardFrom" defaultValue=""><option value="">Choose one</option>
+        <label>How did you hear about bajwaa.dev? (optional)<select name="heardFrom" defaultValue=""><option value="">Choose one</option>
           {heardFromOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
         <details className="enquiry-more">
           <summary>Add detail (optional): your business, systems and how often</summary>

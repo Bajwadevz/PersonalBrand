@@ -30,7 +30,7 @@ export function CallbackJump({ className = "", wrap = true }: { className?: stri
       <p className="flex flex-wrap items-center gap-x-3 text-[color:var(--muted)]">
         <span>Rather we call you?</span>
         <a href="#callback" className="hero-secondary" onClick={() => track("callback_jump")}>
-          Ask us to call you <span aria-hidden="true">↓</span>
+          Ask for a call back <span aria-hidden="true">↓</span>
         </a>
       </p>
     </div>
@@ -68,7 +68,7 @@ export default function StickyCallback() {
   if (!show) return null;
   return (
     <a href="#callback" className="agency-button fixed bottom-4 right-4 z-40 md:hidden" onClick={() => track("callback_sticky")}>
-      Ask us to call you <span aria-hidden="true">↓</span>
+      Ask for a call back <span aria-hidden="true">↓</span>
     </a>
   );
 }

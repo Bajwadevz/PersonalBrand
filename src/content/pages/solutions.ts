@@ -325,7 +325,7 @@ export const solutionsPages: TopicPage[] = [
     lead: "New enquiries get a reply within minutes, quotes get followed up on a schedule you choose, and everything stops the moment the customer answers. A person still does the selling.",
     answer: [
       "AI lead follow-up for a service business means three things: a first reply to every enquiry within minutes, follow-up on every quote until the customer says yes or no, and a flag to a person whenever a reply needs one. The AI part reads replies and sorts them, so a follow-up never goes to someone who has already answered.",
-      "This is our core service, Enquiry and Quote Follow-Up. Setup is A$3,500 fixed, with the first 30 days of running included, then A$490 a month if we keep running it. See [how it works](/how-it-works) and [pricing](/pricing). We set it up remotely and confirm your software on the free call. SMS and software are billed by the providers. If your job software's own quote follow-up does the job, such as ServiceM8's, we will tell you to switch that on instead.",
+      "We build it remotely, connected to ServiceM8, simPRO, HubSpot and Xero, from A$3,500 for one workflow, with optional support from A$490 a month. SMS and software are billed by the providers. If your job software's own quote follow-up does the job, such as ServiceM8's, we will tell you to switch that on instead.",
     ],
     sections: [
       {
@@ -375,8 +375,9 @@ export const solutionsPages: TopicPage[] = [
         columns: ["Item", "Price", "Notes"],
         rows: [
           ["Free 20-minute call", "Free", "Whether your job software's own follow-up is enough"],
-          ["Setup", "A$3,500 fixed price", "One form and one inbox connected, the replies and three quote follow-ups set up, and the first 30 days of running"],
-          ["We keep running it", "Optional, A$490 a month", "A weekly check, fixes when a connected tool changes, your weekly open-quote list and one small improvement a month"],
+          ["AI Operations Audit", "A$1,000 fixed price", "Up to two workflows and three systems, mapped and costed. We usually recommend starting with the audit. If you can already show us the workflow and name the systems, we quote the build directly."],
+          ["Build", "From A$3,500", "One workflow across one or two systems. More systems or approval steps are quoted once mapped"],
+          ["Support", "Optional, from A$490 a month", "Monitoring, fixes when a connected tool changes, and wording changes"],
           ["SMS", "4 to 8 cents a message, AUD excluding GST", "Mobile Message 4 cents at 500 or more. Kudosity 8 cents a message part pay as you go"],
           ["Automation platform", "Zapier Professional US$19.99 to US$29.99 a month, or n8n Cloud Starter €20 a month billed annually", "About A$30 to A$45, or A$33, at the RBA rate for 3 December 2026"],
           ["HubSpot, if you use it", "Sales Hub Starter lists at US$20 a seat a month. Professional is US$90 to US$100 a seat a month plus a US$1,500 onboarding fee", "Starter is about A$30 a seat. New customers are offered lower Starter prices"],
@@ -422,7 +423,7 @@ export const solutionsPages: TopicPage[] = [
     faq: [
       [
         "How much does AI lead follow-up cost?",
-        "Setup is A$3,500 fixed, with the first 30 days of running included. After that we keep running it for A$490 a month, or you run it yourself. Running costs are SMS at about 4 to 8 cents a message plus GST and an automation platform from about A$30 a month.",
+        "A build with us starts at A$3,500 for one workflow, with optional support from A$490 a month. Running costs are SMS at about 4 to 8 cents a message plus GST and an automation platform from about A$30 a month.",
       ],
       [
         "Can ServiceM8 follow up quotes on its own?",

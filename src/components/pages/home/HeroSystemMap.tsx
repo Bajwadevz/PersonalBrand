@@ -10,14 +10,14 @@ type Layout = { viewBox: string; nodes: MapNode[]; inbound: string[]; outbound: 
 const desktop: Layout = {
   viewBox: "0 0 960 300",
   nodes: [
-    { id: "calls", x: 30, y: 17, w: 180, h: 56, title: "Web form", lines: ["Enquiries, any hour"], kind: "source" },
-    { id: "forms", x: 30, y: 97, w: 180, h: 56, title: "Office inbox", lines: ["Emailed enquiries"], kind: "source" },
-    { id: "quotes", x: 30, y: 177, w: 180, h: 56, title: "Quotes", lines: ["Sent, awaiting reply"], kind: "source" },
-    { id: "hub", x: 375, y: 72, w: 210, h: 106, title: "AI and your rules", lines: ["Reply · sort · follow up", "People approve what matters", "Every step logged"], kind: "hub" },
-    { id: "jobs", x: 750, y: 17, w: 180, h: 56, title: "Job software", lines: ["ServiceM8, simPRO"], kind: "dest" },
-    { id: "invoice", x: 750, y: 97, w: 180, h: 56, title: "Weekly list", lines: ["Open quotes, who to call"], kind: "dest" },
-    { id: "office", x: 750, y: 177, w: 180, h: 56, title: "Your office", lines: ["Approves the wording"], kind: "dest" },
-    { id: "team", x: 375, y: 226, w: 210, h: 56, title: "bajwaa.dev", lines: ["Checks it every week"], kind: "team" },
+    { id: "calls", x: 30, y: 17, w: 180, h: 56, title: "Your documents", lines: ["Templates, past work"], kind: "source" },
+    { id: "forms", x: 30, y: 97, w: 180, h: 56, title: "Your software", lines: ["Up to two tools connected"], kind: "source" },
+    { id: "quotes", x: 30, y: 177, w: 180, h: 56, title: "Your rules", lines: ["A one-page AI policy"], kind: "source" },
+    { id: "hub", x: 375, y: 72, w: 210, h: 106, title: "Claude, set up for you", lines: ["Three workflows on real work", "Staff trained to use it", "You own every account"], kind: "hub" },
+    { id: "jobs", x: 750, y: 17, w: 180, h: 56, title: "Drafts", lines: ["Emails, quotes, proposals"], kind: "dest" },
+    { id: "invoice", x: 750, y: 97, w: 180, h: 56, title: "Answers", lines: ["From your own documents"], kind: "dest" },
+    { id: "office", x: 750, y: 177, w: 180, h: 56, title: "Your team", lines: ["Checks before sending"], kind: "dest" },
+    { id: "team", x: 375, y: 226, w: 210, h: 56, title: "Shahzaib", lines: ["Weekly check-in, first 30 days"], kind: "team" },
   ],
   inbound: ["M210 45 C 292 45 292 125 375 125", "M210 125 H375", "M210 205 C 292 205 292 125 375 125"],
   outbound: ["M585 125 C 668 125 668 45 750 45", "M585 125 H750", "M585 125 C 668 125 668 205 750 205"],
@@ -27,14 +27,14 @@ const desktop: Layout = {
 const mobile: Layout = {
   viewBox: "0 0 340 470",
   nodes: [
-    { id: "calls", x: 4, y: 6, w: 104, h: 64, title: "Web form", lines: ["Any hour"], kind: "source" },
-    { id: "forms", x: 118, y: 6, w: 104, h: 64, title: "Inbox", lines: ["Emailed"], kind: "source" },
-    { id: "quotes", x: 232, y: 6, w: 104, h: 64, title: "Quotes", lines: ["Awaiting reply"], kind: "source" },
-    { id: "hub", x: 55, y: 128, w: 230, h: 100, title: "AI and your rules", lines: ["Reply · sort · follow up", "People approve what matters"], kind: "hub" },
-    { id: "jobs", x: 4, y: 300, w: 104, h: 64, title: "Jobs", lines: ["Job software"], kind: "dest" },
-    { id: "invoice", x: 118, y: 300, w: 104, h: 64, title: "Weekly list", lines: ["Open quotes"], kind: "dest" },
-    { id: "office", x: 232, y: 300, w: 104, h: 64, title: "Your office", lines: ["Approves wording"], kind: "dest" },
-    { id: "team", x: 55, y: 400, w: 230, h: 56, title: "bajwaa.dev", lines: ["Checks it every week"], kind: "team" },
+    { id: "calls", x: 4, y: 6, w: 104, h: 64, title: "Documents", lines: ["Templates"], kind: "source" },
+    { id: "forms", x: 118, y: 6, w: 104, h: 64, title: "Software", lines: ["Connected"], kind: "source" },
+    { id: "quotes", x: 232, y: 6, w: 104, h: 64, title: "Rules", lines: ["AI policy"], kind: "source" },
+    { id: "hub", x: 55, y: 128, w: 230, h: 100, title: "Claude, set up for you", lines: ["Three workflows on real work", "Staff trained to use it"], kind: "hub" },
+    { id: "jobs", x: 4, y: 300, w: 104, h: 64, title: "Drafts", lines: ["Emails, quotes"], kind: "dest" },
+    { id: "invoice", x: 118, y: 300, w: 104, h: 64, title: "Answers", lines: ["Your docs"], kind: "dest" },
+    { id: "office", x: 232, y: 300, w: 104, h: 64, title: "Your team", lines: ["Checks first"], kind: "dest" },
+    { id: "team", x: 55, y: 400, w: 230, h: 56, title: "Shahzaib", lines: ["Weekly check-in, first 30 days"], kind: "team" },
   ],
   inbound: ["M56 70 C 56 100 170 98 170 128", "M170 70 V128", "M284 70 C 284 100 170 98 170 128"],
   outbound: ["M170 228 C 170 264 56 262 56 300", "M170 228 V300", "M170 228 C 170 264 284 262 284 300"],
@@ -69,7 +69,7 @@ export default function HeroSystemMap() {
     <figure className="agency-wrap home-map">
       <MapSvg layout={desktop} className="home-map-wide" />
       <MapSvg layout={mobile} className="home-map-narrow" />
-      <figcaption>Illustration: form and inbox enquiries and sent quotes go through AI and your rules into your job software and a weekly list.</figcaption>
+      <figcaption>Illustration: your documents, software and rules go into Claude, set up for your team, which produces drafts and answers your staff check.</figcaption>
     </figure>
   );
 }

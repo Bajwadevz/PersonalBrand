@@ -6,15 +6,15 @@ import "./home.css";
 import PinnedProblems from "@/components/motion/PinnedProblems";
 import CaseStudyCards from "@/components/CaseStudyCards";
 import { FounderPhoto, FounderRow } from "@/components/brand/Founder";
-import { CLAUDE_NOTE, communityServiceSchema, HOME_H1, ladderServiceSchema, OFFER_LIMITS } from "@/lib/offers";
+import { CLAUDE_NOTE, communityServiceSchema, HOME_H1, ladderServiceSchema, SETUP_INCLUDES } from "@/lib/offers";
 import { SITE_ORIGIN } from "@/lib/site-identity";
 
-// Offer reset (25 December 2026, offer-reset/DECISION.md): one buyer, one result, one button.
-// Hero, where jobs go missing, the four priced steps, what we own, proof, learn, founder, the end step.
-// Words, step names and prices: docs/journey/GLOSSARY.md. The organisation sentence is in the footer.
+// Zero-based rethink (25 December 2026, offer-reset/DECISION-2.md): one offer, one button, first person.
+// Hero, why AI has not stuck, the four priced steps, what the price buys, proof, learn, founder, the end step.
+// Text budget: under 500 words in the page body. Words, step names and prices: docs/journey/GLOSSARY.md.
 export const metadata = {
-  ...agencyMeta("/", "Enquiry and quote follow-up for Australian businesses", "Every enquiry gets a reply and every quote gets followed up. Set up in your software for A$3,500 fixed, then run for you. Free 20-minute call first."),
-  title: { absolute: "Enquiry and quote follow-up, done for you | bajwaa.dev" },
+  ...agencyMeta("/", "AI setup and staff training for Australian small businesses", "I set up Claude for your team, connect it to your software, build your first three workflows and train your staff. A$3,500 fixed. Free 20-minute call first."),
+  title: { absolute: "AI set up for your team, fixed price | bajwaa.dev" },
 };
 
 const jsonLd = {
@@ -26,17 +26,10 @@ const jsonLd = {
   ],
 };
 
-const weOwn = [
-  "Every enquiry through your form and inbox is acknowledged and logged.",
-  "Every open quote is followed up on schedule until yes, no or stop.",
-  "Follow-ups go only to people who asked you for a quote, name your business and stop when asked.",
-  "A weekly list of what is still open and what needs a call.",
-  "You approve the wording. Nothing goes out in your name without it.",
-] as const;
 const neverPromised = [
-  "Replies from your customers.",
-  "Jobs won or revenue.",
-  "A person watching your inbox live. The system sends, we check it weekly.",
+  "Hours saved or revenue.",
+  "Output with no mistakes. Your staff check what AI writes.",
+  "A tool that replaces your people.",
 ] as const;
 
 export default function Home() {
@@ -47,18 +40,17 @@ export default function Home() {
     <section className="agency-hero">
       <GlobalGridBackground />
       <div className="agency-wrap hero-content hero-seq">
-        <p className="kicker h1-kicker"><span className="signal-dot" aria-hidden="true" /> For Australian businesses that quote for work, 5 to 50 staff</p>
+        <p className="kicker h1-kicker"><span className="signal-dot" aria-hidden="true" /> For Australian businesses with 5 to 50 staff</p>
         <h1 className="home-h1">{HOME_H1.lines.map(line => <span key={line}><span className="line"><span>{line}</span></span>{" "}</span>)}<span className="line"><span><em>{HOME_H1.em}</em>{HOME_H1.tail}</span></span></h1>
-        <p className="lead">Enquiries through your website form and email get an acknowledgement. Quotes get three follow-ups. We set it up in the software you already use, then run it for you.</p>
-        <div className="hero-cta hero-actions"><CallLink placement="hero" /><SecondaryLink href="/pricing">See the price</SecondaryLink></div>
-        <p className="hero-note home-price-line">A$3,500 to set up, fixed. Then A$490 a month, or run it yourself. Free 20-minute call first.</p>
-        <p className="hero-note">{OFFER_LIMITS}</p>
+        <p className="lead">I set up Claude for your business, connect it to the software you use, build your first three workflows and train your staff.</p>
+        <div className="hero-cta hero-actions"><CallLink placement="hero" /><SecondaryLink href="/pricing#included">See what is included</SecondaryLink></div>
+        <p className="hero-note home-price-line">A$3,500 fixed for my work. Your Claude subscription is extra, paid to Anthropic. Free 20-minute call first.</p>
         <FounderRow />
       </div>
       <HeroSystemMap />
     </section>
 
-    {/* 2. Where jobs go missing: four moments between the enquiry and the answer. */}
+    {/* 2. Why AI has not stuck: four situations, one setup. */}
     <PinnedProblems />
 
     {/* 3. The four priced steps: the offer path. */}
@@ -66,36 +58,36 @@ export default function Home() {
       <p className="kicker">How it works</p>
       <h2 id="steps-heading" data-reveal>Four steps. Two prices.</h2>
       <OfferPath />
-      <p className="offer-fine">All prices are in Australian dollars. No GST is charged while we are not GST registered. <Link className="underline underline-offset-4" href="/pricing">Full pricing</Link></p>
+      <p className="offer-fine">Prices are in Australian dollars. No GST is charged while I am not GST registered. <Link className="underline underline-offset-4" href="/pricing">Full pricing</Link></p>
     </section>
 
-    {/* 4. What we own, and what we never promise. */}
+    {/* 4. What the fixed price buys, and what is never promised. */}
     <section className="agency-wrap agency-section" aria-labelledby="own-heading">
-      <p className="kicker">What you can count on</p>
-      <h2 id="own-heading" data-reveal>We own the follow-up. You keep the customer.</h2>
+      <p className="kicker">Team AI Setup</p>
+      <h2 id="own-heading" data-reveal>One fixed price. Here is what it buys.</h2>
       <div className="own-grid">
-        <section className="glass" data-reveal aria-labelledby="own-yes"><h3 id="own-yes">What we own</h3><ul className="check-list">{weOwn.map(item => <li key={item}>{item}</li>)}</ul></section>
-        <section className="glass" data-reveal style={{ ["--d" as string]: "80ms" }} aria-labelledby="own-no"><h3 id="own-no">What we never promise</h3><ul className="cross-list">{neverPromised.map(item => <li key={item}>{item}</li>)}</ul></section>
+        <section className="glass" data-reveal aria-labelledby="own-yes"><h3 id="own-yes">What you get</h3><ul className="check-list">{SETUP_INCLUDES.map(item => <li key={item}>{item}</li>)}</ul></section>
+        <section className="glass" data-reveal style={{ ["--d" as string]: "80ms" }} aria-labelledby="own-no"><h3 id="own-no">What I never promise</h3><ul className="cross-list">{neverPromised.map(item => <li key={item}>{item}</li>)}</ul></section>
       </div>
-      <p className="offer-fine">{CLAUDE_NOTE} Read more about <Link className="underline underline-offset-4" href="/solutions/lead-follow-up">AI lead follow-up</Link> or copy our <Link className="underline underline-offset-4" href="/blog/quote-follow-up-automation-tradies">quote follow-up templates</Link>.</p>
+      <p className="offer-fine">Your Claude subscription is billed to you by Anthropic. {CLAUDE_NOTE}</p>
     </section>
 
-    {/* 5. Proof: real case studies only, then who we know best. */}
+    {/* 5. Proof: real case studies only, then who I know best. */}
     <section className="agency-wrap agency-section ambient-zone" aria-labelledby="work-heading">
-      <p className="kicker">Client work</p>
-      <h2 id="work-heading" data-reveal>Related work for three Australian businesses.</h2>
+      <p className="kicker">Past work</p>
+      <h2 id="work-heading" data-reveal>Systems I built for three Australian businesses.</h2>
       <CaseStudyCards />
       <KnowBest />
-      <Link className="work-link" href="/work">See all client work <span aria-hidden="true">↗</span></Link>
+      <Link className="work-link" href="/work">See all past work <span aria-hidden="true">↗</span></Link>
     </section>
 
-    {/* 6. Learn: free first, for owners and for people who want the skill themselves. */}
+    {/* 6. Learn: the second door, for people who want the skill themselves. */}
     <section className="agency-wrap agency-section" id="learn" aria-labelledby="learn-heading">
       <p className="kicker">Not buying yet</p>
-      <h2 id="learn-heading" data-reveal>Learn it free first.</h2>
+      <h2 id="learn-heading" data-reveal>Learn it yourself, free.</h2>
       <div className="learn-doors">
-        <section className="glass" data-reveal><h3>I run a business</h3><p>Find where your enquiries slip in 3 minutes. No email needed.</p><Link href="/tools/scorecard" data-cta="learn-owner" data-cta-placement="home-learn">Take the Enquiry Leak Scorecard <span aria-hidden="true">→</span></Link></section>
-        <section className="glass" data-reveal style={{ ["--d" as string]: "80ms" }}><h3>I want to learn it myself</h3><p>Guides and tools on using AI in real work, written in plain English.</p><Link href="/community" data-cta="learn-self" data-cta-placement="home-learn">Start learning <span aria-hidden="true">→</span></Link></section>
+        <section className="glass" data-reveal><h3>I run a business</h3><p>See each step of the setup and what your team does in it.</p><Link href="/how-it-works" data-cta="learn-owner" data-cta-placement="home-learn">See how it works <span aria-hidden="true">→</span></Link></section>
+        <section className="glass" data-reveal style={{ ["--d" as string]: "80ms" }}><h3>I want the skill myself</h3><p>Guides, a prompt library and free tools, in plain English.</p><Link href="/community" data-cta="learn-self" data-cta-placement="home-learn">Start learning <span aria-hidden="true">→</span></Link></section>
       </div>
     </section>
 
@@ -104,15 +96,15 @@ export default function Home() {
       <div className="agency-wrap agency-section founder-strip">
         <FounderPhoto size="md" />
         <div>
-          <p className="kicker">Who builds it</p>
-          <h2 id="founder-heading" className="sr-only">Who builds it</h2>
-          <p className="section-lead" data-reveal>I’m Shahzaib Bajwa. I founded bajwaa.dev. I set it up myself, in your accounts, and I’m the one who checks it each week.</p>
-          <Link href="/about" data-cta="about" data-cta-placement="home-founder">About Shahzaib <span aria-hidden="true">→</span></Link>
+          <p className="kicker">Who does the work</p>
+          <h2 id="founder-heading" className="sr-only">Who does the work</h2>
+          <p className="section-lead" data-reveal>I’m Shahzaib Bajwa. I do the setup myself, in your accounts, and I run the staff session.</p>
+          <Link href="/about" data-cta="about" data-cta-placement="home-founder">About me <span aria-hidden="true">→</span></Link>
         </div>
       </div>
     </section>
 
-    {/* 8. End step: the one button and the call-back alternative. The steps and the learn path are shown above. */}
-    <Closing copy="Twenty minutes, free. You’ll know whether it is worth fixing." offer={false} community={false} notReady="scorecard" placement="home-close" />
+    {/* 8. End step: the one button and the message alternative. */}
+    <Closing offer={false} community={false} notReady={false} placement="home-close" />
   </article>;
 }

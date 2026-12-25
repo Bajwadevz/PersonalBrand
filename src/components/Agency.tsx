@@ -31,10 +31,10 @@ export function SecondaryLink({ href, children }: { href: string; children: Reac
 
 /** The four steps of the core offer, named and priced the same way everywhere (docs/journey/GLOSSARY.md). */
 export const OFFER_STEPS = [
-  { price: "Free", label: "20-minute call", href: "/contact#book", detail: "We look at your enquiries, quotes and software. You get an honest yes or no." },
-  { price: "A$3,500", label: "Setup, fixed price", href: "/pricing#included", detail: "Built in your software, planned over three weeks. Half to start, half when it passes the tests we agree." },
-  { price: "Included", label: "First 30 days, run by us", href: "/how-it-works#first-30-days", detail: "We check it each week, fix faults and send your open-quote list." },
-  { price: "A$490 a month", label: "We keep running it", href: "/pricing#running", detail: "Optional. Cancel any month, or run it yourself with the guide." },
+  { price: "Free", label: "20-minute call", href: "/contact#book", detail: "I look at how your team works and the software you use. You get an honest yes or no." },
+  { price: "A$3,500", label: "Team AI Setup, fixed price", href: "/pricing#included", detail: "Set up, connected, three workflows built, staff trained. Planned over three weeks." },
+  { price: "Included", label: "First 30 days", href: "/how-it-works#first-30-days", detail: "A weekly check-in. I fix what is not working and adjust the workflows." },
+  { price: "A$490 a month", label: "I keep improving it", href: "/pricing#running", detail: "Optional. One new workflow or improvement a month. Cancel any month." },
 ] as const;
 
 /**
@@ -81,7 +81,7 @@ export function TwoPaths({ built = true, learn = true, compact = false, placemen
     <div className={`two-paths${compact ? " two-paths-compact" : ""}${built && learn ? "" : " two-paths-single"}`}>
       {built && <section className="path-card glass" data-reveal aria-label="Have it done">
         <p className="kicker">Have it done</p>
-        <H>Enquiry and Quote Follow-Up</H>
+        <H>Team AI Setup</H>
         <ol className="path-steps">
           {OFFER_STEPS.map(({ label, price, href, detail: note }, i) => <li key={label} className="path-step">
             <span className="path-step-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
@@ -94,7 +94,7 @@ export function TwoPaths({ built = true, learn = true, compact = false, placemen
       {learn && <section className="path-card glass" data-reveal style={{ ["--d" as string]: "80ms" }} aria-label="Learn it yourself">
         <p className="kicker">Learn it yourself</p>
         <H>Free guides and tools</H>
-        <p>{compact ? "For owners and for people who want the skill themselves. Free to start." : "Guides, calculators and the Enquiry Leak Scorecard, for owners and for people who want the skill themselves. No email needed."}</p>
+        <p>{compact ? "For anyone who wants the skill themselves. Free to start." : "Guides, a prompt library and free tools, for anyone who wants the skill themselves. No email needed."}</p>
         <p className="path-price">Free. The members’ room is A$29 a month.</p>
         <p className="path-note"><Link href="/community" data-cta="community-page" data-cta-placement={placement}>Start learning</Link></p>
       </section>}
@@ -106,7 +106,7 @@ export function TwoPaths({ built = true, learn = true, compact = false, placemen
  * Who it is for. Shown under the hero button. Prices are printed once per page, in TwoPaths or the page body.
  * Industry pages pass their own line through `fitText` (round 2 spec 2c and 2d).
  */
-export const FIT_AUDIENCE = "For Australian businesses with 5 to 50 staff that quote for work. Delivered remotely.";
+export const FIT_AUDIENCE = "For Australian businesses with 5 to 50 staff. Delivered remotely.";
 
 /** The one place outside industry pages where the niche is named (round 2 spec 2c). */
 export function KnowBest({ className = "" }: { className?: string }) {
@@ -151,13 +151,13 @@ export function PageHero({ kicker, title, lead, actions, visual, children, id, f
  */
 /** The "Not ready to talk?" line in the Closing band, matched to the page (round 2 spec 7d). */
 const NOT_READY = {
-  calculator: <>Work out <Link href="/tools/missed-call-calculator" data-cta="not-ready-calculator">what missed calls cost you</Link> with the free calculator. No email needed.</>,
+  calculator: <>Find your first workflow with the free <Link href="/tools/workflow-finder" data-cta="not-ready-calculator">workflow finder</Link>. No email needed.</>,
   scorecard: <>Take the free <Link href="/tools/scorecard" data-cta="not-ready-scorecard">Enquiry Leak Scorecard</Link>. No email needed.</>,
   checklist: <>Read the <Link href="/blog/ai-operations-audit-checklist-australia" data-cta="not-ready-checklist">AI Operations Audit checklist</Link> to see what to gather first.</>,
 } as const;
 export type NotReadyVariant = keyof typeof NOT_READY;
 
-export function Closing({ title = "Find out where your quotes go quiet.", copy = "Twenty minutes, free, with Shahzaib, the person who would build it. You’ll know whether it is worth fixing.", offer = true, community = true, placement = "close", notReady = "calculator", callbackHref = "/contact#enquiry" }: { title?: string; copy?: string; offer?: boolean; community?: boolean; placement?: string; notReady?: NotReadyVariant | false; callbackHref?: string }) {
+export function Closing({ title = "Find out if it is worth setting up for your team.", copy = "Twenty minutes, free, with me, the person who would set it up. You get an honest yes or no.", offer = true, community = true, placement = "close", notReady = "calculator", callbackHref }: { title?: string; copy?: string; offer?: boolean; community?: boolean; placement?: string; notReady?: NotReadyVariant | false; callbackHref?: string }) {
   const side = community || offer;
   return (
     <section className="agency-close">
@@ -167,7 +167,7 @@ export function Closing({ title = "Find out where your quotes go quiet.", copy =
           <p className="kicker">Next step</p>
           <h2 data-reveal>{title}</h2>
           <p data-reveal>{copy}</p>
-          <div className="hero-actions"><CallLink placement={placement} /><SecondaryLink href={callbackHref}>Ask us to call you</SecondaryLink></div>
+          <div className="hero-actions"><CallLink placement={placement} />{callbackHref && <SecondaryLink href={callbackHref}>Ask for a call back</SecondaryLink>}</div>
           {notReady && <p className="close-not-ready" data-reveal>Not ready to talk? {NOT_READY[notReady]}</p>}
         </div>
         {side && <TwoPaths built={offer} learn={community} compact placement={placement} />}

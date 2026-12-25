@@ -68,10 +68,10 @@ export function CityTable({ label, columns, rows }: { label: string; columns: st
 }
 
 const prices = [
-  ["Free", "Free 20-minute call", "How enquiries and quotes are handled today, the software involved and an honest yes or no."],
-  ["A$3,500 fixed price", "Setup of Enquiry and Quote Follow-Up", "One form and one inbox connected, replies and three quote follow-ups in wording you approve, tested and running in accounts you own. Planned over three weeks from payment and access. The first 30 days of running are included."],
-  ["A$490 a month", "We keep running it (optional)", "A weekly check, fixes when a connected tool changes, your weekly open-quote list and one small improvement a month. Cancel any month."],
-  ["From A$3,500", "Other builds", "One workflow across one or two systems, quoted in writing first. If the scope is unclear, the AI Operations Audit is A$1,000 fixed price."],
+  ["Free", "Free 20-minute call", "How your team works today, the software you use and an honest yes or no."],
+  ["A$3,500 fixed price", "Team AI Setup", "Claude set up for up to 10 staff, connected to up to two tools, three workflows built on your real work and one recorded staff session. Planned over three weeks. The first 30 days of weekly check-ins are included."],
+  ["A$490 a month", "Monthly improvement (optional)", "One new workflow or improvement a month, staff questions answered within two Australian business days, and fixes when a tool changes. Cancel any month."],
+  ["From A$3,500", "Custom builds", "One workflow across one or two systems, quoted in writing first. If the scope is unclear, the AI Operations Audit is A$1,000 fixed price."],
 ] as const;
 
 /** The four published prices, in AUD, with a city-specific lead sentence. */

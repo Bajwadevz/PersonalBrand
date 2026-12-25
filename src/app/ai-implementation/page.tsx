@@ -38,7 +38,7 @@ const faq: [string, string, ReactNode?][] = [
   ["What parts of a business can you put AI into?", `We build AI into ${areaListSentence()}, one workflow at a time.`],
   ["Where do most clients start?", "With enquiry and quote follow-up, because a missed quote is the most expensive gap. The other areas on this page are quoted separately."],
   ["Do you only work with trades, clinics and builders?", "No. They are the businesses we know best, and most of our examples come from them. We work with Australian businesses with 5 to 50 staff that have a task worth automating."],
-  ["How much does it cost?", "The first 20-minute call is free. Our core service, enquiry and quote follow-up, is A$3,500 fixed to set up, then A$490 a month if we keep running it. Other builds start at A$3,500 for one workflow. All prices are in AUD and fixed in writing first."],
+  ["How much does it cost?", "The first 20-minute call is free. Team AI Setup is A$3,500 fixed, then an optional A$490 a month. Custom builds start at A$3,500 for one workflow. All prices are in AUD and fixed in writing first."],
   ["Do I need the audit first?", AUDIT_FIRST],
   ["Who builds it?", "Shahzaib Bajwa, the founder. You talk to him on the free call."],
   ["Do you work in my city?", "We work remotely across Australia, booked in your time zone. There are pages for Perth, Sydney, Melbourne, Brisbane and Adelaide.",
@@ -84,7 +84,7 @@ export default function Page() {
       <section className="agency-wrap detail-list" aria-label="Where most clients start">
         <section data-reveal>
           <h2>Where most clients start</h2>
-          <p>Enquiry and quote follow-up: every enquiry gets a reply and every quote gets followed up, set up for A$3,500 fixed and run for you for A$490 a month if you want it. <Link href="/how-it-works">See how it works</Link> or <Link href="/pricing">the price</Link>. The eight areas below are the other work we take on.</p>
+          <p>Team AI Setup: Claude set up for your team, connected to your software, with three workflows built and your staff trained, for A$3,500 fixed. <Link href="/how-it-works">See how it works</Link> or <Link href="/pricing">the price</Link>. The eight areas below are custom builds.</p>
         </section>
       </section>
 

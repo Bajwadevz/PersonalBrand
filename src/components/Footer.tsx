@@ -9,16 +9,16 @@ import { COMMUNITY_URL, ORGANISATION_SENTENCE, PHONE, SOCIAL_LINKS, phoneHref } 
 // Offer reset (25 December 2026): the core offer first, then learning. "Other work" lists the eight areas from
 // src/lib/areas.ts, so the solution pages keep their footer presence through the hub anchors.
 const groups: [string, [string, string][]][] = [
-  ["Enquiry and quote follow-up", [["How it works", "/how-it-works"], ["Pricing", "/pricing"], ["Work", "/work"], ["Contact", "/contact"]]],
-  ["Learn it yourself", [["Learn", "/community"], ["Guides", "/blog"], ["Free tools", "/tools"], ["Enquiry Leak Scorecard", "/tools/scorecard"]]],
+  ["Team AI Setup", [["How it works", "/how-it-works"], ["Pricing", "/pricing"], ["Work", "/work"], ["Contact", "/contact"]]],
+  ["Learn it yourself", [["Learn", "/community"], ["Guides", "/blog"], ["Free tools", "/tools"], ["Prompt library", "/tools/prompt-library"]]],
   ["Other work", [["All areas", "/ai-implementation"], ...AREAS.map(area => [area.short, areaHref(area.key)] as [string, string]), ["AI Operations Audit", "/ai-operations-audit"]]],
   ["bajwaa.dev", [["About", "/about"], ["Privacy", "/privacy"], ["Terms", "/terms"]]],
 ];
 // One line each. Delivered remotely: the city links go to city pages, not offices. The line labels link to the hubs.
 const lines: [ReactNode, [string, string][]][] = [
-  [<Link key="k" href="/industries">Who we know best</Link>, [["Air conditioning", "/industries/air-conditioning"], ["Plumbing", "/industries/plumbing"], ["Electricians", "/industries/electricians"], ["Builders", "/industries/builders"], ["Clinics", "/industries/clinics"]]],
-  ["Where we work (remotely)", [["Perth", "/ai-implementation-perth"], ["Sydney", "/ai-implementation-sydney"], ["Melbourne", "/ai-implementation-melbourne"], ["Brisbane", "/ai-implementation-brisbane"], ["Adelaide", "/ai-implementation-adelaide"]]],
-  [<Link key="i" href="/integrations">Software we connect</Link>, [["ServiceM8", "/integrations/servicem8"], ["simPRO", "/integrations/simpro"], ["Xero", "/integrations/xero"], ["MYOB", "/integrations/myob"], ["Cliniko", "/integrations/cliniko"], ["n8n", "/integrations/n8n"]]],
+  [<Link key="k" href="/industries">Who I know best</Link>, [["Air conditioning", "/industries/air-conditioning"], ["Plumbing", "/industries/plumbing"], ["Electricians", "/industries/electricians"], ["Builders", "/industries/builders"], ["Clinics", "/industries/clinics"]]],
+  ["Where I work (remotely)", [["Perth", "/ai-implementation-perth"], ["Sydney", "/ai-implementation-sydney"], ["Melbourne", "/ai-implementation-melbourne"], ["Brisbane", "/ai-implementation-brisbane"], ["Adelaide", "/ai-implementation-adelaide"]]],
+  [<Link key="i" href="/integrations">Software I connect</Link>, [["ServiceM8", "/integrations/servicem8"], ["simPRO", "/integrations/simpro"], ["Xero", "/integrations/xero"], ["MYOB", "/integrations/myob"], ["Cliniko", "/integrations/cliniko"], ["n8n", "/integrations/n8n"]]],
 ];
 // The bajwaa.dev brand profiles, visible on every page. LinkedIn stays out of the footer on purpose.
 const socials = [

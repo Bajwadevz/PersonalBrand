@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-// Four moments between the enquiry and the answer (offer reset, 25 December 2026). Headings are
+// Four places AI stalls in a small business (zero-based rethink, 25 December 2026). Headings are
 // situations owners describe, not quotes from anyone and not statistics. "With us" lines restate the offer.
 const stages = [
-  ["The enquiry", "It came in at 7pm. Nobody saw it until Thursday.", "The enquiry gets an automated acknowledgement, usually within minutes, and lands in one list."],
-  ["The quote", "The quote went out. Nobody chased it.", "Three follow-ups go out on schedule, in wording you approved."],
-  ["The answer", "They replied to the second email and it sat there.", "Follow-ups stop once a reply is detected, and it is flagged for you."],
-  ["The week", "I couldn’t tell you how many quotes are open.", "A weekly list shows every open quote and which ones need a call."],
+  ["The tools", "Three people pay for ChatGPT. Nobody shares what works.", "One workspace for the whole team, in accounts your business owns."],
+  ["The data", "Staff paste customer details into free tools.", "A one-page policy and agreed settings before anyone starts."],
+  ["The trial", "The team tried it for a week and went back to the old way.", "Three workflows built on your real work, so staff have real jobs to use it on."],
+  ["The time", "The owner knows it would help but has no week spare to set it up.", "I do the setup. Your team joins one 90-minute session."],
 ] as const;
 
 const PINNED = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
@@ -57,9 +57,9 @@ export default function PinnedProblems() {
       <div className="pin-sticky">
         <div className="agency-wrap pin-inner">
           <div>
-            <p className="kicker">Where jobs go missing</p>
-            <h2 id="handoff-heading">Four moments a job slips away.</h2>
-            <p className="section-lead">Each one is fixed by the same setup.</p>
+            <p className="kicker">Why it has not stuck</p>
+            <h2 id="handoff-heading">Four places AI stalls in a small business.</h2>
+            <p className="section-lead">One setup is built around all four.</p>
             <div className="pin-progress" aria-hidden="true"><span style={{ transform: `scaleX(${(active + 1) / stages.length})` }} /></div>
             <p className="home-pin-count" aria-hidden="true"><span>{String(active + 1).padStart(2, "0")}</span> / {String(stages.length).padStart(2, "0")}</p>
             <Link className="work-link home-pin-more" href="/how-it-works" data-cta="how-it-works" data-cta-placement="home-pin">See how it works <span aria-hidden="true">→</span></Link>
@@ -70,7 +70,7 @@ export default function PinnedProblems() {
                 <span className="pin-label">{String(i + 1).padStart(2, "0")} · {label}</span>
                 <p className="home-pin-quote">{heading}</p>
                 <dl className="home-pin-compare">
-                  <div><dt>With us</dt><dd>{withUs}</dd></div>
+                  <div><dt>The fix</dt><dd>{withUs}</dd></div>
                 </dl>
               </li>
             ))}

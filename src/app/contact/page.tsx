@@ -13,14 +13,14 @@ import { decodeCallReceipt } from "@/lib/scheduling";
 import { ORGANISATION_ID, PHONE, phoneHref, SITE_ORIGIN } from "@/lib/site-identity";
 import "./contact.css";
 
-const title = "Free 20-minute call about your enquiries and quotes";
-const description = "A free 20-minute video call with Shahzaib about how your Australian business handles enquiries and quotes, and an honest answer on whether to fix it.";
+const title = "Free 20-minute call about AI for your team";
+const description = "A free 20-minute video call with Shahzaib about how your team works and the software you use, and an honest yes or no.";
 export const metadata = pageMetadata("/contact", title, description);
 
 const agenda = [
-  ["Your enquiries", "Where they arrive and who answers them."],
-  ["Your quotes", "How many go out, and who chases them."],
-  ["Your software", "We confirm we can connect to it before you pay anything."],
+  ["Your team", "What they spend time on each week."],
+  ["Your software", "What you use now, and any AI tools you already pay for."],
+  ["Three workflows", "Which jobs are worth setting up first."],
   ["The next step", "If it fits, a written scope and the fixed price. If not, an honest no."],
 ] as const;
 
@@ -65,14 +65,14 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   // Round 2 spec 5.8: what happens next, worded for the mode the page is in.
   const next = mode === "book"
     ? ["Pick a time.", "You get a confirmation.", "Twenty minutes on video."]
-    : ["Send your request.", "Shahzaib replies within one business day to confirm a time.", "Twenty minutes on video."];
+    : ["Send your request.", "I aim to reply within one business day to confirm a time.", "Twenty minutes on video."];
 
   return <div className="agency contact-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd).replace(/</g, "\\u003c") }} />
     <PageHero
       kicker="Free 20-minute call"
-      title={<>Find out where your quotes <em>go quiet.</em></>}
-      lead="A free 20-minute video call with Shahzaib Bajwa, the founder, who would build it. We look at how enquiries and quotes are handled today. You get an honest answer on whether it is worth fixing."
+      title={<>Find out if it is <em>worth setting up.</em></>}
+      lead="A free 20-minute video call with me, Shahzaib Bajwa. I would do the setup myself. We look at how your team works today, and you get an honest yes or no."
       actions={<>
         <a href={mode === "book" ? "#book" : "#enquiry"} className="agency-button" data-cta="contact-hero" data-call-mode={mode}>{callLabel(false, mode)} <span aria-hidden="true">↓</span></a>
         <span className="hero-note">Free · 20 minutes · No follow-up emails unless you ask</span>
@@ -92,9 +92,9 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <section aria-labelledby="bring-title">
           <h2 id="bring-title">What to bring</h2>
           <ul className="bring">
-            <li>Roughly how many quotes you send a month</li>
-            <li>Who follows them up today, if anyone</li>
-            <li>The names of the software involved (no logins needed)</li>
+            <li>Two or three jobs your team repeats every week</li>
+            <li>How many staff would use it</li>
+            <li>The names of the software you use (no logins needed)</li>
           </ul>
         </section>
       </div>
@@ -103,7 +103,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         {calendar && <BookingOptions calendar={calendar} embed={embed} />}
         <ContactForm initialState={callbackState === undefined ? formState : undefined} initialRequest={request} calendar={calendar}
           {...(calendar ? { title: "No time that suits? Ask for your own times", kicker: "Or request a time" } : {})} />
-        <p className="contact-after">We reply within one business day to confirm a time. Prefer email? <a href={`mailto:${agencyEmail}?subject=Free%20call%20request`}>{agencyEmail}</a>{tel && <> Prefer to call? <a href={tel}>{PHONE}</a></>}</p>
+        <p className="contact-after">I aim to reply within one business day to confirm a time. Prefer email? <a href={`mailto:${agencyEmail}?subject=Free%20call%20request`}>{agencyEmail}</a>{tel && <> Prefer to call? <a href={tel}>{PHONE}</a></>}</p>
         <p className="contact-after">Not ready for a call? <Link href="/community" data-cta="community-page" data-cta-placement="contact">Learn it yourself</Link>, free to start.</p>
       </div>
     </div>

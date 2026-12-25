@@ -9,9 +9,9 @@ export const SITE_ORIGIN = "https://bajwaa.dev";
 export const ORGANISATION_ID = `${SITE_ORIGIN}/#organisation`;
 export const FOUNDER_ID = `${SITE_ORIGIN}/about#founder`;
 
-/** Offer reset, 25 December 2026: leads with the core service. Awaiting approval. */
+/** Zero-based rethink, 25 December 2026: founder-led, leads with Team AI Setup. Awaiting approval. */
 export const ORGANISATION_SENTENCE =
-  "bajwaa.dev is an AI automation agency for Australian businesses with 5 to 50 staff, founded by Shahzaib Bajwa, who builds the work himself. Its core service is enquiry and quote follow-up, set up inside the software a business already uses and run for it, so every enquiry gets a reply and every quote gets followed up. It also builds single workflows in bookings and jobs, invoicing and admin, customer records, reporting, internal knowledge and customer service, in software such as ServiceM8, simPRO, Cliniko, Xero, MYOB and HubSpot, and delivers the work remotely across Australia. Trades, builders and clinics are the businesses it knows best.";
+  "bajwaa.dev is the AI implementation practice of Shahzaib Bajwa, who does the work himself for Australian businesses with 5 to 50 staff. Its core service is Team AI Setup: Claude set up for a small team, connected to the software it already uses, with three workflows built and the staff trained, for a fixed price. It also builds single workflows in enquiries and quoting, bookings and jobs, invoicing and admin, customer records, reporting, internal knowledge and customer service, in software such as ServiceM8, simPRO, Cliniko, Xero, MYOB and HubSpot, and delivers the work remotely across Australia. Trades, builders and clinics are the businesses it knows best. Claude is made by Anthropic; bajwaa.dev is independent and is not affiliated with or endorsed by Anthropic.";
 
 /** Other names people and engines use for the business and the founder (schema alternateName). */
 export const ORGANISATION_ALTERNATE_NAMES = ["bajwaadev"];
@@ -21,7 +21,7 @@ export const PERSON_ALTERNATE_NAMES = ["Shahzeb Bajwa"];
 export const PUBLIC_EMAIL = "shahzo@bajwaa.dev";
 
 export const PERSON_SENTENCE =
-  "Shahzaib Bajwa is the founder of bajwaa.dev, an AI automation agency for Australian businesses with 5 to 50 staff, and builds its client work himself.";
+  "Shahzaib Bajwa is the founder of bajwaa.dev, an AI implementation practice for Australian businesses with 5 to 50 staff, and does the client work himself.";
 
 /**
  * The founder photo slot (round 2 spec 5.0). Empty until Shahzaib supplies a portrait: while `src` is
